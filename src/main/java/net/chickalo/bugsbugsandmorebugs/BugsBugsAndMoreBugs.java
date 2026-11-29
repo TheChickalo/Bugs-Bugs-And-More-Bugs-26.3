@@ -16,6 +16,8 @@ import net.chickalo.bugsbugsandmorebugs.worldgen.tree.ModTrunkPlacerTypes;
 import net.chickalo.bugsbugsandmorebugs.worldgen.tree.ModTreeDecoratorTypes;
 import net.chickalo.bugsbugsandmorebugs.worldgen.feature.ModFeatureTypes;
 import net.chickalo.bugsbugsandmorebugs.worldgen.density.ModDensityFunctionTypes;
+import net.minecraft.resources.Identifier;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import org.slf4j.Logger;
@@ -35,6 +37,7 @@ public class BugsBugsAndMoreBugs implements ModInitializer, TerraBlenderApi {
     public void onInitialize() {
         ModItems.registerModItems();
         ModBlocks.registerModBlocks();
+        registerTinAliases();
         ModPaddyTilling.register();
         ModSounds.registerSound();
         ModEntities.registerModEntities();
@@ -65,6 +68,21 @@ public class BugsBugsAndMoreBugs implements ModInitializer, TerraBlenderApi {
                 ModEntities.ANTWORKER,
                 AntWorkerEntity.createAttributes()
         );
+    }
+
+    private static void registerTinAliases() {
+        // Resolve saved block palettes and inventory stacks written before the rename.
+        for (String path : java.util.List.of("rhyolite_tin_ore", "schist_tin_ore", "tin_block")) {
+            var oldId = Identifier.fromNamespaceAndPath(MOD_ID, path.replace("tin", "chalcor"));
+            var newId = Identifier.fromNamespaceAndPath(MOD_ID, path);
+            BuiltInRegistries.BLOCK.addAlias(oldId, newId);
+            BuiltInRegistries.ITEM.addAlias(oldId, newId);
+        }
+        for (String path : java.util.List.of("raw_tin", "tin_ingot", "tin_pickaxe", "tin_axe", "tin_shovel", "tin_hoe",
+                "tin_broadsword", "tin_halberd", "tin_helmet", "tin_chestplate", "tin_leggings", "tin_boots")) {
+            BuiltInRegistries.ITEM.addAlias(Identifier.fromNamespaceAndPath(MOD_ID, path.replace("tin", "chalcor")),
+                    Identifier.fromNamespaceAndPath(MOD_ID, path));
+        }
     }
 
     @Override

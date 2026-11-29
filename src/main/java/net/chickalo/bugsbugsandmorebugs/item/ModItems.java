@@ -34,11 +34,12 @@ public class ModItems {
                     ContextIntProviders.COOKING_TIME_COAL, ContextFloatProviders.COOKING_DEFAULT_SPEED_MULTIPLIER))));
     public static final Item RAW_FERRUM = registerItem("raw_ferrum", Item::new);
     public static final Item FERRUM_INGOT = registerItem("ferrum_ingot", Item::new);
-    public static final Item RAW_CHALCOR = registerItem("raw_chalcor", Item::new);
-    public static final Item CHALCOR_INGOT = registerItem("chalcor_ingot", Item::new);
+    public static final Item RAW_TIN = registerItem("raw_tin", Item::new);
+    public static final Item TIN_INGOT = registerItem("tin_ingot", Item::new);
     public static final Item RAW_ELECTRUM = registerItem("raw_electrum", Item::new);
     public static final Item ELECTRUM_INGOT = registerItem("electrum_ingot", Item::new);
-    public static final Item CORUNDUM_DUST = registerItem("corundum_dust", Item::new);
+    public static final Item CORUNDUM_DUST = registerItem("corundum_dust",
+            p -> new BlockItem(ModBlocks.CORUNDUM_WIRE, p.useItemDescriptionPrefix()));
     public static final Item RAW_INDIUM = registerItem("raw_indium", Item::new);
     public static final Item INDIUM_INGOT = registerItem("indium_ingot", Item::new);
 
@@ -46,8 +47,8 @@ public class ModItems {
             CANNEL,
             RAW_FERRUM,
             FERRUM_INGOT,
-            RAW_CHALCOR,
-            CHALCOR_INGOT,
+            RAW_TIN,
+            TIN_INGOT,
             RAW_ELECTRUM,
             ELECTRUM_INGOT,
             CORUNDUM_DUST,
@@ -64,16 +65,16 @@ public class ModItems {
     public static final Item FERRUM_CHESTPLATE = registerItem("ferrum_chestplate", p -> new Item(p.humanoidArmor(ElsewhereEquipmentMaterials.FERRUM_ARMOR, ArmorType.CHESTPLATE).durability(ArmorType.CHESTPLATE.getDurability(ElsewhereEquipmentMaterials.FERRUM_ARMOR.durability()))));
     public static final Item FERRUM_LEGGINGS = registerItem("ferrum_leggings", p -> new Item(p.humanoidArmor(ElsewhereEquipmentMaterials.FERRUM_ARMOR, ArmorType.LEGGINGS).durability(ArmorType.LEGGINGS.getDurability(ElsewhereEquipmentMaterials.FERRUM_ARMOR.durability()))));
     public static final Item FERRUM_BOOTS = registerItem("ferrum_boots", p -> new Item(p.humanoidArmor(ElsewhereEquipmentMaterials.FERRUM_ARMOR, ArmorType.BOOTS).durability(ArmorType.BOOTS.getDurability(ElsewhereEquipmentMaterials.FERRUM_ARMOR.durability()))));
-    public static final Item CHALCOR_PICKAXE = registerItem("chalcor_pickaxe", p -> new Item(p.pickaxe(ElsewhereEquipmentMaterials.CHALCOR, 1.0F, -2.8F)));
-    public static final Item CHALCOR_AXE = registerItem("chalcor_axe", p -> new Item(p.axe(ElsewhereEquipmentMaterials.CHALCOR, 5.0F, -3.1F)));
-    public static final Item CHALCOR_SHOVEL = registerItem("chalcor_shovel", p -> new Item(p.shovel(ElsewhereEquipmentMaterials.CHALCOR, 1.5F, -3.0F)));
-    public static final Item CHALCOR_HOE = registerItem("chalcor_hoe", p -> new Item(p.hoe(ElsewhereEquipmentMaterials.CHALCOR, -1.0F, -2.0F)));
-    public static final Item CHALCOR_BROADSWORD = registerItem("chalcor_broadsword", p -> new Item(greatsword(p, ElsewhereEquipmentMaterials.CHALCOR)));
-    public static final Item CHALCOR_HALBERD = registerItem("chalcor_halberd", p -> new Item(halberd(p, ElsewhereEquipmentMaterials.CHALCOR)));
-    public static final Item CHALCOR_HELMET = registerItem("chalcor_helmet", p -> new Item(p.humanoidArmor(ElsewhereEquipmentMaterials.CHALCOR_ARMOR, ArmorType.HELMET).durability(ArmorType.HELMET.getDurability(ElsewhereEquipmentMaterials.CHALCOR_ARMOR.durability()))));
-    public static final Item CHALCOR_CHESTPLATE = registerItem("chalcor_chestplate", p -> new Item(p.humanoidArmor(ElsewhereEquipmentMaterials.CHALCOR_ARMOR, ArmorType.CHESTPLATE).durability(ArmorType.CHESTPLATE.getDurability(ElsewhereEquipmentMaterials.CHALCOR_ARMOR.durability()))));
-    public static final Item CHALCOR_LEGGINGS = registerItem("chalcor_leggings", p -> new Item(p.humanoidArmor(ElsewhereEquipmentMaterials.CHALCOR_ARMOR, ArmorType.LEGGINGS).durability(ArmorType.LEGGINGS.getDurability(ElsewhereEquipmentMaterials.CHALCOR_ARMOR.durability()))));
-    public static final Item CHALCOR_BOOTS = registerItem("chalcor_boots", p -> new Item(p.humanoidArmor(ElsewhereEquipmentMaterials.CHALCOR_ARMOR, ArmorType.BOOTS).durability(ArmorType.BOOTS.getDurability(ElsewhereEquipmentMaterials.CHALCOR_ARMOR.durability()))));
+    public static final Item TIN_PICKAXE = registerItem("tin_pickaxe", p -> new Item(p.pickaxe(ElsewhereEquipmentMaterials.TIN, 1.0F, -2.8F)));
+    public static final Item TIN_AXE = registerItem("tin_axe", p -> new Item(p.axe(ElsewhereEquipmentMaterials.TIN, 5.0F, -3.1F)));
+    public static final Item TIN_SHOVEL = registerItem("tin_shovel", p -> new Item(p.shovel(ElsewhereEquipmentMaterials.TIN, 1.5F, -3.0F)));
+    public static final Item TIN_HOE = registerItem("tin_hoe", p -> new Item(p.hoe(ElsewhereEquipmentMaterials.TIN, -1.0F, -2.0F)));
+    public static final Item TIN_BROADSWORD = registerItem("tin_broadsword", p -> new Item(greatsword(p, ElsewhereEquipmentMaterials.TIN)));
+    public static final Item TIN_HALBERD = registerItem("tin_halberd", p -> new Item(halberd(p, ElsewhereEquipmentMaterials.TIN)));
+    public static final Item TIN_HELMET = registerItem("tin_helmet", p -> new Item(p.humanoidArmor(ElsewhereEquipmentMaterials.TIN_ARMOR, ArmorType.HELMET).durability(ArmorType.HELMET.getDurability(ElsewhereEquipmentMaterials.TIN_ARMOR.durability()))));
+    public static final Item TIN_CHESTPLATE = registerItem("tin_chestplate", p -> new Item(p.humanoidArmor(ElsewhereEquipmentMaterials.TIN_ARMOR, ArmorType.CHESTPLATE).durability(ArmorType.CHESTPLATE.getDurability(ElsewhereEquipmentMaterials.TIN_ARMOR.durability()))));
+    public static final Item TIN_LEGGINGS = registerItem("tin_leggings", p -> new Item(p.humanoidArmor(ElsewhereEquipmentMaterials.TIN_ARMOR, ArmorType.LEGGINGS).durability(ArmorType.LEGGINGS.getDurability(ElsewhereEquipmentMaterials.TIN_ARMOR.durability()))));
+    public static final Item TIN_BOOTS = registerItem("tin_boots", p -> new Item(p.humanoidArmor(ElsewhereEquipmentMaterials.TIN_ARMOR, ArmorType.BOOTS).durability(ArmorType.BOOTS.getDurability(ElsewhereEquipmentMaterials.TIN_ARMOR.durability()))));
     public static final Item ELECTRUM_PICKAXE = registerItem("electrum_pickaxe", p -> new Item(p.pickaxe(ElsewhereEquipmentMaterials.ELECTRUM, 1.0F, -2.8F)));
     public static final Item ELECTRUM_AXE = registerItem("electrum_axe", p -> new Item(p.axe(ElsewhereEquipmentMaterials.ELECTRUM, 5.0F, -3.1F)));
     public static final Item ELECTRUM_SHOVEL = registerItem("electrum_shovel", p -> new Item(p.shovel(ElsewhereEquipmentMaterials.ELECTRUM, 1.5F, -3.0F)));
@@ -95,8 +96,8 @@ public class ModItems {
     public static final Item INDIUM_LEGGINGS = registerItem("indium_leggings", p -> new Item(p.humanoidArmor(ElsewhereEquipmentMaterials.INDIUM_ARMOR, ArmorType.LEGGINGS).durability(ArmorType.LEGGINGS.getDurability(ElsewhereEquipmentMaterials.INDIUM_ARMOR.durability()))));
     public static final Item INDIUM_BOOTS = registerItem("indium_boots", p -> new Item(p.humanoidArmor(ElsewhereEquipmentMaterials.INDIUM_ARMOR, ArmorType.BOOTS).durability(ArmorType.BOOTS.getDurability(ElsewhereEquipmentMaterials.INDIUM_ARMOR.durability()))));
 
-    public static final List<Item> ELSEWHERE_TOOLS = List.of(FERRUM_PICKAXE, FERRUM_AXE, FERRUM_SHOVEL, FERRUM_HOE, CHALCOR_PICKAXE, CHALCOR_AXE, CHALCOR_SHOVEL, CHALCOR_HOE, ELECTRUM_PICKAXE, ELECTRUM_AXE, ELECTRUM_SHOVEL, ELECTRUM_HOE, INDIUM_PICKAXE, INDIUM_AXE, INDIUM_SHOVEL, INDIUM_HOE);
-    public static final List<Item> ELSEWHERE_COMBAT = List.of(FERRUM_BROADSWORD, FERRUM_HALBERD, FERRUM_HELMET, FERRUM_CHESTPLATE, FERRUM_LEGGINGS, FERRUM_BOOTS, CHALCOR_BROADSWORD, CHALCOR_HALBERD, CHALCOR_HELMET, CHALCOR_CHESTPLATE, CHALCOR_LEGGINGS, CHALCOR_BOOTS, ELECTRUM_BROADSWORD, ELECTRUM_HALBERD, ELECTRUM_HELMET, ELECTRUM_CHESTPLATE, ELECTRUM_LEGGINGS, ELECTRUM_BOOTS, INDIUM_BROADSWORD, INDIUM_HALBERD, INDIUM_HELMET, INDIUM_CHESTPLATE, INDIUM_LEGGINGS, INDIUM_BOOTS);
+    public static final List<Item> ELSEWHERE_TOOLS = List.of(FERRUM_PICKAXE, FERRUM_AXE, FERRUM_SHOVEL, FERRUM_HOE, TIN_PICKAXE, TIN_AXE, TIN_SHOVEL, TIN_HOE, ELECTRUM_PICKAXE, ELECTRUM_AXE, ELECTRUM_SHOVEL, ELECTRUM_HOE, INDIUM_PICKAXE, INDIUM_AXE, INDIUM_SHOVEL, INDIUM_HOE);
+    public static final List<Item> ELSEWHERE_COMBAT = List.of(FERRUM_BROADSWORD, FERRUM_HALBERD, FERRUM_HELMET, FERRUM_CHESTPLATE, FERRUM_LEGGINGS, FERRUM_BOOTS, TIN_BROADSWORD, TIN_HALBERD, TIN_HELMET, TIN_CHESTPLATE, TIN_LEGGINGS, TIN_BOOTS, ELECTRUM_BROADSWORD, ELECTRUM_HALBERD, ELECTRUM_HELMET, ELECTRUM_CHESTPLATE, ELECTRUM_LEGGINGS, ELECTRUM_BOOTS, INDIUM_BROADSWORD, INDIUM_HALBERD, INDIUM_HELMET, INDIUM_CHESTPLATE, INDIUM_LEGGINGS, INDIUM_BOOTS);
 
     public static final Item EXOSKELETON = registerItem("exoskeleton", Item::new);
     public static final Item AMEISENHAUFEN_MUSIC_DISC = registerItem("ameisenhaufen_music_disc", properties -> new Item(properties.jukeboxPlayable(ModJukeboxSongs.AMEISENHAUFEN_KEY).stacksTo(1).rarity(Rarity.RARE)));

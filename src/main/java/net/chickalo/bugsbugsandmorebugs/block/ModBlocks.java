@@ -53,14 +53,16 @@ public class ModBlocks {
     public static final Block RHYOLITE_FERRUM_ORE = registerOreBlock("rhyolite_ferrum_ore", 3.0F, SoundType.STONE, 1, 2);
     public static final Block SCHIST_FERRUM_ORE = registerOreBlock("schist_ferrum_ore", 4.5F, SoundType.STONE, 1, 2);
     public static final Block FERRUM_BLOCK = registerMineralBlock("ferrum_block", 5.0F, SoundType.METAL);
-    public static final Block RHYOLITE_CHALCOR_ORE = registerOreBlock("rhyolite_chalcor_ore", 3.0F, SoundType.STONE, 1, 2);
-    public static final Block SCHIST_CHALCOR_ORE = registerOreBlock("schist_chalcor_ore", 4.5F, SoundType.STONE, 1, 2);
-    public static final Block CHALCOR_BLOCK = registerMineralBlock("chalcor_block", 5.0F, SoundType.METAL);
+    public static final Block RHYOLITE_TIN_ORE = registerOreBlock("rhyolite_tin_ore", 3.0F, SoundType.STONE, 1, 2);
+    public static final Block SCHIST_TIN_ORE = registerOreBlock("schist_tin_ore", 4.5F, SoundType.STONE, 1, 2);
+    public static final Block TIN_BLOCK = registerMineralBlock("tin_block", 5.0F, SoundType.METAL);
     public static final Block RHYOLITE_ELECTRUM_ORE = registerOreBlock("rhyolite_electrum_ore", 3.0F, SoundType.STONE, 2, 3);
     public static final Block SCHIST_ELECTRUM_ORE = registerOreBlock("schist_electrum_ore", 4.5F, SoundType.STONE, 2, 3);
     public static final Block ELECTRUM_BLOCK = registerMineralBlock("electrum_block", 5.0F, SoundType.METAL);
     public static final Block RHYOLITE_CORUNDUM_ORE = registerOreBlock("rhyolite_corundum_ore", 3.0F, SoundType.STONE, 3, 7);
     public static final Block SCHIST_CORUNDUM_ORE = registerOreBlock("schist_corundum_ore", 4.5F, SoundType.STONE, 3, 7);
+    public static final Block CORUNDUM_WIRE = registerBlockWithoutBlockItem("corundum_wire",
+            p -> new CorundumWireBlock(p.noCollision().noOcclusion().instabreak().sound(SoundType.STONE).pushReaction(PushReaction.POPPED)));
     public static final Block CORUNDUM_BLOCK = registerMineralBlock("corundum_block", 5.0F, SoundType.STONE);
     public static final Block RHYOLITE_INDIUM_ORE = registerOreBlock("rhyolite_indium_ore", 3.0F, SoundType.STONE, 3, 5);
     public static final Block SCHIST_INDIUM_ORE = registerOreBlock("schist_indium_ore", 4.5F, SoundType.STONE, 3, 5);
@@ -71,8 +73,8 @@ public class ModBlocks {
             SCHIST_CANNEL_ORE,
             RHYOLITE_FERRUM_ORE,
             SCHIST_FERRUM_ORE,
-            RHYOLITE_CHALCOR_ORE,
-            SCHIST_CHALCOR_ORE,
+            RHYOLITE_TIN_ORE,
+            SCHIST_TIN_ORE,
             RHYOLITE_ELECTRUM_ORE,
             SCHIST_ELECTRUM_ORE,
             RHYOLITE_CORUNDUM_ORE,
@@ -82,7 +84,7 @@ public class ModBlocks {
     public static final List<Block> MINERAL_STORAGE_BLOCKS = List.of(
             CANNEL_BLOCK,
             FERRUM_BLOCK,
-            CHALCOR_BLOCK,
+            TIN_BLOCK,
             ELECTRUM_BLOCK,
             CORUNDUM_BLOCK,
             INDIUM_BLOCK);

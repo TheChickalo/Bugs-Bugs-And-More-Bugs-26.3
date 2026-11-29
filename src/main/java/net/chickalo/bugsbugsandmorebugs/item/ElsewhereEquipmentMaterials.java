@@ -18,12 +18,12 @@ public final class ElsewhereEquipmentMaterials {
     private ElsewhereEquipmentMaterials() {}
 
     public static final ToolMaterial FERRUM = tool("ferrum", ToolMaterial.IRON, 250, 6.0F, 2.0F, 14);
-    public static final ToolMaterial CHALCOR = tool("chalcor", ToolMaterial.COPPER, 190, 5.0F, 1.0F, 13);
+    public static final ToolMaterial TIN = tool("tin", ToolMaterial.COPPER, 190, 5.0F, 1.0F, 13);
     public static final ToolMaterial ELECTRUM = tool("electrum", ToolMaterial.GOLD, 64, 12.0F, 0.0F, 22);
     public static final ToolMaterial INDIUM = tool("indium", ToolMaterial.DIAMOND, 1100, 8.0F, 3.0F, 14);
 
     public static final ArmorMaterial FERRUM_ARMOR = armor("ferrum", 15, 2, 6, 5, 2, 9, 0.0F);
-    public static final ArmorMaterial CHALCOR_ARMOR = armor("chalcor", 11, 2, 4, 3, 1, 12, 0.0F);
+    public static final ArmorMaterial TIN_ARMOR = armor("tin", 11, 2, 4, 3, 1, 12, 0.0F);
     public static final ArmorMaterial ELECTRUM_ARMOR = armor("electrum", 8, 2, 5, 3, 1, 25, 0.0F);
     public static final ArmorMaterial INDIUM_ARMOR = armor("indium", 27, 3, 7, 6, 3, 14, 1.0F);
 

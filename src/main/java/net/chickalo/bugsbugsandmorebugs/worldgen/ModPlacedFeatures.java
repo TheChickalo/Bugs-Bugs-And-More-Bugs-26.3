@@ -30,7 +30,7 @@ public class ModPlacedFeatures {
     public static final List<ResourceKey<PlacedFeature>> ELSEWHERE_BASE_ORES = List.of(
             registerKey("ore_cannel"),
             registerKey("ore_ferrum"),
-            registerKey("ore_chalcor"),
+            registerKey("ore_tin"),
             registerKey("ore_electrum"),
             registerKey("ore_corundum"),
             registerKey("ore_indium"));

@@ -63,6 +63,7 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
     public void generate() {
         // Host-specific ore drops are supplied in src/main/resources.
         ModBlocks.BASE_ORES.forEach(this::excludeFromStrictValidation);
+        excludeFromStrictValidation(ModBlocks.CORUNDUM_WIRE);
         excludeFromStrictValidation(ModBlocks.FLOWSTONE);
         excludeFromStrictValidation(ModBlocks.RIMSTONE);
         excludeFromStrictValidation(ModBlocks.CAVE_ROOT_STRANDS);
