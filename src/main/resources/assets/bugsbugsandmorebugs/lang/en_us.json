@@ -413,5 +413,7 @@
   "tooltip.bugsbugsandmorebugs.grip.switch": "Leave your off-hand empty to use both hands.",
   "block.bugsbugsandmorebugs.raw_ferrum_block": "Block of Raw Ferrum",
   "block.bugsbugsandmorebugs.raw_tin_block": "Block of Raw Tin",
-  "block.bugsbugsandmorebugs.raw_electrum_block": "Block of Raw Electrum"
+  "block.bugsbugsandmorebugs.raw_electrum_block": "Block of Raw Electrum",
+  "entity.bugsbugsandmorebugs.myrmid_worker": "Myrmid Worker",
+  "item.bugsbugsandmorebugs.myrmid_worker_spawn_egg": "Myrmid Worker Spawn Egg"
 }
