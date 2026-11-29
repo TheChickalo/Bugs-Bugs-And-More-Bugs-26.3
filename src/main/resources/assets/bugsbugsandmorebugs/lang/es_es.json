@@ -58,5 +58,7 @@
   "item.bugsbugsandmorebugs.ameisenhaufen_music_disc": "Disco musical",
   "jukebox_song.bugsbugsandmorebugs.ameisenhaufen": "Haneul Kim - Ameisenhaufen",
 
-  "entity.bugsbugsandmorebugs.antworker": "Hormiga obrera"
+  "entity.bugsbugsandmorebugs.antworker": "Hormiga obrera",
+  "entity.bugsbugsandmorebugs.titan_rhino_beetle": "Escarabajo rinoceronte titán",
+  "item.bugsbugsandmorebugs.titan_rhino_beetle_spawn_egg": "Huevo generador de escarabajo rinoceronte titán"
 }
