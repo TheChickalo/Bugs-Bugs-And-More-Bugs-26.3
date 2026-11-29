@@ -20,7 +20,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAnimated {
-    private static final byte GREET = 60, INVESTIGATE = 61, OFFER = 62, RECEIVE = 63, REJECT = 64;
+    private static final byte GREET = 60, INVESTIGATE = 61, OFFER = 100, RECEIVE = 101, REJECT = 102;
     private final MyrmidInventory inventory = new MyrmidInventory();
     private final MyrmidMemory playerTrust = new MyrmidMemory();
     private final MyrmidMemory acquaintances = new MyrmidMemory();
@@ -32,7 +32,7 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
     // Reservations are transient; only the initiator advances the encounter.
     private MyrmidWorkerEntity partner;
     private boolean socialInitiator;
-    private int socialTicks, conversationTicks;
+    private int socialTicks, conversationTicks, nextSocialScan;
 
     public MyrmidWorkerEntity(EntityType<? extends MyrmidWorkerEntity> type, Level level) { super(type, level); }
     public static AttributeSupplier.Builder createAttributes() {
@@ -165,8 +165,9 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
             if (partner != null) return validPartner();
             if (!available() || !(level() instanceof ServerLevel server)) return false;
             // Stagger expensive queries; at most one bounded neighborhood scan every two seconds.
-            if (Math.floorMod(tickCount + getId(), 40) != 0 || random.nextInt(100) >= traits().sociability())
-                return false;
+            if (tickCount < nextSocialScan) return false;
+            nextSocialScan = tickCount + 40 + random.nextInt(20);
+            if (random.nextInt(100) >= traits().sociability()) return false;
             MyrmidWorkerEntity next = server.getEntitiesOfClass(MyrmidWorkerEntity.class, getBoundingBox().inflate(7),
                     m -> m != MyrmidWorkerEntity.this && m.available() && hasLineOfSight(m) && distanceToSqr(m) <= 49)
                 .stream().min(Comparator.comparingDouble(m -> distanceToSqr(m) - familiarityWith(m.getUUID()) * 0.04))
@@ -189,7 +190,7 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
             MyrmidWorkerEntity other = partner;
             getLookControl().setLookAt(other, 30F, 30F);
             if (!socialInitiator) { getNavigation().stop(); return; }
-            if (++socialTicks > 240) { endEncounter(); return; }
+            if (++socialTicks > 320) { endEncounter(); return; }
             float distance = Math.max(traits().personalSpace(), other.traits().personalSpace());
             if (distanceToSqr(other) > distance * distance || !hasLineOfSight(other)) {
                 if (conversationTicks > 0) { endEncounter(); return; }
