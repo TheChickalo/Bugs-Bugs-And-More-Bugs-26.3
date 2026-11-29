@@ -11,12 +11,12 @@ import net.minecraft.world.item.Items;
 
 /** Independent, immutable individual traits, reproducible from the saved entity UUID. */
 public record MyrmidTraits(int friendliness, int sociability, int diligence, int curiosity,
-                           int courage, int generosity, int bargaining, int favorite, int disliked) {
+                           int courage, int generosity, int bargaining, int favorite, int disliked, int patience) {
     public static MyrmidTraits from(UUID id) {
         Random r = new Random(id.getMostSignificantBits() ^ Long.rotateLeft(id.getLeastSignificantBits(), 23));
         int f = roll(r), s = roll(r), d = roll(r), q = roll(r), c = roll(r), g = roll(r), b = roll(r);
         int favorite = r.nextInt(6), disliked = (favorite + 1 + r.nextInt(5)) % 6;
-        return new MyrmidTraits(f, s, d, q, c, g, b, favorite, disliked);
+        return new MyrmidTraits(f, s, d, q, c, g, b, favorite, disliked, roll(r));
     }
     private static int roll(Random r) { return 10 + r.nextInt(81); }
 
@@ -30,6 +30,10 @@ public record MyrmidTraits(int friendliness, int sociability, int diligence, int
         int i = gifts().indexOf(stack.getItem());
         return i < 0 || i == disliked ? -1 : i == favorite ? 2 : 0;
     }
+    /** Laziness is the inverse of diligence, not a second conflicting trait. */
+    public int laziness() { return 100 - diligence; }
+    public int breakDurationTicks() { return 20 + laziness() * 3; }
+    public int breakIntervalTicks() { return 80 + diligence * 9; }
     public float personalSpace() { return 1.25F + (100 - sociability) / 100F * 1.05F; }
     public int socialCooldown() { return 180 + (100 - sociability) * 5; }
     public MyrmidPersonality animation() {
