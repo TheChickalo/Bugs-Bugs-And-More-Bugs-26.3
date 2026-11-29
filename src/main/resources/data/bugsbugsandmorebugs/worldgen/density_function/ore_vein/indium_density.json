@@ -1,0 +1,60 @@
+{
+  "type": "minecraft:range_choice",
+  "input": {
+    "type": "minecraft:gradient",
+    "axis": "y",
+    "from_coordinate": -192,
+    "from_value": -192,
+    "to_coordinate": 640,
+    "to_value": 640
+  },
+  "min_inclusive": -56,
+  "max_exclusive": -11,
+  "when_in_range": {
+    "type": "minecraft:range_choice",
+    "input": {
+      "type": "minecraft:noise",
+      "noise": "bugsbugsandmorebugs:ore_vein/indium_region",
+      "xz_scale": 1,
+      "y_scale": 0.8
+    },
+    "min_inclusive": 0.6,
+    "max_exclusive": 100,
+    "when_in_range": {
+      "type": "minecraft:clamp",
+      "input": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:sub",
+          "left": 0.11,
+          "right": {
+            "type": "minecraft:max",
+            "left": {
+              "type": "minecraft:abs",
+              "input": {
+                "type": "minecraft:noise",
+                "noise": "bugsbugsandmorebugs:ore_vein/indium_ridge_a",
+                "xz_scale": 1.15,
+                "y_scale": 0.9
+              }
+            },
+            "right": {
+              "type": "minecraft:abs",
+              "input": {
+                "type": "minecraft:noise",
+                "noise": "bugsbugsandmorebugs:ore_vein/indium_ridge_b",
+                "xz_scale": 1.15,
+                "y_scale": 1.15
+              }
+            }
+          }
+        },
+        "right": 9
+      },
+      "min": 0,
+      "max": 0.85
+    },
+    "when_out_of_range": 0
+  },
+  "when_out_of_range": 0
+}
