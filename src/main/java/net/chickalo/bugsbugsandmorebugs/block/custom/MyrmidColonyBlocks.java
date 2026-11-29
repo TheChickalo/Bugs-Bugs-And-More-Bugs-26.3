@@ -42,7 +42,7 @@ public final class MyrmidColonyBlocks {
         }
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(STATE); }
         @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-            return state.getValue(STATE) == ScentState.ABANDONED ? Block.box(1,0,1,15,13,15) : Block.box(1,0,1,15,16,15);
+            return net.minecraft.world.phys.shapes.Shapes.or(Block.box(0,0,0,16,3,16), Block.box(1,3,1,15,16,15));
         }
     }
 
@@ -63,7 +63,7 @@ public final class MyrmidColonyBlocks {
     public static class BroodBedding extends Block {
         public BroodBedding(Properties p) { super(p); }
         @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-            return Block.box(0,0,0,16,5,16);
+            return Block.box(0,0,0,16,6,16);
         }
     }
 
@@ -78,7 +78,7 @@ public final class MyrmidColonyBlocks {
             return defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
         }
         @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-            return Block.box(1,0,1,15,state.getValue(OPEN) ? 13 : 14,15);
+            return Block.box(1,0,1,15,state.getValue(OPEN) ? 14 : 16,15);
         }
     }
 
@@ -90,7 +90,7 @@ public final class MyrmidColonyBlocks {
         }
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(GOODS); }
         @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-            return Block.box(0,0,0,16,1,16);
+            return Block.box(0,0,0,16,2,16);
         }
     }
 
@@ -102,7 +102,7 @@ public final class MyrmidColonyBlocks {
         }
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(STAGE); }
         @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-            return Block.box(0,0,0,16,6,16);
+            return Block.box(0,0,0,16,16,16);
         }
     }
 
@@ -125,7 +125,7 @@ public final class MyrmidColonyBlocks {
                     || super.canBeReplaced(state, ctx);
         }
         @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-            return state.getValue(FUNGI) == 1 ? Block.box(4,0,4,12,8,12) : Block.box(1,0,1,15,9,15);
+            return state.getValue(FUNGI) == 1 ? Block.box(6,0,6,10,6,10) : Block.box(2,0,2,14,6,14);
         }
     }
 }
