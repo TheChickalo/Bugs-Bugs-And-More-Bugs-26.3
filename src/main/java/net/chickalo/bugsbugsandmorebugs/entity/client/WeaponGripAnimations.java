@@ -9,6 +9,10 @@ import com.zigythebird.playeranimcore.animation.layered.modifier.MirrorModifier;
 import com.zigythebird.playeranimcore.api.firstPerson.FirstPersonMode;
 import com.zigythebird.playeranimcore.easing.EasingType;
 import com.zigythebird.playeranimcore.enums.PlayState;
+import com.zigythebird.playeranimcore.bones.PlayerAnimBone;
+import java.util.HashMap;
+import java.util.Map;
+import org.joml.Vector3f;
 import net.chickalo.bugsbugsandmorebugs.item.WeaponGrip;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.resources.Identifier;
@@ -64,6 +68,9 @@ public final class WeaponGripAnimations {
         private float[] fpFrom;
         private int fpFadeTicks;
         private LivingEntity.SwingDescription previousSwing;
+        private final Map<String, PlayerAnimBone> lastRendered = new HashMap<>();
+        private Map<String, PlayerAnimBone> gripFrom = Map.of();
+        private int gripStart, gripLength;
 
         GripController(Player player) {
             super(player, (controller, state, setter) -> PlayState.STOP);
@@ -93,6 +100,16 @@ public final class WeaponGripAnimations {
                 // End the old chain instead of jumping into the other grip's unmatched pose.
                 boolean differentWeapon = nextKind != kind;
                 boolean gripChanged = !differentWeapon && nextOne != oneHand;
+                if (gripChanged && nextLeft == leftHand) {
+                    gripFrom = new HashMap<>(lastRendered);
+                    gripStart = now;
+                    gripLength = p.isUsingItem() ? 2 : 6;
+                    removeModifierIf(m -> m instanceof AbstractFadeModifier);
+                } else {
+                    gripFrom = Map.of();
+                    gripLength = 0;
+                    lastRendered.clear();
+                }
                 kind = nextKind;
                 oneHand = nextOne;
                 leftHand = nextLeft;
@@ -118,10 +135,16 @@ public final class WeaponGripAnimations {
                 }
                 // A real transition from the currently displayed pose, not a restart
                 // from vanilla. Release immediately enough for an active offhand use.
-                play("hold", now, 0, gripChanged ? (p.isUsingItem() ? 1 : 4) : 3);
+                // A grip transition has its own per-bone blend, including the
+                // supporting arm that is absent in the one-handed animation.
+                play("hold", now, 0, gripChanged ? 0 : 3);
                 if (gripChanged) return;
             }
             if (kind == WeaponGrip.Kind.NONE) return;
+            if (gripLength > 0 && now - gripStart >= gripLength) {
+                gripFrom = Map.of();
+                gripLength = 0;
+            }
 
             if (newSwing) {
                 // Observer-side approximation; no damage is delayed or replayed.
@@ -156,6 +179,50 @@ public final class WeaponGripAnimations {
                 chain = 0;
                 play("hold", now, 0, 2);
             }
+        }
+
+        /**
+         * PAL receives the live lower-priority (normally vanilla) pose in bone.
+         * Preserve it for a released supporting arm; blend from the last actual
+         * rendered pose rather than an absent track or zero rotation.
+         * The timeline uses entity ticks + render partial ticks, not render calls.
+         */
+        @Override
+        public void get3DTransform(PlayerAnimBone bone) {
+            String name = bone.getName();
+            String main = leftHand ? "left" : "right";
+            String support = leftHand ? "right" : "left";
+            boolean supportArm = name.equals(support + "_arm");
+            boolean controlled = supportArm || name.equals(main + "_arm") || name.equals(main + "_item");
+            if (!controlled || kind == WeaponGrip.Kind.NONE) {
+                super.get3DTransform(bone);
+                return;
+            }
+
+            // One-handed clips deliberately have no supporting-arm track.
+            // Never apply a residual animation fade to this arm after release.
+            if (!supportArm || !oneHand) super.get3DTransform(bone);
+            PlayerAnimBone source = gripFrom.get(name);
+            if (source != null && gripLength > 0) {
+                float partial = getAnimationData() == null ? 0 : getAnimationData().getPartialTick();
+                float elapsed = ((Player)getAvatar()).tickCount - gripStart + partial;
+                float t = Math.max(0f, Math.min(1f, elapsed / gripLength));
+                // Do not hold up use actions while blending to the live vanilla arm.
+                if (supportArm && oneHand && ((Player)getAvatar()).isUsingItem())
+                    t = Math.max(t, Math.min(1f, elapsed / 2f));
+                float a = (float)(.5 - .5 * Math.cos(Math.PI * t));
+                bone.position.set(new Vector3f(source.position).lerp(bone.position, a));
+                bone.scale.set(new Vector3f(source.scale).lerp(bone.scale, a));
+                bone.rotation.set(angleLerp(source.rotation.x, bone.rotation.x, a),
+                        angleLerp(source.rotation.y, bone.rotation.y, a),
+                        angleLerp(source.rotation.z, bone.rotation.z, a));
+            }
+            lastRendered.put(name, new PlayerAnimBone(bone));
+        }
+
+        private static float angleLerp(float from, float to, float t) {
+            float delta = (float)Math.atan2(Math.sin(to - from), Math.cos(to - from));
+            return from + delta * t;
         }
 
         private BbmbFirstPersonAnimations.Weapon fpWeapon() {
