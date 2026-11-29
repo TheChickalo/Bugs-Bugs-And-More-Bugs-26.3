@@ -1,25 +1,40 @@
 package net.chickalo.bugsbugsandmorebugs.entity.myrmid;
 
+import java.util.Comparator;
+import java.util.EnumSet;
+import java.util.UUID;
 import net.chickalo.bugsbugsandmorebugs.entity.myrmid.anim.*;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAnimated {
-    private static final byte GREET = 60, INVESTIGATE = 61;
+    private static final byte GREET = 60, INVESTIGATE = 61, OFFER = 100, RECEIVE = 101, REJECT = 102;
+    private final MyrmidInventory inventory = new MyrmidInventory();
+    private final MyrmidMemory playerTrust = new MyrmidMemory();
+    private final MyrmidMemory acquaintances = new MyrmidMemory();
+    private MyrmidTraits traits;
+    private UUID traitId;
     private MyrmidAnimator animator;
-    private int greetingCooldown, investigateCooldown;
+    private int greetingCooldown, investigateCooldown, socialCooldown = 100, restCooldown = 160;
     private boolean playerWasNear;
+    // Reservations are transient; only the initiator advances the encounter.
+    private MyrmidWorkerEntity partner;
+    private boolean socialInitiator;
+    private int socialTicks, conversationTicks, nextSocialScan;
 
     public MyrmidWorkerEntity(EntityType<? extends MyrmidWorkerEntity> type, Level level) { super(type, level); }
-
     public static AttributeSupplier.Builder createAttributes() {
         return PathfinderMob.createLivingAttributes().add(Attributes.MAX_HEALTH, 20.0)
             .add(Attributes.MOVEMENT_SPEED, 0.27).add(Attributes.FOLLOW_RANGE, 16.0);
@@ -27,63 +42,216 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, new PanicGoal(this, 1.5));
-        goalSelector.addGoal(3, new WaterAvoidingRandomStrollGoal(this, 0.8));
-        goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 6.0F));
-        goalSelector.addGoal(5, new RandomLookAroundGoal(this));
+        goalSelector.addGoal(2, new SocialGoal());
+        goalSelector.addGoal(3, new RestGoal());
+        goalSelector.addGoal(4, new WaterAvoidingRandomStrollGoal(this, 0.8));
+        goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 6.0F));
+        goalSelector.addGoal(6, new RandomLookAroundGoal(this));
     }
-
-    // UUID is persisted and sent to clients; deterministic defaults do not change on reload.
-    // Replace palette selection with colony data when colonies are implemented.
+    @Override public boolean removeWhenFarAway(double distance) { return false; }
+    // Palette is not yet colony identity: same/different colors do not affect friendship.
     @Override public int myrmidColony() { return Math.floorMod(getUUID().hashCode(), 4); }
-    public MyrmidPersonality personality() {
-        int seed = getUUID().hashCode();
-        MyrmidPersonality base = switch (Math.floorMod((int)(getUUID().getMostSignificantBits() >>> 32), 5)) {
-            case 1 -> MyrmidPersonality.FRIENDLY;
-            case 2 -> MyrmidPersonality.SECRETIVE;
-            case 3 -> MyrmidPersonality.CONFIDENT_MERCHANT;
-            case 4 -> MyrmidPersonality.INEXPERIENCED_MERCHANT;
-            default -> MyrmidPersonality.NEUTRAL;
-        };
-        return MyrmidPersonality.varied(base, seed);
+    public MyrmidTraits traits() {
+        UUID id = getUUID();
+        if (!id.equals(traitId)) { traitId = id; traits = MyrmidTraits.from(id); }
+        return traits;
     }
+    public MyrmidPersonality personality() { return traits().animation(); }
+    public MyrmidInventory inventory() { return inventory; }
+    public int trustOf(UUID player) { return playerTrust.get(player); }
+    public int familiarityWith(UUID worker) { return acquaintances.get(worker); }
     @Override public MyrmidAnimator myrmidAnimator() {
         int seed = getUUID().hashCode();
         if (animator == null || animator.seed != seed) animator = new MyrmidAnimator(seed, personality());
         return animator;
     }
-
     @Override public void tick() {
         super.tick();
         if (level().isClientSide()) {
             myrmidAnimator().tick(this);
-            // Sound/particle markers are reserved until actual assets and event handlers exist.
             myrmidAnimator().drainEvents();
             return;
         }
         if (!(level() instanceof ServerLevel server) || !isAlive()) return;
         if (greetingCooldown > 0) --greetingCooldown;
         if (investigateCooldown > 0) --investigateCooldown;
+        if (socialCooldown > 0) --socialCooldown;
+        if (restCooldown > 0) --restCooldown;
+        if (partner != null && (!partner.isAlive() || partner.isRemoved() || partner.level() != level()
+                || partner.partner != this || isInWater() || hurtTime > 0)) endEncounter();
         if (tickCount % 10 != 0) return;
-        boolean near = server.players().stream().anyMatch(p -> p.isAlive() && !p.isSpectator() && distanceToSqr(p) <= 16 && hasLineOfSight(p));
-        if (near && !playerWasNear && greetingCooldown == 0) {
-            server.broadcastEntityEvent(this, GREET);
+        Player nearby = server.players().stream()
+            .filter(p -> p.isAlive() && !p.isSpectator() && distanceToSqr(p) <= 16 && hasLineOfSight(p))
+            .min(Comparator.comparingDouble(p -> distanceToSqr(p))).orElse(null);
+        if (nearby != null && !playerWasNear && greetingCooldown == 0 && partner == null && hurtTime == 0) {
+            int trust = trustOf(nearby.getUUID());
+            if (trust >= 0 && random.nextInt(100) < Math.clamp(traits().friendliness() + trust / 2, 5, 95)) {
+                getLookControl().setLookAt(nearby, 30F, 30F);
+                server.broadcastEntityEvent(this, GREET);
+                investigateCooldown = 65;
+            }
             greetingCooldown = 160;
-            investigateCooldown = 65;
         }
-        playerWasNear = near;
+        playerWasNear = nearby != null;
     }
-    // Empty-hand interaction provides an investigation animation test, not a trade.
     @Override public InteractionResult mobInteract(Player player, InteractionHand hand) {
-        if (!player.getItemInHand(hand).isEmpty()) return super.mobInteract(player, hand);
-        if (level() instanceof ServerLevel server && investigateCooldown == 0) {
-            server.broadcastEntityEvent(this, INVESTIGATE);
-            investigateCooldown = 100;
+        ItemStack held = player.getItemInHand(hand);
+        if (!held.isEmpty() && !traits().acceptsGiftType(held)) return super.mobInteract(player, hand);
+        if (player.isSpectator()) return super.mobInteract(player, hand);
+        if (level() instanceof ServerLevel server && investigateCooldown == 0 && partner == null && hurtTime == 0) {
+            getLookControl().setLookAt(player, 30F, 30F);
+            if (held.isEmpty()) {
+                server.broadcastEntityEvent(this, INVESTIGATE);
+            } else {
+                int preference = traits().preference(held);
+                if (preference < 0 || !inventory.insertOne(held)) {
+                    server.broadcastEntityEvent(this, REJECT);
+                } else {
+                    if (!player.isCreative()) held.shrink(1);
+                    playerTrust.change(player.getUUID(), preference == 2 ? 8 : 3);
+                    server.broadcastEntityEvent(this, RECEIVE);
+                }
+            }
+            investigateCooldown = 65;
         }
         return InteractionResult.SUCCESS;
     }
+    @Override public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        boolean hit = super.hurtServer(level, source, amount);
+        if (hit) {
+            endEncounter();
+            greetingCooldown = 200;
+            if (source.getEntity() instanceof Player p) playerTrust.change(p.getUUID(), -20);
+        }
+        return hit;
+    }
     @Override public void handleEntityEvent(byte id) {
-        if (id == GREET) myrmidAnimator().play("myrmid.greet");
-        else if (id == INVESTIGATE) myrmidAnimator().play("myrmid.investigate");
-        else super.handleEntityEvent(id);
+        switch (id) {
+            case GREET -> myrmidAnimator().play("myrmid.greet");
+            case INVESTIGATE -> myrmidAnimator().play("myrmid.investigate");
+            case OFFER -> myrmidAnimator().play("myrmid.trade.offer");
+            case RECEIVE -> myrmidAnimator().play("myrmid.trade.receive");
+            case REJECT -> myrmidAnimator().play("myrmid.trade.reject");
+            default -> super.handleEntityEvent(id);
+        }
+    }
+    private boolean available() {
+        return isAlive() && !isRemoved() && partner == null && socialCooldown == 0
+            && hurtTime == 0 && onGround() && !isInWater() && investigateCooldown == 0;
+    }
+    private boolean validPartner() {
+        return partner != null && partner.partner == this && partner.isAlive() && !partner.isRemoved()
+            && partner.level() == level() && hurtTime == 0 && partner.hurtTime == 0
+            && !isInWater() && !partner.isInWater() && onGround() && partner.onGround()
+            && distanceToSqr(partner) <= 100;
+    }
+    private void endEncounter() {
+        MyrmidWorkerEntity other = partner;
+        if (other == null) return;
+        partner = null;
+        socialInitiator = false;
+        socialCooldown = traits().socialCooldown() + random.nextInt(100);
+        getNavigation().stop();
+        if (other.partner == this) {
+            other.partner = null;
+            other.socialInitiator = false;
+            other.socialCooldown = other.traits().socialCooldown() + other.random.nextInt(100);
+            other.getNavigation().stop();
+        }
+    }
+    private final class SocialGoal extends Goal {
+        SocialGoal() { setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK)); }
+        @Override public boolean canUse() {
+            if (partner != null) return validPartner();
+            if (!available() || !(level() instanceof ServerLevel server)) return false;
+            // Stagger expensive queries; at most one bounded neighborhood scan every two seconds.
+            if (tickCount < nextSocialScan) return false;
+            nextSocialScan = tickCount + 40 + random.nextInt(20);
+            if (random.nextInt(100) >= traits().sociability()) return false;
+            MyrmidWorkerEntity next = server.getEntitiesOfClass(MyrmidWorkerEntity.class, getBoundingBox().inflate(7),
+                    m -> m != MyrmidWorkerEntity.this && m.available() && hasLineOfSight(m) && distanceToSqr(m) <= 49)
+                .stream().min(Comparator.comparingDouble(m -> distanceToSqr(m) - familiarityWith(m.getUUID()) * 0.04))
+                .orElse(null);
+            if (next == null) { socialCooldown = 40; return false; }
+            partner = next;
+            socialInitiator = true;
+            socialTicks = 0;
+            conversationTicks = 0;
+            next.partner = MyrmidWorkerEntity.this;
+            next.socialInitiator = false;
+            return true;
+        }
+        @Override public boolean canContinueToUse() { return validPartner(); }
+        @Override public boolean requiresUpdateEveryTick() { return true; }
+        @Override public void start() { getNavigation().stop(); }
+        @Override public void stop() { endEncounter(); }
+        @Override public void tick() {
+            if (!validPartner() || !(level() instanceof ServerLevel server)) { endEncounter(); return; }
+            MyrmidWorkerEntity other = partner;
+            getLookControl().setLookAt(other, 30F, 30F);
+            if (!socialInitiator) { getNavigation().stop(); return; }
+            if (++socialTicks > 320) { endEncounter(); return; }
+            float distance = Math.max(traits().personalSpace(), other.traits().personalSpace());
+            if (distanceToSqr(other) > distance * distance || !hasLineOfSight(other)) {
+                if (conversationTicks > 0) { endEncounter(); return; }
+                if (socialTicks % 10 == 1) getNavigation().moveTo(other, 0.85);
+                return;
+            }
+            getNavigation().stop();
+            other.getNavigation().stop();
+            other.getLookControl().setLookAt(MyrmidWorkerEntity.this, 30F, 30F);
+            ++conversationTicks;
+            if (conversationTicks == 1) server.broadcastEntityEvent(MyrmidWorkerEntity.this, GREET);
+            if (conversationTicks == 18) server.broadcastEntityEvent(other, GREET);
+            if (conversationTicks == 68 && random.nextInt(100) < Math.max(traits().curiosity(), other.traits().curiosity()))
+                server.broadcastEntityEvent(other, INVESTIGATE);
+            if (conversationTicks == 145) {
+                boolean shared = false;
+                if (random.nextInt(100) < traits().generosity())
+                    shared = shareWith(server, MyrmidWorkerEntity.this, other);
+                if (!shared && random.nextInt(100) < other.traits().generosity())
+                    shareWith(server, other, MyrmidWorkerEntity.this);
+                acquaintances.change(other.getUUID(), 2);
+                other.acquaintances.change(getUUID(), 2);
+            }
+            if (conversationTicks >= 190) endEncounter();
+        }
+    }
+    private static boolean shareWith(ServerLevel server, MyrmidWorkerEntity donor, MyrmidWorkerEntity receiver) {
+        if (!donor.inventory.shareOne(receiver.inventory, receiver.traits())) return false;
+        server.broadcastEntityEvent(donor, OFFER);
+        server.broadcastEntityEvent(receiver, RECEIVE);
+        receiver.acquaintances.change(donor.getUUID(), 5);
+        return true;
+    }
+    private final class RestGoal extends Goal {
+        private int remaining;
+        RestGoal() { setFlags(EnumSet.of(Flag.MOVE)); }
+        @Override public boolean canUse() {
+            return partner == null && restCooldown == 0 && onGround() && !isInWater()
+                && hurtTime == 0 && random.nextInt(100) >= traits().diligence();
+        }
+        @Override public boolean canContinueToUse() {
+            return remaining > 0 && partner == null && onGround() && !isInWater() && hurtTime == 0;
+        }
+        @Override public boolean requiresUpdateEveryTick() { return true; }
+        @Override public void start() {
+            remaining = 30 + (100 - traits().diligence()) * 2;
+            getNavigation().stop();
+        }
+        @Override public void tick() { --remaining; getNavigation().stop(); }
+        @Override public void stop() { restCooldown = 200 + traits().diligence() * 5; }
+    }
+    @Override protected void addAdditionalSaveData(ValueOutput out) {
+        super.addAdditionalSaveData(out);
+        inventory.save(out);
+        playerTrust.save(out, "MyrmidTrust");
+        acquaintances.save(out, "MyrmidFamiliar");
+    }
+    @Override protected void readAdditionalSaveData(ValueInput in) {
+        super.readAdditionalSaveData(in);
+        inventory.load(in);
+        playerTrust.load(in, "MyrmidTrust");
+        acquaintances.load(in, "MyrmidFamiliar");
     }
 }
