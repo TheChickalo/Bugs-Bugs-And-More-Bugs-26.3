@@ -39,6 +39,20 @@ public final class WeaponGripAnimations {
         });
     }
 
+    /**
+     * Read the same cosmetic timeline from the first-person renderer. Null means
+     * let vanilla render the idle/equip pose and any non-custom interaction.
+     */
+    public static float[] firstPersonPose(Player player, float partialTick) {
+        if (PlayerAnimationAccess.getPlayerAnimationLayer(player, LAYER) instanceof GripController grip
+                && grip.kind == WeaponGrip.kind(player.getMainHandItem())) {
+            float elapsed = player.tickCount - grip.startTick + partialTick;
+            if (grip.fpMove != null || (grip.fpFrom != null && elapsed < grip.fpFadeTicks))
+                return grip.firstPersonPoseAt(elapsed);
+        }
+        return null;
+    }
+
     private static final class GripController extends PlayerAnimationController {
         private final MirrorModifier mirror = new MirrorModifier();
         private WeaponGrip.Kind kind = WeaponGrip.Kind.NONE;
@@ -46,6 +60,9 @@ public final class WeaponGripAnimations {
         private int lastSwingTick = Integer.MIN_VALUE / 2;
         private int startTick, chain, duration;
         private String active = "";
+        private BbmbFirstPersonAnimations.Move fpMove;
+        private float[] fpFrom;
+        private int fpFadeTicks;
         private LivingEntity.SwingDescription previousSwing;
 
         GripController(Player player) {
@@ -75,6 +92,7 @@ public final class WeaponGripAnimations {
             if (nextKind != kind || nextOne != oneHand || nextLeft != leftHand) {
                 // End the old chain instead of jumping into the other grip's unmatched pose.
                 boolean differentWeapon = nextKind != kind;
+                boolean gripChanged = !differentWeapon && nextOne != oneHand;
                 kind = nextKind;
                 oneHand = nextOne;
                 leftHand = nextLeft;
@@ -89,9 +107,19 @@ public final class WeaponGripAnimations {
                     stopTriggeredAnimation();
                     stop();
                     active = "";
+                    fpMove = null;
+                    fpFrom = null;
+                    duration = 0;
                     return;
                 }
-                play("hold", now, 0, 3);
+                if (differentWeapon) {
+                    fpMove = null;
+                    fpFrom = null;
+                }
+                // A real transition from the currently displayed pose, not a restart
+                // from vanilla. Release immediately enough for an active offhand use.
+                play("hold", now, 0, gripChanged ? (p.isUsingItem() ? 1 : 4) : 3);
+                if (gripChanged) return;
             }
             if (kind == WeaponGrip.Kind.NONE) return;
 
@@ -130,6 +158,23 @@ public final class WeaponGripAnimations {
             }
         }
 
+        private BbmbFirstPersonAnimations.Weapon fpWeapon() {
+            return kind == WeaponGrip.Kind.GREATSWORD
+                    ? BbmbFirstPersonAnimations.Weapon.GREATSWORD
+                    : BbmbFirstPersonAnimations.Weapon.HALBERD;
+        }
+
+        private float[] firstPersonPoseAt(float elapsedTicks) {
+            float[] target = fpMove == null ? fpWeapon().rest()
+                    : BbmbFirstPersonAnimations.sample(fpMove, Math.max(0, elapsedTicks) / 20f);
+            if (fpFrom != null && fpFadeTicks > 0 && elapsedTicks < fpFadeTicks) {
+                float t = Math.max(0, elapsedTicks) / fpFadeTicks;
+                return BbmbFirstPersonAnimations.blend(fpFrom, target,
+                        (float)(0.5 - 0.5 * Math.cos(Math.PI * t)));
+            }
+            return target;
+        }
+
         private void play(String clip, int now, int ticks, int fade) {
             String name = kind.animationName + (oneHand ? "_onehand_" : "_") + clip;
             var animation = id(name);
@@ -138,6 +183,8 @@ public final class WeaponGripAnimations {
                 stopTriggeredAnimation();
                 stop();
                 active = "";
+                fpMove = null;
+                fpFrom = null;
                 duration = 0;
                 return;
             }
@@ -147,6 +194,11 @@ public final class WeaponGripAnimations {
             } else {
                 triggerAnimation(animation);
             }
+            float[] previousPose = firstPersonPoseAt(now - startTick);
+            fpMove = clip.equals("hold") ? null : BbmbFirstPersonAnimations.Move.valueOf(
+                    (kind.animationName + "_" + clip).toUpperCase(java.util.Locale.ROOT));
+            fpFrom = fade > 0 ? previousPose : null;
+            fpFadeTicks = fade;
             active = name;
             startTick = now;
             duration = ticks;

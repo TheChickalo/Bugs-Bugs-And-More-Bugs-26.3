@@ -10,7 +10,8 @@
   ],
   "client": [
     "SplashManagerMixin",
-    "CedarWeatherRendererMixin"
+    "CedarWeatherRendererMixin",
+    "FirstPersonWeaponRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
