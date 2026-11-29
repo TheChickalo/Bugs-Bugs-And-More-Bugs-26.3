@@ -29,7 +29,9 @@ public final class WeaponGripAnimations {
     public static void register() {
         PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(LAYER, 1500, avatar ->
                 avatar instanceof Player player ? new GripController(player) : null);
-        ClientTickEvents.END_WORLD_TICK.register(world -> {
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if (client.level == null || client.isPaused()) return;
+            var world = client.level;
             for (var player : world.players()) {
                 if (PlayerAnimationAccess.getPlayerAnimationLayer(player, LAYER) instanceof GripController grip)
                     grip.update(player);
