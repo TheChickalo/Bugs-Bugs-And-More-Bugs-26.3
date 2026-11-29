@@ -36,6 +36,25 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         return new RecipeProvider(recipes, advancements) {
             @Override
             public void buildRecipes() {
+                // Shape variants use the same material as their full block.
+                slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.PACKED_NEST_EARTH_SLAB, ModBlocks.PACKED_NEST_EARTH);
+                stairBuilder(ModBlocks.PACKED_NEST_EARTH_STAIRS, Ingredient.of(ModBlocks.PACKED_NEST_EARTH)).unlockedBy(getHasName(ModBlocks.PACKED_NEST_EARTH), has(ModBlocks.PACKED_NEST_EARTH)).save(output);
+                slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SMOOTHED_NEST_EARTH_SLAB, ModBlocks.SMOOTHED_NEST_EARTH);
+                stairBuilder(ModBlocks.SMOOTHED_NEST_EARTH_STAIRS, Ingredient.of(ModBlocks.SMOOTHED_NEST_EARTH)).unlockedBy(getHasName(ModBlocks.SMOOTHED_NEST_EARTH), has(ModBlocks.SMOOTHED_NEST_EARTH)).save(output);
+                slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.NEST_BRICK_SLAB, ModBlocks.NEST_BRICKS);
+                stairBuilder(ModBlocks.NEST_BRICK_STAIRS, Ingredient.of(ModBlocks.NEST_BRICKS)).unlockedBy(getHasName(ModBlocks.NEST_BRICKS), has(ModBlocks.NEST_BRICKS)).save(output);
+                wallBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.NEST_BRICK_WALL, Ingredient.of(ModBlocks.NEST_BRICKS)).unlockedBy(getHasName(ModBlocks.NEST_BRICKS), has(ModBlocks.NEST_BRICKS)).save(output);
+                slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.MOSSY_NEST_BRICK_SLAB, ModBlocks.MOSSY_NEST_BRICKS);
+                stairBuilder(ModBlocks.MOSSY_NEST_BRICK_STAIRS, Ingredient.of(ModBlocks.MOSSY_NEST_BRICKS)).unlockedBy(getHasName(ModBlocks.MOSSY_NEST_BRICKS), has(ModBlocks.MOSSY_NEST_BRICKS)).save(output);
+                wallBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.MOSSY_NEST_BRICK_WALL, Ingredient.of(ModBlocks.MOSSY_NEST_BRICKS)).unlockedBy(getHasName(ModBlocks.MOSSY_NEST_BRICKS), has(ModBlocks.MOSSY_NEST_BRICKS)).save(output);
+                slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CLAY_LINING_SLAB, ModBlocks.CLAY_LINING);
+                slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RESIN_BRICK_SLAB, ModBlocks.RESIN_BRICKS);
+                stairBuilder(ModBlocks.RESIN_BRICK_STAIRS, Ingredient.of(ModBlocks.RESIN_BRICKS)).unlockedBy(getHasName(ModBlocks.RESIN_BRICKS), has(ModBlocks.RESIN_BRICKS)).save(output);
+                wallBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RESIN_BRICK_WALL, Ingredient.of(ModBlocks.RESIN_BRICKS)).unlockedBy(getHasName(ModBlocks.RESIN_BRICKS), has(ModBlocks.RESIN_BRICKS)).save(output);
+                slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CARVED_NEST_STONE_SLAB, ModBlocks.CARVED_NEST_STONE);
+                stairBuilder(ModBlocks.CARVED_NEST_STONE_STAIRS, Ingredient.of(ModBlocks.CARVED_NEST_STONE)).unlockedBy(getHasName(ModBlocks.CARVED_NEST_STONE), has(ModBlocks.CARVED_NEST_STONE)).save(output);
+                wallBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CARVED_NEST_STONE_WALL, Ingredient.of(ModBlocks.CARVED_NEST_STONE)).unlockedBy(getHasName(ModBlocks.CARVED_NEST_STONE), has(ModBlocks.CARVED_NEST_STONE)).save(output);
+                slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.NEST_MOSAIC_SLAB, ModBlocks.NEST_MOSAIC);
                 woodFromLogs(ModBlocks.WISTERIA_WOOD, ModBlocks.WISTERIA_LOG);
                 woodFromLogs(ModBlocks.STRIPPED_WISTERIA_WOOD, ModBlocks.STRIPPED_WISTERIA_LOG);
                 planksFromLogs(ModBlocks.WISTERIA_PLANKS, ModTags.Items.WISTERIA_LOGS, 4);
