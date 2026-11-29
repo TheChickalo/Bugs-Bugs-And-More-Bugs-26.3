@@ -61,6 +61,46 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
 
     @Override
     public void generate() {
+        // Myrmid colony drops, including doubled slabs and stacked fungi.
+        dropSelf(ModBlocks.PACKED_NEST_EARTH);
+        dropSelf(ModBlocks.SMOOTHED_NEST_EARTH);
+        dropSelf(ModBlocks.NEST_BRICKS);
+        dropSelf(ModBlocks.CHISELED_NEST_BRICKS);
+        dropSelf(ModBlocks.CRACKED_NEST_BRICKS);
+        dropSelf(ModBlocks.MOSSY_NEST_BRICKS);
+        dropSelf(ModBlocks.CLAY_LINING);
+        dropSelf(ModBlocks.RESIN_REINFORCED_NEST_EARTH);
+        dropSelf(ModBlocks.DECAYED_RESIN_REINFORCED_NEST_EARTH);
+        dropSelf(ModBlocks.RESIN_BRICKS);
+        dropSelf(ModBlocks.CARVED_NEST_STONE);
+        dropSelf(ModBlocks.WEATHERED_CARVED_NEST_STONE);
+        dropSelf(ModBlocks.NEST_PILLAR);
+        dropSelf(ModBlocks.NEST_MOSAIC);
+        dropSelf(ModBlocks.PACKED_NEST_EARTH_STAIRS);
+        dropSelf(ModBlocks.SMOOTHED_NEST_EARTH_STAIRS);
+        dropSelf(ModBlocks.NEST_BRICK_STAIRS);
+        dropSelf(ModBlocks.NEST_BRICK_WALL);
+        dropSelf(ModBlocks.MOSSY_NEST_BRICK_STAIRS);
+        dropSelf(ModBlocks.MOSSY_NEST_BRICK_WALL);
+        dropSelf(ModBlocks.RESIN_BRICK_STAIRS);
+        dropSelf(ModBlocks.RESIN_BRICK_WALL);
+        dropSelf(ModBlocks.CARVED_NEST_STONE_STAIRS);
+        dropSelf(ModBlocks.CARVED_NEST_STONE_WALL);
+        dropSelf(ModBlocks.SCENTSTONE);
+        dropSelf(ModBlocks.NEST_BEDDING);
+        dropSelf(ModBlocks.BROOD_BEDDING);
+        dropSelf(ModBlocks.SUPPLY_CRATE);
+        dropSelf(ModBlocks.BARTERING_MAT);
+        dropSelf(ModBlocks.FUNGAL_BED);
+        add(ModBlocks.PACKED_NEST_EARTH_SLAB, this::createSlabItemTable);
+        add(ModBlocks.SMOOTHED_NEST_EARTH_SLAB, this::createSlabItemTable);
+        add(ModBlocks.NEST_BRICK_SLAB, this::createSlabItemTable);
+        add(ModBlocks.MOSSY_NEST_BRICK_SLAB, this::createSlabItemTable);
+        add(ModBlocks.CLAY_LINING_SLAB, this::createSlabItemTable);
+        add(ModBlocks.RESIN_BRICK_SLAB, this::createSlabItemTable);
+        add(ModBlocks.CARVED_NEST_STONE_SLAB, this::createSlabItemTable);
+        add(ModBlocks.NEST_MOSAIC_SLAB, this::createSlabItemTable);
+        addAmountDrops(ModBlocks.NEST_FUNGUS, net.chickalo.bugsbugsandmorebugs.block.custom.MyrmidColonyBlocks.NestFungus.FUNGI);
         // Host-specific ore drops are supplied in src/main/resources.
         ModBlocks.BASE_ORES.forEach(this::excludeFromStrictValidation);
         excludeFromStrictValidation(ModBlocks.CORUNDUM_WIRE);
