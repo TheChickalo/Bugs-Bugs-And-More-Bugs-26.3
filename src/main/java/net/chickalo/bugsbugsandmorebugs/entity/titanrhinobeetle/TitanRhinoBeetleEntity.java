@@ -26,6 +26,8 @@ public final class TitanRhinoBeetleEntity extends PathfinderMob {
     private static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(TitanRhinoBeetleEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> TRUST = SynchedEntityData.defineId(TitanRhinoBeetleEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> ACTION = SynchedEntityData.defineId(TitanRhinoBeetleEntity.class, EntityDataSerializers.INT);
+    // Remote client entities do not reliably maintain the server's on-ground flag.
+    private static final EntityDataAccessor<Boolean> ANIMATION_GROUNDED = SynchedEntityData.defineId(TitanRhinoBeetleEntity.class, EntityDataSerializers.BOOLEAN);
     public static final int IDLE = 0, EATING = 1, RESTING = 2;
     private int actionTicks, restCooldown = 600;
     public TitanRhinoBeetleEntity(EntityType<? extends TitanRhinoBeetleEntity> type, Level level) { super(type, level); }
@@ -35,10 +37,11 @@ public final class TitanRhinoBeetleEntity extends PathfinderMob {
             .add(Attributes.TEMPT_RANGE, 8.0).add(Attributes.KNOCKBACK_RESISTANCE, 0.6);
     }
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        super.defineSynchedData(builder); builder.define(VARIANT, -1); builder.define(TRUST, 0); builder.define(ACTION, IDLE);
+        super.defineSynchedData(builder); builder.define(VARIANT, -1); builder.define(TRUST, 0); builder.define(ACTION, IDLE); builder.define(ANIMATION_GROUNDED, true);
     }
     public int variant() { return Math.max(0, entityData.get(VARIANT)); }
     public int action() { return entityData.get(ACTION); }
+    public boolean animationGrounded() { return entityData.get(ANIMATION_GROUNDED); }
     private static boolean food(ItemStack s) { return s.is(Items.APPLE) || s.is(Items.SWEET_BERRIES) || s.is(Items.GLOW_BERRIES); }
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
@@ -93,6 +96,7 @@ public final class TitanRhinoBeetleEntity extends PathfinderMob {
     @Override public void tick() {
         super.tick();
         if (!(level() instanceof ServerLevel) || !isAlive()) return;
+        entityData.set(ANIMATION_GROUNDED, onGround());
         if (entityData.get(VARIANT) < 0) entityData.set(VARIANT, random.nextInt(5));
         if (restCooldown > 0) restCooldown--;
         if (actionTicks > 0 && (--actionTicks == 0 || isInWater() || isVehicle() || hurtTime > 0)) { actionTicks = 0; entityData.set(ACTION, IDLE); }
