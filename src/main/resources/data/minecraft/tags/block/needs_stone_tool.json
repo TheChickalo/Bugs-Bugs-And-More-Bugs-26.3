@@ -5,6 +5,8 @@
     "bugsbugsandmorebugs:rhyolite_tin_ore",
     "bugsbugsandmorebugs:schist_tin_ore",
     "bugsbugsandmorebugs:ferrum_block",
-    "bugsbugsandmorebugs:tin_block"
+    "bugsbugsandmorebugs:tin_block",
+    "bugsbugsandmorebugs:raw_ferrum_block",
+    "bugsbugsandmorebugs:raw_tin_block"
   ]
 }

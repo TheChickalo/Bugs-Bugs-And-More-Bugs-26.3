@@ -53,12 +53,15 @@ public class ModBlocks {
     public static final Block RHYOLITE_FERRUM_ORE = registerOreBlock("rhyolite_ferrum_ore", 3.0F, SoundType.STONE, 1, 2);
     public static final Block SCHIST_FERRUM_ORE = registerOreBlock("schist_ferrum_ore", 4.5F, SoundType.STONE, 1, 2);
     public static final Block FERRUM_BLOCK = registerMineralBlock("ferrum_block", 5.0F, SoundType.METAL);
+    public static final Block RAW_FERRUM_BLOCK = registerMineralBlock("raw_ferrum_block", 5.0F, SoundType.STONE);
     public static final Block RHYOLITE_TIN_ORE = registerOreBlock("rhyolite_tin_ore", 3.0F, SoundType.STONE, 1, 2);
     public static final Block SCHIST_TIN_ORE = registerOreBlock("schist_tin_ore", 4.5F, SoundType.STONE, 1, 2);
     public static final Block TIN_BLOCK = registerMineralBlock("tin_block", 5.0F, SoundType.METAL);
+    public static final Block RAW_TIN_BLOCK = registerMineralBlock("raw_tin_block", 5.0F, SoundType.STONE);
     public static final Block RHYOLITE_ELECTRUM_ORE = registerOreBlock("rhyolite_electrum_ore", 3.0F, SoundType.STONE, 2, 3);
     public static final Block SCHIST_ELECTRUM_ORE = registerOreBlock("schist_electrum_ore", 4.5F, SoundType.STONE, 2, 3);
     public static final Block ELECTRUM_BLOCK = registerMineralBlock("electrum_block", 5.0F, SoundType.METAL);
+    public static final Block RAW_ELECTRUM_BLOCK = registerMineralBlock("raw_electrum_block", 5.0F, SoundType.STONE);
     public static final Block RHYOLITE_CORUNDUM_ORE = registerOreBlock("rhyolite_corundum_ore", 3.0F, SoundType.STONE, 3, 7);
     public static final Block SCHIST_CORUNDUM_ORE = registerOreBlock("schist_corundum_ore", 4.5F, SoundType.STONE, 3, 7);
     public static final Block CORUNDUM_WIRE = registerBlockWithoutBlockItem("corundum_wire",
@@ -87,7 +90,10 @@ public class ModBlocks {
             TIN_BLOCK,
             ELECTRUM_BLOCK,
             CORUNDUM_BLOCK,
-            INDIUM_BLOCK);
+            INDIUM_BLOCK,
+            RAW_FERRUM_BLOCK,
+            RAW_TIN_BLOCK,
+            RAW_ELECTRUM_BLOCK);
 
     // Natural limestone deposits, using the supplied 16x16 assets.
     public static final Block FLOWSTONE = registerBlock("flowstone", p -> new Block(p.strength(1.5F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
