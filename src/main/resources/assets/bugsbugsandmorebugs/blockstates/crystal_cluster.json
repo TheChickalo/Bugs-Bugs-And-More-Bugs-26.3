@@ -1,7 +1,15 @@
 {
   "variants": {
-    "": {
-      "model": "bugsbugsandmorebugs:block/crystal_cluster"
-    }
+    "": [
+      {
+        "model": "bugsbugsandmorebugs:block/small_crystal_cluster"
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/medium_crystal_cluster"
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/crystal_cluster"
+      }
+    ]
   }
 }

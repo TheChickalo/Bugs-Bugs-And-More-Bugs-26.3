@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:item/handheld",
+  "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "bugsbugsandmorebugs:item/indium_broadsword"
+    "layer0": "bugsbugsandmorebugs:item/indium_greatsword"
   }
 }
