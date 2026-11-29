@@ -75,6 +75,10 @@
     "bugsbugsandmorebugs:rhyolite_brick_stairs",
     "bugsbugsandmorebugs:chiseled_rhyolite",
     "bugsbugsandmorebugs:cracked_rhyolite_bricks",
+    "bugsbugsandmorebugs:flowstone",
+    "bugsbugsandmorebugs:rimstone",
+    "bugsbugsandmorebugs:limestone_speleothem",
+    "bugsbugsandmorebugs:crystal_cluster",
     "bugsbugsandmorebugs:limestone",
     "bugsbugsandmorebugs:rubbled_limestone",
     "bugsbugsandmorebugs:polished_limestone",
@@ -131,10 +135,6 @@
     "bugsbugsandmorebugs:eclogite_bricks_slab",
     "bugsbugsandmorebugs:eclogite_bricks_wall",
     "bugsbugsandmorebugs:ashstone",
-    "bugsbugsandmorebugs:shatterstone",
-    "bugsbugsandmorebugs:flowstone",
-    "bugsbugsandmorebugs:rimstone",
-    "bugsbugsandmorebugs:limestone_speleothem",
-    "bugsbugsandmorebugs:crystal_cluster"
+    "bugsbugsandmorebugs:shatterstone"
   ]
 }
