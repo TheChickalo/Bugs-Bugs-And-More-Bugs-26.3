@@ -407,5 +407,8 @@
   "block.bugsbugsandmorebugs.crystal_cluster": "Crystal Cluster",
   "block.bugsbugsandmorebugs.subterranean_waterweed": "Subterranean Waterweed",
   "entity.bugsbugsandmorebugs.cave_beetle": "Cave Beetle",
-  "item.bugsbugsandmorebugs.cave_beetle_spawn_egg": "Cave Beetle Spawn Egg"
+  "item.bugsbugsandmorebugs.cave_beetle_spawn_egg": "Cave Beetle Spawn Egg",
+  "tooltip.bugsbugsandmorebugs.grip.greatsword": "Two hands: full damage and stronger sweeping. One hand: 80% damage.",
+  "tooltip.bugsbugsandmorebugs.grip.halberd": "Two hands: full damage, +1 block reach. One hand: 85% damage, +0.5 block reach.",
+  "tooltip.bugsbugsandmorebugs.grip.switch": "Leave your off-hand empty to use both hands."
 }

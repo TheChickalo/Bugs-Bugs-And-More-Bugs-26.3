@@ -37,5 +37,8 @@
     "minecraft": "~26.3",
     "java": ">=25",
     "fabric-api": "*"
+  },
+  "suggests": {
+    "player_animation_library": ">=1.2.8"
   }
 }

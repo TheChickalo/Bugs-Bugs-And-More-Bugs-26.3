@@ -142,13 +142,13 @@ public class ModItems {
     // Keep registry IDs and material properties stable. Attack speed is additive to
     // the vanilla player base (4.0); critical readiness follows vanilla attack charge.
     private static Item.Properties greatsword(Item.Properties p, ToolMaterial material) {
-        return p.sword(material, 8.0F, -3.1F)
-                .component(DataComponents.ATTACK_ANIMATION, new SwingAnimation(SwingAnimationType.WHACK, 10));
+        return p.sword(material, 8.0F, -3.0F)
+                .component(DataComponents.ATTACK_ANIMATION, new SwingAnimation(SwingAnimationType.WHACK, 12));
     }
 
     private static Item.Properties halberd(Item.Properties p, ToolMaterial material) {
-        return p.sword(material, 1.5F, -1.8F)
-                .component(DataComponents.ATTACK_ANIMATION, new SwingAnimation(SwingAnimationType.STAB, 4));
+        return p.sword(material, 1.5F, -2.0F)
+                .component(DataComponents.ATTACK_ANIMATION, new SwingAnimation(SwingAnimationType.STAB, 5));
     }
 
     private static Item registerItem(String name, Function<Item.Properties, Item> function) {

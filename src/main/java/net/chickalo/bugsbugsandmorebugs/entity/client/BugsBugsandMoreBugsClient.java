@@ -16,6 +16,10 @@ public class BugsBugsandMoreBugsClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        net.chickalo.bugsbugsandmorebugs.item.WeaponGripTooltips.register();
+        if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("player_animation_library")) {
+            net.chickalo.bugsbugsandmorebugs.entity.client.WeaponGripAnimations.register();
+        }
         ModelLayerRegistry.registerModelLayer(ModModelLayerLocations.ANTWORKER, AntWorkerModel::createBodyLayer);
         EntityRenderers.register(ModEntities.ANTWORKER, AntWorkerRenderer::new);
         net.chickalo.bugsbugsandmorebugs.entity.snail.client.SnailClient.register();
