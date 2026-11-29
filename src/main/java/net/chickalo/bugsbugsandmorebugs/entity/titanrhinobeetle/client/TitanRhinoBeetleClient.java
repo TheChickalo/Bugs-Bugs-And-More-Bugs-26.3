@@ -26,7 +26,7 @@ public final class TitanRhinoBeetleClient {
             }
             if (e.hurtTime > 0 && !hurt && e.isAlive()) animator.play("rhino_beetle.hurt");
             hurt = e.hurtTime > 0;
-            animator.tick(e.getX(), e.getZ(), e.yBodyRot, e.onGround(), e.isVehicle(), desired, null);
+            animator.tick(e.getX(), e.getZ(), e.yBodyRot, e.animationGrounded(), e.isVehicle(), desired, null);
         }
     }
     static TitanRhinoBeetleAnimator animator(TitanRhinoBeetleEntity e) {

@@ -138,19 +138,26 @@ public final class TitanRhinoBeetleAnimator {
         float dyaw = wrap(bodyYaw - lastYaw);
         lastX = x; lastZ = z; lastYaw = bodyYaw;
         double yr = Math.toRadians(bodyYaw);
-        float forward = (float) (dx * -Math.sin(yr) + dz * Math.cos(yr));          // blocks this tick
-        speed += (forward * 20F - speed) * 0.35F;
+        float distance = (float) Math.hypot(dx, dz);
+        // Network interpolation can correct position sideways. Preserve reverse travel,
+        // but do not discard the rest of the horizontal distance when body yaw lags.
+        float forward = (float) (dx * -Math.sin(yr) + dz * Math.cos(yr));
+        float signedDistance = forward < -0.5F * distance ? -distance : distance;
+        // Ignore teleport-sized corrections rather than skipping dozens of gait cycles.
+        if (distance > 1.0F) { distance = 0F; signedDistance = 0F; dyaw = 0F; }
+        speed += (signedDistance * 20F - speed) * 0.35F;
         turn += (-dyaw * 20F - turn) * 0.35F;
 
         float bl = TitanRhinoBeetleGait.smoothstep(TitanRhinoBeetleRig.SLOW_SPEED_BPS, TitanRhinoBeetleRig.BRISK_SPEED_BPS, Math.abs(speed));
         float stride = TitanRhinoBeetleGait.lerp(TitanRhinoBeetleRig.SLOW_STRIDE_PX, TitanRhinoBeetleRig.BRISK_STRIDE_PX, bl);
         gaitPhaseO = gaitPhase;
-        gaitPhase += Math.abs(forward) * 16F / stride + Math.abs(dyaw) / TitanRhinoBeetleRig.TURN_DEG_PER_CYCLE;
+        // Use actual travel for phase, not the (possibly near-zero) forward projection.
+        gaitPhase += distance * 16F / stride + Math.abs(dyaw) / TitanRhinoBeetleRig.TURN_DEG_PER_CYCLE;
 
         boolean locomotionAllowed = (shown == State.STANDING || shown == State.ALERT) && transition == null && onGround;
-        boolean moving = Math.abs(speed) > 0.08F || Math.abs(turn) > 4F;
+        boolean moving = distance > 0.003F || Math.abs(speed) > 0.05F || Math.abs(turn) > 4F;
         locoO = loco;
-        loco = approach(loco, moving && locomotionAllowed ? 1F : 0F, 1F / 8F);
+        loco = approach(loco, moving && locomotionAllowed ? 1F : 0F, moving && locomotionAllowed ? 1F / 4F : 1F / 8F);
 
         // airborne / landing
         if (!onGround) {
