@@ -13,9 +13,11 @@ final class MyrmidMemory {
     private final LinkedHashMap<UUID, Integer> entries = new LinkedHashMap<>();
     int get(UUID id) { return entries.getOrDefault(id, 0); }
     void change(UUID id, int delta) {
-        int next = Math.clamp(get(id) + delta, -100, 100);
+        set(id, get(id) + delta);
+    }
+    void set(UUID id, int score) {
         entries.remove(id);
-        entries.put(id, next);
+        entries.put(id, Math.clamp(score, -100, 100));
         if (entries.size() > LIMIT) entries.remove(entries.keySet().iterator().next());
     }
     void save(ValueOutput out, String prefix) {

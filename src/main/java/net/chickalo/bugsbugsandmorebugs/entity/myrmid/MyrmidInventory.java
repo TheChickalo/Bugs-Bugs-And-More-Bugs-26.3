@@ -1,6 +1,7 @@
 package net.chickalo.bugsbugsandmorebugs.entity.myrmid;
 
 import java.util.Arrays;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -44,6 +45,29 @@ public final class MyrmidInventory {
             }
         }
         return false;
+    }
+    /** Apologies are deliberate gifts, and may use the donor's last item. */
+    public boolean hasApologyGift(MyrmidTraits recipient) {
+        for (ItemStack stack : slots) if (recipient.acceptsGiftType(stack)) return true;
+        return false;
+    }
+    public int selectApologyGift(MyrmidTraits recipient, boolean thoughtful, RandomSource random) {
+        int chosen = -1, seen = 0, best = Integer.MIN_VALUE;
+        for (int i = 0; i < SIZE; i++) {
+            ItemStack stack = slots[i];
+            if (!recipient.acceptsGiftType(stack)) continue;
+            int rank = thoughtful ? recipient.preference(stack) : 0;
+            if (rank > best) { chosen = i; best = rank; seen = 1; }
+            else if (rank == best && random.nextInt(++seen) == 0) chosen = i;
+        }
+        return chosen;
+    }
+    public boolean transferOne(int slot, MyrmidInventory recipient) {
+        if (recipient == this || slot < 0 || slot >= SIZE || slots[slot].isEmpty()) return false;
+        ItemStack stack = slots[slot];
+        if (!recipient.insertOne(stack)) return false;
+        stack.shrink(1);
+        return true;
     }
     public void save(ValueOutput out) {
         for (int i = 0; i < SIZE; i++)
