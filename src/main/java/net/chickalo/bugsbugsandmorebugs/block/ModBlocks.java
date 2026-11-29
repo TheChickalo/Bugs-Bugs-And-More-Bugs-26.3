@@ -266,8 +266,8 @@ public class ModBlocks {
     public static final Block ROOTED_LOAM = registerBlock("rooted_loam", p -> new Block(p.strength(0.5F).sound(SoundType.GRAVEL)));
     public static final Block TILLED_LOAM = registerBlock("tilled_loam", p -> new TilledLoamBlock(p.strength(0.6F).sound(SoundType.GRAVEL).randomTicks().noOcclusion()));
     public static final Block GRASSY_LOAM = registerBlock("grassy_loam", properties -> new net.chickalo.bugsbugsandmorebugs.block.custom.GrassyLoamBlock(properties.strength(0.6F).sound(SoundType.GRASS).randomTicks()));
-    public static final Block ASHSTONE = registerBlock("ashstone", properties -> new Block(properties.strength(2.0F, 4.0F).requiresCorrectToolForDrops().sound(SoundType.STONE).instrument(NoteBlockInstrument.BASEDRUM)));
-    public static final Block SHATTERSTONE = registerBlock("shatterstone", properties -> new Block(properties.strength(4.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE).instrument(NoteBlockInstrument.BASEDRUM)));
+    public static final Block ASHSTONE = registerBlock("ashstone", properties -> new SunderingHorizonBlock(properties.strength(8.0F, 3600000.0F).pushReaction(PushReaction.BLOCK).requiresCorrectToolForDrops().sound(SoundType.STONE).instrument(NoteBlockInstrument.BASEDRUM)));
+    public static final Block SHATTERSTONE = registerBlock("shatterstone", properties -> new SunderingHorizonBlock(properties.strength(12.0F, 3600000.0F).pushReaction(PushReaction.BLOCK).requiresCorrectToolForDrops().sound(SoundType.STONE).instrument(NoteBlockInstrument.BASEDRUM)));
     // Limestone family (maybe inherit more sandstone esque properties in the future idk)
     public static final Block LIMESTONE = registerBlock("limestone",
             properties -> new Block(properties.strength(0.8f)
