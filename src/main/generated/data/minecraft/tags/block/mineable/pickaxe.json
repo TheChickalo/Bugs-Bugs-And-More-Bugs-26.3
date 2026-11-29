@@ -135,6 +135,9 @@
     "bugsbugsandmorebugs:serpentinite_wall",
     "bugsbugsandmorebugs:shatterstone",
     "bugsbugsandmorebugs:tin_block",
-    "bugsbugsandmorebugs:weathered_limestone"
+    "bugsbugsandmorebugs:weathered_limestone",
+    "bugsbugsandmorebugs:raw_ferrum_block",
+    "bugsbugsandmorebugs:raw_tin_block",
+    "bugsbugsandmorebugs:raw_electrum_block"
   ]
 }

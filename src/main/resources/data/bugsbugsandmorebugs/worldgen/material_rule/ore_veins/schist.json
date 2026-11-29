@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:sequence",
+  "sequence": [
+    {
+      "type": "minecraft:ore_vein",
+      "ore_block": "bugsbugsandmorebugs:schist_electrum_ore",
+      "raw_ore_block": "bugsbugsandmorebugs:raw_electrum_block",
+      "raw_ore_chance": 0.01,
+      "filler_block": "bugsbugsandmorebugs:serpentinite",
+      "density": "bugsbugsandmorebugs:ore_vein/electrum_density",
+      "richness": 0.2,
+      "filler_gap": "bugsbugsandmorebugs:ore_vein/gap"
+    },
+    {
+      "type": "minecraft:ore_vein",
+      "ore_block": "bugsbugsandmorebugs:schist_tin_ore",
+      "raw_ore_block": "bugsbugsandmorebugs:raw_tin_block",
+      "raw_ore_chance": 0.02,
+      "filler_block": "bugsbugsandmorebugs:dacite",
+      "density": "bugsbugsandmorebugs:ore_vein/tin_density",
+      "richness": 0.27,
+      "filler_gap": "bugsbugsandmorebugs:ore_vein/gap"
+    },
+    {
+      "type": "minecraft:ore_vein",
+      "ore_block": "bugsbugsandmorebugs:schist_ferrum_ore",
+      "raw_ore_block": "bugsbugsandmorebugs:raw_ferrum_block",
+      "raw_ore_chance": 0.02,
+      "filler_block": "bugsbugsandmorebugs:amphibolite",
+      "density": "bugsbugsandmorebugs:ore_vein/ferrum_density",
+      "richness": 0.31,
+      "filler_gap": "bugsbugsandmorebugs:ore_vein/gap"
+    }
+  ]
+}

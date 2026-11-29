@@ -140,14 +140,44 @@
                           "max_threshold": -0.28
                         },
                         "then_run": {
-                          "type": "minecraft:block",
-                          "result_state": "bugsbugsandmorebugs:rhyolite"
+                          "type": "minecraft:sequence",
+                          "sequence": [
+                            {
+                              "type": "minecraft:condition",
+                              "if_true": {
+                                "type": "minecraft:not",
+                                "invert": {
+                                  "type": "minecraft:above_preliminary_surface"
+                                }
+                              },
+                              "then_run": "bugsbugsandmorebugs:ore_veins/rhyolite"
+                            },
+                            {
+                              "type": "minecraft:block",
+                              "result_state": "bugsbugsandmorebugs:rhyolite"
+                            }
+                          ]
                         }
                       }
                     },
                     {
-                      "type": "minecraft:block",
-                      "result_state": "bugsbugsandmorebugs:schist"
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:not",
+                            "invert": {
+                              "type": "minecraft:above_preliminary_surface"
+                            }
+                          },
+                          "then_run": "bugsbugsandmorebugs:ore_veins/schist"
+                        },
+                        {
+                          "type": "minecraft:block",
+                          "result_state": "bugsbugsandmorebugs:schist"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -182,14 +212,44 @@
                       "max_threshold": -0.28
                     },
                     "then_run": {
-                      "type": "minecraft:block",
-                      "result_state": "bugsbugsandmorebugs:rhyolite"
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:not",
+                            "invert": {
+                              "type": "minecraft:above_preliminary_surface"
+                            }
+                          },
+                          "then_run": "bugsbugsandmorebugs:ore_veins/rhyolite"
+                        },
+                        {
+                          "type": "minecraft:block",
+                          "result_state": "bugsbugsandmorebugs:rhyolite"
+                        }
+                      ]
                     }
                   }
                 },
                 {
-                  "type": "minecraft:block",
-                  "result_state": "bugsbugsandmorebugs:schist"
+                  "type": "minecraft:sequence",
+                  "sequence": [
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:not",
+                        "invert": {
+                          "type": "minecraft:above_preliminary_surface"
+                        }
+                      },
+                      "then_run": "bugsbugsandmorebugs:ore_veins/schist"
+                    },
+                    {
+                      "type": "minecraft:block",
+                      "result_state": "bugsbugsandmorebugs:schist"
+                    }
+                  ]
                 }
               ]
             }
@@ -225,14 +285,44 @@
                           "max_threshold": -0.28
                         },
                         "then_run": {
-                          "type": "minecraft:block",
-                          "result_state": "bugsbugsandmorebugs:rhyolite"
+                          "type": "minecraft:sequence",
+                          "sequence": [
+                            {
+                              "type": "minecraft:condition",
+                              "if_true": {
+                                "type": "minecraft:not",
+                                "invert": {
+                                  "type": "minecraft:above_preliminary_surface"
+                                }
+                              },
+                              "then_run": "bugsbugsandmorebugs:ore_veins/rhyolite"
+                            },
+                            {
+                              "type": "minecraft:block",
+                              "result_state": "bugsbugsandmorebugs:rhyolite"
+                            }
+                          ]
                         }
                       }
                     },
                     {
-                      "type": "minecraft:block",
-                      "result_state": "bugsbugsandmorebugs:schist"
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:not",
+                            "invert": {
+                              "type": "minecraft:above_preliminary_surface"
+                            }
+                          },
+                          "then_run": "bugsbugsandmorebugs:ore_veins/schist"
+                        },
+                        {
+                          "type": "minecraft:block",
+                          "result_state": "bugsbugsandmorebugs:schist"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -294,14 +384,44 @@
                           "max_threshold": -0.28
                         },
                         "then_run": {
-                          "type": "minecraft:block",
-                          "result_state": "bugsbugsandmorebugs:rhyolite"
+                          "type": "minecraft:sequence",
+                          "sequence": [
+                            {
+                              "type": "minecraft:condition",
+                              "if_true": {
+                                "type": "minecraft:not",
+                                "invert": {
+                                  "type": "minecraft:above_preliminary_surface"
+                                }
+                              },
+                              "then_run": "bugsbugsandmorebugs:ore_veins/rhyolite"
+                            },
+                            {
+                              "type": "minecraft:block",
+                              "result_state": "bugsbugsandmorebugs:rhyolite"
+                            }
+                          ]
                         }
                       }
                     },
                     {
-                      "type": "minecraft:block",
-                      "result_state": "bugsbugsandmorebugs:schist"
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:not",
+                            "invert": {
+                              "type": "minecraft:above_preliminary_surface"
+                            }
+                          },
+                          "then_run": "bugsbugsandmorebugs:ore_veins/schist"
+                        },
+                        {
+                          "type": "minecraft:block",
+                          "result_state": "bugsbugsandmorebugs:schist"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -330,14 +450,44 @@
                     "max_threshold": -0.28
                   },
                   "then_run": {
-                    "type": "minecraft:block",
-                    "result_state": "bugsbugsandmorebugs:rhyolite"
+                    "type": "minecraft:sequence",
+                    "sequence": [
+                      {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:above_preliminary_surface"
+                          }
+                        },
+                        "then_run": "bugsbugsandmorebugs:ore_veins/rhyolite"
+                      },
+                      {
+                        "type": "minecraft:block",
+                        "result_state": "bugsbugsandmorebugs:rhyolite"
+                      }
+                    ]
                   }
                 }
               },
               {
-                "type": "minecraft:block",
-                "result_state": "bugsbugsandmorebugs:schist"
+                "type": "minecraft:sequence",
+                "sequence": [
+                  {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:not",
+                      "invert": {
+                        "type": "minecraft:above_preliminary_surface"
+                      }
+                    },
+                    "then_run": "bugsbugsandmorebugs:ore_veins/schist"
+                  },
+                  {
+                    "type": "minecraft:block",
+                    "result_state": "bugsbugsandmorebugs:schist"
+                  }
+                ]
               }
             ]
           }
@@ -432,14 +582,44 @@
                           "max_threshold": 1
                         },
                         "then_run": {
-                          "type": "minecraft:block",
-                          "result_state": "bugsbugsandmorebugs:schist"
+                          "type": "minecraft:sequence",
+                          "sequence": [
+                            {
+                              "type": "minecraft:condition",
+                              "if_true": {
+                                "type": "minecraft:not",
+                                "invert": {
+                                  "type": "minecraft:above_preliminary_surface"
+                                }
+                              },
+                              "then_run": "bugsbugsandmorebugs:ore_veins/schist"
+                            },
+                            {
+                              "type": "minecraft:block",
+                              "result_state": "bugsbugsandmorebugs:schist"
+                            }
+                          ]
                         }
                       }
                     },
                     {
-                      "type": "minecraft:block",
-                      "result_state": "bugsbugsandmorebugs:rhyolite"
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:not",
+                            "invert": {
+                              "type": "minecraft:above_preliminary_surface"
+                            }
+                          },
+                          "then_run": "bugsbugsandmorebugs:ore_veins/rhyolite"
+                        },
+                        {
+                          "type": "minecraft:block",
+                          "result_state": "bugsbugsandmorebugs:rhyolite"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -477,14 +657,44 @@
                       "max_threshold": 1
                     },
                     "then_run": {
-                      "type": "minecraft:block",
-                      "result_state": "bugsbugsandmorebugs:schist"
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:not",
+                            "invert": {
+                              "type": "minecraft:above_preliminary_surface"
+                            }
+                          },
+                          "then_run": "bugsbugsandmorebugs:ore_veins/schist"
+                        },
+                        {
+                          "type": "minecraft:block",
+                          "result_state": "bugsbugsandmorebugs:schist"
+                        }
+                      ]
                     }
                   }
                 },
                 {
-                  "type": "minecraft:block",
-                  "result_state": "bugsbugsandmorebugs:rhyolite"
+                  "type": "minecraft:sequence",
+                  "sequence": [
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:not",
+                        "invert": {
+                          "type": "minecraft:above_preliminary_surface"
+                        }
+                      },
+                      "then_run": "bugsbugsandmorebugs:ore_veins/rhyolite"
+                    },
+                    {
+                      "type": "minecraft:block",
+                      "result_state": "bugsbugsandmorebugs:rhyolite"
+                    }
+                  ]
                 }
               ]
             }
@@ -581,14 +791,44 @@
                                 "max_threshold": 1
                               },
                               "then_run": {
-                                "type": "minecraft:block",
-                                "result_state": "bugsbugsandmorebugs:schist"
+                                "type": "minecraft:sequence",
+                                "sequence": [
+                                  {
+                                    "type": "minecraft:condition",
+                                    "if_true": {
+                                      "type": "minecraft:not",
+                                      "invert": {
+                                        "type": "minecraft:above_preliminary_surface"
+                                      }
+                                    },
+                                    "then_run": "bugsbugsandmorebugs:ore_veins/schist"
+                                  },
+                                  {
+                                    "type": "minecraft:block",
+                                    "result_state": "bugsbugsandmorebugs:schist"
+                                  }
+                                ]
                               }
                             }
                           },
                           {
-                            "type": "minecraft:block",
-                            "result_state": "bugsbugsandmorebugs:rhyolite"
+                            "type": "minecraft:sequence",
+                            "sequence": [
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:not",
+                                  "invert": {
+                                    "type": "minecraft:above_preliminary_surface"
+                                  }
+                                },
+                                "then_run": "bugsbugsandmorebugs:ore_veins/rhyolite"
+                              },
+                              {
+                                "type": "minecraft:block",
+                                "result_state": "bugsbugsandmorebugs:rhyolite"
+                              }
+                            ]
                           }
                         ]
                       }
@@ -633,14 +873,44 @@
                           "max_threshold": 1
                         },
                         "then_run": {
-                          "type": "minecraft:block",
-                          "result_state": "bugsbugsandmorebugs:schist"
+                          "type": "minecraft:sequence",
+                          "sequence": [
+                            {
+                              "type": "minecraft:condition",
+                              "if_true": {
+                                "type": "minecraft:not",
+                                "invert": {
+                                  "type": "minecraft:above_preliminary_surface"
+                                }
+                              },
+                              "then_run": "bugsbugsandmorebugs:ore_veins/schist"
+                            },
+                            {
+                              "type": "minecraft:block",
+                              "result_state": "bugsbugsandmorebugs:schist"
+                            }
+                          ]
                         }
                       }
                     },
                     {
-                      "type": "minecraft:block",
-                      "result_state": "bugsbugsandmorebugs:rhyolite"
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:not",
+                            "invert": {
+                              "type": "minecraft:above_preliminary_surface"
+                            }
+                          },
+                          "then_run": "bugsbugsandmorebugs:ore_veins/rhyolite"
+                        },
+                        {
+                          "type": "minecraft:block",
+                          "result_state": "bugsbugsandmorebugs:rhyolite"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -678,14 +948,44 @@
                       "max_threshold": 1
                     },
                     "then_run": {
-                      "type": "minecraft:block",
-                      "result_state": "bugsbugsandmorebugs:schist"
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:not",
+                            "invert": {
+                              "type": "minecraft:above_preliminary_surface"
+                            }
+                          },
+                          "then_run": "bugsbugsandmorebugs:ore_veins/schist"
+                        },
+                        {
+                          "type": "minecraft:block",
+                          "result_state": "bugsbugsandmorebugs:schist"
+                        }
+                      ]
                     }
                   }
                 },
                 {
-                  "type": "minecraft:block",
-                  "result_state": "bugsbugsandmorebugs:rhyolite"
+                  "type": "minecraft:sequence",
+                  "sequence": [
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:not",
+                        "invert": {
+                          "type": "minecraft:above_preliminary_surface"
+                        }
+                      },
+                      "then_run": "bugsbugsandmorebugs:ore_veins/rhyolite"
+                    },
+                    {
+                      "type": "minecraft:block",
+                      "result_state": "bugsbugsandmorebugs:rhyolite"
+                    }
+                  ]
                 }
               ]
             }
@@ -741,14 +1041,44 @@
                           "max_threshold": 1
                         },
                         "then_run": {
-                          "type": "minecraft:block",
-                          "result_state": "bugsbugsandmorebugs:schist"
+                          "type": "minecraft:sequence",
+                          "sequence": [
+                            {
+                              "type": "minecraft:condition",
+                              "if_true": {
+                                "type": "minecraft:not",
+                                "invert": {
+                                  "type": "minecraft:above_preliminary_surface"
+                                }
+                              },
+                              "then_run": "bugsbugsandmorebugs:ore_veins/schist"
+                            },
+                            {
+                              "type": "minecraft:block",
+                              "result_state": "bugsbugsandmorebugs:schist"
+                            }
+                          ]
                         }
                       }
                     },
                     {
-                      "type": "minecraft:block",
-                      "result_state": "bugsbugsandmorebugs:rhyolite"
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:not",
+                            "invert": {
+                              "type": "minecraft:above_preliminary_surface"
+                            }
+                          },
+                          "then_run": "bugsbugsandmorebugs:ore_veins/rhyolite"
+                        },
+                        {
+                          "type": "minecraft:block",
+                          "result_state": "bugsbugsandmorebugs:rhyolite"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -810,8 +1140,23 @@
                     "max_threshold": -0.19
                   },
                   "then_run": {
-                    "type": "minecraft:block",
-                    "result_state": "bugsbugsandmorebugs:rhyolite"
+                    "type": "minecraft:sequence",
+                    "sequence": [
+                      {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:above_preliminary_surface"
+                          }
+                        },
+                        "then_run": "bugsbugsandmorebugs:ore_veins/rhyolite"
+                      },
+                      {
+                        "type": "minecraft:block",
+                        "result_state": "bugsbugsandmorebugs:rhyolite"
+                      }
+                    ]
                   }
                 },
                 {
@@ -998,8 +1343,23 @@
                     }
                   },
                   {
-                    "type": "minecraft:block",
-                    "result_state": "bugsbugsandmorebugs:rhyolite"
+                    "type": "minecraft:sequence",
+                    "sequence": [
+                      {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:above_preliminary_surface"
+                          }
+                        },
+                        "then_run": "bugsbugsandmorebugs:ore_veins/rhyolite"
+                      },
+                      {
+                        "type": "minecraft:block",
+                        "result_state": "bugsbugsandmorebugs:rhyolite"
+                      }
+                    ]
                   }
                 ]
               }
@@ -1011,8 +1371,23 @@
                 "type": "minecraft:sequence",
                 "sequence": [
                   {
-                    "type": "minecraft:block",
-                    "result_state": "bugsbugsandmorebugs:rhyolite"
+                    "type": "minecraft:sequence",
+                    "sequence": [
+                      {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:above_preliminary_surface"
+                          }
+                        },
+                        "then_run": "bugsbugsandmorebugs:ore_veins/rhyolite"
+                      },
+                      {
+                        "type": "minecraft:block",
+                        "result_state": "bugsbugsandmorebugs:rhyolite"
+                      }
+                    ]
                   }
                 ]
               }
@@ -1023,8 +1398,23 @@
                 "type": "minecraft:above_preliminary_surface"
               },
               "then_run": {
-                "type": "minecraft:block",
-                "result_state": "bugsbugsandmorebugs:rhyolite"
+                "type": "minecraft:sequence",
+                "sequence": [
+                  {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:not",
+                      "invert": {
+                        "type": "minecraft:above_preliminary_surface"
+                      }
+                    },
+                    "then_run": "bugsbugsandmorebugs:ore_veins/rhyolite"
+                  },
+                  {
+                    "type": "minecraft:block",
+                    "result_state": "bugsbugsandmorebugs:rhyolite"
+                  }
+                ]
               }
             }
           ]
@@ -1091,8 +1481,23 @@
                     }
                   },
                   {
-                    "type": "minecraft:block",
-                    "result_state": "bugsbugsandmorebugs:rhyolite"
+                    "type": "minecraft:sequence",
+                    "sequence": [
+                      {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:above_preliminary_surface"
+                          }
+                        },
+                        "then_run": "bugsbugsandmorebugs:ore_veins/rhyolite"
+                      },
+                      {
+                        "type": "minecraft:block",
+                        "result_state": "bugsbugsandmorebugs:rhyolite"
+                      }
+                    ]
                   }
                 ]
               }
@@ -1117,8 +1522,23 @@
                     }
                   },
                   {
-                    "type": "minecraft:block",
-                    "result_state": "bugsbugsandmorebugs:rhyolite"
+                    "type": "minecraft:sequence",
+                    "sequence": [
+                      {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:above_preliminary_surface"
+                          }
+                        },
+                        "then_run": "bugsbugsandmorebugs:ore_veins/rhyolite"
+                      },
+                      {
+                        "type": "minecraft:block",
+                        "result_state": "bugsbugsandmorebugs:rhyolite"
+                      }
+                    ]
                   }
                 ]
               }
@@ -1129,8 +1549,23 @@
                 "type": "minecraft:above_preliminary_surface"
               },
               "then_run": {
-                "type": "minecraft:block",
-                "result_state": "bugsbugsandmorebugs:rhyolite"
+                "type": "minecraft:sequence",
+                "sequence": [
+                  {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:not",
+                      "invert": {
+                        "type": "minecraft:above_preliminary_surface"
+                      }
+                    },
+                    "then_run": "bugsbugsandmorebugs:ore_veins/rhyolite"
+                  },
+                  {
+                    "type": "minecraft:block",
+                    "result_state": "bugsbugsandmorebugs:rhyolite"
+                  }
+                ]
               }
             }
           ]
@@ -1939,8 +2374,23 @@
               }
             },
             "then_run": {
-              "type": "minecraft:block",
-              "result_state": "bugsbugsandmorebugs:rhyolite"
+              "type": "minecraft:sequence",
+              "sequence": [
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:not",
+                    "invert": {
+                      "type": "minecraft:above_preliminary_surface"
+                    }
+                  },
+                  "then_run": "bugsbugsandmorebugs:ore_veins/rhyolite"
+                },
+                {
+                  "type": "minecraft:block",
+                  "result_state": "bugsbugsandmorebugs:rhyolite"
+                }
+              ]
             }
           }
         ]
@@ -2052,8 +2502,23 @@
               }
             },
             "then_run": {
-              "type": "minecraft:block",
-              "result_state": "bugsbugsandmorebugs:rhyolite"
+              "type": "minecraft:sequence",
+              "sequence": [
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:not",
+                    "invert": {
+                      "type": "minecraft:above_preliminary_surface"
+                    }
+                  },
+                  "then_run": "bugsbugsandmorebugs:ore_veins/rhyolite"
+                },
+                {
+                  "type": "minecraft:block",
+                  "result_state": "bugsbugsandmorebugs:rhyolite"
+                }
+              ]
             }
           }
         ]
@@ -2148,8 +2613,23 @@
               }
             },
             "then_run": {
-              "type": "minecraft:block",
-              "result_state": "bugsbugsandmorebugs:rhyolite"
+              "type": "minecraft:sequence",
+              "sequence": [
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:not",
+                    "invert": {
+                      "type": "minecraft:above_preliminary_surface"
+                    }
+                  },
+                  "then_run": "bugsbugsandmorebugs:ore_veins/rhyolite"
+                },
+                {
+                  "type": "minecraft:block",
+                  "result_state": "bugsbugsandmorebugs:rhyolite"
+                }
+              ]
             }
           }
         ]
@@ -2167,8 +2647,23 @@
           "type": "minecraft:above_preliminary_surface"
         },
         "then_run": {
-          "type": "minecraft:block",
-          "result_state": "bugsbugsandmorebugs:rhyolite"
+          "type": "minecraft:sequence",
+          "sequence": [
+            {
+              "type": "minecraft:condition",
+              "if_true": {
+                "type": "minecraft:not",
+                "invert": {
+                  "type": "minecraft:above_preliminary_surface"
+                }
+              },
+              "then_run": "bugsbugsandmorebugs:ore_veins/rhyolite"
+            },
+            {
+              "type": "minecraft:block",
+              "result_state": "bugsbugsandmorebugs:rhyolite"
+            }
+          ]
         }
       }
     },
@@ -2184,8 +2679,23 @@
           "type": "minecraft:above_preliminary_surface"
         },
         "then_run": {
-          "type": "minecraft:block",
-          "result_state": "bugsbugsandmorebugs:rhyolite"
+          "type": "minecraft:sequence",
+          "sequence": [
+            {
+              "type": "minecraft:condition",
+              "if_true": {
+                "type": "minecraft:not",
+                "invert": {
+                  "type": "minecraft:above_preliminary_surface"
+                }
+              },
+              "then_run": "bugsbugsandmorebugs:ore_veins/rhyolite"
+            },
+            {
+              "type": "minecraft:block",
+              "result_state": "bugsbugsandmorebugs:rhyolite"
+            }
+          ]
         }
       }
     },
@@ -2230,8 +2740,23 @@
       }
     },
     {
-      "type": "minecraft:block",
-      "result_state": "bugsbugsandmorebugs:rhyolite"
+      "type": "minecraft:sequence",
+      "sequence": [
+        {
+          "type": "minecraft:condition",
+          "if_true": {
+            "type": "minecraft:not",
+            "invert": {
+              "type": "minecraft:above_preliminary_surface"
+            }
+          },
+          "then_run": "bugsbugsandmorebugs:ore_veins/rhyolite"
+        },
+        {
+          "type": "minecraft:block",
+          "result_state": "bugsbugsandmorebugs:rhyolite"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "bugsbugsandmorebugs:raw_electrum_block"
+  ],
+  "result": {
+    "id": "bugsbugsandmorebugs:raw_electrum",
+    "count": 9
+  }
+}
