@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "bugsbugsandmorebugs:tin"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "bugsbugsandmorebugs:tin"
+      }
+    ]
+  }
+}
