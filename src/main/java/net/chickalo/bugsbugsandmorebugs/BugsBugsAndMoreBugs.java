@@ -44,6 +44,7 @@ public class BugsBugsAndMoreBugs implements ModInitializer, TerraBlenderApi {
         // Register the snail's entity type, spawn egg, attributes, and natural spawns.
         SnailContent.register();
         net.chickalo.bugsbugsandmorebugs.entity.cavebeetle.CaveBeetleContent.register();
+        net.chickalo.bugsbugsandmorebugs.entity.titanrhinobeetle.TitanRhinoBeetleContent.register();
         net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidContent.register();
         ModFlammableBlocks.registerFlammableBlocks();
         ModStrippableBlocks.registerStrippableBlocks();

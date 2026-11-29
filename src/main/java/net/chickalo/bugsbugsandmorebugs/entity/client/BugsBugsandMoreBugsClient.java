@@ -24,6 +24,7 @@ public class BugsBugsandMoreBugsClient implements ClientModInitializer {
         EntityRenderers.register(ModEntities.ANTWORKER, AntWorkerRenderer::new);
         net.chickalo.bugsbugsandmorebugs.entity.snail.client.SnailClient.register();
         net.chickalo.bugsbugsandmorebugs.entity.cavebeetle.client.CaveBeetleClient.register();
+        net.chickalo.bugsbugsandmorebugs.entity.titanrhinobeetle.client.TitanRhinoBeetleClient.register();
         net.chickalo.bugsbugsandmorebugs.entity.myrmid.client.MyrmidClientRegistration.register();
 
         // Low, local cloud wisps over Stone Forest valleys, beneath the normal global clouds.

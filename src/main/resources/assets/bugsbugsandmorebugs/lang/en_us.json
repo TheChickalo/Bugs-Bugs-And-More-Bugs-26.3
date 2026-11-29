@@ -415,5 +415,7 @@
   "block.bugsbugsandmorebugs.raw_tin_block": "Block of Raw Tin",
   "block.bugsbugsandmorebugs.raw_electrum_block": "Block of Raw Electrum",
   "entity.bugsbugsandmorebugs.myrmid_worker": "Myrmid Worker",
-  "item.bugsbugsandmorebugs.myrmid_worker_spawn_egg": "Myrmid Worker Spawn Egg"
+  "item.bugsbugsandmorebugs.myrmid_worker_spawn_egg": "Myrmid Worker Spawn Egg",
+  "entity.bugsbugsandmorebugs.titan_rhino_beetle": "Titan Rhinoceros Beetle",
+  "item.bugsbugsandmorebugs.titan_rhino_beetle_spawn_egg": "Titan Rhinoceros Beetle Spawn Egg"
 }
