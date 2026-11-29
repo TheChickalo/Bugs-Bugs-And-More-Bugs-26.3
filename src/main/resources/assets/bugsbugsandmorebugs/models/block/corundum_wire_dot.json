@@ -1,34 +1,80 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "particle": "bugsbugsandmorebugs:item/corundum_dust",
-    "dust": {
-      "sprite": "bugsbugsandmorebugs:item/corundum_dust",
+    "particle": "bugsbugsandmorebugs:block/corundum_dust_dot",
+    "line": {
+      "sprite": "bugsbugsandmorebugs:block/corundum_dust_dot",
+      "force_translucent": true
+    },
+    "overlay": {
+      "sprite": "bugsbugsandmorebugs:block/corundum_dust_overlay",
       "force_translucent": true
     }
   },
   "elements": [
     {
       "from": [
-        5,
+        0,
         0.25,
-        5
+        0
       ],
       "to": [
-        11,
+        16,
         0.25,
-        11
+        16
       ],
-      "shade": false,
+      "shade_direction_override": "up",
       "faces": {
         "up": {
-          "texture": "#dust",
           "uv": [
             0,
             0,
             16,
             16
-          ]
+          ],
+          "texture": "#line"
+        },
+        "down": {
+          "uv": [
+            0,
+            16,
+            16,
+            0
+          ],
+          "texture": "#line"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0.25,
+        0
+      ],
+      "to": [
+        16,
+        0.25,
+        16
+      ],
+      "shade_direction_override": "up",
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#overlay"
+        },
+        "down": {
+          "uv": [
+            0,
+            16,
+            16,
+            0
+          ],
+          "texture": "#overlay"
         }
       }
     }
