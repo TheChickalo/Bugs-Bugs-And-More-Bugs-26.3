@@ -13,6 +13,7 @@ import com.zigythebird.playeranimcore.bones.PlayerAnimBone;
 import java.util.HashMap;
 import java.util.Map;
 import org.joml.Vector3f;
+import org.joml.Matrix3f;
 import net.chickalo.bugsbugsandmorebugs.item.WeaponGrip;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.resources.Identifier;
@@ -96,12 +97,24 @@ public final class WeaponGripAnimations {
             boolean nextOne = WeaponGrip.oneHanded(p);
             boolean nextLeft = p.getMainArm() == HumanoidArm.LEFT;
 
-            if (nextKind != kind || nextOne != oneHand || nextLeft != leftHand) {
+            if (nextKind != kind || (nextKind != WeaponGrip.Kind.NONE
+                    && (nextOne != oneHand || nextLeft != leftHand))) {
                 // End the old chain instead of jumping into the other grip's unmatched pose.
                 boolean differentWeapon = nextKind != kind;
                 boolean gripChanged = !differentWeapon && nextOne != oneHand;
-                if (gripChanged && nextLeft == leftHand) {
+                boolean leaving = nextKind == WeaponGrip.Kind.NONE && kind != WeaponGrip.Kind.NONE;
+                boolean changingWeapon = nextKind != WeaponGrip.Kind.NONE
+                        && (kind != WeaponGrip.Kind.NONE || gripLength > 0) && differentWeapon;
+                boolean blendChange = (gripChanged || leaving || changingWeapon) && nextLeft == leftHand
+                        && !lastRendered.isEmpty();
+                if (blendChange) {
                     gripFrom = new HashMap<>(lastRendered);
+                    // A different held model must not inherit the old model's raw pose.
+                    // The arms still transition into the new item or vanilla pose.
+                    if (differentWeapon) {
+                        gripFrom.remove("right_item");
+                        gripFrom.remove("left_item");
+                    }
                     gripStart = now;
                     gripLength = p.isUsingItem() ? 2 : 6;
                     removeModifierIf(m -> m instanceof AbstractFadeModifier);
@@ -137,14 +150,15 @@ public final class WeaponGripAnimations {
                 // from vanilla. Release immediately enough for an active offhand use.
                 // A grip transition has its own per-bone blend, including the
                 // supporting arm that is absent in the one-handed animation.
-                play("hold", now, 0, gripChanged ? 0 : 3);
-                if (gripChanged) return;
+                play("hold", now, 0, blendChange ? 0 : 3);
+                if (blendChange) return;
             }
-            if (kind == WeaponGrip.Kind.NONE) return;
             if (gripLength > 0 && now - gripStart >= gripLength) {
                 gripFrom = Map.of();
                 gripLength = 0;
+                if (kind == WeaponGrip.Kind.NONE) lastRendered.clear();
             }
+            if (kind == WeaponGrip.Kind.NONE) return;
 
             if (newSwing) {
                 // Observer-side approximation; no damage is delayed or replayed.
@@ -181,34 +195,44 @@ public final class WeaponGripAnimations {
             }
         }
 
-        /**
-         * PAL receives the live lower-priority (normally vanilla) pose in bone.
-         * Preserve it for a released supporting arm; blend from the last actual
-         * rendered pose rather than an absent track or zero rotation.
-         * The timeline uses entity ticks + render partial ticks, not render calls.
-         */
+        // PAL normally removes a stopped controller from the active render stack.
+        // Keep the layer visible until both arms have blended back to the live
+        // vanilla pose, including when the player selects an unrelated hotbar item.
+        @Override
+        public boolean isActive() {
+            return gripLength > 0 || super.isActive();
+        }
+
         @Override
         public void get3DTransform(PlayerAnimBone bone) {
             String name = bone.getName();
             String main = leftHand ? "left" : "right";
             String support = leftHand ? "right" : "left";
+            boolean mainArm = name.equals(main + "_arm");
             boolean supportArm = name.equals(support + "_arm");
-            boolean controlled = supportArm || name.equals(main + "_arm") || name.equals(main + "_item");
-            if (!controlled || kind == WeaponGrip.Kind.NONE) {
+            boolean mainItem = name.equals(main + "_item");
+            boolean exiting = kind == WeaponGrip.Kind.NONE;
+            if (exiting && !mainArm && !supportArm) return;
+            if (!exiting && !mainArm && !supportArm && !mainItem) {
                 super.get3DTransform(bone);
                 return;
             }
 
-            // One-handed clips deliberately have no supporting-arm track.
-            // Never apply a residual animation fade to this arm after release.
-            if (!supportArm || !oneHand) super.get3DTransform(bone);
+            // A released supporting arm and both arms on exit must use the
+            // incoming live vanilla pose. Do not sample the stopped clip.
+            if (!exiting && (!supportArm || !oneHand)) {
+                super.get3DTransform(bone);
+                // The offline rig uses +X toward the player's right, while
+                // model parts use +X toward the player's left.
+                if (mainArm || supportArm) bone.position.x = -bone.position.x;
+            }
+
             PlayerAnimBone source = gripFrom.get(name);
             if (source != null && gripLength > 0) {
                 float partial = getAnimationData() == null ? 0 : getAnimationData().getPartialTick();
                 float elapsed = ((Player)getAvatar()).tickCount - gripStart + partial;
                 float t = Math.max(0f, Math.min(1f, elapsed / gripLength));
-                // Do not hold up use actions while blending to the live vanilla arm.
-                if (supportArm && oneHand && ((Player)getAvatar()).isUsingItem())
+                if ((exiting || supportArm && oneHand) && ((Player)getAvatar()).isUsingItem())
                     t = Math.max(t, Math.min(1f, elapsed / 2f));
                 float a = (float)(.5 - .5 * Math.cos(Math.PI * t));
                 bone.position.set(new Vector3f(source.position).lerp(bone.position, a));
@@ -217,12 +241,46 @@ public final class WeaponGripAnimations {
                         angleLerp(source.rotation.y, bone.rotation.y, a),
                         angleLerp(source.rotation.z, bone.rotation.z, a));
             }
+
+            // Store the item pose before converting its coordinate system, so
+            // a grip change interpolates the original rig's rotation channels.
             lastRendered.put(name, new PlayerAnimBone(bone));
+            if (!exiting && mainItem) adaptHeldItemBone(bone);
         }
 
         private static float angleLerp(float from, float to, float t) {
             float delta = (float)Math.atan2(Math.sin(to - from), Math.cos(to - from));
             return from + delta * t;
+        }
+
+        /**
+         * The authored rotation is Rz(z) Ry(y) Rx(x) in model-arm space.
+         * Minecraft's third-person item layer applies B = Rx(-90) Ry(180)
+         * before PAL's item rotation. Thus the rotation at that hook must
+         * equal inv(B) R B = Ry(-z) Rz(-y) Rx(-x).
+         *
+         * PAL consumes Rz(-channelY) Ry(-channelZ) Rx(-channelX), so convert
+         * that conjugated matrix to its ZYX Euler angles rather than merely
+         * changing a model's display roll. This preserves the authored pose.
+         */
+        private static void adaptHeldItemBone(PlayerAnimBone bone) {
+            Matrix3f m = new Matrix3f().rotationY(-bone.rotation.z)
+                    .rotateZ(-bone.rotation.y).rotateX(-bone.rotation.x);
+            float y = (float)Math.asin(Math.max(-1f, Math.min(1f, -m.m02())));
+            float x, z;
+            if (Math.abs(Math.cos(y)) < 1e-5) {
+                x = 0;
+                z = (float)Math.atan2(-m.m10(), m.m11());
+            } else {
+                x = (float)Math.atan2(m.m12(), m.m22());
+                z = (float)Math.atan2(m.m01(), m.m00());
+            }
+            bone.rotation.set(-x, -z, -y);
+
+            // Vanilla's adult hand attachment differs from the rig's local
+            // reference by one pixel vertically and one in depth. PAL adds
+            // its item position before the vanilla hand-basis rotation.
+            bone.position.set(-bone.position.x, bone.position.y + 1f, bone.position.z + 1f);
         }
 
         private BbmbFirstPersonAnimations.Weapon fpWeapon() {
