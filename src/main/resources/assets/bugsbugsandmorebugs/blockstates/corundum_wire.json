@@ -3,6 +3,46 @@
     {
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wire_dot"
+      },
+      "when": {
+        "OR": [
+          {
+            "east": "none",
+            "south": "none",
+            "west": "none"
+          },
+          {
+            "north": "none",
+            "south": "none",
+            "west": "none"
+          },
+          {
+            "north": "none",
+            "east": "none",
+            "west": "none"
+          },
+          {
+            "north": "none",
+            "east": "none",
+            "south": "none"
+          },
+          {
+            "north": "side|up",
+            "east": "side|up"
+          },
+          {
+            "north": "side|up",
+            "west": "side|up"
+          },
+          {
+            "south": "side|up",
+            "east": "side|up"
+          },
+          {
+            "south": "side|up",
+            "west": "side|up"
+          }
+        ]
       }
     },
     {
@@ -26,7 +66,7 @@
         "east": "side|up"
       },
       "apply": {
-        "model": "bugsbugsandmorebugs:block/corundum_wire_side",
+        "model": "bugsbugsandmorebugs:block/corundum_wire_side1",
         "y": 90
       }
     },
@@ -62,7 +102,7 @@
         "west": "side|up"
       },
       "apply": {
-        "model": "bugsbugsandmorebugs:block/corundum_wire_side",
+        "model": "bugsbugsandmorebugs:block/corundum_wire_side1",
         "y": 270
       }
     },
