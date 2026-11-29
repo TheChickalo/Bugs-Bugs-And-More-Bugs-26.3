@@ -16,6 +16,52 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
+        // Myrmid tool suitability and wall connectivity.
+        tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                .add(ModBlocks.getRK(ModBlocks.NEST_BRICKS))
+                .add(ModBlocks.getRK(ModBlocks.CHISELED_NEST_BRICKS))
+                .add(ModBlocks.getRK(ModBlocks.CRACKED_NEST_BRICKS))
+                .add(ModBlocks.getRK(ModBlocks.MOSSY_NEST_BRICKS))
+                .add(ModBlocks.getRK(ModBlocks.NEST_BRICK_SLAB))
+                .add(ModBlocks.getRK(ModBlocks.NEST_BRICK_STAIRS))
+                .add(ModBlocks.getRK(ModBlocks.NEST_BRICK_WALL))
+                .add(ModBlocks.getRK(ModBlocks.MOSSY_NEST_BRICK_SLAB))
+                .add(ModBlocks.getRK(ModBlocks.MOSSY_NEST_BRICK_STAIRS))
+                .add(ModBlocks.getRK(ModBlocks.MOSSY_NEST_BRICK_WALL))
+                .add(ModBlocks.getRK(ModBlocks.RESIN_BRICKS))
+                .add(ModBlocks.getRK(ModBlocks.RESIN_BRICK_SLAB))
+                .add(ModBlocks.getRK(ModBlocks.RESIN_BRICK_STAIRS))
+                .add(ModBlocks.getRK(ModBlocks.RESIN_BRICK_WALL))
+                .add(ModBlocks.getRK(ModBlocks.CARVED_NEST_STONE))
+                .add(ModBlocks.getRK(ModBlocks.CARVED_NEST_STONE_SLAB))
+                .add(ModBlocks.getRK(ModBlocks.CARVED_NEST_STONE_STAIRS))
+                .add(ModBlocks.getRK(ModBlocks.CARVED_NEST_STONE_WALL))
+                .add(ModBlocks.getRK(ModBlocks.WEATHERED_CARVED_NEST_STONE))
+                .add(ModBlocks.getRK(ModBlocks.NEST_PILLAR))
+                .add(ModBlocks.getRK(ModBlocks.NEST_MOSAIC))
+                .add(ModBlocks.getRK(ModBlocks.NEST_MOSAIC_SLAB))
+                .add(ModBlocks.getRK(ModBlocks.SCENTSTONE));
+        tag(BlockTags.MINEABLE_WITH_SHOVEL)
+                .add(ModBlocks.getRK(ModBlocks.PACKED_NEST_EARTH))
+                .add(ModBlocks.getRK(ModBlocks.PACKED_NEST_EARTH_SLAB))
+                .add(ModBlocks.getRK(ModBlocks.PACKED_NEST_EARTH_STAIRS))
+                .add(ModBlocks.getRK(ModBlocks.SMOOTHED_NEST_EARTH))
+                .add(ModBlocks.getRK(ModBlocks.SMOOTHED_NEST_EARTH_SLAB))
+                .add(ModBlocks.getRK(ModBlocks.SMOOTHED_NEST_EARTH_STAIRS))
+                .add(ModBlocks.getRK(ModBlocks.CLAY_LINING))
+                .add(ModBlocks.getRK(ModBlocks.CLAY_LINING_SLAB))
+                .add(ModBlocks.getRK(ModBlocks.RESIN_REINFORCED_NEST_EARTH))
+                .add(ModBlocks.getRK(ModBlocks.DECAYED_RESIN_REINFORCED_NEST_EARTH))
+                .add(ModBlocks.getRK(ModBlocks.FUNGAL_BED));
+        tag(BlockTags.MINEABLE_WITH_AXE)
+                .add(ModBlocks.getRK(ModBlocks.NEST_BEDDING))
+                .add(ModBlocks.getRK(ModBlocks.BROOD_BEDDING))
+                .add(ModBlocks.getRK(ModBlocks.SUPPLY_CRATE));
+        tag(BlockTags.WALLS)
+                .add(ModBlocks.getRK(ModBlocks.NEST_BRICK_WALL))
+                .add(ModBlocks.getRK(ModBlocks.MOSSY_NEST_BRICK_WALL))
+                .add(ModBlocks.getRK(ModBlocks.RESIN_BRICK_WALL))
+                .add(ModBlocks.getRK(ModBlocks.CARVED_NEST_STONE_WALL));
         var mineralPickaxe = tag(BlockTags.MINEABLE_WITH_PICKAXE);
         ModBlocks.BASE_ORES.forEach(block -> mineralPickaxe.add(ModBlocks.getRK(block)));
         ModBlocks.MINERAL_STORAGE_BLOCKS.forEach(block -> mineralPickaxe.add(ModBlocks.getRK(block)));
