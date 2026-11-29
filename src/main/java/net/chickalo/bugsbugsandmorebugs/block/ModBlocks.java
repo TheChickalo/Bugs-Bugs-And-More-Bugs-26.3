@@ -740,6 +740,87 @@ public class ModBlocks {
     public static final Block FEATHERGRASS = registerBlock("feathergrass", p -> new FlowerBlock(MobEffects.WATER_BREATHING, 5.0F, p.noCollision().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.POPPED)));
     public static final Block PINK_CLOVER = registerBlock("pink_clover", p -> new LeafLitterBlock(p.noCollision().strength(0.1F).sound(SoundType.GRASS)));
 
+    // Myrmid architecture and colony blocks (authored runtime assets).
+    public static final Block PACKED_NEST_EARTH = registerBlock("packed_nest_earth", p -> new Block(p.strength(0.8F, 1.5F).sound(SoundType.GRAVEL)));
+    public static final Block SMOOTHED_NEST_EARTH = registerBlock("smoothed_nest_earth", p -> new Block(p.strength(0.8F, 1.5F).sound(SoundType.GRAVEL)));
+    public static final Block NEST_BRICKS = registerBlock("nest_bricks", p -> new Block(p.strength(1.8F, 4F).sound(SoundType.STONE)));
+    public static final Block CHISELED_NEST_BRICKS = registerBlock("chiseled_nest_bricks", p -> new Block(p.strength(1.8F, 4F).sound(SoundType.STONE)));
+    public static final Block CRACKED_NEST_BRICKS = registerBlock("cracked_nest_bricks", p -> new Block(p.strength(1.8F, 4F).sound(SoundType.STONE)));
+    public static final Block MOSSY_NEST_BRICKS = registerBlock("mossy_nest_bricks", p -> new Block(p.strength(1.8F, 4F).sound(SoundType.STONE)));
+    public static final Block CLAY_LINING = registerBlock("clay_lining", p -> new Block(p.strength(0.8F, 1.5F).sound(SoundType.GRAVEL)));
+    public static final Block RESIN_REINFORCED_NEST_EARTH = registerBlock("resin_reinforced_nest_earth", p -> new Block(p.strength(0.8F, 1.5F).sound(SoundType.GRAVEL)));
+    public static final Block DECAYED_RESIN_REINFORCED_NEST_EARTH = registerBlock("decayed_resin_reinforced_nest_earth", p -> new Block(p.strength(0.8F, 1.5F).sound(SoundType.GRAVEL)));
+    public static final Block RESIN_BRICKS = registerBlock("resin_bricks", p -> new Block(p.strength(1.8F, 4F).sound(SoundType.STONE)));
+    public static final Block CARVED_NEST_STONE = registerBlock("carved_nest_stone", p -> new Block(p.strength(1.8F, 4F).sound(SoundType.STONE)));
+    public static final Block WEATHERED_CARVED_NEST_STONE = registerBlock("weathered_carved_nest_stone", p -> new Block(p.strength(1.8F, 4F).sound(SoundType.STONE)));
+    public static final Block NEST_PILLAR = registerBlock("nest_pillar", p -> new RotatedPillarBlock(p.strength(1.8F, 4F).sound(SoundType.STONE)));
+    public static final Block NEST_MOSAIC = registerBlock("nest_mosaic", p -> new Block(p.strength(1.8F, 4F).sound(SoundType.STONE)));
+    public static final Block PACKED_NEST_EARTH_SLAB = registerBlock("packed_nest_earth_slab", p -> new SlabBlock(p.strength(0.8F, 1.5F).sound(SoundType.GRAVEL)));
+    public static final Block PACKED_NEST_EARTH_STAIRS = registerBlock("packed_nest_earth_stairs", p -> new StairBlock(PACKED_NEST_EARTH.defaultBlockState(), p.strength(0.8F, 1.5F).sound(SoundType.GRAVEL)));
+    public static final Block SMOOTHED_NEST_EARTH_SLAB = registerBlock("smoothed_nest_earth_slab", p -> new SlabBlock(p.strength(0.8F, 1.5F).sound(SoundType.GRAVEL)));
+    public static final Block SMOOTHED_NEST_EARTH_STAIRS = registerBlock("smoothed_nest_earth_stairs", p -> new StairBlock(SMOOTHED_NEST_EARTH.defaultBlockState(), p.strength(0.8F, 1.5F).sound(SoundType.GRAVEL)));
+    public static final Block NEST_BRICK_SLAB = registerBlock("nest_brick_slab", p -> new SlabBlock(p.strength(1.8F, 4F).sound(SoundType.STONE)));
+    public static final Block NEST_BRICK_STAIRS = registerBlock("nest_brick_stairs", p -> new StairBlock(NEST_BRICKS.defaultBlockState(), p.strength(1.8F, 4F).sound(SoundType.STONE)));
+    public static final Block NEST_BRICK_WALL = registerBlock("nest_brick_wall", p -> new WallBlock(p.strength(1.8F, 4F).sound(SoundType.STONE)));
+    public static final Block MOSSY_NEST_BRICK_SLAB = registerBlock("mossy_nest_brick_slab", p -> new SlabBlock(p.strength(1.8F, 4F).sound(SoundType.STONE)));
+    public static final Block MOSSY_NEST_BRICK_STAIRS = registerBlock("mossy_nest_brick_stairs", p -> new StairBlock(MOSSY_NEST_BRICKS.defaultBlockState(), p.strength(1.8F, 4F).sound(SoundType.STONE)));
+    public static final Block MOSSY_NEST_BRICK_WALL = registerBlock("mossy_nest_brick_wall", p -> new WallBlock(p.strength(1.8F, 4F).sound(SoundType.STONE)));
+    public static final Block CLAY_LINING_SLAB = registerBlock("clay_lining_slab", p -> new SlabBlock(p.strength(0.8F, 1.5F).sound(SoundType.GRAVEL)));
+    public static final Block RESIN_BRICK_SLAB = registerBlock("resin_brick_slab", p -> new SlabBlock(p.strength(1.8F, 4F).sound(SoundType.STONE)));
+    public static final Block RESIN_BRICK_STAIRS = registerBlock("resin_brick_stairs", p -> new StairBlock(RESIN_BRICKS.defaultBlockState(), p.strength(1.8F, 4F).sound(SoundType.STONE)));
+    public static final Block RESIN_BRICK_WALL = registerBlock("resin_brick_wall", p -> new WallBlock(p.strength(1.8F, 4F).sound(SoundType.STONE)));
+    public static final Block CARVED_NEST_STONE_SLAB = registerBlock("carved_nest_stone_slab", p -> new SlabBlock(p.strength(1.8F, 4F).sound(SoundType.STONE)));
+    public static final Block CARVED_NEST_STONE_STAIRS = registerBlock("carved_nest_stone_stairs", p -> new StairBlock(CARVED_NEST_STONE.defaultBlockState(), p.strength(1.8F, 4F).sound(SoundType.STONE)));
+    public static final Block CARVED_NEST_STONE_WALL = registerBlock("carved_nest_stone_wall", p -> new WallBlock(p.strength(1.8F, 4F).sound(SoundType.STONE)));
+    public static final Block NEST_MOSAIC_SLAB = registerBlock("nest_mosaic_slab", p -> new SlabBlock(p.strength(1.8F, 4F).sound(SoundType.STONE)));
+    public static final Block SCENTSTONE = registerBlock("scentstone", p -> new MyrmidColonyBlocks.Scentstone(p.strength(2F, 4F).sound(SoundType.STONE).noOcclusion()));
+    public static final Block NEST_BEDDING = registerBlock("nest_bedding", p -> new MyrmidColonyBlocks.NestBedding(p.strength(0.4F).sound(SoundType.WOOD).noOcclusion().noCollision()));
+    public static final Block BROOD_BEDDING = registerBlock("brood_bedding", p -> new MyrmidColonyBlocks.BroodBedding(p.strength(0.5F).sound(SoundType.WOOD).noOcclusion().noCollision()));
+    public static final Block SUPPLY_CRATE = registerBlock("supply_crate", p -> new MyrmidColonyBlocks.SupplyCrate(p.strength(1.2F).sound(SoundType.WOOD).noOcclusion()));
+    public static final Block BARTERING_MAT = registerBlock("bartering_mat", p -> new MyrmidColonyBlocks.BarteringMat(p.strength(0.3F).sound(SoundType.WOOL).noOcclusion().noCollision()));
+    public static final Block FUNGAL_BED = registerBlock("fungal_bed", p -> new MyrmidColonyBlocks.FungalBed(p.strength(0.8F).sound(SoundType.GRAVEL).noOcclusion()));
+    public static final Block NEST_FUNGUS = registerBlock("nest_fungus", p -> new MyrmidColonyBlocks.NestFungus(p.instabreak().sound(SoundType.FUNGUS).noOcclusion().noCollision()));
+    public static final List<Block> MYRMID_COLONY_BLOCKS = List.of(
+            PACKED_NEST_EARTH,
+            SMOOTHED_NEST_EARTH,
+            NEST_BRICKS,
+            CHISELED_NEST_BRICKS,
+            CRACKED_NEST_BRICKS,
+            MOSSY_NEST_BRICKS,
+            CLAY_LINING,
+            RESIN_REINFORCED_NEST_EARTH,
+            DECAYED_RESIN_REINFORCED_NEST_EARTH,
+            RESIN_BRICKS,
+            CARVED_NEST_STONE,
+            WEATHERED_CARVED_NEST_STONE,
+            NEST_PILLAR,
+            NEST_MOSAIC,
+            PACKED_NEST_EARTH_SLAB,
+            PACKED_NEST_EARTH_STAIRS,
+            SMOOTHED_NEST_EARTH_SLAB,
+            SMOOTHED_NEST_EARTH_STAIRS,
+            NEST_BRICK_SLAB,
+            NEST_BRICK_STAIRS,
+            NEST_BRICK_WALL,
+            MOSSY_NEST_BRICK_SLAB,
+            MOSSY_NEST_BRICK_STAIRS,
+            MOSSY_NEST_BRICK_WALL,
+            CLAY_LINING_SLAB,
+            RESIN_BRICK_SLAB,
+            RESIN_BRICK_STAIRS,
+            RESIN_BRICK_WALL,
+            CARVED_NEST_STONE_SLAB,
+            CARVED_NEST_STONE_STAIRS,
+            CARVED_NEST_STONE_WALL,
+            NEST_MOSAIC_SLAB,
+            SCENTSTONE,
+            NEST_BEDDING,
+            BROOD_BEDDING,
+            SUPPLY_CRATE,
+            BARTERING_MAT,
+            FUNGAL_BED,
+            NEST_FUNGUS);
+
     public static ResourceKey<Block> getRK(Block block) {
         return BuiltInRegistries.BLOCK.getResourceKey(block).get();
     }
