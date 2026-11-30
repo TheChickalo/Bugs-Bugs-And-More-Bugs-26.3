@@ -1,0 +1,88 @@
+{
+ "room_type": "tunnel",
+ "variant": "narrow",
+ "size": [
+  14,
+  6,
+  6
+ ],
+ "notes": "2-wide, 3\u20134 high gently meandering tunnel with a lit alcove. Room throats must stay \u22643 wide.",
+ "legend": {
+  " ": "keep existing block (surrounding geology)",
+  ".": "minecraft:air",
+  "E": "bugsbugsandmorebugs:packed_nest_earth",
+  "K": "bugsbugsandmorebugs:carved_nest_stone",
+  "O": "minecraft:shroomlight",
+  "R": "bugsbugsandmorebugs:resin_reinforced_nest_earth",
+  "S": "bugsbugsandmorebugs:smoothed_nest_earth",
+  "u": "bugsbugsandmorebugs:nest_fungus[fungi=3]"
+ },
+ "layers_bottom_up": [
+  [
+   "       KKKKKK ",
+   "KKKK KKKSEESKK",
+   "KSEKKKESEESEEK",
+   "KEESEESEKKKKSK",
+   "KKKEESKEK  KKK",
+   "  KKKKKKK     "
+  ],
+  [
+   "       EREEER ",
+   "REEE EEE....RE",
+   "R..ERE.......E",
+   "R.......REEE.E",
+   "REE...E.R  ERE",
+   "  EEREEER     "
+  ],
+  [
+   "       REEERE ",
+   "EEER EER....EE",
+   "E..REE.......E",
+   "E.......EEER.E",
+   "EEE...EuE  REE",
+   "  EREEEOE     "
+  ],
+  [
+   "       EEEREE ",
+   "EERE ERE....EE",
+   "E..EEE.......E",
+   "E.......EERE.E",
+   "EER...REE  EEE",
+   "  REEEREE     "
+  ],
+  [
+   "       EEREEE ",
+   "EREE REEEEE.ER",
+   "E.EEER.EEE.EER",
+   "EEEEEEEEEREEER",
+   "EREEE.E E  EER",
+   "  EEERE       "
+  ],
+  [
+   "          EER ",
+   "REE  EEE   ER ",
+   "RE   EE   E   ",
+   "R        EEE  ",
+   "     EE       ",
+   "    REE       "
+  ]
+ ],
+ "connectors": [
+  {
+   "pos": [
+    1,
+    1,
+    2
+   ],
+   "facing": "west"
+  },
+  {
+   "pos": [
+    12,
+    1,
+    2
+   ],
+   "facing": "east"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "bugsbugsandmorebugs:scentstone",
+    "bugsbugsandmorebugs:supply_crate",
+    "bugsbugsandmorebugs:fungal_bed",
+    "#minecraft:leaves"
+  ]
+}

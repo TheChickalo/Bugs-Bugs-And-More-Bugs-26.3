@@ -1,0 +1,113 @@
+{
+ "room_type": "bugsbugsandmorebugs:sleeping_quarters",
+ "variant": "dormitory",
+ "size": [
+  9,
+  5,
+  14
+ ],
+ "notes": "Communal dormitory: nest bedding in rows along the walls, clear walkway down the middle.",
+ "legend": {
+  " ": "keep existing block (surrounding geology)",
+  ".": "minecraft:air",
+  "E": "bugsbugsandmorebugs:packed_nest_earth",
+  "O": "minecraft:shroomlight",
+  "R": "bugsbugsandmorebugs:resin_reinforced_nest_earth",
+  "S": "bugsbugsandmorebugs:smoothed_nest_earth",
+  "A": "bugsbugsandmorebugs:nest_bedding[facing=east]",
+  "B": "bugsbugsandmorebugs:nest_bedding[facing=west]",
+  "y": "minecraft:glow_lichen[up=true]"
+ },
+ "layers_bottom_up": [
+  [
+   " EEEEEEE ",
+   "EESSSSSEE",
+   "ESSSSSSSE",
+   "ESSSSSSSE",
+   "ESSSSSSSE",
+   "ESSSSSSSE",
+   "ESSSSSSSE",
+   "ESSSSSSSE",
+   "ESSSSSSSE",
+   "EESSSSSEE",
+   " EEESSEE ",
+   "   ESSE  ",
+   "   ESSE  ",
+   "   EEEE  "
+  ],
+  [
+   " RRRRRRR ",
+   "RR.....RR",
+   "RA.....BR",
+   "R.......R",
+   "RA.....BR",
+   "R.......R",
+   "RA.....BR",
+   "R.......R",
+   "R.......R",
+   "RR.....RR",
+   " RRR..RR ",
+   "   R..R  ",
+   "   R..R  ",
+   "   RRRR  "
+  ],
+  [
+   " EEEEEEE ",
+   "EE.....EE",
+   "E.......E",
+   "E.......E",
+   "E.......E",
+   "O.......O",
+   "E.......E",
+   "E.......E",
+   "E.......E",
+   "EE.....EE",
+   " EEE..EE ",
+   "   E..E  ",
+   "   E..E  ",
+   "   EEEE  "
+  ],
+  [
+   " EEEEEEE ",
+   "EEy....EE",
+   "Ey...y..E",
+   "E.......E",
+   "E...y...E",
+   "E.......E",
+   "E..y...yE",
+   "E.....y.E",
+   "E.y.....E",
+   "EE...y.EE",
+   " EEE..EE ",
+   "   E..E  ",
+   "   E.yE  ",
+   "   EEEE  "
+  ],
+  [
+   " EEEEEEE ",
+   "EEEEEEEEE",
+   "EEEEEEEEE",
+   "EEEEEEEEE",
+   "EEEEEEEEE",
+   "EEEEEEEEE",
+   "EEEEEEEEE",
+   "EEEEEEEEE",
+   "EEEEEEEEE",
+   "EEEEEEEEE",
+   " EEEEEEE ",
+   "   EEEE  ",
+   "   EEEE  ",
+   "   EEEE  "
+  ]
+ ],
+ "connectors": [
+  {
+   "pos": [
+    4,
+    1,
+    12
+   ],
+   "facing": "south"
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "room_type": "bugsbugsandmorebugs:storeroom",
+ "variant": "standard",
+ "size": [
+  11,
+  6,
+  15
+ ],
+ "notes": "Supply crates in single-crate alcoves along resin-brick walls; 3-wide transport aisle kept clear; one hanging lantern. Specialisation (food / building / agricultural / trade) is a goods tag on the room, not a different shape.",
+ "legend": {
+  " ": "keep existing block (surrounding geology)",
+  ".": "minecraft:air",
+  "L": "minecraft:lantern[hanging=true]",
+  "Q": "bugsbugsandmorebugs:resin_bricks",
+  "R": "bugsbugsandmorebugs:resin_reinforced_nest_earth",
+  "S": "bugsbugsandmorebugs:smoothed_nest_earth",
+  "A": "bugsbugsandmorebugs:supply_crate[facing=east]",
+  "B": "bugsbugsandmorebugs:supply_crate[facing=north]",
+  "C": "bugsbugsandmorebugs:supply_crate[facing=south]",
+  "D": "bugsbugsandmorebugs:supply_crate[facing=west]"
+ },
+ "layers_bottom_up": [
+  [
+   "    QQQ    ",
+   " QQQQSQQQ  ",
+   " QRRSSSRQQQ",
+   " QRRSSSRRRQ",
+   " QRRSSSRRQQ",
+   "QQRRSSSRRQQ",
+   "QRRRSSSRRRQ",
+   "QQRRSSSRRQQ",
+   " QRRSSSRRQQ",
+   " QRRSSSRRRQ",
+   " QRRSSSRQQQ",
+   " QQQSSSQQ  ",
+   "   QSSSQ   ",
+   "   QSSSQ   ",
+   "   QQQQQ   "
+  ],
+  [
+   "    QQQ    ",
+   " QQQQCQQQ  ",
+   " QC.....QQQ",
+   " Q.......DQ",
+   " Q.......QQ",
+   "QQ.......QQ",
+   "QA.......DQ",
+   "QQ.......QQ",
+   " Q.......QQ",
+   " Q.......DQ",
+   " QB.....QQQ",
+   " QQQ...QQ  ",
+   "   Q...Q   ",
+   "   Q...Q   ",
+   "   QQQQQ   "
+  ],
+  [
+   "    QQQ    ",
+   " QQQQ.QQQ  ",
+   " Q......QQQ",
+   " Q........Q",
+   " Q.......QQ",
+   "QQ.......QQ",
+   "Q.........Q",
+   "QQ.......QQ",
+   " Q.......QQ",
+   " Q........Q",
+   " Q......QQQ",
+   " QQQ...QQ  ",
+   "   Q...Q   ",
+   "   Q...Q   ",
+   "   QQQQQ   "
+  ],
+  [
+   "    RRR    ",
+   " RRRR.RRR  ",
+   " R......RRR",
+   " R........R",
+   " R.......RR",
+   "RR.......RR",
+   "R.........R",
+   "RR.......RR",
+   " R.......RR",
+   " R........R",
+   " R......RRR",
+   " RRR...RR  ",
+   "   R...R   ",
+   "   R...R   ",
+   "   RRRRR   "
+  ],
+  [
+   "    RRR    ",
+   " RRRRRRRR  ",
+   " RR.....RRR",
+   " R.......RR",
+   " R.......RR",
+   "RR.......RR",
+   "RR...L...RR",
+   "RR.......RR",
+   " R.......RR",
+   " R.......RR",
+   " RR.....RRR",
+   " RRRRRRRR  ",
+   "   RRRRR   ",
+   "   RRRRR   ",
+   "   RRRRR   "
+  ],
+  [
+   "           ",
+   "  RRR RRR  ",
+   " R RRRRRRR ",
+   " RRRRRRRR  ",
+   " RRRRRRRRR ",
+   " RRRRRRRRR ",
+   "  RRRRRRR  ",
+   " RRRRRRRRR ",
+   " RRRRRRRRR ",
+   " RRRRRRRR  ",
+   " R RRRRRRR ",
+   "  RR   RR  ",
+   "           ",
+   "           ",
+   "           "
+  ]
+ ],
+ "connectors": [
+  {
+   "pos": [
+    5,
+    1,
+    13
+   ],
+   "facing": "south"
+  }
+ ]
+}

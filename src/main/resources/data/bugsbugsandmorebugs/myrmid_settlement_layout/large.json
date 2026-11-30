@@ -1,0 +1,251 @@
+{
+ "size": "large",
+ "rooms": [
+  {
+   "id": "market",
+   "template": "bartering_hall_large",
+   "origin": [
+    0,
+    0,
+    -40
+   ],
+   "rotation": 0
+  },
+  {
+   "id": "scent",
+   "template": "scent_chamber_grand",
+   "origin": [
+    -2,
+    -4,
+    0
+   ],
+   "rotation": 270
+  },
+  {
+   "id": "dorm_a",
+   "template": "sleeping_quarters_alcoves",
+   "origin": [
+    34,
+    -4,
+    -8
+   ],
+   "rotation": 90
+  },
+  {
+   "id": "dorm_b",
+   "template": "sleeping_quarters_alcoves",
+   "origin": [
+    36,
+    -8,
+    22
+   ],
+   "rotation": 180
+  },
+  {
+   "id": "dorm_c",
+   "template": "sleeping_quarters_dormitory",
+   "origin": [
+    -16,
+    -10,
+    44
+   ],
+   "rotation": 270
+  },
+  {
+   "id": "store_food",
+   "template": "storeroom_large",
+   "origin": [
+    12,
+    -8,
+    36
+   ],
+   "rotation": 180
+  },
+  {
+   "id": "store_build",
+   "template": "storeroom_standard",
+   "origin": [
+    30,
+    0,
+    -32
+   ],
+   "rotation": 90
+  },
+  {
+   "id": "garden_a",
+   "template": "fungal_garden_large",
+   "origin": [
+    -32,
+    -6,
+    -2
+   ],
+   "rotation": 270
+  },
+  {
+   "id": "garden_b",
+   "template": "fungal_garden_standard",
+   "origin": [
+    -34,
+    -10,
+    28
+   ],
+   "rotation": 180
+  },
+  {
+   "id": "pasture_a",
+   "template": "aphid_pasture_large",
+   "origin": [
+    -64,
+    -8,
+    4
+   ],
+   "rotation": 270
+  },
+  {
+   "id": "pasture_b",
+   "template": "aphid_pasture_standard",
+   "origin": [
+    -60,
+    -12,
+    34
+   ],
+   "rotation": 270
+  },
+  {
+   "id": "nursery_a",
+   "template": "nursery_large",
+   "origin": [
+    62,
+    -10,
+    -4
+   ],
+   "rotation": 90
+  },
+  {
+   "id": "nursery_b",
+   "template": "nursery_standard",
+   "origin": [
+    62,
+    -12,
+    24
+   ],
+   "rotation": 90
+  },
+  {
+   "id": "nursery_c",
+   "template": "nursery_standard",
+   "origin": [
+    34,
+    -14,
+    60
+   ],
+   "rotation": 180
+  }
+ ],
+ "surface_entrance": [
+  7,
+  8,
+  -70
+ ],
+ "tunnels": [
+  {
+   "from": "surface",
+   "from_connector": 0,
+   "to": "market",
+   "to_connector": 1,
+   "width": 3
+  },
+  {
+   "from": "market",
+   "from_connector": 0,
+   "to": "scent",
+   "to_connector": 0,
+   "width": 3
+  },
+  {
+   "from": "market",
+   "from_connector": 1,
+   "to": "store_build",
+   "to_connector": 0,
+   "width": 3
+  },
+  {
+   "from": "scent",
+   "from_connector": 1,
+   "to": "dorm_a",
+   "to_connector": 0,
+   "width": 3
+  },
+  {
+   "from": "scent",
+   "from_connector": 3,
+   "to": "garden_a",
+   "to_connector": 0,
+   "width": 3
+  },
+  {
+   "from": "scent",
+   "from_connector": 2,
+   "to": "store_food",
+   "to_connector": 0,
+   "width": 3
+  },
+  {
+   "from": "dorm_a",
+   "from_connector": 0,
+   "to": "dorm_b",
+   "to_connector": 0,
+   "width": 3
+  },
+  {
+   "from": "dorm_a",
+   "from_connector": 0,
+   "to": "nursery_a",
+   "to_connector": 0,
+   "width": 3
+  },
+  {
+   "from": "dorm_b",
+   "from_connector": 0,
+   "to": "nursery_b",
+   "to_connector": 0,
+   "width": 3
+  },
+  {
+   "from": "store_food",
+   "from_connector": 0,
+   "to": "nursery_c",
+   "to_connector": 0,
+   "width": 3
+  },
+  {
+   "from": "store_food",
+   "from_connector": 0,
+   "to": "dorm_c",
+   "to_connector": 0,
+   "width": 3
+  },
+  {
+   "from": "garden_a",
+   "from_connector": 1,
+   "to": "pasture_a",
+   "to_connector": 0,
+   "width": 3
+  },
+  {
+   "from": "garden_a",
+   "from_connector": 0,
+   "to": "garden_b",
+   "to_connector": 0,
+   "width": 3
+  },
+  {
+   "from": "garden_b",
+   "from_connector": 0,
+   "to": "pasture_b",
+   "to_connector": 0,
+   "width": 3
+  }
+ ],
+ "notes": "Origins are the rotated template's min corner; y is its floor layer; rotation is clockwise degrees. Tunnels are 3 wide, A*-routed around chambers and slope evenly between connectors."
+}

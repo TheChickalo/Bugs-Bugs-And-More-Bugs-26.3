@@ -1,0 +1,98 @@
+{
+ "size": "small",
+ "rooms": [
+  {
+   "id": "scent",
+   "template": "scent_chamber_standard",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "rotation": 180
+  },
+  {
+   "id": "dorm",
+   "template": "sleeping_quarters_dormitory",
+   "origin": [
+    26,
+    -3,
+    2
+   ],
+   "rotation": 90
+  },
+  {
+   "id": "store",
+   "template": "storeroom_standard",
+   "origin": [
+    2,
+    -3,
+    26
+   ],
+   "rotation": 180
+  },
+  {
+   "id": "garden",
+   "template": "fungal_garden_standard",
+   "origin": [
+    -24,
+    -3,
+    0
+   ],
+   "rotation": 270
+  },
+  {
+   "id": "nursery",
+   "template": "nursery_standard",
+   "origin": [
+    26,
+    -6,
+    24
+   ],
+   "rotation": 180
+  }
+ ],
+ "surface_entrance": [
+  7,
+  6,
+  -22
+ ],
+ "tunnels": [
+  {
+   "from": "surface",
+   "from_connector": 0,
+   "to": "scent",
+   "to_connector": 0,
+   "width": 3
+  },
+  {
+   "from": "scent",
+   "from_connector": 2,
+   "to": "dorm",
+   "to_connector": 0,
+   "width": 3
+  },
+  {
+   "from": "scent",
+   "from_connector": 1,
+   "to": "garden",
+   "to_connector": 0,
+   "width": 3
+  },
+  {
+   "from": "scent",
+   "from_connector": 0,
+   "to": "store",
+   "to_connector": 0,
+   "width": 3
+  },
+  {
+   "from": "dorm",
+   "from_connector": 0,
+   "to": "nursery",
+   "to_connector": 0,
+   "width": 3
+  }
+ ],
+ "notes": "Origins are the rotated template's min corner; y is its floor layer; rotation is clockwise degrees. Tunnels are 3 wide, A*-routed around chambers and slope evenly between connectors."
+}

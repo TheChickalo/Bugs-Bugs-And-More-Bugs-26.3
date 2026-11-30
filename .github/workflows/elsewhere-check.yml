@@ -249,6 +249,8 @@ jobs:
           assert 'safePoolSite' in java and 'level.getBlockState(site.below()).isAir()' in java
           print('Volcanic relief, wetland terrain, marsh ecology and aquifer cap verified')
           PY
+      - name: Myrmid room recognition prototype
+        run: python3 scripts/myrmid/test_recognition.py
       - name: Check forest survival, stone palette and Willow distribution
         run: python3 scripts/check_forest_fixes.py
       - name: Validate original Stone Forest terrain and accessible Snowy Peaks

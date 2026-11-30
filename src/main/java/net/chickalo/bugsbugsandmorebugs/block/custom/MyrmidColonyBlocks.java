@@ -2,6 +2,8 @@ package net.chickalo.bugsbugsandmorebugs.block.custom;
 
 import net.minecraft.core.BlockPos;
 import net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidColonyData;
+import net.chickalo.bugsbugsandmorebugs.entity.myrmid.rooms.MyrmidRoom;
+import net.chickalo.bugsbugsandmorebugs.entity.myrmid.rooms.MyrmidRoomDebug;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -70,14 +72,20 @@ public final class MyrmidColonyBlocks {
                 MyrmidColonyData.Colony colony = activate(server, pos);
                 MyrmidColonyData data = MyrmidColonyData.get(server);
                 data.rooms().tick(server, data, colony);
+                if (player.isShiftKeyDown()) { // show every recognised room's centre and entrances
+                    for (MyrmidRoom room : data.rooms().rooms(server, colony.id())) {
+                        MyrmidRoomDebug.show(server, java.util.List.of(room.center()), ParticleTypes.HAPPY_VILLAGER, 1);
+                        MyrmidRoomDebug.show(server, room.entrances(), ParticleTypes.END_ROD, 8);
+                    }
+                }
                 player.sendOverlayMessage(Component.literal("Colony " + colony.id().substring(0, 8)
-                    + " | Reputation: " + colony.reputationOf(player.getUUID()) + " | " + data.rooms().summary(colony.id())));
+                    + " | Reputation: " + colony.reputationOf(player.getUUID()) + " | " + data.rooms().summary(server, colony.id())));
             }
             return InteractionResult.SUCCESS;
         }
         @Override protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
             super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
-            if (!level.getBlockState(pos).is(this)) MyrmidColonyData.get(level).remove(pos);
+            if (!level.getBlockState(pos).is(this)) MyrmidColonyData.get(level).remove(level, pos);
         }
         @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
             return net.minecraft.world.phys.shapes.Shapes.or(Block.box(0,0,0,16,3,16), Block.box(1,3,1,15,16,15));
@@ -85,6 +93,20 @@ public final class MyrmidColonyBlocks {
     }
 
     public static class NestBedding extends HorizontalDirectionalBlock {
+        // Room recognition: report changes and allow sneak + empty-hand inspection.
+        @Override protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moved) {
+            super.onPlace(state, level, pos, oldState, moved);
+            if (!oldState.is(this)) MyrmidRoomDebug.changed(level, pos);
+        }
+        @Override protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean moved) {
+            super.affectNeighborsAfterRemoval(state, level, pos, moved);
+            if (!level.getBlockState(pos).is(this)) MyrmidRoomDebug.changed(level, pos);
+        }
+        @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+            if (!player.isShiftKeyDown()) return super.useWithoutItem(state, level, pos, player, hit);
+            if (level instanceof ServerLevel server) MyrmidRoomDebug.inspect(server, pos, player);
+            return InteractionResult.SUCCESS;
+        }
         public NestBedding(Properties p) {
             super(p);
             registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
@@ -93,19 +115,81 @@ public final class MyrmidColonyBlocks {
         @Override public BlockState getStateForPlacement(BlockPlaceContext ctx) {
             return defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
         }
+        // Model-derived: a 2 px moss pad, low side rims and a raised back rim. Lets workers and players
+        // stand on the pad instead of floating on an invisible 5 px slab.
+        private static final java.util.EnumMap<Direction, VoxelShape> SHAPES = new java.util.EnumMap<>(Direction.class);
+        static {
+            for (Direction d : Direction.Plane.HORIZONTAL) SHAPES.put(d, rotated(d,
+                new double[]{0,0,0,16,2,16},
+                new double[]{1,2,0,15,4,3},
+                new double[]{3,4,0,13,5,2},
+                new double[]{0,2,3,2,3,13},
+                new double[]{14,2,3,16,3,13}));
+        }
         @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-            return Block.box(0,0,0,16,5,16);
+            return SHAPES.get(state.getValue(FACING));
         }
     }
 
+    /** Rotates north-authored model boxes (x1,y1,z1,x2,y2,z2 in pixels) the same way blockstate y-rotation does. */
+    static VoxelShape rotated(Direction facing, double[]... boxes) {
+        VoxelShape out = net.minecraft.world.phys.shapes.Shapes.empty();
+        for (double[] b : boxes) {
+            double x1 = b[0], z1 = b[2], x2 = b[3], z2 = b[5];
+            double nx1, nz1, nx2, nz2;
+            switch (facing) {
+                case EAST -> { nx1 = 16 - z2; nx2 = 16 - z1; nz1 = x1; nz2 = x2; }
+                case SOUTH -> { nx1 = 16 - x2; nx2 = 16 - x1; nz1 = 16 - z2; nz2 = 16 - z1; }
+                case WEST -> { nx1 = z1; nx2 = z2; nz1 = 16 - x2; nz2 = 16 - x1; }
+                default -> { nx1 = x1; nx2 = x2; nz1 = z1; nz2 = z2; }
+            }
+            out = net.minecraft.world.phys.shapes.Shapes.or(out, Block.box(nx1, b[1], nz1, nx2, b[4], nz2));
+        }
+        return out;
+    }
+
     public static class BroodBedding extends Block {
+        // Room recognition: report changes and allow sneak + empty-hand inspection.
+        @Override protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moved) {
+            super.onPlace(state, level, pos, oldState, moved);
+            if (!oldState.is(this)) MyrmidRoomDebug.changed(level, pos);
+        }
+        @Override protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean moved) {
+            super.affectNeighborsAfterRemoval(state, level, pos, moved);
+            if (!level.getBlockState(pos).is(this)) MyrmidRoomDebug.changed(level, pos);
+        }
+        @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+            if (!player.isShiftKeyDown()) return super.useWithoutItem(state, level, pos, player, hit);
+            if (level instanceof ServerLevel server) MyrmidRoomDebug.inspect(server, pos, player);
+            return InteractionResult.SUCCESS;
+        }
         public BroodBedding(Properties p) { super(p); }
+        // Model-derived basin: 2 px substrate, 6 px outer walls, 4 px dividers forming four brood cells.
+        private static final VoxelShape SHAPE = net.minecraft.world.phys.shapes.Shapes.or(
+            Block.box(0,0,0,16,2,16),
+            Block.box(0,2,0,16,6,1), Block.box(0,2,15,16,6,16),
+            Block.box(0,2,1,1,6,15), Block.box(15,2,1,16,6,15),
+            Block.box(7,2,1,9,4,15), Block.box(1,2,7,7,4,9), Block.box(9,2,7,15,4,9));
         @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-            return Block.box(0,0,0,16,6,16);
+            return SHAPE;
         }
     }
 
     public static class SupplyCrate extends HorizontalDirectionalBlock {
+        // Room recognition: report changes and allow sneak + empty-hand inspection.
+        @Override protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moved) {
+            super.onPlace(state, level, pos, oldState, moved);
+            if (!oldState.is(this)) MyrmidRoomDebug.changed(level, pos);
+        }
+        @Override protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean moved) {
+            super.affectNeighborsAfterRemoval(state, level, pos, moved);
+            if (!level.getBlockState(pos).is(this)) MyrmidRoomDebug.changed(level, pos);
+        }
+        @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+            if (!player.isShiftKeyDown()) return super.useWithoutItem(state, level, pos, player, hit);
+            if (level instanceof ServerLevel server) MyrmidRoomDebug.inspect(server, pos, player);
+            return InteractionResult.SUCCESS;
+        }
         public static final BooleanProperty OPEN = BooleanProperty.create("open");
         public SupplyCrate(Properties p) {
             super(p);
@@ -121,6 +205,20 @@ public final class MyrmidColonyBlocks {
     }
 
     public static class BarteringMat extends Block {
+        // Room recognition: report changes and allow sneak + empty-hand inspection.
+        @Override protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moved) {
+            super.onPlace(state, level, pos, oldState, moved);
+            if (!oldState.is(this)) MyrmidRoomDebug.changed(level, pos);
+        }
+        @Override protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean moved) {
+            super.affectNeighborsAfterRemoval(state, level, pos, moved);
+            if (!level.getBlockState(pos).is(this)) MyrmidRoomDebug.changed(level, pos);
+        }
+        @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+            if (!player.isShiftKeyDown()) return super.useWithoutItem(state, level, pos, player, hit);
+            if (level instanceof ServerLevel server) MyrmidRoomDebug.inspect(server, pos, player);
+            return InteractionResult.SUCCESS;
+        }
         public static final EnumProperty<Goods> GOODS = EnumProperty.create("goods", Goods.class);
         public BarteringMat(Properties p) {
             super(p);
@@ -133,6 +231,20 @@ public final class MyrmidColonyBlocks {
     }
 
     public static class FungalBed extends Block {
+        // Room recognition: report changes and allow sneak + empty-hand inspection.
+        @Override protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moved) {
+            super.onPlace(state, level, pos, oldState, moved);
+            if (!oldState.is(this)) MyrmidRoomDebug.changed(level, pos);
+        }
+        @Override protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean moved) {
+            super.affectNeighborsAfterRemoval(state, level, pos, moved);
+            if (!level.getBlockState(pos).is(this)) MyrmidRoomDebug.changed(level, pos);
+        }
+        @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+            if (!player.isShiftKeyDown()) return super.useWithoutItem(state, level, pos, player, hit);
+            if (level instanceof ServerLevel server) MyrmidRoomDebug.inspect(server, pos, player);
+            return InteractionResult.SUCCESS;
+        }
         public static final IntegerProperty STAGE = IntegerProperty.create("stage", 0, 6);
         public FungalBed(Properties p) {
             super(p);

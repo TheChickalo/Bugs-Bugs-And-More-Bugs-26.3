@@ -1,0 +1,398 @@
+package net.chickalo.bugsbugsandmorebugs.entity.myrmid.rooms;
+
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/**
+ * Bounded chamber segmentation around a functional block. Server-side, synchronous, one analysis per call.
+ * Reference implementation and tests: scripts/myrmid/recognize.py and scripts/myrmid/test_recognition.py.
+ *
+ * <p>A <b>space cell</b> is a position an entity's feet could occupy: collision-free above, not structural itself
+ * (air, plants, carpets, or a furnishing such as a crate) and resting on something. Furniture is part of a chamber,
+ * never its walls. An <b>open cell</b> is a space cell with a free span of at least {@link #OPEN_SPAN} along x and z
+ * and {@link #OPEN_SPAN_DIAG} along both diagonals. Doorways and tunnels up to three blocks wide are never open, so
+ * chambers joined by tunnels stay separate even though they are connected — this is what replaces an unrestricted
+ * air flood fill. A <b>chamber</b> is one connected component of open cells plus narrow fringe cells within
+ * {@link #FRINGE} steps (alcoves, corners, tunnel mouths). More than {@link #OPEN_BUDGET} open cells means the
+ * "room" is really an unbounded cave and recognition is refused without scanning further.
+ *
+ * <p>Never loads chunks: touching an unloaded position aborts with {@link Status#DEFERRED}.
+ */
+public final class MyrmidChamberAnalyzer {
+    public static final int OPEN_SPAN = 4, OPEN_SPAN_DIAG = 3, SPAN_PROBE = 3, FRINGE = 2, SEED_REACH = 3,
+        OPEN_BUDGET = 1200, COMPACT_BUDGET = 64, CEILING_PROBE = 12, GATHER_RADIUS = 5, EXIT_PROBE = 6;
+
+    public enum Status {
+        /** A chamber bounded by narrow entrances. */
+        OK,
+        /** A tiny fully enclosed room with no open cell (e.g. a closet behind a door). */
+        COMPACT,
+        /** The fixture sits in a passage, not a chamber. */
+        CORRIDOR,
+        /** The space opens into an area larger than any room (a natural cave). */
+        UNBOUNDED,
+        /** No walkable cell from which a Myrmid could use the fixture. */
+        INACCESSIBLE,
+        /** Part of the space is in an unloaded chunk; keep previous results. */
+        DEFERRED,
+        NOT_A_FIXTURE;
+
+        public boolean recognizable() { return this == OK || this == COMPACT; }
+    }
+
+    /** One recognised room inside a chamber (a chamber can host several functions). */
+    public record Found(MyrmidRoomType type, BlockPos key, BlockPos center, List<BlockPos> fixtures,
+                        List<BlockPos> interactions, List<BlockPos> entrances, List<BlockPos> auxiliary,
+                        BlockPos min, BlockPos max, int floor, int capacity) {}
+
+    /** Result of one analysis. {@code seen} = every fixture covered, so a pass never analyses a chamber twice. */
+    public record Result(Status status, List<Found> rooms, Set<BlockPos> seen, int cells) {}
+
+    private static final int[][] H_DIRS = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+    private static final int[][] SPAN_DIRS = {{1, 0}, {0, 1}, {1, 1}, {1, -1}};
+    private static final int[] DY = {0, 1, -1};
+
+    private static final class Unloaded extends RuntimeException {
+        Unloaded() { super(null, null, false, false); }
+    }
+
+    private final Level level;
+    private final Map<Long, Boolean> spaceCache = new HashMap<>(), walkCache = new HashMap<>(), openCache = new HashMap<>();
+    private final Map<Long, Double> colCache = new HashMap<>();
+
+    public MyrmidChamberAnalyzer(Level level) { this.level = level; }
+
+    // ---------------------------------------------------------------------------------------------------------
+    // Cell predicates
+    // ---------------------------------------------------------------------------------------------------------
+    private BlockState state(long p) {
+        BlockPos pos = BlockPos.of(p);
+        if (!level.isLoaded(pos)) throw new Unloaded();
+        return level.getBlockState(pos);
+    }
+
+    private double col(long p) {
+        Double cached = colCache.get(p);
+        if (cached != null) return cached;
+        BlockPos pos = BlockPos.of(p);
+        BlockState s = state(p);
+        double h;
+        if (!level.getFluidState(pos).isEmpty()) h = 2.0; // fluids are never walkable chamber floor
+        else {
+            VoxelShape shape = s.getCollisionShape(level, pos);
+            h = shape.isEmpty() ? 0.0 : shape.max(Direction.Axis.Y);
+        }
+        colCache.put(p, h);
+        return h;
+    }
+
+    private static long off(long p, int dx, int dy, int dz) { return BlockPos.offset(p, dx, dy, dz); }
+
+    boolean space(long p) {
+        Boolean c = spaceCache.get(p);
+        if (c != null) return c;
+        double h = col(p);
+        boolean r = col(off(p, 0, 1, 0)) == 0 && h <= 1.0
+            && !(h >= 1.0 && !state(p).is(MyrmidRoomTypes.FURNISHING))
+            && (h > 0 || col(off(p, 0, -1, 0)) > 0.5);
+        spaceCache.put(p, r);
+        return r;
+    }
+
+    boolean walkable(long p) {
+        Boolean c = walkCache.get(p);
+        if (c != null) return c;
+        double h = col(p), below = col(off(p, 0, -1, 0));
+        boolean r = h <= 0.5 && col(off(p, 0, 1, 0)) == 0 && (h > 0 || (below > 0.5 && below <= 1.0))
+            && (h <= 0.45 || col(off(p, 0, 2, 0)) == 0);
+        walkCache.put(p, r);
+        return r;
+    }
+
+    private interface Pred { boolean test(long p); }
+
+    private long step(long p, int dx, int dz, Pred pred) {
+        for (int dy : DY) {
+            long q = off(p, dx, dy, dz);
+            if (pred.test(q)) return q;
+        }
+        return Long.MIN_VALUE;
+    }
+
+    boolean open(long p) {
+        Boolean c = openCache.get(p);
+        if (c != null) return c;
+        boolean r = space(p);
+        if (r) {
+            for (int[] d : SPAN_DIRS) {
+                int span = 1;
+                for (int sign = -1; sign <= 1; sign += 2) {
+                    long q = p;
+                    for (int i = 0; i < SPAN_PROBE; i++) {
+                        q = step(q, d[0] * sign, d[1] * sign, this::space);
+                        if (q == Long.MIN_VALUE) break;
+                        span++;
+                    }
+                }
+                if (span < (d[0] == 0 || d[1] == 0 ? OPEN_SPAN : OPEN_SPAN_DIAG)) { r = false; break; }
+            }
+        }
+        openCache.put(p, r);
+        return r;
+    }
+
+    private List<Long> neighbours(long p, Pred pred) {
+        List<Long> out = new ArrayList<>(4);
+        for (int[] d : H_DIRS) {
+            long q = step(p, d[0], d[1], pred);
+            if (q != Long.MIN_VALUE) out.add(q);
+        }
+        return out;
+    }
+
+    /** Walkable cells from which a Myrmid can use the fixture at p. */
+    List<Long> access(long p, MyrmidRoomType.Access mode) {
+        List<Long> out = new ArrayList<>();
+        if (mode == MyrmidRoomType.Access.ON_OR_ADJACENT && walkable(p)) out.add(p);
+        for (int[] d : H_DIRS) {
+            for (int dy = 0; dy >= -1; dy--) {
+                long q = off(p, d[0], dy, d[1]);
+                if (walkable(q)) { out.add(q); break; }
+            }
+        }
+        return out;
+    }
+
+    // ---------------------------------------------------------------------------------------------------------
+    // Chamber
+    // ---------------------------------------------------------------------------------------------------------
+    private record Chamber(Status status, Set<Long> cells, Set<Long> open) {}
+
+    private Chamber chamber(List<Long> starts) {
+        List<Long> s = new ArrayList<>();
+        for (long p : starts) if (space(p)) s.add(p);
+        if (s.isEmpty()) return new Chamber(Status.INACCESSIBLE, Set.of(), Set.of());
+        // 1. nearest open cell within SEED_REACH
+        Set<Long> seen = new HashSet<>(s);
+        ArrayDeque<long[]> q = new ArrayDeque<>();
+        for (long p : s) q.add(new long[]{p, 0});
+        long root = Long.MIN_VALUE;
+        while (!q.isEmpty()) {
+            long[] e = q.poll();
+            if (open(e[0])) { root = e[0]; break; }
+            if (e[1] >= SEED_REACH) continue;
+            for (long n : neighbours(e[0], this::space)) if (seen.add(n)) q.add(new long[]{n, e[1] + 1});
+        }
+        if (root == Long.MIN_VALUE) return compact(s);
+        // 2. open component (bounded)
+        Set<Long> opened = new HashSet<>();
+        opened.add(root);
+        ArrayDeque<Long> oq = new ArrayDeque<>();
+        oq.add(root);
+        while (!oq.isEmpty()) {
+            long p = oq.poll();
+            for (long n : neighbours(p, this::open)) {
+                if (opened.add(n)) {
+                    if (opened.size() > OPEN_BUDGET) return new Chamber(Status.UNBOUNDED, opened, opened);
+                    oq.add(n);
+                }
+            }
+        }
+        // 3. fringe: narrow cells within FRINGE steps
+        Set<Long> cells = new HashSet<>(opened);
+        ArrayDeque<long[]> fq = new ArrayDeque<>();
+        for (long p : opened) fq.add(new long[]{p, 0});
+        while (!fq.isEmpty()) {
+            long[] e = fq.poll();
+            if (e[1] >= FRINGE) continue;
+            for (long n : neighbours(e[0], this::space))
+                if (!cells.contains(n) && !open(n)) { cells.add(n); fq.add(new long[]{n, e[1] + 1}); }
+        }
+        return new Chamber(Status.OK, cells, opened);
+    }
+
+    private Chamber compact(List<Long> starts) {
+        Set<Long> cells = new HashSet<>(starts);
+        ArrayDeque<Long> q = new ArrayDeque<>(starts);
+        while (!q.isEmpty()) {
+            long p = q.poll();
+            for (long n : neighbours(p, this::space)) {
+                if (cells.add(n)) {
+                    if (cells.size() > COMPACT_BUDGET) return new Chamber(Status.CORRIDOR, cells, Set.of());
+                    q.add(n);
+                }
+            }
+        }
+        return new Chamber(Status.COMPACT, cells, Set.of());
+    }
+
+    private boolean leadsSomewhere(long start, Set<Long> chamber) {
+        Set<Long> seen = new HashSet<>();
+        seen.add(start);
+        ArrayDeque<Long> q = new ArrayDeque<>();
+        q.add(start);
+        while (!q.isEmpty()) {
+            long p = q.poll();
+            for (long n : neighbours(p, this::space)) {
+                if (!chamber.contains(n) && seen.add(n)) {
+                    if (seen.size() >= EXIT_PROBE) return true;
+                    q.add(n);
+                }
+            }
+        }
+        return false;
+    }
+
+    private List<BlockPos> entrances(Set<Long> cells) {
+        List<BlockPos> boundary = new ArrayList<>();
+        for (long p : cells) {
+            for (long n : neighbours(p, this::space)) {
+                if (!cells.contains(n) && leadsSomewhere(n, cells)) { boundary.add(BlockPos.of(p)); break; }
+            }
+        }
+        List<BlockPos> out = new ArrayList<>();
+        List<BlockPos> left = new ArrayList<>(boundary);
+        while (!left.isEmpty()) { // one doorway = boundary cells within two blocks of each other
+            List<BlockPos> comp = new ArrayList<>();
+            ArrayDeque<BlockPos> q = new ArrayDeque<>();
+            q.add(left.removeLast());
+            while (!q.isEmpty()) {
+                BlockPos p = q.poll();
+                comp.add(p);
+                for (Iterator<BlockPos> it = left.iterator(); it.hasNext(); ) {
+                    BlockPos n = it.next();
+                    if (Math.abs(n.getX() - p.getX()) <= 2 && Math.abs(n.getZ() - p.getZ()) <= 2
+                        && Math.abs(n.getY() - p.getY()) <= 1) { it.remove(); q.add(n); }
+                }
+            }
+            out.add(nearestTo(comp));
+        }
+        out.sort(Comparator.comparingLong(BlockPos::asLong));
+        return out;
+    }
+
+    private static BlockPos nearestTo(Collection<BlockPos> group) {
+        double x = 0, y = 0, z = 0;
+        for (BlockPos p : group) { x += p.getX(); y += p.getY(); z += p.getZ(); }
+        double cx = x / group.size(), cy = y / group.size(), cz = z / group.size();
+        BlockPos best = null;
+        double bd = Double.MAX_VALUE;
+        for (BlockPos p : group) {
+            double d = (p.getX() - cx) * (p.getX() - cx) + (p.getY() - cy) * (p.getY() - cy) + (p.getZ() - cz) * (p.getZ() - cz);
+            if (d < bd) { bd = d; best = p; }
+        }
+        return best;
+    }
+
+    private boolean hasCeiling(long p) {
+        for (int k = 2; k < CEILING_PROBE; k++) if (col(off(p, 0, k, 0)) > 0) return true;
+        return false;
+    }
+
+    // ---------------------------------------------------------------------------------------------------------
+    // Recognition
+    // ---------------------------------------------------------------------------------------------------------
+    public Result analyze(BlockPos seedPos) {
+        long seed = seedPos.asLong();
+        Set<BlockPos> seenFixtures = new HashSet<>();
+        seenFixtures.add(seedPos.immutable());
+        try {
+            MyrmidRoomType seedType = MyrmidRoomTypes.of(state(seed));
+            if (seedType == null) return new Result(Status.NOT_A_FIXTURE, List.of(), seenFixtures, 0);
+            List<Long> starts = new ArrayList<>();
+            if (space(seed)) starts.add(seed);
+            starts.addAll(access(seed, seedType.access()));
+            Chamber ch = chamber(starts);
+            // Fixtures in the chamber or set into its walls (alcove backs).
+            Map<MyrmidRoomType, List<Long>> fixtures = new LinkedHashMap<>();
+            Set<Long> visited = new HashSet<>();
+            for (long p : ch.cells()) {
+                for (int i = -1; i < 4; i++) {
+                    long f = i < 0 ? p : off(p, H_DIRS[i][0], 0, H_DIRS[i][1]);
+                    if (!visited.add(f)) continue;
+                    MyrmidRoomType t = MyrmidRoomTypes.of(state(f));
+                    if (t != null) fixtures.computeIfAbsent(t, k -> new ArrayList<>()).add(f);
+                }
+            }
+            for (List<Long> l : fixtures.values()) for (long f : l) seenFixtures.add(BlockPos.of(f));
+            if (!ch.status().recognizable()) return new Result(ch.status(), List.of(), seenFixtures, ch.cells().size());
+
+            List<Long> floor = new ArrayList<>();
+            for (long p : ch.cells()) if (walkable(p)) floor.add(p);
+            record Valid(List<Long> fixtures, Set<Long> interactions) {}
+            Map<MyrmidRoomType, Valid> valid = new LinkedHashMap<>();
+            for (var e : fixtures.entrySet()) {
+                List<Long> ok = new ArrayList<>();
+                Set<Long> inter = new LinkedHashSet<>();
+                for (long f : e.getValue()) {
+                    boolean any = false;
+                    for (long a : access(f, e.getKey().access())) if (ch.cells().contains(a)) { inter.add(a); any = true; }
+                    if (any) ok.add(f);
+                }
+                if (!ok.isEmpty()) valid.put(e.getKey(), new Valid(ok, inter));
+            }
+            // Dominant function first: the Scent Chamber always, otherwise the most fixtures.
+            List<MyrmidRoomType> order = new ArrayList<>(valid.keySet());
+            order.sort(Comparator.<MyrmidRoomType>comparingInt(t -> t == MyrmidRoomTypes.SCENT_CHAMBER ? 0 : 1)
+                .thenComparingInt(t -> -valid.get(t).fixtures().size()).thenComparing(MyrmidRoomType::id));
+
+            long key = Long.MAX_VALUE;
+            for (long p : ch.open().isEmpty() ? ch.cells() : ch.open()) key = Math.min(key, p);
+            int minX = Integer.MAX_VALUE, minY = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE;
+            int maxX = Integer.MIN_VALUE, maxY = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
+            List<BlockPos> cellPositions = new ArrayList<>(ch.cells().size());
+            for (long p : ch.cells()) {
+                BlockPos b = BlockPos.of(p);
+                cellPositions.add(b);
+                minX = Math.min(minX, b.getX()); minY = Math.min(minY, b.getY()); minZ = Math.min(minZ, b.getZ());
+                maxX = Math.max(maxX, b.getX()); maxY = Math.max(maxY, b.getY()); maxZ = Math.max(maxZ, b.getZ());
+            }
+            BlockPos min = new BlockPos(minX, minY, minZ), max = new BlockPos(maxX, maxY, maxZ);
+            List<BlockPos> floorPositions = new ArrayList<>();
+            for (long p : floor) floorPositions.add(BlockPos.of(p));
+            BlockPos center = floorPositions.isEmpty() ? nearestTo(cellPositions) : nearestTo(floorPositions);
+            List<BlockPos> entrances = null;
+
+            List<Found> rooms = new ArrayList<>();
+            List<BlockPos> dominantAux = new ArrayList<>();
+            for (MyrmidRoomType t : order) {
+                Valid v = valid.get(t);
+                int needed = rooms.isEmpty() && t == order.getFirst() ? t.minFixtures() : Math.max(t.minFixtures(), t.standalone());
+                if (v.fixtures().size() < needed || floor.size() < t.minFloor()) {
+                    if (!rooms.isEmpty()) for (long f : v.fixtures()) dominantAux.add(BlockPos.of(f));
+                    continue;
+                }
+                if (t.needsCeiling()) {
+                    int roofed = 0;
+                    for (long p : floor) if (hasCeiling(p)) roofed++;
+                    if (roofed < 0.8 * floor.size()) continue;
+                }
+                int capacity;
+                if (t.capacity() == MyrmidRoomType.Capacity.GATHERING_SPACE) {
+                    int near = 0;
+                    for (long p : floor) {
+                        BlockPos b = BlockPos.of(p);
+                        for (long f : v.fixtures()) {
+                            BlockPos fb = BlockPos.of(f);
+                            if (Math.abs(b.getX() - fb.getX()) <= GATHER_RADIUS && Math.abs(b.getZ() - fb.getZ()) <= GATHER_RADIUS) { near++; break; }
+                        }
+                    }
+                    capacity = near / 2;
+                } else capacity = v.fixtures().size() * Math.max(1, t.slotsPerFixture());
+                if (entrances == null) entrances = entrances(ch.cells());
+                List<BlockPos> fx = new ArrayList<>(), inter = new ArrayList<>();
+                for (long f : v.fixtures()) fx.add(BlockPos.of(f));
+                for (long a : v.interactions()) inter.add(BlockPos.of(a));
+                rooms.add(new Found(t, BlockPos.of(key), center, fx, inter, entrances,
+                    rooms.isEmpty() ? dominantAux : new ArrayList<>(), min, max, floor.size(), capacity));
+            }
+            return new Result(ch.status(), rooms, seenFixtures, ch.cells().size());
+        } catch (Unloaded e) {
+            return new Result(Status.DEFERRED, List.of(), seenFixtures, 0);
+        }
+    }
+}

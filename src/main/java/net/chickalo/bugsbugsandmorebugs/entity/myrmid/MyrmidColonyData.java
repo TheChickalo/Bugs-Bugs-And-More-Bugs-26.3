@@ -49,6 +49,11 @@ public final class MyrmidColonyData extends SavedData {
         }
         return true;
     }
+    /** The colony whose home range owns this position (nearest anchor within HOME_RADIUS), or null. */
+    public Colony owner(BlockPos pos) {
+        for (Colony c : colonies.values()) if (ownsFixture(c, pos)) return c;
+        return null;
+    }
     private final Map<BlockPos, String> anchors = new HashMap<>();
     private static final Codec<MyrmidColonyData> CODEC = Colony.CODEC.listOf().xmap(MyrmidColonyData::new,
         data -> new ArrayList<>(data.colonies.values()));
@@ -90,12 +95,18 @@ public final class MyrmidColonyData extends SavedData {
         String id = anchors.remove(pos);
         if (id != null) { colonies.remove(id); rooms.remove(id); setDirty(); }
     }
+    /** Removes a colony and its persisted rooms. */
+    public void remove(ServerLevel level, BlockPos pos) {
+        String id = anchors.get(pos);
+        remove(pos);
+        if (id != null) rooms.remove(level, id);
+    }
     /** An unloaded anchor is not evidence of destruction. Never force-load chunks. */
     public Colony validate(ServerLevel level, String id) {
         Colony colony = byId(id);
         if (colony != null && level.isLoaded(colony.anchor())
                 && !(level.getBlockState(colony.anchor()).getBlock() instanceof MyrmidColonyBlocks.Scentstone)) {
-            remove(colony.anchor());
+            remove(level, colony.anchor());
             return null;
         }
         return colony;

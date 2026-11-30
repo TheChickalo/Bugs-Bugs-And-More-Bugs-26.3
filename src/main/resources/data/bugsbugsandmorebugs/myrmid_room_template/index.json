@@ -1,0 +1,20 @@
+{
+ "templates": [
+  "aphid_pasture_large",
+  "aphid_pasture_standard",
+  "bartering_hall_large",
+  "bartering_hall_standard",
+  "fungal_garden_large",
+  "fungal_garden_standard",
+  "nursery_large",
+  "nursery_standard",
+  "scent_chamber_grand",
+  "scent_chamber_standard",
+  "sleeping_quarters_alcoves",
+  "sleeping_quarters_dormitory",
+  "storeroom_large",
+  "storeroom_standard",
+  "tunnel_narrow",
+  "tunnel_standard"
+ ]
+}
