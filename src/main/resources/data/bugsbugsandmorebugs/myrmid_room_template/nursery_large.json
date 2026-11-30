@@ -14,7 +14,7 @@
   "S": "bugsbugsandmorebugs:smoothed_nest_earth",
   "A": "bugsbugsandmorebugs:supply_crate[facing=north]",
   "o": "bugsbugsandmorebugs:brood_bedding",
-  "~": "minecraft:moss_carpet"
+  "~": "bugsbugsandmorebugs:liverwort[segment_amount=4]"
  },
  "layers_bottom_up": [
   [

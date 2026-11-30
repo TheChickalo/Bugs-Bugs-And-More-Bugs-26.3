@@ -32,7 +32,7 @@ class Template:
         def rot_key(key):
             if key in ("n", "c"):
                 key = key + "N"
-            if len(key) == 2 and key[0] in "nc" and key[1] in order:
+            if len(key) == 2 and key[0] in "nc^" and key[1] in order:
                 return key[0] + order[(order.index(key[1]) + k) % 4]
             return key
 
@@ -514,7 +514,7 @@ def aphid_pasture(variant="standard"):
 
     def floor(x, z):
         v = (x * 7 + z * 11) % 9
-        return "m" if v < 5 else "d" if v < 8 else "%"
+        return "m" if v < 4 else "d" if v < 7 else "G" if v < 8 else "%"
 
     def wall(x, y, z):
         v = (x * 5 + y * 3 + z * 7) % 7
@@ -536,15 +536,15 @@ def aphid_pasture(variant="standard"):
                 if dd > rad - 0.7:
                     grid[(c[0], 1, c[1])] = "A" if (x + z + i) % 3 == 0 else "a"
                 else:
-                    grid[(c[0], 0, c[1])] = "m"
-                    grid[(c[0], 1, c[1])] = "z" if (x + z) % 2 == 0 else "w"
+                    grid[(c[0], 0, c[1])] = "G"  # Elsewhere flowers root in loam (#dirt)
+                    grid[(c[0], 1, c[1])] = ("z" if (x + z) % 4 == 0 else "z2") if (x + z) % 2 == 0 else "w"
         # Gap in each hedge ring so farmers and aphids can reach the inner plants.
         gx, gz = cx + px, cz + pz + rad
         if (gx, gz) in ch.cells:
             grid[(gx, 1, gz)] = "~"
     # Honeydew collection station: recessed alcove with crates and a shroomlight.
-    for i, c in enumerate(st_cells):
-        grid[(c[0], 1, c[1])] = "cW" if i != 1 else "~"
+    for i, c in enumerate(st_cells):  # trough in the middle, crates for full containers either side
+        grid[(c[0], 1, c[1])] = "H" if i == 1 else "cW"
     grid[(station[0] + 3, 2, station[1])] = "O"
     # Ceiling life.
     for c in ch.cells:
@@ -565,32 +565,32 @@ def aphid_pasture(variant="standard"):
                           " with crates, and a single narrow entrance.")
 
 
-def tunnel(variant="standard"):
-    """Straight-ish connecting tunnel segment (west->east), gently irregular, with a mid-length alcove."""
-    widths = {"narrow": 2, "standard": 3}
-    wdt = widths.get(variant, 3)
-    length = 12
-    cells = {}
-    for x in range(length):
-        off = round(0.8 * math.sin(x * 0.55))
-        for wv in range(wdt):
-            cells[(x, wv + off)] = 3 if (x + wv) % 5 else 4
-    ch = Chamber(1, 1)
-    ch.cells = cells
-    ch.cx, ch.cz, ch.rx, ch.rz = length / 2, wdt / 2, length / 2, wdt / 2
-    # Lighting alcove halfway.
-    mid = (length // 2, max(z for (x, z) in cells if x == length // 2))
-    ch.cells[(mid[0], mid[1] + 1)] = 2
-    grid = ch.build(lambda x, z: "E" if (x + z) % 3 else "S",
-                    lambda x, y, z: "K" if y == 0 else "E" if (x + y) % 4 else "R",
-                    lambda x, z: "E")
-    grid[(mid[0], 2, mid[1] + 1)] = "u"
-    grid[(mid[0], 2, mid[1] + 2)] = "O"
-    # Structural rib every 6 blocks: upside-down stairs at the ceiling edge.
-    conns = [(0, 1, min(z for (x, z) in cells if x == 0), "west"),
-             (length - 1, 1, min(z for (x, z) in cells if x == length - 1), "east")]
-    return Template(f"tunnel_{variant}", "tunnel", variant, grid, conns,
-                    notes=f"{wdt}-wide, 3–4 high gently meandering tunnel with a lit alcove. Room throats must stay ≤3 wide.")
+def tunnel(variant="hubway"):
+    """A 16-block sample of a tunnel profile (see tunnels.py): meanders once and climbs two blocks."""
+    import tunnels
+    from recognize import World
+    inv = {}
+    for k, v in PALETTE_REF().items():
+        inv.setdefault(v, k)
+    w = World(default=None)
+    path, x, y, z = [], 0, 0, 0
+    for i in range(16):
+        path.append((x, y, z))
+        if i in (5, 6):
+            z += 1
+            path.append((x, y, z))
+        if i in (9, 12):
+            y += 1
+        x += 1
+    tunnels.carve(w, path, tunnels.PROFILES[variant], seed=7)
+    grid = {(px, py + 1, pz): inv[st] for (px, py, pz), st in w.blocks.items() if st is not None}
+    conns = [(0, 1, 0, "west"), (path[-1][0], path[-1][1] + 1, path[-1][2], "east")]
+    return Template(f"tunnel_{variant}", "tunnel", variant, grid, conns, notes=tunnels.PROFILES[variant].notes)
+
+
+def PALETTE_REF():
+    from blocks import PALETTE
+    return PALETTE
 
 
 BUILDERS = [
@@ -601,7 +601,7 @@ BUILDERS = [
     (fungal_garden, ("standard", "large")),
     (bartering_hall, ("standard", "large")),
     (aphid_pasture, ("standard", "large")),
-    (tunnel, ("narrow", "standard")),
+    (tunnel, ("gallery", "hubway", "residential", "root", "nursery", "old")),
 ]
 
 

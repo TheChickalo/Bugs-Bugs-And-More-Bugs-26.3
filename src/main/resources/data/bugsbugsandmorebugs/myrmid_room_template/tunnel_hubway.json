@@ -1,0 +1,103 @@
+{
+ "room_type": "tunnel",
+ "variant": "hubway",
+ "size": [
+  18,
+  7,
+  7
+ ],
+ "notes": "Arched hub way: nest-brick walls, hanging lantern bulbs.",
+ "legend": {
+  " ": "keep existing block (surrounding geology)",
+  ".": "minecraft:air",
+  "B": "bugsbugsandmorebugs:nest_bricks",
+  "E": "bugsbugsandmorebugs:packed_nest_earth",
+  "L": "bugsbugsandmorebugs:lantern_bulb",
+  "R": "bugsbugsandmorebugs:resin_reinforced_nest_earth",
+  "S": "bugsbugsandmorebugs:smoothed_nest_earth",
+  "A": "bugsbugsandmorebugs:smoothed_nest_earth_stairs[facing=east,half=bottom]"
+ },
+ "layers_bottom_up": [
+  [
+   "                  ",
+   " SEESSE           ",
+   " EEESSSE          ",
+   " SESESSSSEE       ",
+   "      SSESE       ",
+   "       SSES       ",
+   "                  "
+  ],
+  [
+   " BREBEB           ",
+   "B......B          ",
+   "R.......RRB       ",
+   "B..........ASS    ",
+   " EBBBR.....ASS    ",
+   "      R....ASE    ",
+   "       BBBR       "
+  ],
+  [
+   " BBRERE           ",
+   "B......R          ",
+   "B.......BBBBRR    ",
+   "E.............AEE ",
+   " BBRRR........AES ",
+   "      E.......ASS ",
+   "       RBBBBRB    "
+  ],
+  [
+   "                  ",
+   " ERERBE           ",
+   "R....L.E   RREBEB ",
+   " EBBEB..EEE......B",
+   "      R..........R",
+   "       REEB......B",
+   "           BRRBRE "
+  ],
+  [
+   "                  ",
+   "                  ",
+   " EEEEEE       ERB ",
+   "      EE   BEE...B",
+   "       EEEB.L....E",
+   "           EER...E",
+   "              ERE "
+  ],
+  [
+   "                  ",
+   "                  ",
+   "                  ",
+   "              EEB ",
+   "           EEE...R",
+   "              EBB ",
+   "                  "
+  ],
+  [
+   "                  ",
+   "                  ",
+   "                  ",
+   "                  ",
+   "              EEE ",
+   "                  ",
+   "                  "
+  ]
+ ],
+ "connectors": [
+  {
+   "pos": [
+    1,
+    1,
+    2
+   ],
+   "facing": "west"
+  },
+  {
+   "pos": [
+    16,
+    3,
+    4
+   ],
+   "facing": "east"
+  }
+ ]
+}

@@ -10,19 +10,19 @@
  "legend": {
   " ": "keep existing block (surrounding geology)",
   ".": "minecraft:air",
-  "O": "minecraft:shroomlight",
+  "O": "bugsbugsandmorebugs:glow_resin",
   "S": "bugsbugsandmorebugs:smoothed_nest_earth",
   "b": "bugsbugsandmorebugs:mossy_nest_bricks",
-  "d": "minecraft:rooted_dirt",
+  "d": "bugsbugsandmorebugs:rooted_loam",
   "f": "bugsbugsandmorebugs:fungal_bed[stage=5]",
   "g": "bugsbugsandmorebugs:fungal_bed[stage=3]",
   "h": "bugsbugsandmorebugs:fungal_bed[stage=1]",
   "j": "bugsbugsandmorebugs:fungal_bed[stage=6]",
-  "m": "minecraft:moss_block",
-  "q": "minecraft:red_mushroom",
-  "v": "minecraft:hanging_roots",
-  "y": "minecraft:glow_lichen[up=true]",
-  "~": "minecraft:moss_carpet"
+  "m": "bugsbugsandmorebugs:cave_moss",
+  "q": "bugsbugsandmorebugs:cave_fern",
+  "v": "bugsbugsandmorebugs:cave_root_strands",
+  "y": "bugsbugsandmorebugs:glowworm_threads",
+  "~": "bugsbugsandmorebugs:liverwort[segment_amount=4]"
  },
  "layers_bottom_up": [
   [

@@ -1,0 +1,383 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "bugsbugsandmorebugs:block/honeydew_trough_side",
+  "side": "bugsbugsandmorebugs:block/honeydew_trough_side",
+  "top": "bugsbugsandmorebugs:block/honeydew_trough_top",
+  "bottom": "bugsbugsandmorebugs:block/packed_nest_earth",
+  "inside": "bugsbugsandmorebugs:block/honeydew_trough_inside",
+  "fill": "bugsbugsandmorebugs:block/honeydew_fill"
+ },
+ "elements": [
+  {
+   "name": "floor",
+   "from": [
+    1,
+    0,
+    1
+   ],
+   "to": [
+    15,
+    2,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#side",
+     "uv": [
+      1,
+      14,
+      15,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#side",
+     "uv": [
+      1,
+      14,
+      15,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#side",
+     "uv": [
+      1,
+      14,
+      15,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#side",
+     "uv": [
+      1,
+      14,
+      15,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#inside",
+     "uv": [
+      1,
+      1,
+      15,
+      15
+     ]
+    },
+    "down": {
+     "texture": "#bottom",
+     "uv": [
+      1,
+      1,
+      15,
+      15
+     ]
+    }
+   }
+  },
+  {
+   "name": "wall_n",
+   "from": [
+    1,
+    2,
+    1
+   ],
+   "to": [
+    15,
+    7,
+    3
+   ],
+   "faces": {
+    "north": {
+     "texture": "#side",
+     "uv": [
+      1,
+      9,
+      15,
+      14
+     ]
+    },
+    "south": {
+     "texture": "#side",
+     "uv": [
+      1,
+      9,
+      15,
+      14
+     ]
+    },
+    "west": {
+     "texture": "#side",
+     "uv": [
+      1,
+      9,
+      3,
+      14
+     ]
+    },
+    "east": {
+     "texture": "#side",
+     "uv": [
+      13,
+      9,
+      15,
+      14
+     ]
+    },
+    "up": {
+     "texture": "#top",
+     "uv": [
+      1,
+      1,
+      15,
+      3
+     ]
+    },
+    "down": {
+     "texture": "#bottom",
+     "uv": [
+      1,
+      13,
+      15,
+      15
+     ]
+    }
+   }
+  },
+  {
+   "name": "wall_s",
+   "from": [
+    1,
+    2,
+    13
+   ],
+   "to": [
+    15,
+    7,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#side",
+     "uv": [
+      1,
+      9,
+      15,
+      14
+     ]
+    },
+    "south": {
+     "texture": "#side",
+     "uv": [
+      1,
+      9,
+      15,
+      14
+     ]
+    },
+    "west": {
+     "texture": "#side",
+     "uv": [
+      13,
+      9,
+      15,
+      14
+     ]
+    },
+    "east": {
+     "texture": "#side",
+     "uv": [
+      1,
+      9,
+      3,
+      14
+     ]
+    },
+    "up": {
+     "texture": "#top",
+     "uv": [
+      1,
+      13,
+      15,
+      15
+     ]
+    },
+    "down": {
+     "texture": "#bottom",
+     "uv": [
+      1,
+      1,
+      15,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "wall_w",
+   "from": [
+    1,
+    2,
+    3
+   ],
+   "to": [
+    3,
+    7,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#side",
+     "uv": [
+      13,
+      9,
+      15,
+      14
+     ]
+    },
+    "south": {
+     "texture": "#side",
+     "uv": [
+      1,
+      9,
+      3,
+      14
+     ]
+    },
+    "west": {
+     "texture": "#side",
+     "uv": [
+      3,
+      9,
+      13,
+      14
+     ]
+    },
+    "east": {
+     "texture": "#side",
+     "uv": [
+      3,
+      9,
+      13,
+      14
+     ]
+    },
+    "up": {
+     "texture": "#top",
+     "uv": [
+      1,
+      3,
+      3,
+      13
+     ]
+    },
+    "down": {
+     "texture": "#bottom",
+     "uv": [
+      1,
+      3,
+      3,
+      13
+     ]
+    }
+   }
+  },
+  {
+   "name": "wall_e",
+   "from": [
+    13,
+    2,
+    3
+   ],
+   "to": [
+    15,
+    7,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#side",
+     "uv": [
+      1,
+      9,
+      3,
+      14
+     ]
+    },
+    "south": {
+     "texture": "#side",
+     "uv": [
+      13,
+      9,
+      15,
+      14
+     ]
+    },
+    "west": {
+     "texture": "#side",
+     "uv": [
+      3,
+      9,
+      13,
+      14
+     ]
+    },
+    "east": {
+     "texture": "#side",
+     "uv": [
+      3,
+      9,
+      13,
+      14
+     ]
+    },
+    "up": {
+     "texture": "#top",
+     "uv": [
+      13,
+      3,
+      15,
+      13
+     ]
+    },
+    "down": {
+     "texture": "#bottom",
+     "uv": [
+      13,
+      3,
+      15,
+      13
+     ]
+    }
+   }
+  },
+  {
+   "name": "honeydew",
+   "from": [
+    3,
+    2,
+    3
+   ],
+   "to": [
+    13,
+    6,
+    13
+   ],
+   "faces": {
+    "up": {
+     "texture": "#fill",
+     "uv": [
+      3,
+      3,
+      13,
+      13
+     ]
+    }
+   }
+  }
+ ]
+}

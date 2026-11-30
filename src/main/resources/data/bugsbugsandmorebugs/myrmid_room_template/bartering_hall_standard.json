@@ -14,7 +14,7 @@
   "2": "bugsbugsandmorebugs:bartering_mat[goods=fungi]",
   "3": "bugsbugsandmorebugs:bartering_mat[goods=mixed]",
   "B": "bugsbugsandmorebugs:nest_bricks",
-  "L": "minecraft:lantern[hanging=true]",
+  "L": "bugsbugsandmorebugs:lantern_bulb",
   "M": "bugsbugsandmorebugs:nest_mosaic",
   "P": "bugsbugsandmorebugs:nest_pillar",
   "Q": "bugsbugsandmorebugs:resin_bricks",

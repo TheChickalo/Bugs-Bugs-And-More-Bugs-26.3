@@ -309,13 +309,18 @@ public final class MyrmidChamberAnalyzer {
             Chamber ch = chamber(starts);
             // Fixtures in the chamber or set into its walls (alcove backs).
             Map<MyrmidRoomType, List<Long>> fixtures = new LinkedHashMap<>();
+            Map<MyrmidRoomType, List<Long>> infrastructure = new HashMap<>();
             Set<Long> visited = new HashSet<>();
             for (long p : ch.cells()) {
                 for (int i = -1; i < 4; i++) {
                     long f = i < 0 ? p : off(p, H_DIRS[i][0], 0, H_DIRS[i][1]);
                     if (!visited.add(f)) continue;
-                    MyrmidRoomType t = MyrmidRoomTypes.of(state(f));
+                    BlockState fs = state(f);
+                    MyrmidRoomType t = MyrmidRoomTypes.of(fs);
                     if (t != null) fixtures.computeIfAbsent(t, k -> new ArrayList<>()).add(f);
+                    for (MyrmidRoomType it : MyrmidRoomTypes.ALL)
+                        if (it.infrastructure() != null && !fs.isAir() && fs.is(it.infrastructure()))
+                            infrastructure.computeIfAbsent(it, k -> new ArrayList<>()).add(f);
                 }
             }
             for (List<Long> l : fixtures.values()) for (long f : l) seenFixtures.add(BlockPos.of(f));
@@ -366,6 +371,14 @@ public final class MyrmidChamberAnalyzer {
                     if (!rooms.isEmpty()) for (long f : v.fixtures()) dominantAux.add(BlockPos.of(f));
                     continue;
                 }
+                List<BlockPos> infra = new ArrayList<>();
+                if (t.infrastructure() != null) {
+                    for (long f : infrastructure.getOrDefault(t, List.of())) {
+                        for (long a : access(f, MyrmidRoomType.Access.ADJACENT))
+                            if (ch.cells().contains(a)) { infra.add(BlockPos.of(f)); break; }
+                    }
+                    if (infra.size() < t.minInfrastructure()) continue;
+                }
                 if (t.needsCeiling()) {
                     int roofed = 0;
                     for (long p : floor) if (hasCeiling(p)) roofed++;
@@ -387,8 +400,9 @@ public final class MyrmidChamberAnalyzer {
                 List<BlockPos> fx = new ArrayList<>(), inter = new ArrayList<>();
                 for (long f : v.fixtures()) fx.add(BlockPos.of(f));
                 for (long a : v.interactions()) inter.add(BlockPos.of(a));
-                rooms.add(new Found(t, BlockPos.of(key), center, fx, inter, entrances,
-                    rooms.isEmpty() ? dominantAux : new ArrayList<>(), min, max, floor.size(), capacity));
+                List<BlockPos> aux = rooms.isEmpty() ? dominantAux : new ArrayList<>();
+                aux.addAll(infra); // infrastructure is recorded with the room so changes to it re-evaluate the room
+                rooms.add(new Found(t, BlockPos.of(key), center, fx, inter, entrances, aux, min, max, floor.size(), capacity));
             }
             return new Result(ch.status(), rooms, seenFixtures, ch.cells().size());
         } catch (Unloaded e) {

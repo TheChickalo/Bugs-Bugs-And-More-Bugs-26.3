@@ -17,55 +17,71 @@ TEX = os.path.join(ROOT, "src/main/resources/assets/bugsbugsandmorebugs/textures
 OUT_JSON = os.path.join(ROOT, "src/main/resources/data/bugsbugsandmorebugs/myrmid_room_template")
 OUT_PNG = os.path.join(ROOT, "docs/myrmid/plans")
 
-# Mod blocks -> texture used for top views. Vanilla blocks get flat vanilla-like colours (no vanilla jar here).
-TOP_TEX = {
-    "packed_nest_earth": "packed_nest_earth", "smoothed_nest_earth": "smoothed_nest_earth",
-    "resin_reinforced_nest_earth": "resin_reinforced_nest_earth",
-    "decayed_resin_reinforced_nest_earth": "decayed_resin_reinforced_nest_earth", "clay_lining": "clay_lining",
-    "nest_bricks": "nest_bricks", "mossy_nest_bricks": "mossy_nest_bricks", "cracked_nest_bricks": "cracked_nest_bricks",
-    "chiseled_nest_bricks": "chiseled_nest_bricks", "resin_bricks": "resin_bricks", "carved_nest_stone": "carved_nest_stone",
-    "weathered_carved_nest_stone": "weathered_carved_nest_stone", "nest_pillar": "nest_pillar_top",
-    "nest_mosaic": "nest_mosaic", "smoothed_nest_earth_slab": "smoothed_nest_earth", "nest_mosaic_slab": "nest_mosaic",
-    "nest_brick_wall": "nest_bricks", "resin_brick_wall": "resin_bricks", "carved_nest_stone_stairs": "carved_nest_stone",
-    "scentstone": "scentstone_top_active", "brood_bedding": "brood_bedding_substrate", "nest_bedding": "nest_bedding_moss",
-    "supply_crate": "supply_crate_lid", "bartering_mat": "bartering_mat_top", "fungal_bed": "fungal_bed_top_inoculated",
-    "nest_fungus": "nest_fungus",
-}
-SIDE_TEX = dict(TOP_TEX, nest_pillar="nest_pillar", scentstone="scentstone_side_active", fungal_bed="fungal_bed_side",
-                bartering_mat="bartering_mat_side")
-FLAT = {
-    "minecraft:air": None, "minecraft:moss_block": (89, 109, 45), "minecraft:moss_carpet": (98, 120, 50),
-    "minecraft:rooted_dirt": (144, 104, 76), "minecraft:hanging_roots": (161, 115, 92),
-    "minecraft:glow_lichen": (112, 130, 120), "minecraft:lantern": (232, 172, 82), "minecraft:shroomlight": (240, 146, 70),
-    "minecraft:azalea_leaves": (90, 115, 44), "minecraft:flowering_azalea_leaves": (110, 120, 70),
-    "minecraft:flowering_azalea": (120, 125, 80), "minecraft:pink_petals": (236, 160, 200),
-    "minecraft:brown_mushroom": (150, 111, 81), "minecraft:red_mushroom": (200, 46, 45),
-    "minecraft:spore_blossom": (206, 98, 160), "minecraft:mud": (60, 57, 61), "minecraft:stone": (125, 125, 125),
-}
-FIXTURE_MARK = {"scentstone": "@", "brood_bedding": "B", "nest_bedding": "N", "supply_crate": "C", "bartering_mat": "T",
-                "fungal_bed": "F", "lantern": "L", "shroomlight": "O"}
+ASSETS = os.path.join(ROOT, "src/main/resources/assets/bugsbugsandmorebugs")
+TOP_KEYS = ("top", "all", "end", "texture", "cross", "plant", "up", "lid", "substrate", "moss", "particle", "side")
+SIDE_KEYS = ("side", "all", "texture", "cross", "plant", "particle", "top")
 _cache = {}
 
 
+def _model_textures(short):
+    """Texture map of the first model the block's blockstate points at (follows parents inside the mod)."""
+    bs = os.path.join(ASSETS, "blockstates", short + ".json")
+    if not os.path.exists(bs):
+        return {}
+    d = json.load(open(bs))
+    if "variants" in d:
+        v = next(iter(d["variants"].values()))
+    else:
+        v = d["multipart"][0]["apply"]
+    model = (v[0] if isinstance(v, list) else v)["model"]
+    out = {}
+    while model and model.startswith("bugsbugsandmorebugs:"):
+        mp = os.path.join(ASSETS, "models", model.split(":")[1] + ".json")
+        if not os.path.exists(mp):
+            break
+        md = json.load(open(mp))
+        for k, t in md.get("textures", {}).items():
+            out.setdefault(k, t)
+        model = md.get("parent")
+    return out
+
+
 def tex(name, side=False):
+    """16x16 tile for a block id, read from the mod's own assets (None = air)."""
     key = (name, side)
     if key in _cache:
         return _cache[key]
     img = None
+    if name == "minecraft:air":
+        _cache[key] = None
+        return None
     short = name.split(":")[1]
-    if name.startswith("bugsbugsandmorebugs:"):
-        t = (SIDE_TEX if side else TOP_TEX).get(short)
-        path = os.path.join(TEX, f"{t}.png") if t else None
-        if path and os.path.exists(path):
+    textures = _model_textures(short)
+    for k in (SIDE_KEYS if side else TOP_KEYS):
+        t = textures.get(k)
+        while t and t.startswith("#"):
+            t = textures.get(t[1:])
+        if t and t.startswith("bugsbugsandmorebugs:"):
+            path = os.path.join(ASSETS, "textures", t.split(":")[1] + ".png")
+            if os.path.exists(path):
+                img = Image.open(path).convert("RGBA").crop((0, 0, 16, 16))
+                break
+    if img is None:
+        path = os.path.join(TEX, short + ".png")
+        if os.path.exists(path):
             img = Image.open(path).convert("RGBA").crop((0, 0, 16, 16))
     if img is None:
-        col = FLAT.get(name, (150, 150, 150))
-        if col is None:
-            img = None
-        else:
-            img = Image.new("RGBA", (16, 16), col + (255,))
+        img = Image.new("RGBA", (16, 16), (120, 120, 120, 255))
+    if img.getextrema()[3][0] < 255:  # cut-out plant: lay it over a dark floor so it reads in plan
+        base = Image.new("RGBA", (16, 16), (52, 44, 38, 255))
+        base.alpha_composite(img)
+        img = base
     _cache[key] = img
     return img
+
+
+FIXTURE_MARK = {"scentstone": "@", "brood_bedding": "B", "nest_bedding": "N", "supply_crate": "C", "bartering_mat": "T",
+                "fungal_bed": "F", "honeydew_trough": "H"}
 
 
 def label(draw, x, y, s, scale, color=(255, 255, 255)):
@@ -79,9 +95,17 @@ def plan(t, scale=24):
     draw = ImageDraw.Draw(img)
     for x in range(W):
         for z in range(D):
-            floor = t.grid.get((x, 0, z))
-            at1 = t.grid.get((x, 1, z))
-            at2 = t.grid.get((x, 2, z))
+            # floor level of this column: the lowest non-solid cell resting on something solid (tunnels climb)
+            fy = 1
+            for yy in range(1, 12):
+                k_here, k_below = t.grid.get((x, yy, z)), t.grid.get((x, yy - 1, z))
+                if k_here and k_below and collision(PALETTE[k_here]) < 1.0 and collision(PALETTE[k_below]) >= 0.5 \
+                        and PALETTE[k_below] != "minecraft:air":
+                    fy = yy
+                    break
+            floor = t.grid.get((x, fy - 1, z))
+            at1 = t.grid.get((x, fy, z))
+            at2 = t.grid.get((x, fy + 1, z))
             if floor is None and at1 is None:
                 continue
             s1 = PALETTE.get(at1) if at1 else None
@@ -99,7 +123,7 @@ def plan(t, scale=24):
                 label(draw, x, z, FIXTURE_MARK[short], scale)
             elif "nest_pillar" in (s1 or ""):
                 label(draw, x, z, "P", scale, (255, 230, 170))
-            elif at2 and PALETTE.get(at2, "").startswith("minecraft:lantern"):
+            elif at2 and "glowshroom_cluster" in PALETTE.get(at2, ""):
                 label(draw, x, z, "l", scale, (255, 220, 120))
     for x, y, z, f in t.connectors:
         draw.rectangle([x * scale + 3, z * scale + 3, (x + 1) * scale - 3, (z + 1) * scale - 3], outline=(120, 220, 255), width=3)

@@ -780,6 +780,8 @@ public class ModBlocks {
     public static final Block BARTERING_MAT = registerBlock("bartering_mat", p -> new MyrmidColonyBlocks.BarteringMat(p.strength(0.3F).sound(SoundType.WOOL).noOcclusion()));
     public static final Block FUNGAL_BED = registerBlock("fungal_bed", p -> new MyrmidColonyBlocks.FungalBed(p.strength(0.8F).sound(SoundType.GRAVEL).noOcclusion()));
     public static final Block NEST_FUNGUS = registerBlock("nest_fungus", p -> new MyrmidColonyBlocks.NestFungus(p.instabreak().sound(SoundType.FUNGUS).noOcclusion().noCollision()));
+    public static final Block GLOW_RESIN = registerBlock("glow_resin", p -> new Block(p.strength(1.2F, 3F).sound(SoundType.STONE).lightLevel(s -> 13)));
+    public static final Block HONEYDEW_TROUGH = registerBlock("honeydew_trough", p -> new MyrmidColonyBlocks.HoneydewTrough(p.strength(1.0F, 2F).sound(SoundType.STONE).noOcclusion()));
     public static final List<Block> MYRMID_COLONY_BLOCKS = List.of(
             PACKED_NEST_EARTH,
             SMOOTHED_NEST_EARTH,
@@ -819,7 +821,9 @@ public class ModBlocks {
             SUPPLY_CRATE,
             BARTERING_MAT,
             FUNGAL_BED,
-            NEST_FUNGUS);
+            NEST_FUNGUS,
+            GLOW_RESIN,
+            HONEYDEW_TROUGH);
 
     public static ResourceKey<Block> getRK(Block block) {
         return BuiltInRegistries.BLOCK.getResourceKey(block).get();

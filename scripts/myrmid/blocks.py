@@ -48,24 +48,33 @@ PALETTE = {
     "h": m("fungal_bed") + "[stage=1]",
     "j": m("fungal_bed") + "[stage=6]",
     "u": m("nest_fungus") + "[fungi=3]",
-    # Living and vanilla accents
-    "m": "minecraft:moss_block",
-    "~": "minecraft:moss_carpet",
-    "d": "minecraft:rooted_dirt",
-    "v": "minecraft:hanging_roots",
-    "y": "minecraft:glow_lichen[up=true]",
-    "L": "minecraft:lantern[hanging=true]",
-    "l": "minecraft:lantern",
-    "O": "minecraft:shroomlight",
-    "a": "minecraft:azalea_leaves[persistent=true]",
-    "A": "minecraft:flowering_azalea_leaves[persistent=true]",
-    "z": "minecraft:flowering_azalea",
-    "w": "minecraft:pink_petals",
-    "x": "minecraft:brown_mushroom",
-    "q": "minecraft:red_mushroom",
-    "s": "minecraft:spore_blossom",
-    "%": "minecraft:mud",
+    # Living Elsewhere accents (no Overworld/Nether blocks anywhere in Myrmid architecture)
+    "m": m("cave_moss"),
+    "~": m("liverwort") + "[segment_amount=4]",
+    "d": m("rooted_loam"),
+    "G": m("loam"),
+    "g2": m("coarse_loam"),
+    "v": m("cave_root_strands"),
+    "y": m("glowworm_threads"),
+    "L": m("lantern_bulb"),
+    "l": m("glowshroom_cluster"),
+    "O": m("glow_resin"),
+    "a": m("cedar_leaves") + "[persistent=true]",
+    "A": m("flowering_mimosa_leaves") + "[persistent=true]",
+    "z": m("anemone_flowers"),
+    "z2": m("bellflowers"),
+    "w": m("pink_clover") + "[segment_amount=4]",
+    "x": m("glowshroom_cluster"),
+    "q": m("cave_fern"),
+    "s": m("hanging_forest_moss"),
+    "%": m("silt"),
+    "H": m("honeydew_trough") + "[level=2]",
+    "Lv": m("lantern_vine"),
 }
+
+# Stair steps in tunnels: smoothed nest earth stairs facing the direction of the climb.
+for _f, _k in (("north", "N"), ("south", "S"), ("east", "E"), ("west", "W")):
+    PALETTE["^" + _k] = m("smoothed_nest_earth_stairs") + f"[facing={_f},half=bottom]"
 
 # Facing-variant keys generated at runtime (bedding/crates turned toward the aisle).
 for _f, _k in (("north", "N"), ("south", "S"), ("east", "E"), ("west", "W")):
@@ -84,10 +93,10 @@ COLLISION = {
     m("supply_crate"): 1.0, m("fungal_bed"): 1.0, m("scentstone"): 1.0, m("nest_fungus"): 0.0,
     m("smoothed_nest_earth_slab"): 0.5, m("nest_mosaic_slab"): 0.5,
     m("nest_brick_wall"): 1.5, m("resin_brick_wall"): 1.5,
-    "minecraft:moss_carpet": 1 / 16, "minecraft:hanging_roots": 0.0, "minecraft:glow_lichen": 0.0,
-    "minecraft:lantern": 9 / 16, "minecraft:flowering_azalea": 1.0, "minecraft:pink_petals": 0.0,
-    "minecraft:brown_mushroom": 0.0, "minecraft:red_mushroom": 0.0, "minecraft:spore_blossom": 0.0,
-    "minecraft:mud": 14 / 16,
+    m("liverwort"): 0.0, m("pink_clover"): 0.0, m("cave_root_strands"): 0.0, m("glowworm_threads"): 0.0,
+    m("lantern_bulb"): 0.0, m("lantern_vine"): 0.0, m("glowshroom_cluster"): 0.0, m("cave_fern"): 0.0,
+    m("anemone_flowers"): 0.0, m("bellflowers"): 0.0, m("hanging_forest_moss"): 0.0,
+    m("honeydew_trough"): 7 / 16,
 }
 
 FIXTURE_ROOM = {  # mirrors data/bugsbugsandmorebugs/tags/block/myrmid_room/*.json
@@ -99,8 +108,10 @@ FIXTURE_ROOM = {  # mirrors data/bugsbugsandmorebugs/tags/block/myrmid_room/*.js
     m("bartering_mat"): "bartering_hall",
 }
 # Aphid feeding vegetation = AphidEntity.host(): #crops, #leaves, #flowers.
-FEEDING = {"minecraft:azalea_leaves", "minecraft:flowering_azalea_leaves", "minecraft:flowering_azalea",
-           "minecraft:pink_petals", "minecraft:spore_blossom"}
+FEEDING = {m("cedar_leaves"), m("flowering_mimosa_leaves"), m("anemone_flowers"), m("bellflowers"),
+           m("wild_violet"), m("pink_clover")}
+LEAVES = {m("cedar_leaves"), m("flowering_mimosa_leaves")}
+INFRASTRUCTURE = {m("honeydew_trough"): "aphid_pasture"}  # data/.../myrmid_room/aphid_pasture_infrastructure.json
 
 
 def collision(state):

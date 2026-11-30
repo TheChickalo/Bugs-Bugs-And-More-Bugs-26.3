@@ -34,9 +34,9 @@ public final class MyrmidRoomTypes {
         Access.ADJACENT, 1, 1, 2, 6, Capacity.PER_FIXTURE, false);
     public static final MyrmidRoomType BARTERING_HALL = new MyrmidRoomType("bartering_hall", tag("bartering_hall"),
         Access.ON_OR_ADJACENT, 1, 1, 2, 9, Capacity.PER_FIXTURE, false);
-    /** Forage = the same blocks AphidEntity feeds on (#crops, #leaves, #flowers). */
+    /** Forage = the same blocks AphidEntity feeds on (#crops, #leaves, #flowers); needs a reachable honeydew trough. */
     public static final MyrmidRoomType APHID_PASTURE = new MyrmidRoomType("aphid_pasture", tag("aphid_pasture_forage"),
-        Access.ON_OR_ADJACENT, 1, 4, 4, 20, Capacity.PER_FIXTURE, true);
+        Access.ON_OR_ADJACENT, 1, 4, 4, 20, Capacity.PER_FIXTURE, true, tag("aphid_pasture_infrastructure"), 1);
 
     public static final List<MyrmidRoomType> ALL = List.of(SCENT_CHAMBER, NURSERY, SLEEPING_QUARTERS, STOREROOM,
         FUNGAL_GARDEN, BARTERING_HALL, APHID_PASTURE);

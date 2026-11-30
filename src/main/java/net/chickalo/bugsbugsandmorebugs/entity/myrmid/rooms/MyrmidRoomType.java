@@ -19,9 +19,17 @@ import net.minecraft.world.level.block.Block;
  * @param minFloor      walkable floor cells required in the chamber
  * @param capacity      how capacity is calculated
  * @param needsCeiling  the chamber must be roofed (underground) — used by pastures so open meadows don't qualify
+ * @param infrastructure optional block tag of supporting infrastructure the room also needs (null = none)
+ * @param minInfrastructure accessible infrastructure blocks required in the chamber
  */
 public record MyrmidRoomType(String id, TagKey<Block> fixtures, Access access, int slotsPerFixture, int minFixtures,
-                             int standalone, int minFloor, Capacity capacity, boolean needsCeiling) {
+                             int standalone, int minFloor, Capacity capacity, boolean needsCeiling,
+                             TagKey<Block> infrastructure, int minInfrastructure) {
+    public MyrmidRoomType(String id, TagKey<Block> fixtures, Access access, int slotsPerFixture, int minFixtures,
+                          int standalone, int minFloor, Capacity capacity, boolean needsCeiling) {
+        this(id, fixtures, access, slotsPerFixture, minFixtures, standalone, minFloor, capacity, needsCeiling, null, 0);
+    }
+
     public enum Access {
         /** Stand on a horizontally adjacent walkable cell (crates, beds of fungus, brood bedding). */
         ADJACENT,

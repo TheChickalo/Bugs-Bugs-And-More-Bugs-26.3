@@ -1,0 +1,113 @@
+{
+ "room_type": "tunnel",
+ "variant": "gallery",
+ "size": [
+  18,
+  8,
+  7
+ ],
+ "notes": "Processional gallery: carved stone, pillar ribs, glow-resin niches.",
+ "legend": {
+  " ": "keep existing block (surrounding geology)",
+  ".": "minecraft:air",
+  "K": "bugsbugsandmorebugs:carved_nest_stone",
+  "O": "bugsbugsandmorebugs:glow_resin",
+  "P": "bugsbugsandmorebugs:nest_pillar",
+  "S": "bugsbugsandmorebugs:smoothed_nest_earth",
+  "W": "bugsbugsandmorebugs:weathered_carved_nest_stone",
+  "X": "bugsbugsandmorebugs:chiseled_nest_bricks",
+  "A": "bugsbugsandmorebugs:smoothed_nest_earth_stairs[facing=east,half=bottom]"
+ },
+ "layers_bottom_up": [
+  [
+   "                  ",
+   " SSKKKK           ",
+   " SKKKSSK          ",
+   " KSSSKKKKKS       ",
+   "      KKKKK       ",
+   "       SSKK       ",
+   "                  "
+  ],
+  [
+   " KWWKWK           ",
+   "K......P          ",
+   "K.......KKK       ",
+   "K..........AKS    ",
+   " KKWKW.....AKS    ",
+   "      W....ASS    ",
+   "       KKKW       "
+  ],
+  [
+   " KKKKWK           ",
+   "K......O          ",
+   "K.......WKKPKK    ",
+   "K.............ASK ",
+   " KKOWW........AKK ",
+   "      K.......AKK ",
+   "       KKWKPWK    "
+  ],
+  [
+   " WWKKKK           ",
+   "K......P          ",
+   "W.......KKKPKKKKW ",
+   "W................K",
+   " WKKWK...........K",
+   "      K..........W",
+   "       KKKKOKKKKK "
+  ],
+  [
+   "                  ",
+   " KWKKKK           ",
+   "K......K   PKWKWK ",
+   " WKKKK..KKW......K",
+   "      K..........W",
+   "       PWWK......K",
+   "           PWKKKW "
+  ],
+  [
+   "                  ",
+   "                  ",
+   " KKKKKKX      KWK ",
+   "      KX   KKW...K",
+   "       XKKK......K",
+   "           KKW...K",
+   "              WWK "
+  ],
+  [
+   "                  ",
+   "                  ",
+   "                  ",
+   "           X  KKK ",
+   "           XKK...K",
+   "           X  KKK ",
+   "                  "
+  ],
+  [
+   "                  ",
+   "                  ",
+   "                  ",
+   "                  ",
+   "              KKK ",
+   "                  ",
+   "                  "
+  ]
+ ],
+ "connectors": [
+  {
+   "pos": [
+    1,
+    1,
+    2
+   ],
+   "facing": "west"
+  },
+  {
+   "pos": [
+    16,
+    3,
+    4
+   ],
+   "facing": "east"
+  }
+ ]
+}

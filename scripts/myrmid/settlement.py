@@ -130,8 +130,26 @@ def astar(start, goal, blocked, limit=200000):
     return path[::-1]
 
 
-def carve_tunnel(world, a, b, blocked, width=3):
-    """Leaves each connector straight for 3 blocks, A*-routes around other chambers, slopes evenly in y."""
+def profile_for(a, b, length):
+    """District-appropriate tunnel: public galleries, agricultural root runs, quiet nursery passages."""
+    ends = (a, b)
+    if "surface" in ends or {"market", "scent"} <= set(ends):
+        return "gallery"
+    if any(e.startswith("nursery") for e in ends):
+        return "nursery"
+    if any(e.startswith(("garden", "pasture")) for e in ends):
+        return "root"
+    if "scent" in ends or "market" in ends:
+        return "hubway"
+    if length > 45:
+        return "old"
+    return "residential"
+
+
+def carve_tunnel(world, a, b, blocked, names=("", ""), seed=0):
+    """Leaves each connector straight for 3 blocks, A*-routes around other chambers, slopes evenly in y,
+    then carves the route with the profile for the districts it joins (tunnels.py)."""
+    import tunnels
     ax, ay, az, af = a
     bx, by, bz, bf = b
     ux, uz = STEP[af]
@@ -144,17 +162,11 @@ def carve_tunnel(world, a, b, blocked, width=3):
     pts = head[:-1] + mid + tail[1:]
     n = len(pts)
     path = [(x, round(ay + (by - ay) * i / max(1, n - 1)), z) for i, (x, z) in enumerate(pts)]
-    for x, y, z in path:
-        for wx in range(-(width // 2), width - width // 2):
-            for wz in range(-(width // 2), width - width // 2):
-                world.blocks[(x + wx, y - 1, z + wz)] = PALETTE["E"]
-                for h in range(3):
-                    p = (x + wx, y + h, z + wz)
-                    if fixture_type(world.blocks.get(p)) is None:
-                        world.blocks[p] = "minecraft:air"
-                if (x + wx, y + 3, z + wz) not in world.blocks or world.blocks[(x + wx, y + 3, z + wz)] == "minecraft:stone":
-                    world.blocks[(x + wx, y + 3, z + wz)] = PALETTE["E"]
-    return path
+    prof = profile_for(names[0], names[1], n)
+    tunnels.carve(world, path, tunnels.PROFILES[prof], seed=seed)
+    if n > 40 and prof not in ("nursery",):
+        tunnels.waystation(world, path[n // 2], seed=seed)
+    return path, prof
 
 
 def build(size):
@@ -174,32 +186,58 @@ def build(size):
     for a, ai, b, bi in lay["tunnels"]:
         A = (sx, sy, sz, "south") if a == "surface" else connector_world(a, placed)[ai]
         B = connector_world(b, placed)[bi]
-        paths.append(((a, b), carve_tunnel(w, A, B, blocked)))
+        path, prof = carve_tunnel(w, A, B, blocked, names=(a, b), seed=len(paths) * 31 + 7)
+        paths.append(((a, b), path, prof))
     return w, paths, placed
 
 
 def render(size, w, paths, placed, scale=8):
+    """Top-down view of the actual composed world: each column shows its floor-level block (or what stands on it),
+    walls darkened, depth tinted. Tunnel materials therefore show exactly as carved."""
     lay = LAYOUTS[size]
-    xs = [p[0] for p in w.blocks]
-    zs = [p[2] for p in w.blocks]
+    cols = {}
+    for (x, y, z), st in w.blocks.items():
+        cols.setdefault((x, z), []).append((y, st))
+    xs = [c[0] for c in cols]
+    zs = [c[1] for c in cols]
     x0, z0 = min(xs) - 2, min(zs) - 2
     W, D = max(xs) - x0 + 3, max(zs) - z0 + 3
-    img = Image.new("RGBA", (W * scale, D * scale), (34, 30, 28, 255))
+    img = Image.new("RGBA", (W * scale, D * scale), (30, 27, 25, 255))
     draw = ImageDraw.Draw(img)
-    # Tunnels, tinted by depth.
-    ymin = min(r[3] for r in lay["rooms"]) - 2
-    for _, path in paths:
-        for x, y, z in path:
-            depth = (lay["surface"][1] - y) / max(1, lay["surface"][1] - ymin)
-            c = int(170 - 90 * depth)
-            for wx in (-1, 0, 1):
-                for wz in (-1, 0, 1):
-                    X, Z = x + wx - x0, z + wz - z0
-                    draw.rectangle([X * scale, Z * scale, X * scale + scale - 1, Z * scale + scale - 1], fill=(c, c - 20, c - 35, 255))
+    air = PALETTE["."]
+    ys_all = [r[3] for r in lay["rooms"]] + [lay["surface"][1]]
+    ymin, ymax = min(ys_all) - 2, max(ys_all) + 2
+    for (x, z), col in cols.items():
+        col.sort()
+        # floor-level cell: lowest non-solid cell sitting on something solid
+        pick, wall = None, None
+        cells = dict(col)
+        for y, st in col:
+            if export.collision(st) < 1.0 or st == air:
+                below = cells.get(y - 1)
+                if below is not None and export.collision(below) >= 0.5 and below != air:
+                    pick = (y, st if st != air else below)
+                    break
+        if pick is None:
+            wall = next((st for y, st in reversed(col) if st != air), None)
+            if wall is None:
+                continue
+            t = export.tex(export.base_id(wall))
+            tile = Image.blend(t.resize((scale, scale), Image.NEAREST), Image.new("RGBA", (scale, scale), (16, 13, 11, 255)), 0.62)
+            img.paste(tile, ((x - x0) * scale, (z - z0) * scale))
+            continue
+        y, st = pick
+        t = export.tex(export.base_id(st))
+        tile = t.resize((scale, scale), Image.NEAREST)
+        depth = (ymax - y) / max(1, ymax - ymin)
+        tile = Image.blend(tile, Image.new("RGBA", (scale, scale), (10, 18, 40, 255)), 0.35 * depth)
+        img.paste(tile, ((x - x0) * scale, (z - z0) * scale))
     for rid, (t, (x, y, z), k) in placed.items():
-        p = export.plan(t, scale=scale)
-        img.alpha_composite(p, ((x - x0) * scale, (z - z0) * scale))
         draw.text(((x - x0) * scale + 4, (z - z0) * scale + 2), f"{rid}  y{y}", fill=(255, 255, 255),
+                  stroke_width=2, stroke_fill=(0, 0, 0))
+    for (a, b), path, prof in paths:
+        mx, my, mz = path[len(path) // 3]
+        draw.text(((mx - x0) * scale + 6, (mz - z0) * scale - 4), prof, fill=(255, 226, 150),
                   stroke_width=2, stroke_fill=(0, 0, 0))
     sx, sy, sz = lay["surface"]
     draw.text(((sx - x0) * scale - 10, (sz - z0) * scale - 14), f"surface y{sy}", fill=(150, 230, 255),
@@ -227,9 +265,9 @@ def main():
                 "rooms": [{"id": rid, "template": TEMPLATES[t].name, "origin": [x, y, z], "rotation": placed[rid][2] * 90}
                           for rid, t, x, y, z in lay["rooms"]],
                 "surface_entrance": list(lay["surface"]),
-                "tunnels": [{"from": a, "from_connector": ai, "to": b, "to_connector": bi, "width": 3}
-                            for a, ai, b, bi in lay["tunnels"]],
-                "notes": "Origins are the rotated template's min corner; y is its floor layer; rotation is clockwise degrees. Tunnels are 3 wide, A*-routed around chambers and slope evenly between connectors.",
+                "tunnels": [{"from": a, "from_connector": ai, "to": b, "to_connector": bi, "profile": prof}
+                            for (a, ai, b, bi), (_, _, prof) in zip(lay["tunnels"], paths)],
+                "notes": "Origins are the rotated template's min corner; y is its floor layer; rotation is clockwise degrees. Tunnels use the named profile (scripts/myrmid/tunnels.py), are A*-routed around chambers and slope evenly with stair steps.",
             }, f, indent=1)
     return 1 if fails else 0
 

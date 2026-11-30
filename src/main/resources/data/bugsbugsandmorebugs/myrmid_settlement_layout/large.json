@@ -153,99 +153,99 @@
    "from_connector": 0,
    "to": "market",
    "to_connector": 1,
-   "width": 3
+   "profile": "gallery"
   },
   {
    "from": "market",
    "from_connector": 0,
    "to": "scent",
    "to_connector": 0,
-   "width": 3
+   "profile": "gallery"
   },
   {
    "from": "market",
    "from_connector": 1,
    "to": "store_build",
    "to_connector": 0,
-   "width": 3
+   "profile": "hubway"
   },
   {
    "from": "scent",
    "from_connector": 1,
    "to": "dorm_a",
    "to_connector": 0,
-   "width": 3
+   "profile": "hubway"
   },
   {
    "from": "scent",
    "from_connector": 3,
    "to": "garden_a",
    "to_connector": 0,
-   "width": 3
+   "profile": "root"
   },
   {
    "from": "scent",
    "from_connector": 2,
    "to": "store_food",
    "to_connector": 0,
-   "width": 3
+   "profile": "hubway"
   },
   {
    "from": "dorm_a",
    "from_connector": 0,
    "to": "dorm_b",
    "to_connector": 0,
-   "width": 3
+   "profile": "residential"
   },
   {
    "from": "dorm_a",
    "from_connector": 0,
    "to": "nursery_a",
    "to_connector": 0,
-   "width": 3
+   "profile": "nursery"
   },
   {
    "from": "dorm_b",
    "from_connector": 0,
    "to": "nursery_b",
    "to_connector": 0,
-   "width": 3
+   "profile": "nursery"
   },
   {
    "from": "store_food",
    "from_connector": 0,
    "to": "nursery_c",
    "to_connector": 0,
-   "width": 3
+   "profile": "nursery"
   },
   {
    "from": "store_food",
    "from_connector": 0,
    "to": "dorm_c",
    "to_connector": 0,
-   "width": 3
+   "profile": "residential"
   },
   {
    "from": "garden_a",
    "from_connector": 1,
    "to": "pasture_a",
    "to_connector": 0,
-   "width": 3
+   "profile": "root"
   },
   {
    "from": "garden_a",
    "from_connector": 0,
    "to": "garden_b",
    "to_connector": 0,
-   "width": 3
+   "profile": "root"
   },
   {
    "from": "garden_b",
    "from_connector": 0,
    "to": "pasture_b",
    "to_connector": 0,
-   "width": 3
+   "profile": "root"
   }
  ],
- "notes": "Origins are the rotated template's min corner; y is its floor layer; rotation is clockwise degrees. Tunnels are 3 wide, A*-routed around chambers and slope evenly between connectors."
+ "notes": "Origins are the rotated template's min corner; y is its floor layer; rotation is clockwise degrees. Tunnels use the named profile (scripts/myrmid/tunnels.py), are A*-routed around chambers and slope evenly with stair steps."
 }

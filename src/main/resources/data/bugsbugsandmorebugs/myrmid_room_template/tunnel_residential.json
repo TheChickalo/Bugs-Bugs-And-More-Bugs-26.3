@@ -1,0 +1,102 @@
+{
+ "room_type": "tunnel",
+ "variant": "residential",
+ "size": [
+  18,
+  7,
+  7
+ ],
+ "notes": "Residential way: smoothed earth, resin courses, glowworm light.",
+ "legend": {
+  " ": "keep existing block (surrounding geology)",
+  ".": "minecraft:air",
+  "E": "bugsbugsandmorebugs:packed_nest_earth",
+  "R": "bugsbugsandmorebugs:resin_reinforced_nest_earth",
+  "S": "bugsbugsandmorebugs:smoothed_nest_earth",
+  "A": "bugsbugsandmorebugs:smoothed_nest_earth_stairs[facing=east,half=bottom]",
+  "y": "bugsbugsandmorebugs:glowworm_threads"
+ },
+ "layers_bottom_up": [
+  [
+   "                  ",
+   " SSSSSS           ",
+   " SSSSSSS          ",
+   " SSSSSSSSSS       ",
+   "      SSSSS       ",
+   "                  ",
+   "                  "
+  ],
+  [
+   " RRREEE           ",
+   "E......E          ",
+   "E.......ERE       ",
+   "E..........ASS    ",
+   " EERRE.....ASS    ",
+   "      EEERRASS    ",
+   "                  "
+  ],
+  [
+   " EEEEEE           ",
+   "E......E          ",
+   "E.......EREERE    ",
+   "R.............ASS ",
+   " EEEEE........ASS ",
+   "      REEER...A   ",
+   "           EEE    "
+  ],
+  [
+   " EERERE           ",
+   "R......E          ",
+   "E.....y.RREEEERER ",
+   "R................E",
+   " EEEER...........R",
+   "      ERERE....EE ",
+   "           RRRR   "
+  ],
+  [
+   "                  ",
+   " EEEEEE           ",
+   " EEEEEEE   REEERE ",
+   " EEEEEEEEEE......E",
+   "      EEEEE......R",
+   "          R....RR ",
+   "           RERR   "
+  ],
+  [
+   "                  ",
+   "                  ",
+   "              EEE ",
+   "           EEE...E",
+   "           EEE...E",
+   "           EEE.EE ",
+   "              E   "
+  ],
+  [
+   "                  ",
+   "                  ",
+   "                  ",
+   "              EEE ",
+   "              EEE ",
+   "              E   ",
+   "                  "
+  ]
+ ],
+ "connectors": [
+  {
+   "pos": [
+    1,
+    1,
+    2
+   ],
+   "facing": "west"
+  },
+  {
+   "pos": [
+    16,
+    3,
+    4
+   ],
+   "facing": "east"
+  }
+ ]
+}

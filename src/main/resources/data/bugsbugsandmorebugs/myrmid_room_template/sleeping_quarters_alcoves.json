@@ -17,7 +17,7 @@
   "A": "bugsbugsandmorebugs:nest_bedding[facing=east]",
   "B": "bugsbugsandmorebugs:nest_bedding[facing=south]",
   "C": "bugsbugsandmorebugs:nest_bedding[facing=west]",
-  "y": "minecraft:glow_lichen[up=true]"
+  "y": "bugsbugsandmorebugs:glowworm_threads"
  },
  "layers_bottom_up": [
   [

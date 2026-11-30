@@ -72,7 +72,7 @@ def main():
         main_type = expected[t.room_type]
         prim = [r for r in rooms if r["type"] == main_type]
         own = [f for f in fx if fixture_type(w.blocks[f]) == main_type
-               and base_id(w.blocks[f]) != "minecraft:spore_blossom"]  # ceiling-hung: unreachable forage
+               and True]
         detail = (f"{name}: rooms={dict(kinds)} cap={[r['capacity'] for r in prim]} "
                   f"fixtures={[len(r['fixtures']) for r in prim]}/{len(own)} floor={[r['floor'] for r in prim]} "
                   f"entrances={[len(r['entrances']) for r in prim]} conns={len(t.connectors)} status={Counter(st.values())}")
@@ -133,7 +133,7 @@ def main():
         for z in range(0, 9):
             if x > 4 and z > 4:
                 continue  # L-shape
-            w.blocks[(x, 0, z)] = "minecraft:oak_planks"
+            w.blocks[(x, 0, z)] = "bugsbugsandmorebugs:hinoki_planks"
             for y in (1, 2, 3):
                 w.blocks[(x, y, z)] = "minecraft:air"
     for x, z in ((0, 0), (0, 2), (2, 0), (8, 0), (8, 2), (0, 8)):
@@ -175,6 +175,20 @@ def main():
     stamp(w, temps["storeroom_standard"])
     _, st = recognize_all(w, fixtures_in(w))
     check("deferred" in st.values(), f"statuses {Counter(st.values())}")
+
+    print("== 8. A pasture needs a reachable honeydew trough")
+    w = World()
+    stamp(w, temps["aphid_pasture_standard"])
+    for p, st in list(w.blocks.items()):
+        if "honeydew_trough" in st:
+            w.blocks[p] = PALETTE["E"]
+    rooms, st = recognize_all(w, fixtures_in(w))
+    check(not any(r["type"] == "aphid_pasture" for r in rooms), f"trough removed -> no pasture: {[r['type'] for r in rooms]}")
+
+    print("== 9. Templates use Elsewhere blocks only")
+    bad = sorted({PALETTE[k] for t in temps.values() for k in t.grid.values()
+                  if PALETTE[k].startswith("minecraft:") and PALETTE[k] != "minecraft:air"})
+    check(not bad, f"non-Elsewhere blocks: {bad}")
 
     print("\n%d failure(s)" % len(FAIL))
     return 1 if FAIL else 0

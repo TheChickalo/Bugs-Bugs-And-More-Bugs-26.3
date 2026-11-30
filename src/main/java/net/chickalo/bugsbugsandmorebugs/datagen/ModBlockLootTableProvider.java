@@ -92,6 +92,8 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         dropSelf(ModBlocks.SUPPLY_CRATE);
         dropSelf(ModBlocks.BARTERING_MAT);
         dropSelf(ModBlocks.FUNGAL_BED);
+        dropSelf(ModBlocks.GLOW_RESIN);
+        dropSelf(ModBlocks.HONEYDEW_TROUGH);
         add(ModBlocks.PACKED_NEST_EARTH_SLAB, this::createSlabItemTable);
         add(ModBlocks.SMOOTHED_NEST_EARTH_SLAB, this::createSlabItemTable);
         add(ModBlocks.NEST_BRICK_SLAB, this::createSlabItemTable);

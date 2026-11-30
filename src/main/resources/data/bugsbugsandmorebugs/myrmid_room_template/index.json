@@ -14,7 +14,11 @@
   "sleeping_quarters_dormitory",
   "storeroom_large",
   "storeroom_standard",
-  "tunnel_narrow",
-  "tunnel_standard"
+  "tunnel_gallery",
+  "tunnel_hubway",
+  "tunnel_nursery",
+  "tunnel_old",
+  "tunnel_residential",
+  "tunnel_root"
  ]
 }

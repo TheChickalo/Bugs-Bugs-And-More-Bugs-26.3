@@ -18,6 +18,8 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
     protected void addTags(HolderLookup.Provider registries) {
         // Myrmid tool suitability and wall connectivity.
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                .add(ModBlocks.getRK(ModBlocks.GLOW_RESIN))
+                .add(ModBlocks.getRK(ModBlocks.HONEYDEW_TROUGH))
                 .add(ModBlocks.getRK(ModBlocks.NEST_BRICKS))
                 .add(ModBlocks.getRK(ModBlocks.CHISELED_NEST_BRICKS))
                 .add(ModBlocks.getRK(ModBlocks.CRACKED_NEST_BRICKS))

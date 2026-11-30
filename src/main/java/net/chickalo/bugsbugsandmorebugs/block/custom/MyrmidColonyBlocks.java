@@ -278,4 +278,53 @@ public final class MyrmidColonyBlocks {
             return state.getValue(FUNGI) == 1 ? Block.box(6,0,6,10,6,10) : Block.box(2,0,2,14,6,14);
         }
     }
+
+    /** Resin-lined basin where farmers collect aphid honeydew. Counts as aphid-pasture infrastructure. */
+    public static class HoneydewTrough extends Block {
+        public static final IntegerProperty LEVEL = IntegerProperty.create("level", 0, 3);
+        private static final VoxelShape SHAPE = net.minecraft.world.phys.shapes.Shapes.or(
+            Block.box(1,0,1,15,2,15),
+            Block.box(1,2,1,15,7,3), Block.box(1,2,13,15,7,15),
+            Block.box(1,2,3,3,7,13), Block.box(13,2,3,15,7,13));
+        public HoneydewTrough(Properties p) {
+            super(p);
+            registerDefaultState(stateDefinition.any().setValue(LEVEL, 0));
+        }
+        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(LEVEL); }
+        @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+            return SHAPE;
+        }
+        @Override protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moved) {
+            super.onPlace(state, level, pos, oldState, moved);
+            if (!oldState.is(this)) MyrmidRoomDebug.changed(level, pos);
+        }
+        @Override protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean moved) {
+            super.affectNeighborsAfterRemoval(state, level, pos, moved);
+            if (!level.getBlockState(pos).is(this)) MyrmidRoomDebug.changed(level, pos);
+        }
+        /** Pour honeydew in. */
+        @Override protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+                                                        net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
+            if (!stack.is(net.chickalo.bugsbugsandmorebugs.entity.aphid.AphidContent.HONEYDEW) || state.getValue(LEVEL) >= 3)
+                return super.useItemOn(stack, state, level, pos, player, hand, hit);
+            if (!level.isClientSide()) {
+                level.setBlock(pos, state.setValue(LEVEL, state.getValue(LEVEL) + 1), Block.UPDATE_ALL);
+                if (!player.isCreative()) stack.shrink(1);
+            }
+            return InteractionResult.SUCCESS;
+        }
+        /** Empty hand takes one honeydew out; sneak + empty hand inspects the room. */
+        @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+            if (player.isShiftKeyDown()) {
+                if (level instanceof ServerLevel server) MyrmidRoomDebug.inspect(server, pos, player);
+                return InteractionResult.SUCCESS;
+            }
+            if (state.getValue(LEVEL) == 0) return super.useWithoutItem(state, level, pos, player, hit);
+            if (!level.isClientSide()) {
+                level.setBlock(pos, state.setValue(LEVEL, state.getValue(LEVEL) - 1), Block.UPDATE_ALL);
+                Block.popResource(level, pos.above(), new ItemStack(net.chickalo.bugsbugsandmorebugs.entity.aphid.AphidContent.HONEYDEW));
+            }
+            return InteractionResult.SUCCESS;
+        }
+    }
 }

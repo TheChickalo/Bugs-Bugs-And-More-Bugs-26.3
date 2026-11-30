@@ -14,7 +14,7 @@ Vocabulary
 """
 from collections import deque
 
-from blocks import base_id, collision, FIXTURE_ROOM, FEEDING
+from blocks import base_id, collision, FIXTURE_ROOM, FEEDING, LEAVES, INFRASTRUCTURE
 
 OPEN_SPAN = 4          # min free span along x and z for an open cell => doorways <= 3 wide separate rooms
 OPEN_SPAN_DIAG = 3     # diagonal cells are sqrt(2) apart, so 3 diagonal cells ~ 4.2 blocks
@@ -26,7 +26,7 @@ COMPACT_BUDGET = 64    # fully enclosed tiny rooms without any open cell (closet
 CEILING_PROBE = 12
 GATHER = 5             # scent chamber capacity: floor within this many blocks of the Scentstone / 2
 
-FURNISHING = set(FIXTURE_ROOM) | {"minecraft:azalea_leaves", "minecraft:flowering_azalea_leaves"}
+FURNISHING = set(FIXTURE_ROOM) | LEAVES  # data/.../myrmid_room/furnishing.json (fixtures + #leaves)
 
 H_DIRS = ((1, 0), (-1, 0), (0, 1), (0, -1))
 SPAN_DIRS = ((1, 0), (0, 1), (1, 1), (1, -1))
@@ -34,8 +34,9 @@ SPAN_DIRS = ((1, 0), (0, 1), (1, 1), (1, -1))
 
 class RoomType:
     def __init__(self, rid, access, slots, min_fixtures, min_floor, capacity="per_fixture", needs_ceiling=False,
-                 standalone=None):
+                 standalone=None, min_infra=0):
         self.id, self.access, self.slots = rid, access, slots
+        self.min_infra = min_infra  # accessible infrastructure blocks required (honeydew troughs for pastures)
         # Fewer fixtures than this, in a chamber dominated by another function, become that room's auxiliary fixtures.
         self.standalone = standalone or min_fixtures
         self.min_fixtures, self.min_floor = min_fixtures, min_floor
@@ -49,7 +50,7 @@ TYPES = {t.id: t for t in [
     RoomType("storeroom", "adjacent", 1, 1, 4, standalone=3),
     RoomType("fungal_garden", "adjacent", 1, 1, 6, standalone=2),
     RoomType("bartering_hall", "on_or_adjacent", 1, 1, 9, standalone=2),
-    RoomType("aphid_pasture", "on_or_adjacent", 1, 4, 20, needs_ceiling=True),
+    RoomType("aphid_pasture", "on_or_adjacent", 1, 4, 20, needs_ceiling=True, min_infra=1),
 ]}
 
 
@@ -274,9 +275,12 @@ def recognize(world, seed, colony="c0"):
         status, cells, opened = a.chamber(starts)
         if status not in ("ok", "compact"):
             return status, [], cells, {seed}
-        fixtures = {}
+        fixtures, infra_seen = {}, {}
         for p in cells:  # fixtures in the chamber or set into its walls (alcove backs)
             for q in [p] + [(p[0] + dx, p[1], p[2] + dz) for dx, dz in H_DIRS]:
+                it = INFRASTRUCTURE.get(base_id(world.get(q)))
+                if it and q not in infra_seen.get(it, []):
+                    infra_seen.setdefault(it, []).append(q)
                 t = fixture_type(world.get(q))
                 if t and q not in fixtures.get(t, []):
                     fixtures.setdefault(t, []).append(q)
@@ -302,6 +306,9 @@ def recognize(world, seed, colony="c0"):
             if len(valid) < standalone_needed or len(floor) < rt.min_floor:
                 if rooms:
                     rooms[0]["auxiliary"][t] = valid
+                continue
+            infra = [q for q in infra_seen.get(t, []) if any(x in cells for x in a.access(q, "adjacent"))]
+            if len(infra) < rt.min_infra:
                 continue
             if rt.needs_ceiling and sum(a.has_ceiling(p) for p in floor) < 0.8 * len(floor):
                 continue

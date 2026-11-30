@@ -22,7 +22,7 @@ public final class MyrmidRoomDebug {
 
     public static String explain(MyrmidChamberAnalyzer.Status status) {
         return switch (status) {
-            case OK, COMPACT -> "chamber found, but this function is below its threshold here";
+            case OK, COMPACT -> "chamber found, but this function is below its threshold here (pastures also need a reachable honeydew trough)";
             case CORRIDOR -> "it stands in a passage, not a chamber (rooms need open floor at least 4 blocks across)";
             case UNBOUNDED -> "the chamber opens into a huge space; narrow its openings to 3 blocks or less";
             case INACCESSIBLE -> "no Myrmid can reach it (needs a walkable cell beside or on it with headroom)";

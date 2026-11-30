@@ -10,7 +10,7 @@
  "legend": {
   " ": "keep existing block (surrounding geology)",
   ".": "minecraft:air",
-  "L": "minecraft:lantern[hanging=true]",
+  "L": "bugsbugsandmorebugs:lantern_bulb",
   "Q": "bugsbugsandmorebugs:resin_bricks",
   "R": "bugsbugsandmorebugs:resin_reinforced_nest_earth",
   "S": "bugsbugsandmorebugs:smoothed_nest_earth",

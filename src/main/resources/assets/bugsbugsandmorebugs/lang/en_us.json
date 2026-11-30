@@ -460,5 +460,7 @@
   "entity.bugsbugsandmorebugs.aphid": "Aphid",
   "item.bugsbugsandmorebugs.aphid_spawn_egg": "Aphid Spawn Egg",
   "item.bugsbugsandmorebugs.honeydew": "Honeydew",
-  "entity.bugsbugsandmorebugs.myrmid_brood": "Myrmid Brood"
+  "entity.bugsbugsandmorebugs.myrmid_brood": "Myrmid Brood",
+  "block.bugsbugsandmorebugs.glow_resin": "Glow Resin",
+  "block.bugsbugsandmorebugs.honeydew_trough": "Honeydew Trough"
 }

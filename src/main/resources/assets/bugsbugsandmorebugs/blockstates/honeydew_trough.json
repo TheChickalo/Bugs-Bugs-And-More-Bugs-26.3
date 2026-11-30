@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "level=0": {
+      "model": "bugsbugsandmorebugs:block/honeydew_trough"
+    },
+    "level=1": {
+      "model": "bugsbugsandmorebugs:block/honeydew_trough_level1"
+    },
+    "level=2": {
+      "model": "bugsbugsandmorebugs:block/honeydew_trough_level2"
+    },
+    "level=3": {
+      "model": "bugsbugsandmorebugs:block/honeydew_trough_level3"
+    }
+  }
+}

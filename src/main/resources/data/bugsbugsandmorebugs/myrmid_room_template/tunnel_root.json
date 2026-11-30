@@ -1,0 +1,107 @@
+{
+ "room_type": "tunnel",
+ "variant": "root",
+ "size": [
+  18,
+  7,
+  7
+ ],
+ "notes": "Root run: rooted loam and moss, hanging roots, ferns and glowshrooms.",
+ "legend": {
+  " ": "keep existing block (surrounding geology)",
+  ".": "minecraft:air",
+  "E": "bugsbugsandmorebugs:packed_nest_earth",
+  "G": "bugsbugsandmorebugs:loam",
+  "A": "bugsbugsandmorebugs:smoothed_nest_earth_stairs[facing=east,half=bottom]",
+  "b": "bugsbugsandmorebugs:mossy_nest_bricks",
+  "d": "bugsbugsandmorebugs:rooted_loam",
+  "m": "bugsbugsandmorebugs:cave_moss",
+  "q": "bugsbugsandmorebugs:cave_fern",
+  "v": "bugsbugsandmorebugs:cave_root_strands",
+  "y": "bugsbugsandmorebugs:glowworm_threads",
+  "~": "bugsbugsandmorebugs:liverwort[segment_amount=4]"
+ },
+ "layers_bottom_up": [
+  [
+   "                  ",
+   " mddmmG           ",
+   " GGdGdGm          ",
+   " ddGmdmGdmm       ",
+   "      ddGdd       ",
+   "                  ",
+   "                  "
+  ],
+  [
+   " mbEdEm           ",
+   "m~~....d          ",
+   "m.......mbm       ",
+   "d...~......AGG    ",
+   " ddbmm.q..qAdm    ",
+   "      dmbmEAmd    ",
+   "                  "
+  ],
+  [
+   " dEEmEm           ",
+   "E......m          ",
+   "d.......bmdmbb    ",
+   "E...........q.Add ",
+   " bEEbm........Adm ",
+   "      mbbdm~..A   ",
+   "           bbd    "
+  ],
+  [
+   " EbEEbm           ",
+   "dv....vm          ",
+   "E....y..dbdEmEEmE ",
+   "E....v..........~b",
+   " mEdmdy..vv......d",
+   "      mdddd....bm ",
+   "           dbdE   "
+  ],
+  [
+   "                  ",
+   " dmdddd           ",
+   " ddmmddm   dbbEbE ",
+   " dmdmdmdmdd......b",
+   "      mmmdbyv....E",
+   "          b....mE ",
+   "           dEmE   "
+  ],
+  [
+   "                  ",
+   "                  ",
+   "              Ebd ",
+   "           mdd...b",
+   "           dddv..b",
+   "           dmb.Eb ",
+   "              E   "
+  ],
+  [
+   "                  ",
+   "                  ",
+   "                  ",
+   "              dmd ",
+   "              ddd ",
+   "              d   ",
+   "                  "
+  ]
+ ],
+ "connectors": [
+  {
+   "pos": [
+    1,
+    1,
+    2
+   ],
+   "facing": "west"
+  },
+  {
+   "pos": [
+    16,
+    3,
+    4
+   ],
+   "facing": "east"
+  }
+ ]
+}

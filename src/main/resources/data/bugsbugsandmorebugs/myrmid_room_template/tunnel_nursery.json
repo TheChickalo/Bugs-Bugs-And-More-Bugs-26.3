@@ -1,0 +1,94 @@
+{
+ "room_type": "tunnel",
+ "variant": "nursery",
+ "size": [
+  18,
+  7,
+  6
+ ],
+ "notes": "Nursery passage: narrow, clay-lined, dim.",
+ "legend": {
+  " ": "keep existing block (surrounding geology)",
+  ".": "minecraft:air",
+  "C": "bugsbugsandmorebugs:clay_lining",
+  "S": "bugsbugsandmorebugs:smoothed_nest_earth",
+  "A": "bugsbugsandmorebugs:smoothed_nest_earth_stairs[facing=east,half=bottom]",
+  "l": "bugsbugsandmorebugs:glowshroom_cluster"
+ },
+ "layers_bottom_up": [
+  [
+   "                  ",
+   " SSSSSS           ",
+   " SSSSSSS          ",
+   "      SSSSS       ",
+   "       SSSS       ",
+   "                  "
+  ],
+  [
+   " CCCCCC           ",
+   "C......C          ",
+   "C.......CCC       ",
+   " CCCCC.....ASS    ",
+   "      C....ASS    ",
+   "       CCCC       "
+  ],
+  [
+   " CCCCCC           ",
+   "C......C          ",
+   "C.......CCCCCC    ",
+   " CCCCC........ASS ",
+   "      l.......ASS ",
+   "       CCCCCCC    "
+  ],
+  [
+   " CCCCCC           ",
+   "C......C          ",
+   "C.......CCCCCCCCC ",
+   " CCCCC...........C",
+   "      C..........C",
+   "       CCCCCCCCCC "
+  ],
+  [
+   "                  ",
+   " CCCCCC           ",
+   " CCCCCCC   CCCCCC ",
+   "      CCCCC......C",
+   "       CCCC......C",
+   "           CCCCCC "
+  ],
+  [
+   "                  ",
+   "                  ",
+   "              CCC ",
+   "           CCC...C",
+   "           CCC...C",
+   "              CCC "
+  ],
+  [
+   "                  ",
+   "                  ",
+   "                  ",
+   "              CCC ",
+   "              CCC ",
+   "                  "
+  ]
+ ],
+ "connectors": [
+  {
+   "pos": [
+    1,
+    1,
+    2
+   ],
+   "facing": "west"
+  },
+  {
+   "pos": [
+    16,
+    3,
+    4
+   ],
+   "facing": "east"
+  }
+ ]
+}
