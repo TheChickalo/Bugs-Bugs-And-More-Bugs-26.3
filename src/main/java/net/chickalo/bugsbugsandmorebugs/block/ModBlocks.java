@@ -268,7 +268,7 @@ public class ModBlocks {
     public static final Block GRASSY_LOAM = registerBlock("grassy_loam", properties -> new net.chickalo.bugsbugsandmorebugs.block.custom.GrassyLoamBlock(properties.strength(0.6F).sound(SoundType.GRASS).randomTicks()));
     public static final Block ASHSTONE = registerBlock("ashstone", properties -> new SunderingHorizonBlock(properties.strength(8.0F, 3600000.0F).pushReaction(PushReaction.IMMOVEABLE).requiresCorrectToolForDrops().sound(SoundType.STONE).instrument(NoteBlockInstrument.BASEDRUM)));
     public static final Block SHATTERSTONE = registerBlock("shatterstone", properties -> new SunderingHorizonBlock(properties.strength(12.0F, 3600000.0F).pushReaction(PushReaction.IMMOVEABLE).requiresCorrectToolForDrops().sound(SoundType.STONE).instrument(NoteBlockInstrument.BASEDRUM)));
-    // Limestone family (maybe inherit more sandstone esque properties in the future idk)
+    // Limestone family
     public static final Block LIMESTONE = registerBlock("limestone",
             properties -> new Block(properties.strength(0.8f)
                     .requiresCorrectToolForDrops().sound(SoundType.STONE).instrument(NoteBlockInstrument.BASEDRUM)));
