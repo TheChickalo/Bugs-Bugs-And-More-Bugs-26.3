@@ -12,6 +12,10 @@ public final class MyrmidInventory {
     private final ItemStack[] slots = new ItemStack[SIZE];
     public MyrmidInventory() { Arrays.fill(slots, ItemStack.EMPTY); }
     public ItemStack item(int slot) { return slots[slot].copy(); }
+    public ItemStack firstItem() {
+        for (ItemStack stack : slots) if (!stack.isEmpty()) return stack.copyWithCount(1);
+        return ItemStack.EMPTY;
+    }
     public boolean insertOne(ItemStack source) {
         if (source.isEmpty()) return false;
         for (int i = 0; i < SIZE; i++) {
@@ -32,19 +36,23 @@ public final class MyrmidInventory {
     }
     /** A generous worker may share a surplus, but never gives away its last unit. */
     public boolean shareOne(MyrmidInventory recipient, MyrmidTraits preference) {
-        if (recipient == this) return false;
+        return !shareOneForDisplay(recipient, preference).isEmpty();
+    }
+    public ItemStack shareOneForDisplay(MyrmidInventory recipient, MyrmidTraits preference) {
+        if (recipient == this) return ItemStack.EMPTY;
         for (int desired : new int[]{2, 0}) {
             for (int i = 0; i < SIZE; i++) {
                 ItemStack stack = slots[i];
                 if (stack.getCount() < 2 || !preference.acceptsGiftType(stack)
                         || preference.preference(stack) != desired) continue;
                 if (recipient.insertOne(stack)) {
+                    ItemStack shown = stack.copyWithCount(1);
                     stack.shrink(1);
-                    return true;
+                    return shown;
                 }
             }
         }
-        return false;
+        return ItemStack.EMPTY;
     }
     /** Apologies are deliberate gifts, and may use the donor's last item. */
     public boolean hasApologyGift(MyrmidTraits recipient) {

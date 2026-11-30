@@ -3,6 +3,7 @@ package net.chickalo.bugsbugsandmorebugs.block.custom;
 import net.minecraft.core.BlockPos;
 import net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidColonyData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -51,7 +52,10 @@ public final class MyrmidColonyBlocks {
         }
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(STATE); }
         private MyrmidColonyData.Colony activate(ServerLevel level, BlockPos pos) {
-            MyrmidColonyData.Colony colony = MyrmidColonyData.get(level).establish(level, pos);
+            MyrmidColonyData data = MyrmidColonyData.get(level);
+            boolean fresh = data.at(pos) == null;
+            MyrmidColonyData.Colony colony = data.establish(level, pos);
+            if (fresh) level.sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX()+0.5, pos.getY()+1.2, pos.getZ()+0.5, 8, 0.35, 0.25, 0.35, 0.02);
             BlockState state = level.getBlockState(pos);
             if (state.is(this) && state.getValue(STATE) != ScentState.ACTIVE)
                 level.setBlock(pos, state.setValue(STATE, ScentState.ACTIVE), Block.UPDATE_ALL);
@@ -64,8 +68,10 @@ public final class MyrmidColonyBlocks {
         @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
             if (level instanceof ServerLevel server) {
                 MyrmidColonyData.Colony colony = activate(server, pos);
+                MyrmidColonyData data = MyrmidColonyData.get(server);
+                data.rooms().tick(server, data, colony);
                 player.sendOverlayMessage(Component.literal("Colony " + colony.id().substring(0, 8)
-                    + " | " + colony.foundingBiome() + " | Reputation: " + colony.reputationOf(player.getUUID())));
+                    + " | Reputation: " + colony.reputationOf(player.getUUID()) + " | " + data.rooms().summary(colony.id())));
             }
             return InteractionResult.SUCCESS;
         }

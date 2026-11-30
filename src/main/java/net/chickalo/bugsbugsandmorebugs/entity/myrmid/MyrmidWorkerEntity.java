@@ -33,6 +33,31 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
         REST_END = 111, WARNING = 112, RELAX = 113, FEUD_REFUSE = 114;
     private static final EntityDataAccessor<Integer> SOCIAL_POSE = SynchedEntityData.defineId(MyrmidWorkerEntity.class, EntityDataSerializers.INT);
     private static final int NEUTRAL = 0, TALK = 1, LISTEN = 2, REST = 3, CONSIDER = 4, DEFENSIVE = 5, RELUCTANT = 6;
+    private static final byte EXAMINE_QUICK = 115, EXAMINE_CAREFUL = 116;
+    private static final EntityDataAccessor<ItemStack> DISPLAY_ITEM = SynchedEntityData.defineId(MyrmidWorkerEntity.class, EntityDataSerializers.ITEM_STACK);
+    private int displayTicks, reactionAt;
+    private byte pendingReaction;
+    public ItemStack displayedItem() { return entityData.get(DISPLAY_ITEM); }
+    private void showItem(ItemStack item, int ticks) {
+        if (item.isEmpty()) return;
+        entityData.set(DISPLAY_ITEM, item.copyWithCount(1));
+        displayTicks = ticks;
+        pendingReaction = 0;
+    }
+    private void inspectItem(ServerLevel server, ItemStack item, byte reaction) {
+        boolean careful = traits().curiosity() >= 55;
+        int duration = careful ? 48 : 28;
+        showItem(item, duration + (reaction == 0 ? 6 : 35));
+        pendingReaction = reaction;
+        reactionAt = displayTicks - duration;
+        server.broadcastEntityEvent(this, careful ? EXAMINE_CAREFUL : EXAMINE_QUICK);
+        getNavigation().stop();
+    }
+    private void clearDisplayedItem() {
+        displayTicks = 0;
+        pendingReaction = 0;
+        entityData.set(DISPLAY_ITEM, ItemStack.EMPTY);
+    }
     private static final EntityDataAccessor<Integer> COLONY_PALETTE = SynchedEntityData.defineId(MyrmidWorkerEntity.class, EntityDataSerializers.INT);
     private String colonyId = "", colonyDimension = "";
     private MyrmidColonyData.Colony home;
@@ -61,6 +86,7 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
         super.defineSynchedData(builder);
         builder.define(SOCIAL_POSE, NEUTRAL);
         builder.define(COLONY_PALETTE, -1);
+        builder.define(DISPLAY_ITEM, ItemStack.EMPTY);
     }
     private void socialPose(int pose) { entityData.set(SOCIAL_POSE, pose); }
     private String poseClip() {
@@ -78,11 +104,12 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, new PanicGoal(this, 1.5));
         goalSelector.addGoal(2, new ReturnHomeGoal());
-        goalSelector.addGoal(3, new SocialGoal());
-        goalSelector.addGoal(4, new RestGoal());
-        goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.8));
-        goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 6.0F));
-        goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+        goalSelector.addGoal(3, new InspectItemGoal());
+        goalSelector.addGoal(4, new SocialGoal());
+        goalSelector.addGoal(5, new RestGoal());
+        goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.8));
+        goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 6.0F));
+        goalSelector.addGoal(8, new RandomLookAroundGoal(this));
     }
     @Override public boolean removeWhenFarAway(double distance) { return false; }
     @Override public int myrmidColony() {
@@ -107,6 +134,8 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
                 colonyId = home.id();
                 colonyDimension = dimension;
                 entityData.set(COLONY_PALETTE, home.palette());
+                socialParticles(level, this, true);
+                level.broadcastEntityEvent(this, (byte)117);
                 if (partner != null && foreignTo(partner)) endEncounter();
             }
         } else {
@@ -150,6 +179,18 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
         }
         if (!(level() instanceof ServerLevel server) || !isAlive()) return;
         refreshColony(server);
+        if (home != null) {
+            MyrmidColonyData data = MyrmidColonyData.get(server);
+            data.rooms().tick(server, data, home);
+        }
+        if (displayTicks > 0) {
+            --displayTicks;
+            if (pendingReaction != 0 && displayTicks == reactionAt) {
+                server.broadcastEntityEvent(this, pendingReaction);
+                pendingReaction = 0;
+            }
+            if (displayTicks == 0) clearDisplayedItem();
+        }
         if (greetingCooldown > 0) --greetingCooldown;
         if (investigateCooldown > 0) --investigateCooldown;
         if (socialCooldown > 0) --socialCooldown;
@@ -176,9 +217,16 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
             defensive = shouldDefend;
             socialPose(defensive ? DEFENSIVE : (resting && traits().laziness() >= 50 ? REST : NEUTRAL));
             server.broadcastEntityEvent(this, defensive ? WARNING : RELAX);
+            if (defensive) {
+                clearDisplayedItem();
+                socialParticles(server, this, false);
+            }
         }
-        if (defensive && threat != null) getLookControl().setLookAt(threat, 30F, 30F);
-        if (nearby != null && !playerWasNear && greetingCooldown == 0 && partner == null && !defensive && hurtTime == 0) {
+        if (defensive && threat != null) {
+            getLookControl().setLookAt(threat, 30F, 30F);
+            if (tickCount % 80 == 0) socialParticles(server, this, false);
+        }
+        if (nearby != null && !playerWasNear && greetingCooldown == 0 && partner == null && !defensive && displayTicks == 0 && hurtTime == 0) {
             int trust = Math.min(trustOf(nearby.getUUID()), colonyReputation(nearby.getUUID()));
             if (trust >= 0 && random.nextInt(100) < Math.clamp(traits().friendliness() + trust / 2, 5, 95)) {
                 getLookControl().setLookAt(nearby, 30F, 30F);
@@ -193,28 +241,32 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
         ItemStack held = player.getItemInHand(hand);
         if (!held.isEmpty() && !traits().acceptsGiftType(held)) return super.mobInteract(player, hand);
         if (player.isSpectator()) return super.mobInteract(player, hand);
-        if (level() instanceof ServerLevel server && investigateCooldown == 0 && partner == null && hurtTime == 0) {
+        if (level() instanceof ServerLevel server && investigateCooldown == 0 && displayTicks == 0 && partner == null && hurtTime == 0) {
             getLookControl().setLookAt(player, 30F, 30F);
             if (held.isEmpty()) {
-                server.broadcastEntityEvent(this, INVESTIGATE);
+                ItemStack sample = inventory.firstItem();
+                if (!sample.isEmpty() && !defensive) inspectItem(server, sample, (byte)0);
+                else server.broadcastEntityEvent(this, INVESTIGATE);
             } else {
                 int preference = traits().preference(held);
+                ItemStack preview = held.copyWithCount(1);
                 if (preference < 0 || !inventory.insertOne(held)) {
-                    server.broadcastEntityEvent(this, preference < 0 ? GIFT_DISLIKE : REJECT);
+                    inspectItem(server, preview, preference < 0 ? GIFT_DISLIKE : REJECT);
                 } else {
                     if (!player.isCreative()) held.shrink(1);
                     playerTrust.change(player.getUUID(), preference == 2 ? 8 : 3);
                     MyrmidColonyData.get(server).changeReputation(home, player.getUUID(), preference == 2 ? 3 : 1);
-                    server.broadcastEntityEvent(this, preference == 2 ? GIFT_FAVORITE : GIFT_ORDINARY);
+                    inspectItem(server, preview, preference == 2 ? GIFT_FAVORITE : GIFT_ORDINARY);
                 }
             }
-            investigateCooldown = 65;
+            investigateCooldown = 90;
         }
         return InteractionResult.SUCCESS;
     }
     @Override public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         boolean hit = super.hurtServer(level, source, amount);
         if (hit) {
+            clearDisplayedItem();
             endEncounter();
             greetingCooldown = 200;
             if (source.getEntity() instanceof Player p) {
@@ -226,6 +278,9 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
     }
     @Override public void handleEntityEvent(byte id) {
         switch (id) {
+            case EXAMINE_QUICK -> myrmidAnimator().play("myrmid.trade.examine_quick");
+            case EXAMINE_CAREFUL -> myrmidAnimator().play("myrmid.trade.examine_careful");
+            case 117 -> myrmidAnimator().play("myrmid.colony.recognize_member");
             case GREET -> myrmidAnimator().play("myrmid.greet");
             case INVESTIGATE -> myrmidAnimator().play("myrmid.investigate");
             case OFFER -> myrmidAnimator().play("myrmid.trade.offer");
@@ -248,7 +303,7 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
     }
     private boolean available() {
         return isAlive() && !isRemoved() && partner == null && !resting && !defensive && !outsideHome() && socialCooldown == 0
-            && hurtTime == 0 && onGround() && !isInWater() && investigateCooldown == 0;
+            && displayTicks == 0 && hurtTime == 0 && onGround() && !isInWater() && investigateCooldown == 0;
     }
     private boolean feudingWith(MyrmidWorkerEntity other) {
         return familiarityWith(other.getUUID()) < 0 || other.familiarityWith(getUUID()) < 0;
@@ -263,12 +318,14 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
         MyrmidWorkerEntity other = partner;
         if (other == null) return;
         partner = null;
+        clearDisplayedItem();
         socialPose(NEUTRAL);
         socialInitiator = false;
         socialCooldown = traits().socialCooldown() + random.nextInt(100);
         getNavigation().stop();
         if (other.partner == this) {
             other.partner = null;
+            other.clearDisplayedItem();
             other.socialPose(NEUTRAL);
             other.socialInitiator = false;
             other.socialCooldown = other.traits().socialCooldown() + other.random.nextInt(100);
@@ -378,6 +435,7 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
             if (apologySlot < 0) { endEncounter(); return; }
             socialPose(NEUTRAL);
             other.socialPose(CONSIDER);
+            showItem(inventory.item(apologySlot), 115);
             server.broadcastEntityEvent(this, APOLOGY_OFFER);
         }
         // Allow the longer Stage 5 offer to finish before moving the item.
@@ -390,6 +448,8 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
             forgiven = !gift.isEmpty() && chance > 0 && random.nextInt(100) < chance
                 && inventory.transferOne(apologySlot, other.inventory);
             if (forgiven) {
+                clearDisplayedItem();
+                other.showItem(gift, 55);
                 acquaintances.set(other.getUUID(), 10);
                 other.acquaintances.set(getUUID(), 10);
                 server.broadcastEntityEvent(other, APOLOGY_ACCEPT);
@@ -414,11 +474,21 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
             worker.getZ(), 1, 0.12, 0.1, 0.12, 0.0);
     }
     private static boolean shareWith(ServerLevel server, MyrmidWorkerEntity donor, MyrmidWorkerEntity receiver) {
-        if (!donor.inventory.shareOne(receiver.inventory, receiver.traits())) return false;
+        ItemStack shared = donor.inventory.shareOneForDisplay(receiver.inventory, receiver.traits());
+        if (shared.isEmpty()) return false;
+        donor.showItem(shared, 24);
+        receiver.showItem(shared, 45);
         server.broadcastEntityEvent(donor, OFFER);
         server.broadcastEntityEvent(receiver, RECEIVE);
         receiver.acquaintances.change(donor.getUUID(), 5);
         return true;
+    }
+    private final class InspectItemGoal extends Goal {
+        InspectItemGoal() { setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK)); }
+        @Override public boolean canUse() { return displayTicks > 0 && partner == null && !defensive && !outsideHome() && !isInWater() && hurtTime == 0; }
+        @Override public boolean canContinueToUse() { return canUse(); }
+        @Override public void start() { getNavigation().stop(); }
+        @Override public void tick() { getNavigation().stop(); }
     }
     private final class ReturnHomeGoal extends Goal {
         private int retryAt, nextPath;

@@ -37,6 +37,18 @@ public final class MyrmidColonyData extends SavedData {
         }
     }
     private final Map<String, Colony> colonies = new HashMap<>();
+    private final MyrmidRooms rooms = new MyrmidRooms();
+    public MyrmidRooms rooms() { return rooms; }
+    public boolean ownsFixture(Colony colony, BlockPos pos) {
+        double distance = colony.anchor().distSqr(pos);
+        if (distance > HOME_RADIUS * HOME_RADIUS) return false;
+        for (Colony other : colonies.values()) {
+            if (other == colony) continue;
+            double otherDistance = other.anchor().distSqr(pos);
+            if (otherDistance < distance || (otherDistance == distance && other.id().compareTo(colony.id()) < 0)) return false;
+        }
+        return true;
+    }
     private final Map<BlockPos, String> anchors = new HashMap<>();
     private static final Codec<MyrmidColonyData> CODEC = Colony.CODEC.listOf().xmap(MyrmidColonyData::new,
         data -> new ArrayList<>(data.colonies.values()));
@@ -76,7 +88,7 @@ public final class MyrmidColonyData extends SavedData {
     }
     public void remove(BlockPos pos) {
         String id = anchors.remove(pos);
-        if (id != null) { colonies.remove(id); setDirty(); }
+        if (id != null) { colonies.remove(id); rooms.remove(id); setDirty(); }
     }
     /** An unloaded anchor is not evidence of destruction. Never force-load chunks. */
     public Colony validate(ServerLevel level, String id) {
