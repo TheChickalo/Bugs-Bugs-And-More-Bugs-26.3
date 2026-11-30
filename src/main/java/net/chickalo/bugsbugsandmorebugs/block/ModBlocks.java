@@ -774,10 +774,10 @@ public class ModBlocks {
     public static final Block CARVED_NEST_STONE_WALL = registerBlock("carved_nest_stone_wall", p -> new WallBlock(p.strength(1.8F, 4F).sound(SoundType.STONE)));
     public static final Block NEST_MOSAIC_SLAB = registerBlock("nest_mosaic_slab", p -> new SlabBlock(p.strength(1.8F, 4F).sound(SoundType.STONE)));
     public static final Block SCENTSTONE = registerBlock("scentstone", p -> new MyrmidColonyBlocks.Scentstone(p.strength(2F, 4F).sound(SoundType.STONE).noOcclusion()));
-    public static final Block NEST_BEDDING = registerBlock("nest_bedding", p -> new MyrmidColonyBlocks.NestBedding(p.strength(0.4F).sound(SoundType.WOOD).noOcclusion().noCollision()));
-    public static final Block BROOD_BEDDING = registerBlock("brood_bedding", p -> new MyrmidColonyBlocks.BroodBedding(p.strength(0.5F).sound(SoundType.WOOD).noOcclusion().noCollision()));
+    public static final Block NEST_BEDDING = registerBlock("nest_bedding", p -> new MyrmidColonyBlocks.NestBedding(p.strength(0.4F).sound(SoundType.WOOD).noOcclusion()));
+    public static final Block BROOD_BEDDING = registerBlock("brood_bedding", p -> new MyrmidColonyBlocks.BroodBedding(p.strength(0.5F).sound(SoundType.WOOD).noOcclusion()));
     public static final Block SUPPLY_CRATE = registerBlock("supply_crate", p -> new MyrmidColonyBlocks.SupplyCrate(p.strength(1.2F).sound(SoundType.WOOD).noOcclusion()));
-    public static final Block BARTERING_MAT = registerBlock("bartering_mat", p -> new MyrmidColonyBlocks.BarteringMat(p.strength(0.3F).sound(SoundType.WOOL).noOcclusion().noCollision()));
+    public static final Block BARTERING_MAT = registerBlock("bartering_mat", p -> new MyrmidColonyBlocks.BarteringMat(p.strength(0.3F).sound(SoundType.WOOL).noOcclusion()));
     public static final Block FUNGAL_BED = registerBlock("fungal_bed", p -> new MyrmidColonyBlocks.FungalBed(p.strength(0.8F).sound(SoundType.GRAVEL).noOcclusion()));
     public static final Block NEST_FUNGUS = registerBlock("nest_fungus", p -> new MyrmidColonyBlocks.NestFungus(p.instabreak().sound(SoundType.FUNGUS).noOcclusion().noCollision()));
     public static final List<Block> MYRMID_COLONY_BLOCKS = List.of(
