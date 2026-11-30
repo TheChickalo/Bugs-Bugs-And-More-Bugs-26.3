@@ -64,8 +64,8 @@ public final class MyrmidColonyBlocks {
         @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
             if (level instanceof ServerLevel server) {
                 MyrmidColonyData.Colony colony = activate(server, pos);
-                player.displayClientMessage(Component.literal("Colony " + colony.id().substring(0, 8)
-                    + " | " + colony.foundingBiome() + " | Reputation: " + colony.reputationOf(player.getUUID())), true);
+                player.sendOverlayMessage(Component.literal("Colony " + colony.id().substring(0, 8)
+                    + " | " + colony.foundingBiome() + " | Reputation: " + colony.reputationOf(player.getUUID())));
             }
             return InteractionResult.SUCCESS;
         }
