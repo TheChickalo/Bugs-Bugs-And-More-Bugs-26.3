@@ -1,5 +1,7 @@
 # Myrmid rooms and visible interaction
 
+> Room recognition below is superseded by chamber-based recognition; see docs/myrmid/README.md. The registration and item-display notes still apply.
+
 Furniture-derived functional zones, not enclosed-room detection. Existing colony anchors own markers within 32 blocks and ±16 vertically; nearest colony wins overlap, ties use UUID. Same-type markers within four blocks and one vertical block form a cluster if the short sampled path above the furniture is air. Different functions can share a chamber. Each room has a fixture list and representative fixture center, capacity = number of fixtures. No worker claims an individual marker. The Scentstone itself is a scent chamber. Nursery = brood bedding; sleeping quarters = nest bedding; storeroom = supply crate; fungal garden = fungal bed; bartering hall = bartering mat. Aphid pasture, room navigation, inventory capacity and room jobs are deferred.
 
 Survey is one x-plane per five ticks per colony with a worker present (~16 seconds for first pass); resurvey starts after 30 seconds; only loaded chunks are observed and no chunk loads are forced. Max 512 markers per kind. Results are derived, not persistent, and may temporarily be incomplete for unloaded chunks. Empty-hand right-click Scentstone reports room counts. Survey continues while workers are loaded. Initial thresholds and grip transform need in-game tuning.
