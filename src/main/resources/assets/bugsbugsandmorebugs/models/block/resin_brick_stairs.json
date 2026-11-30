@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "bugsbugsandmorebugs:block/resin_bricks",
+    "top": "bugsbugsandmorebugs:block/resin_bricks",
+    "side": "bugsbugsandmorebugs:block/resin_bricks"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/bartering_mat"
+      }
+    },
+    {
+      "when": {
+        "goods": "seeds|mixed"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/bartering_mat_goods_seeds"
+      }
+    },
+    {
+      "when": {
+        "goods": "fungi|mixed"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/bartering_mat_goods_fungi"
+      }
+    }
+  ]
+}

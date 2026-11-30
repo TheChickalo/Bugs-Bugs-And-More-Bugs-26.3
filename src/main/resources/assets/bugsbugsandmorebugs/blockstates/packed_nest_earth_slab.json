@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "bugsbugsandmorebugs:block/packed_nest_earth_slab"
+    },
+    "type=top": {
+      "model": "bugsbugsandmorebugs:block/packed_nest_earth_slab_top"
+    },
+    "type=double": {
+      "model": "bugsbugsandmorebugs:block/packed_nest_earth"
+    }
+  }
+}

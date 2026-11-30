@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "bugsbugsandmorebugs:block/clay_lining",
+    "top": "bugsbugsandmorebugs:block/clay_lining",
+    "side": "bugsbugsandmorebugs:block/clay_lining"
+  }
+}

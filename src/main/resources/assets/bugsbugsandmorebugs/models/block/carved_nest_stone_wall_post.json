@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_wall_post",
+  "textures": {
+    "wall": "bugsbugsandmorebugs:block/carved_nest_stone"
+  }
+}

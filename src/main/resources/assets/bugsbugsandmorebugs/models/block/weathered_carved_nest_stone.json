@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "bugsbugsandmorebugs:block/weathered_carved_nest_stone"
+  }
+}

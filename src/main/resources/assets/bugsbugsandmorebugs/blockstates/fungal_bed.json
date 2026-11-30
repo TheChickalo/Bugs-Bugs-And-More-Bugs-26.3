@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "stage=0": {
+      "model": "bugsbugsandmorebugs:block/fungal_bed_stage0_empty"
+    },
+    "stage=1": {
+      "model": "bugsbugsandmorebugs:block/fungal_bed_stage1_inoculated"
+    },
+    "stage=2": {
+      "model": "bugsbugsandmorebugs:block/fungal_bed_stage2_pinning"
+    },
+    "stage=3": {
+      "model": "bugsbugsandmorebugs:block/fungal_bed_stage3_young"
+    },
+    "stage=4": {
+      "model": "bugsbugsandmorebugs:block/fungal_bed_stage4_developing"
+    },
+    "stage=5": {
+      "model": "bugsbugsandmorebugs:block/fungal_bed_stage5_mature"
+    },
+    "stage=6": {
+      "model": "bugsbugsandmorebugs:block/fungal_bed_stage6_harvested"
+    }
+  }
+}

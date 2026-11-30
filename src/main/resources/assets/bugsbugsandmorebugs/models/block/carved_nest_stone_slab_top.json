@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "bugsbugsandmorebugs:block/carved_nest_stone",
+    "top": "bugsbugsandmorebugs:block/carved_nest_stone",
+    "side": "bugsbugsandmorebugs:block/carved_nest_stone"
+  }
+}

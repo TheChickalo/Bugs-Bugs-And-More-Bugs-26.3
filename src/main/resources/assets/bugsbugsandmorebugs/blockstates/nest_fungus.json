@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "fungi=1": {
+      "model": "bugsbugsandmorebugs:block/nest_fungus"
+    },
+    "fungi=2": {
+      "model": "bugsbugsandmorebugs:block/two_nest_fungi"
+    },
+    "fungi=3": {
+      "model": "bugsbugsandmorebugs:block/three_nest_fungi"
+    },
+    "fungi=4": {
+      "model": "bugsbugsandmorebugs:block/four_nest_fungi"
+    }
+  }
+}

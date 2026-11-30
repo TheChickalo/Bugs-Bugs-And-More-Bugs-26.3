@@ -1,0 +1,422 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "rim": "bugsbugsandmorebugs:block/brood_bedding_rim",
+    "sub": "bugsbugsandmorebugs:block/brood_bedding_substrate",
+    "particle": "bugsbugsandmorebugs:block/brood_bedding_substrate"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        2,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ],
+          "texture": "#rim",
+          "cullface": "north"
+        },
+        "south": {
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ],
+          "texture": "#rim",
+          "cullface": "south"
+        },
+        "east": {
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ],
+          "texture": "#rim",
+          "cullface": "east"
+        },
+        "west": {
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ],
+          "texture": "#rim",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#sub"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#rim",
+          "cullface": "down"
+        }
+      },
+      "name": "substrate_base"
+    },
+    {
+      "from": [
+        0,
+        2,
+        0
+      ],
+      "to": [
+        16,
+        6,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            10,
+            16,
+            14
+          ],
+          "texture": "#rim",
+          "cullface": "north"
+        },
+        "south": {
+          "uv": [
+            0,
+            10,
+            16,
+            14
+          ],
+          "texture": "#rim"
+        },
+        "east": {
+          "uv": [
+            15,
+            10,
+            16,
+            14
+          ],
+          "texture": "#rim",
+          "cullface": "east"
+        },
+        "west": {
+          "uv": [
+            0,
+            10,
+            1,
+            14
+          ],
+          "texture": "#rim",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ],
+          "texture": "#rim"
+        }
+      },
+      "name": "wall_n"
+    },
+    {
+      "from": [
+        0,
+        2,
+        15
+      ],
+      "to": [
+        16,
+        6,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            10,
+            16,
+            14
+          ],
+          "texture": "#rim"
+        },
+        "south": {
+          "uv": [
+            0,
+            10,
+            16,
+            14
+          ],
+          "texture": "#rim",
+          "cullface": "south"
+        },
+        "east": {
+          "uv": [
+            0,
+            10,
+            1,
+            14
+          ],
+          "texture": "#rim",
+          "cullface": "east"
+        },
+        "west": {
+          "uv": [
+            15,
+            10,
+            16,
+            14
+          ],
+          "texture": "#rim",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            0,
+            15,
+            16,
+            16
+          ],
+          "texture": "#rim"
+        }
+      },
+      "name": "wall_s"
+    },
+    {
+      "from": [
+        0,
+        2,
+        1
+      ],
+      "to": [
+        1,
+        6,
+        15
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            1,
+            10,
+            15,
+            14
+          ],
+          "texture": "#rim"
+        },
+        "west": {
+          "uv": [
+            1,
+            10,
+            15,
+            14
+          ],
+          "texture": "#rim",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            0,
+            1,
+            1,
+            15
+          ],
+          "texture": "#rim"
+        }
+      },
+      "name": "wall_w"
+    },
+    {
+      "from": [
+        15,
+        2,
+        1
+      ],
+      "to": [
+        16,
+        6,
+        15
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            1,
+            10,
+            15,
+            14
+          ],
+          "texture": "#rim",
+          "cullface": "east"
+        },
+        "west": {
+          "uv": [
+            1,
+            10,
+            15,
+            14
+          ],
+          "texture": "#rim"
+        },
+        "up": {
+          "uv": [
+            15,
+            1,
+            16,
+            15
+          ],
+          "texture": "#rim"
+        }
+      },
+      "name": "wall_e"
+    },
+    {
+      "from": [
+        7,
+        2,
+        1
+      ],
+      "to": [
+        9,
+        4,
+        15
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            1,
+            12,
+            15,
+            14
+          ],
+          "texture": "#rim"
+        },
+        "west": {
+          "uv": [
+            1,
+            12,
+            15,
+            14
+          ],
+          "texture": "#rim"
+        },
+        "up": {
+          "uv": [
+            7,
+            1,
+            9,
+            15
+          ],
+          "texture": "#rim"
+        }
+      },
+      "name": "divider_ns"
+    },
+    {
+      "from": [
+        1,
+        2,
+        7
+      ],
+      "to": [
+        7,
+        4,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            12,
+            15,
+            14
+          ],
+          "texture": "#rim"
+        },
+        "south": {
+          "uv": [
+            1,
+            12,
+            7,
+            14
+          ],
+          "texture": "#rim"
+        },
+        "up": {
+          "uv": [
+            1,
+            7,
+            7,
+            9
+          ],
+          "texture": "#rim"
+        }
+      },
+      "name": "divider_w"
+    },
+    {
+      "from": [
+        9,
+        2,
+        7
+      ],
+      "to": [
+        15,
+        4,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            12,
+            7,
+            14
+          ],
+          "texture": "#rim"
+        },
+        "south": {
+          "uv": [
+            9,
+            12,
+            15,
+            14
+          ],
+          "texture": "#rim"
+        },
+        "up": {
+          "uv": [
+            9,
+            7,
+            15,
+            9
+          ],
+          "texture": "#rim"
+        }
+      },
+      "name": "divider_e"
+    }
+  ]
+}

@@ -1,0 +1,673 @@
+{
+ "format": "bbmb.aphid_animation_manifest.v1",
+ "walk_time_scale": 15.384615384615383,
+ "scurry_time_scale": 8.266666666666666,
+ "walk_speed_scale": 5.0,
+ "animations": {
+  "aphid.idle": {
+   "duration_s": 4.0,
+   "loop": true,
+   "layer": "base",
+   "trigger": "Default stationary state.",
+   "transitions": "Crossfade 5 ticks from/to walk (driven by walk speed). Alternates: idle.look_around, idle.shift_weight, groom every 3-6 cycles.",
+   "affected_bones": [
+    "abdomen",
+    "head",
+    "left_antenna",
+    "right_antenna"
+   ],
+   "keyframes": 23,
+   "sound_markers": [],
+   "particle_markers": [],
+   "movement_sync": null,
+   "java_enum": "IDLE"
+  },
+  "aphid.idle.look_around": {
+   "duration_s": 5.0,
+   "loop": true,
+   "layer": "base",
+   "trigger": "Random idle variation (one cycle, then return to aphid.idle).",
+   "transitions": "Starts and ends at rest pose; swap with aphid.idle at a cycle boundary.",
+   "affected_bones": [
+    "abdomen",
+    "body",
+    "head",
+    "left_antenna",
+    "right_antenna"
+   ],
+   "keyframes": 35,
+   "sound_markers": [],
+   "particle_markers": [],
+   "movement_sync": null,
+   "java_enum": "IDLE_LOOK_AROUND"
+  },
+  "aphid.idle.shift_weight": {
+   "duration_s": 4.5,
+   "loop": true,
+   "layer": "base",
+   "trigger": "Random idle variation (one cycle).",
+   "transitions": "Starts and ends at rest pose.",
+   "affected_bones": [
+    "abdomen",
+    "body",
+    "head",
+    "left_antenna",
+    "left_front_leg_lower",
+    "left_front_leg_upper",
+    "left_hind_leg_lower",
+    "left_hind_leg_upper",
+    "left_middle_leg_lower",
+    "left_middle_leg_upper",
+    "right_antenna",
+    "right_front_leg_lower",
+    "right_front_leg_upper",
+    "right_hind_leg_lower",
+    "right_hind_leg_upper",
+    "right_middle_leg_upper"
+   ],
+   "keyframes": 151,
+   "sound_markers": [],
+   "particle_markers": [],
+   "movement_sync": null,
+   "java_enum": "IDLE_SHIFT_WEIGHT"
+  },
+  "aphid.walk": {
+   "duration_s": 1.0,
+   "loop": true,
+   "layer": "locomotion",
+   "trigger": "Movement; driven by walkAnimationPos/Speed via KeyframeAnimation.applyWalk.",
+   "transitions": "Weight = walk speed (vanilla); idle keeps running underneath at (1 - speed) weight.",
+   "affected_bones": [
+    "abdomen",
+    "body",
+    "head",
+    "left_antenna",
+    "left_front_leg_lower",
+    "left_front_leg_upper",
+    "left_hind_leg_lower",
+    "left_hind_leg_upper",
+    "left_middle_leg_lower",
+    "left_middle_leg_upper",
+    "right_antenna",
+    "right_front_leg_lower",
+    "right_front_leg_upper",
+    "right_hind_leg_lower",
+    "right_hind_leg_upper",
+    "right_middle_leg_lower",
+    "right_middle_leg_upper"
+   ],
+   "keyframes": 354,
+   "sound_markers": [
+    {
+     "t": 0.0,
+     "id": "bugsbugsandmorebugs:entity.aphid.step",
+     "bone": "right_middle_leg_lower"
+    },
+    {
+     "t": 0.5,
+     "id": "bugsbugsandmorebugs:entity.aphid.step",
+     "bone": "left_middle_leg_lower"
+    }
+   ],
+   "particle_markers": [],
+   "movement_sync": "applyWalk timeScale 15.3846, 0.3250 blocks/cycle",
+   "java_enum": "WALK"
+  },
+  "aphid.scurry": {
+   "duration_s": 0.62,
+   "loop": true,
+   "layer": "locomotion",
+   "trigger": "Fleeing / startled movement; applyWalk with scurry calibration.",
+   "transitions": "Enter from aphid.startled; exit to aphid.alert or aphid.idle with a 6-tick crossfade.",
+   "affected_bones": [
+    "abdomen",
+    "body",
+    "head",
+    "left_antenna",
+    "left_front_leg_lower",
+    "left_front_leg_upper",
+    "left_hind_leg_lower",
+    "left_hind_leg_upper",
+    "left_middle_leg_lower",
+    "left_middle_leg_upper",
+    "right_antenna",
+    "right_front_leg_lower",
+    "right_front_leg_upper",
+    "right_hind_leg_lower",
+    "right_hind_leg_upper",
+    "right_middle_leg_lower",
+    "right_middle_leg_upper"
+   ],
+   "keyframes": 354,
+   "sound_markers": [
+    {
+     "t": 0.0,
+     "id": "bugsbugsandmorebugs:entity.aphid.scurry_step",
+     "bone": "right_middle_leg_lower"
+    },
+    {
+     "t": 0.31,
+     "id": "bugsbugsandmorebugs:entity.aphid.scurry_step",
+     "bone": "left_middle_leg_lower"
+    }
+   ],
+   "particle_markers": [],
+   "movement_sync": "applyWalk timeScale 8.2667, 0.3750 blocks/cycle",
+   "java_enum": "SCURRY"
+  },
+  "aphid.investigate_plant": {
+   "duration_s": 2.6,
+   "loop": false,
+   "layer": "action",
+   "trigger": "AI found suitable vegetation within ~1 block; entity stationary, facing plant.",
+   "transitions": "Ends in the feeding pose: start aphid.feed immediately (no fade) or crossfade 6 ticks to idle.",
+   "affected_bones": [
+    "abdomen",
+    "body",
+    "feeding_mouthpart",
+    "head",
+    "left_antenna",
+    "left_front_leg_lower",
+    "left_front_leg_upper",
+    "left_hind_leg_lower",
+    "left_hind_leg_upper",
+    "left_middle_leg_lower",
+    "left_middle_leg_upper",
+    "right_antenna",
+    "right_front_leg_lower",
+    "right_front_leg_upper",
+    "right_hind_leg_lower",
+    "right_hind_leg_upper",
+    "right_middle_leg_lower",
+    "right_middle_leg_upper"
+   ],
+   "keyframes": 119,
+   "sound_markers": [
+    {
+     "t": 0.45,
+     "id": "bugsbugsandmorebugs:entity.aphid.sniff",
+     "bone": null
+    },
+    {
+     "t": 0.95,
+     "id": "bugsbugsandmorebugs:entity.aphid.step",
+     "bone": "right_front_leg_lower"
+    }
+   ],
+   "particle_markers": [],
+   "movement_sync": null,
+   "java_enum": "INVESTIGATE_PLANT"
+  },
+  "aphid.feed": {
+   "duration_s": 3.2,
+   "loop": true,
+   "layer": "state",
+   "trigger": "Feeding state (sap). Hold while AI feed goal is active.",
+   "transitions": "Entered from investigate_plant (pose-matched) or 6-tick fade-in; leave via aphid.feed_end.",
+   "affected_bones": [
+    "abdomen",
+    "body",
+    "feeding_mouthpart",
+    "head",
+    "left_antenna",
+    "left_front_leg_lower",
+    "left_front_leg_upper",
+    "left_hind_leg_lower",
+    "left_hind_leg_upper",
+    "left_middle_leg_lower",
+    "left_middle_leg_upper",
+    "right_antenna",
+    "right_front_leg_lower",
+    "right_front_leg_upper",
+    "right_hind_leg_lower",
+    "right_hind_leg_upper",
+    "right_middle_leg_lower",
+    "right_middle_leg_upper"
+   ],
+   "keyframes": 63,
+   "sound_markers": [],
+   "particle_markers": [],
+   "movement_sync": null,
+   "java_enum": "FEED"
+  },
+  "aphid.feed_end": {
+   "duration_s": 1.4,
+   "loop": false,
+   "layer": "action",
+   "trigger": "Feeding goal ends.",
+   "transitions": "Starts from feeding pose (stop aphid.feed on the same tick); ends at rest -> idle.",
+   "affected_bones": [
+    "abdomen",
+    "body",
+    "feeding_mouthpart",
+    "head",
+    "left_antenna",
+    "left_front_leg_lower",
+    "left_front_leg_upper",
+    "left_hind_leg_lower",
+    "left_hind_leg_upper",
+    "left_middle_leg_lower",
+    "left_middle_leg_upper",
+    "right_antenna",
+    "right_front_leg_upper",
+    "right_hind_leg_lower",
+    "right_hind_leg_upper",
+    "right_middle_leg_lower",
+    "right_middle_leg_upper"
+   ],
+   "keyframes": 78,
+   "sound_markers": [
+    {
+     "t": 0.4,
+     "id": "bugsbugsandmorebugs:entity.aphid.feed_end",
+     "bone": null
+    }
+   ],
+   "particle_markers": [],
+   "movement_sync": null,
+   "java_enum": "FEED_END"
+  },
+  "aphid.produce_honeydew": {
+   "duration_s": 1.8,
+   "loop": false,
+   "layer": "action",
+   "trigger": "Gameplay system decides a honeydew drop is due (rare; interval controlled by gameplay).",
+   "transitions": "Plays over idle/feed/being_tended (additive-safe); starts and ends at rest.",
+   "affected_bones": [
+    "abdomen",
+    "body",
+    "left_antenna",
+    "left_front_leg_lower",
+    "left_front_leg_upper",
+    "left_hind_leg_lower",
+    "left_hind_leg_upper",
+    "left_middle_leg_lower",
+    "left_middle_leg_upper",
+    "right_antenna",
+    "right_front_leg_lower",
+    "right_front_leg_upper",
+    "right_hind_leg_lower",
+    "right_hind_leg_upper",
+    "right_middle_leg_lower",
+    "right_middle_leg_upper"
+   ],
+   "keyframes": 79,
+   "sound_markers": [
+    {
+     "t": 0.95,
+     "id": "bugsbugsandmorebugs:entity.aphid.honeydew",
+     "bone": null
+    }
+   ],
+   "particle_markers": [
+    {
+     "t": 0.92,
+     "type": "particle",
+     "id": "bugsbugsandmorebugs:honeydew_drop",
+     "bone": "honeydew_effect_anchor"
+    },
+    {
+     "t": 0.92,
+     "type": "resource",
+     "id": "bugsbugsandmorebugs:honeydew_ready",
+     "bone": "honeydew_effect_anchor"
+    }
+   ],
+   "movement_sync": null,
+   "java_enum": "PRODUCE_HONEYDEW"
+  },
+  "aphid.being_tended": {
+   "duration_s": 2.4,
+   "loop": true,
+   "layer": "state",
+   "trigger": "A Myrmid is playing myrmid.tend_aphid on this aphid (tending_interaction_anchor).",
+   "transitions": "6-tick fade in/out. produce_honeydew may play on top. Pair: myrmid.tend_aphid (2.4 s, same loop length).",
+   "affected_bones": [
+    "abdomen",
+    "body",
+    "head",
+    "left_antenna",
+    "left_front_leg_lower",
+    "left_front_leg_upper",
+    "left_hind_leg_lower",
+    "left_hind_leg_upper",
+    "left_middle_leg_lower",
+    "left_middle_leg_upper",
+    "right_antenna",
+    "right_front_leg_lower",
+    "right_front_leg_upper",
+    "right_hind_leg_lower",
+    "right_hind_leg_upper",
+    "right_middle_leg_lower",
+    "right_middle_leg_upper"
+   ],
+   "keyframes": 44,
+   "sound_markers": [
+    {
+     "t": 0.55,
+     "id": "bugsbugsandmorebugs:entity.aphid.content_soft",
+     "bone": null
+    }
+   ],
+   "particle_markers": [],
+   "movement_sync": null,
+   "java_enum": "BEING_TENDED"
+  },
+  "aphid.content": {
+   "duration_s": 1.5,
+   "loop": false,
+   "layer": "action",
+   "trigger": "After feeding or tending completes (positive reaction).",
+   "transitions": "Rest-to-rest one-shot; crossfade not required.",
+   "affected_bones": [
+    "abdomen",
+    "body",
+    "head",
+    "left_antenna",
+    "left_front_leg_lower",
+    "left_front_leg_upper",
+    "left_hind_leg_lower",
+    "left_hind_leg_upper",
+    "left_middle_leg_lower",
+    "left_middle_leg_upper",
+    "right_antenna",
+    "right_front_leg_lower",
+    "right_front_leg_upper",
+    "right_hind_leg_lower",
+    "right_hind_leg_upper",
+    "right_middle_leg_lower",
+    "right_middle_leg_upper"
+   ],
+   "keyframes": 98,
+   "sound_markers": [
+    {
+     "t": 0.3,
+     "id": "bugsbugsandmorebugs:entity.aphid.content",
+     "bone": null
+    }
+   ],
+   "particle_markers": [],
+   "movement_sync": null,
+   "java_enum": "CONTENT"
+  },
+  "aphid.groom": {
+   "duration_s": 2.4,
+   "loop": false,
+   "layer": "action",
+   "trigger": "Occasional idle variation (every 3-6 idle cycles, 25% chance).",
+   "transitions": "Rest-to-rest; walking cancels it (fade 4 ticks).",
+   "affected_bones": [
+    "body",
+    "head",
+    "left_antenna",
+    "left_front_leg_lower",
+    "left_front_leg_upper",
+    "left_hind_leg_lower",
+    "left_hind_leg_upper",
+    "left_middle_leg_lower",
+    "left_middle_leg_upper",
+    "right_antenna",
+    "right_front_leg_lower",
+    "right_front_leg_upper",
+    "right_hind_leg_lower",
+    "right_hind_leg_upper",
+    "right_middle_leg_lower",
+    "right_middle_leg_upper"
+   ],
+   "keyframes": 123,
+   "sound_markers": [
+    {
+     "t": 0.7,
+     "id": "bugsbugsandmorebugs:entity.aphid.groom",
+     "bone": null
+    },
+    {
+     "t": 1.3,
+     "id": "bugsbugsandmorebugs:entity.aphid.groom",
+     "bone": null
+    }
+   ],
+   "particle_markers": [],
+   "movement_sync": null,
+   "java_enum": "GROOM"
+  },
+  "aphid.rest": {
+   "duration_s": 6.0,
+   "loop": true,
+   "layer": "state",
+   "trigger": "Resting state (night, under vegetation, long idle).",
+   "transitions": "10-tick fade in/out (slow settle). Wake via aphid.startled if disturbed.",
+   "affected_bones": [
+    "abdomen",
+    "body",
+    "feeding_mouthpart",
+    "head",
+    "left_antenna",
+    "left_front_leg_lower",
+    "left_front_leg_upper",
+    "left_hind_leg_lower",
+    "left_hind_leg_upper",
+    "left_middle_leg_lower",
+    "left_middle_leg_upper",
+    "right_antenna",
+    "right_front_leg_lower",
+    "right_front_leg_upper",
+    "right_hind_leg_lower",
+    "right_hind_leg_upper",
+    "right_middle_leg_lower",
+    "right_middle_leg_upper"
+   ],
+   "keyframes": 58,
+   "sound_markers": [],
+   "particle_markers": [],
+   "movement_sync": null,
+   "java_enum": "REST"
+  },
+  "aphid.startled": {
+   "duration_s": 0.9,
+   "loop": false,
+   "layer": "action",
+   "trigger": "Hurt nearby, predator detected suddenly, loud block break.",
+   "transitions": "Rest-to-rest; follow with aphid.scurry (flee) or aphid.alert.",
+   "affected_bones": [
+    "abdomen",
+    "body",
+    "head",
+    "left_antenna",
+    "left_front_leg_lower",
+    "left_front_leg_upper",
+    "left_hind_leg_lower",
+    "left_hind_leg_upper",
+    "left_middle_leg_upper",
+    "right_antenna",
+    "right_front_leg_lower",
+    "right_front_leg_upper",
+    "right_hind_leg_lower",
+    "right_hind_leg_upper",
+    "right_middle_leg_lower",
+    "right_middle_leg_upper"
+   ],
+   "keyframes": 87,
+   "sound_markers": [
+    {
+     "t": 0.0,
+     "id": "bugsbugsandmorebugs:entity.aphid.startled",
+     "bone": null
+    }
+   ],
+   "particle_markers": [],
+   "movement_sync": null,
+   "java_enum": "STARTLED"
+  },
+  "aphid.alert": {
+   "duration_s": 3.0,
+   "loop": true,
+   "layer": "state",
+   "trigger": "Potential predator within detection range but not fleeing.",
+   "transitions": "6-tick fade in/out; to scurry on approach, to idle after ~5 s calm.",
+   "affected_bones": [
+    "abdomen",
+    "body",
+    "head",
+    "left_antenna",
+    "left_front_leg_lower",
+    "left_front_leg_upper",
+    "left_hind_leg_lower",
+    "left_hind_leg_upper",
+    "left_middle_leg_lower",
+    "left_middle_leg_upper",
+    "right_antenna",
+    "right_front_leg_lower",
+    "right_front_leg_upper",
+    "right_hind_leg_lower",
+    "right_hind_leg_upper",
+    "right_middle_leg_lower",
+    "right_middle_leg_upper"
+   ],
+   "keyframes": 45,
+   "sound_markers": [],
+   "particle_markers": [],
+   "movement_sync": null,
+   "java_enum": "ALERT"
+  },
+  "aphid.airborne": {
+   "duration_s": 0.8,
+   "loop": true,
+   "layer": "state",
+   "trigger": "!onGround && fallDistance > 0.4.",
+   "transitions": "4-tick fade in; replaced by aphid.land on touchdown.",
+   "affected_bones": [
+    "abdomen",
+    "left_antenna",
+    "left_front_leg_lower",
+    "left_front_leg_upper",
+    "left_hind_leg_lower",
+    "left_hind_leg_upper",
+    "left_middle_leg_lower",
+    "left_middle_leg_upper",
+    "right_antenna",
+    "right_front_leg_lower",
+    "right_front_leg_upper",
+    "right_hind_leg_lower",
+    "right_hind_leg_upper",
+    "right_middle_leg_lower",
+    "right_middle_leg_upper"
+   ],
+   "keyframes": 74,
+   "sound_markers": [],
+   "particle_markers": [],
+   "movement_sync": null,
+   "java_enum": "AIRBORNE"
+  },
+  "aphid.land": {
+   "duration_s": 0.6,
+   "loop": false,
+   "layer": "action",
+   "trigger": "Touchdown after aphid.airborne.",
+   "transitions": "Starts from airborne leg spread (approx.); ends at rest.",
+   "affected_bones": [
+    "abdomen",
+    "body",
+    "head",
+    "left_antenna",
+    "left_front_leg_lower",
+    "left_front_leg_upper",
+    "left_hind_leg_lower",
+    "left_hind_leg_upper",
+    "left_middle_leg_lower",
+    "left_middle_leg_upper",
+    "right_antenna",
+    "right_front_leg_lower",
+    "right_front_leg_upper",
+    "right_hind_leg_lower",
+    "right_hind_leg_upper",
+    "right_middle_leg_lower",
+    "right_middle_leg_upper"
+   ],
+   "keyframes": 95,
+   "sound_markers": [
+    {
+     "t": 0.0,
+     "id": "bugsbugsandmorebugs:entity.aphid.land",
+     "bone": null
+    }
+   ],
+   "particle_markers": [],
+   "movement_sync": null,
+   "java_enum": "LAND"
+  },
+  "aphid.hurt": {
+   "duration_s": 0.5,
+   "loop": false,
+   "layer": "reaction",
+   "trigger": "hurtTime begins (LivingEntity hurt). Vanilla red overlay still applies.",
+   "transitions": "Additive over anything; usually followed by startled -> scurry.",
+   "affected_bones": [
+    "abdomen",
+    "body",
+    "head",
+    "left_antenna",
+    "left_front_leg_lower",
+    "left_front_leg_upper",
+    "left_hind_leg_lower",
+    "left_hind_leg_upper",
+    "left_middle_leg_lower",
+    "left_middle_leg_upper",
+    "right_antenna",
+    "right_front_leg_lower",
+    "right_front_leg_upper",
+    "right_hind_leg_lower",
+    "right_hind_leg_upper",
+    "right_middle_leg_lower",
+    "right_middle_leg_upper"
+   ],
+   "keyframes": 86,
+   "sound_markers": [
+    {
+     "t": 0.0,
+     "id": "bugsbugsandmorebugs:entity.aphid.hurt",
+     "bone": null
+    }
+   ],
+   "particle_markers": [],
+   "movement_sync": null,
+   "java_enum": "HURT"
+  },
+  "aphid.death": {
+   "duration_s": 1.0,
+   "loop": "hold",
+   "layer": "reaction",
+   "trigger": "deathTime > 0 (renderer also applies the vanilla side-flip).",
+   "transitions": "Holds final pose (non-looping) until removal; vanilla death particles at 20 ticks.",
+   "affected_bones": [
+    "abdomen",
+    "head",
+    "left_antenna",
+    "left_front_leg_lower",
+    "left_front_leg_upper",
+    "left_hind_leg_lower",
+    "left_hind_leg_upper",
+    "left_middle_leg_lower",
+    "left_middle_leg_upper",
+    "right_antenna",
+    "right_front_leg_lower",
+    "right_front_leg_upper",
+    "right_hind_leg_lower",
+    "right_hind_leg_upper",
+    "right_middle_leg_lower",
+    "right_middle_leg_upper"
+   ],
+   "keyframes": 54,
+   "sound_markers": [
+    {
+     "t": 0.0,
+     "id": "bugsbugsandmorebugs:entity.aphid.death",
+     "bone": null
+    }
+   ],
+   "particle_markers": [],
+   "movement_sync": null,
+   "java_enum": "DEATH"
+  }
+ }
+}

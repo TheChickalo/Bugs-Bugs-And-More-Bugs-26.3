@@ -1,0 +1,1079 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "side": "bugsbugsandmorebugs:block/fungal_bed_side",
+    "top": "bugsbugsandmorebugs:block/fungal_bed_top_inoculated",
+    "rim": "bugsbugsandmorebugs:block/clay_lining",
+    "cap": "bugsbugsandmorebugs:block/fungal_cap",
+    "gills": "bugsbugsandmorebugs:block/fungal_gills",
+    "stem": "bugsbugsandmorebugs:block/fungal_stem",
+    "particle": "bugsbugsandmorebugs:block/fungal_bed_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            2,
+            16,
+            16
+          ],
+          "texture": "#side"
+        },
+        "south": {
+          "uv": [
+            0,
+            2,
+            16,
+            16
+          ],
+          "texture": "#side"
+        },
+        "east": {
+          "uv": [
+            0,
+            2,
+            16,
+            16
+          ],
+          "texture": "#side"
+        },
+        "west": {
+          "uv": [
+            0,
+            2,
+            16,
+            16
+          ],
+          "texture": "#side"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#top"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#side"
+        }
+      },
+      "name": "substrate"
+    },
+    {
+      "from": [
+        0,
+        14,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ],
+          "texture": "#side"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ],
+          "texture": "#side"
+        },
+        "east": {
+          "uv": [
+            15,
+            0,
+            16,
+            2
+          ],
+          "texture": "#side"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "texture": "#side"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ],
+          "texture": "#rim"
+        },
+        "down": {
+          "uv": [
+            0,
+            15,
+            16,
+            16
+          ],
+          "texture": "#side"
+        }
+      },
+      "name": "rim_n"
+    },
+    {
+      "from": [
+        0,
+        14,
+        15
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ],
+          "texture": "#side"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ],
+          "texture": "#side"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "texture": "#side"
+        },
+        "west": {
+          "uv": [
+            15,
+            0,
+            16,
+            2
+          ],
+          "texture": "#side"
+        },
+        "up": {
+          "uv": [
+            0,
+            15,
+            16,
+            16
+          ],
+          "texture": "#rim"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ],
+          "texture": "#side"
+        }
+      },
+      "name": "rim_s"
+    },
+    {
+      "from": [
+        0,
+        14,
+        1
+      ],
+      "to": [
+        1,
+        16,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15,
+            0,
+            16,
+            2
+          ],
+          "texture": "#side"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "texture": "#side"
+        },
+        "east": {
+          "uv": [
+            1,
+            0,
+            15,
+            2
+          ],
+          "texture": "#side"
+        },
+        "west": {
+          "uv": [
+            1,
+            0,
+            15,
+            2
+          ],
+          "texture": "#side"
+        },
+        "up": {
+          "uv": [
+            0,
+            1,
+            1,
+            15
+          ],
+          "texture": "#rim"
+        },
+        "down": {
+          "uv": [
+            0,
+            1,
+            1,
+            15
+          ],
+          "texture": "#side"
+        }
+      },
+      "name": "rim_w"
+    },
+    {
+      "from": [
+        15,
+        14,
+        1
+      ],
+      "to": [
+        16,
+        16,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "texture": "#side"
+        },
+        "south": {
+          "uv": [
+            15,
+            0,
+            16,
+            2
+          ],
+          "texture": "#side"
+        },
+        "east": {
+          "uv": [
+            1,
+            0,
+            15,
+            2
+          ],
+          "texture": "#side"
+        },
+        "west": {
+          "uv": [
+            1,
+            0,
+            15,
+            2
+          ],
+          "texture": "#side"
+        },
+        "up": {
+          "uv": [
+            15,
+            1,
+            16,
+            15
+          ],
+          "texture": "#rim"
+        },
+        "down": {
+          "uv": [
+            15,
+            1,
+            16,
+            15
+          ],
+          "texture": "#side"
+        }
+      },
+      "name": "rim_e"
+    },
+    {
+      "from": [
+        2,
+        14,
+        3
+      ],
+      "to": [
+        4,
+        18,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            14,
+            4
+          ],
+          "texture": "#stem"
+        },
+        "south": {
+          "uv": [
+            2,
+            0,
+            4,
+            4
+          ],
+          "texture": "#stem"
+        },
+        "east": {
+          "uv": [
+            11,
+            0,
+            13,
+            4
+          ],
+          "texture": "#stem"
+        },
+        "west": {
+          "uv": [
+            3,
+            0,
+            5,
+            4
+          ],
+          "texture": "#stem"
+        }
+      },
+      "name": "stem"
+    },
+    {
+      "from": [
+        1,
+        18,
+        2
+      ],
+      "to": [
+        5,
+        20,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            0,
+            15,
+            2
+          ],
+          "texture": "#cap"
+        },
+        "south": {
+          "uv": [
+            1,
+            0,
+            5,
+            2
+          ],
+          "texture": "#cap"
+        },
+        "east": {
+          "uv": [
+            10,
+            0,
+            14,
+            2
+          ],
+          "texture": "#cap"
+        },
+        "west": {
+          "uv": [
+            2,
+            0,
+            6,
+            2
+          ],
+          "texture": "#cap"
+        },
+        "up": {
+          "uv": [
+            1,
+            2,
+            5,
+            6
+          ],
+          "texture": "#cap"
+        },
+        "down": {
+          "uv": [
+            1,
+            10,
+            5,
+            14
+          ],
+          "texture": "#gills"
+        }
+      },
+      "name": "cap"
+    },
+    {
+      "from": [
+        7,
+        14,
+        3
+      ],
+      "to": [
+        9,
+        18,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0,
+            9,
+            4
+          ],
+          "texture": "#stem"
+        },
+        "south": {
+          "uv": [
+            7,
+            0,
+            9,
+            4
+          ],
+          "texture": "#stem"
+        },
+        "east": {
+          "uv": [
+            11,
+            0,
+            13,
+            4
+          ],
+          "texture": "#stem"
+        },
+        "west": {
+          "uv": [
+            3,
+            0,
+            5,
+            4
+          ],
+          "texture": "#stem"
+        }
+      },
+      "name": "stem"
+    },
+    {
+      "from": [
+        6,
+        18,
+        2
+      ],
+      "to": [
+        10,
+        20,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            0,
+            10,
+            2
+          ],
+          "texture": "#cap"
+        },
+        "south": {
+          "uv": [
+            6,
+            0,
+            10,
+            2
+          ],
+          "texture": "#cap"
+        },
+        "east": {
+          "uv": [
+            10,
+            0,
+            14,
+            2
+          ],
+          "texture": "#cap"
+        },
+        "west": {
+          "uv": [
+            2,
+            0,
+            6,
+            2
+          ],
+          "texture": "#cap"
+        },
+        "up": {
+          "uv": [
+            6,
+            2,
+            10,
+            6
+          ],
+          "texture": "#cap"
+        },
+        "down": {
+          "uv": [
+            6,
+            10,
+            10,
+            14
+          ],
+          "texture": "#gills"
+        }
+      },
+      "name": "cap"
+    },
+    {
+      "from": [
+        12,
+        14,
+        3
+      ],
+      "to": [
+        14,
+        18,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            0,
+            4,
+            4
+          ],
+          "texture": "#stem"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            14,
+            4
+          ],
+          "texture": "#stem"
+        },
+        "east": {
+          "uv": [
+            11,
+            0,
+            13,
+            4
+          ],
+          "texture": "#stem"
+        },
+        "west": {
+          "uv": [
+            3,
+            0,
+            5,
+            4
+          ],
+          "texture": "#stem"
+        }
+      },
+      "name": "stem"
+    },
+    {
+      "from": [
+        11,
+        18,
+        2
+      ],
+      "to": [
+        15,
+        20,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            0,
+            5,
+            2
+          ],
+          "texture": "#cap"
+        },
+        "south": {
+          "uv": [
+            11,
+            0,
+            15,
+            2
+          ],
+          "texture": "#cap"
+        },
+        "east": {
+          "uv": [
+            10,
+            0,
+            14,
+            2
+          ],
+          "texture": "#cap"
+        },
+        "west": {
+          "uv": [
+            2,
+            0,
+            6,
+            2
+          ],
+          "texture": "#cap"
+        },
+        "up": {
+          "uv": [
+            11,
+            2,
+            15,
+            6
+          ],
+          "texture": "#cap"
+        },
+        "down": {
+          "uv": [
+            11,
+            10,
+            15,
+            14
+          ],
+          "texture": "#gills"
+        }
+      },
+      "name": "cap"
+    },
+    {
+      "from": [
+        2,
+        14,
+        11
+      ],
+      "to": [
+        4,
+        18,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            14,
+            4
+          ],
+          "texture": "#stem"
+        },
+        "south": {
+          "uv": [
+            2,
+            0,
+            4,
+            4
+          ],
+          "texture": "#stem"
+        },
+        "east": {
+          "uv": [
+            3,
+            0,
+            5,
+            4
+          ],
+          "texture": "#stem"
+        },
+        "west": {
+          "uv": [
+            11,
+            0,
+            13,
+            4
+          ],
+          "texture": "#stem"
+        }
+      },
+      "name": "stem"
+    },
+    {
+      "from": [
+        1,
+        18,
+        10
+      ],
+      "to": [
+        5,
+        20,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            0,
+            15,
+            2
+          ],
+          "texture": "#cap"
+        },
+        "south": {
+          "uv": [
+            1,
+            0,
+            5,
+            2
+          ],
+          "texture": "#cap"
+        },
+        "east": {
+          "uv": [
+            2,
+            0,
+            6,
+            2
+          ],
+          "texture": "#cap"
+        },
+        "west": {
+          "uv": [
+            10,
+            0,
+            14,
+            2
+          ],
+          "texture": "#cap"
+        },
+        "up": {
+          "uv": [
+            1,
+            10,
+            5,
+            14
+          ],
+          "texture": "#cap"
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            5,
+            6
+          ],
+          "texture": "#gills"
+        }
+      },
+      "name": "cap"
+    },
+    {
+      "from": [
+        7,
+        14,
+        11
+      ],
+      "to": [
+        9,
+        18,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0,
+            9,
+            4
+          ],
+          "texture": "#stem"
+        },
+        "south": {
+          "uv": [
+            7,
+            0,
+            9,
+            4
+          ],
+          "texture": "#stem"
+        },
+        "east": {
+          "uv": [
+            3,
+            0,
+            5,
+            4
+          ],
+          "texture": "#stem"
+        },
+        "west": {
+          "uv": [
+            11,
+            0,
+            13,
+            4
+          ],
+          "texture": "#stem"
+        }
+      },
+      "name": "stem"
+    },
+    {
+      "from": [
+        6,
+        18,
+        10
+      ],
+      "to": [
+        10,
+        20,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            0,
+            10,
+            2
+          ],
+          "texture": "#cap"
+        },
+        "south": {
+          "uv": [
+            6,
+            0,
+            10,
+            2
+          ],
+          "texture": "#cap"
+        },
+        "east": {
+          "uv": [
+            2,
+            0,
+            6,
+            2
+          ],
+          "texture": "#cap"
+        },
+        "west": {
+          "uv": [
+            10,
+            0,
+            14,
+            2
+          ],
+          "texture": "#cap"
+        },
+        "up": {
+          "uv": [
+            6,
+            10,
+            10,
+            14
+          ],
+          "texture": "#cap"
+        },
+        "down": {
+          "uv": [
+            6,
+            2,
+            10,
+            6
+          ],
+          "texture": "#gills"
+        }
+      },
+      "name": "cap"
+    },
+    {
+      "from": [
+        12,
+        14,
+        11
+      ],
+      "to": [
+        14,
+        18,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            0,
+            4,
+            4
+          ],
+          "texture": "#stem"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            14,
+            4
+          ],
+          "texture": "#stem"
+        },
+        "east": {
+          "uv": [
+            3,
+            0,
+            5,
+            4
+          ],
+          "texture": "#stem"
+        },
+        "west": {
+          "uv": [
+            11,
+            0,
+            13,
+            4
+          ],
+          "texture": "#stem"
+        }
+      },
+      "name": "stem"
+    },
+    {
+      "from": [
+        11,
+        18,
+        10
+      ],
+      "to": [
+        15,
+        20,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            0,
+            5,
+            2
+          ],
+          "texture": "#cap"
+        },
+        "south": {
+          "uv": [
+            11,
+            0,
+            15,
+            2
+          ],
+          "texture": "#cap"
+        },
+        "east": {
+          "uv": [
+            2,
+            0,
+            6,
+            2
+          ],
+          "texture": "#cap"
+        },
+        "west": {
+          "uv": [
+            10,
+            0,
+            14,
+            2
+          ],
+          "texture": "#cap"
+        },
+        "up": {
+          "uv": [
+            11,
+            10,
+            15,
+            14
+          ],
+          "texture": "#cap"
+        },
+        "down": {
+          "uv": [
+            11,
+            2,
+            15,
+            6
+          ],
+          "texture": "#gills"
+        }
+      },
+      "name": "cap"
+    }
+  ]
+}

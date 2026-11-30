@@ -1,0 +1,154 @@
+[
+  {
+    "path": "src/main/resources/assets/bugsbugsandmorebugs/animations/myrmid_brood.animations.json",
+    "existed": false
+  },
+  {
+    "path": "src/main/resources/assets/bugsbugsandmorebugs/animations/myrmid_worker.animations.json",
+    "existed": true
+  },
+  {
+    "path": "src/main/resources/assets/bugsbugsandmorebugs/textures/block/supply_crate_contents.png",
+    "existed": true
+  },
+  {
+    "path": "src/main/resources/assets/bugsbugsandmorebugs/textures/entity/myrmid/myrmid_brood.png",
+    "existed": false
+  },
+  {
+    "path": "src/main/resources/assets/bugsbugsandmorebugs/textures/entity/myrmid/myrmid_brood_pigmented.png",
+    "existed": false
+  },
+  {
+    "path": "src/main/resources/assets/bugsbugsandmorebugs/models/block/brood_bedding.json",
+    "existed": true
+  },
+  {
+    "path": "src/main/resources/assets/bugsbugsandmorebugs/models/block/fungal_bed_stage0_empty.json",
+    "existed": true
+  },
+  {
+    "path": "src/main/resources/assets/bugsbugsandmorebugs/models/block/fungal_bed_stage1_inoculated.json",
+    "existed": true
+  },
+  {
+    "path": "src/main/resources/assets/bugsbugsandmorebugs/models/block/fungal_bed_stage2_pinning.json",
+    "existed": true
+  },
+  {
+    "path": "src/main/resources/assets/bugsbugsandmorebugs/models/block/fungal_bed_stage3_young.json",
+    "existed": true
+  },
+  {
+    "path": "src/main/resources/assets/bugsbugsandmorebugs/models/block/fungal_bed_stage4_developing.json",
+    "existed": true
+  },
+  {
+    "path": "src/main/resources/assets/bugsbugsandmorebugs/models/block/fungal_bed_stage5_mature.json",
+    "existed": true
+  },
+  {
+    "path": "src/main/resources/assets/bugsbugsandmorebugs/models/block/fungal_bed_stage6_harvested.json",
+    "existed": true
+  },
+  {
+    "path": "src/main/resources/assets/bugsbugsandmorebugs/models/block/nest_bedding.json",
+    "existed": true
+  },
+  {
+    "path": "src/main/resources/assets/bugsbugsandmorebugs/models/block/scentstone_abandoned.json",
+    "existed": true
+  },
+  {
+    "path": "src/main/resources/assets/bugsbugsandmorebugs/models/block/supply_crate.json",
+    "existed": true
+  },
+  {
+    "path": "src/main/resources/assets/bugsbugsandmorebugs/models/block/supply_crate_open.json",
+    "existed": true
+  },
+  {
+    "path": "src/main/java/net/chickalo/bugsbugsandmorebugs/entity/myrmid/anim/MyrmidBroodAnimator.java",
+    "existed": false
+  },
+  {
+    "path": "src/main/java/net/chickalo/bugsbugsandmorebugs/entity/myrmid/anim/MyrmidBroodAnimFrame.java",
+    "existed": false
+  },
+  {
+    "path": "src/main/java/net/chickalo/bugsbugsandmorebugs/entity/myrmid/anim/MyrmidBroodAnimLibrary.java",
+    "existed": false
+  },
+  {
+    "path": "src/main/java/net/chickalo/bugsbugsandmorebugs/entity/myrmid/anim/MyrmidPersonalityPresets.java",
+    "existed": false
+  },
+  {
+    "path": "src/main/java/net/chickalo/bugsbugsandmorebugs/entity/myrmid/anim/MyrmidStage5Clips.java",
+    "existed": false
+  },
+  {
+    "path": "src/main/java/net/chickalo/bugsbugsandmorebugs/entity/myrmid/brood/MyrmidBroodAnimated.java",
+    "existed": false
+  },
+  {
+    "path": "src/main/java/net/chickalo/bugsbugsandmorebugs/entity/myrmid/brood/MyrmidBroodCarrier.java",
+    "existed": false
+  },
+  {
+    "path": "src/main/java/net/chickalo/bugsbugsandmorebugs/entity/myrmid/brood/MyrmidBroodCarry.java",
+    "existed": false
+  },
+  {
+    "path": "src/main/java/net/chickalo/bugsbugsandmorebugs/entity/myrmid/brood/MyrmidBroodEntity.java",
+    "existed": false
+  },
+  {
+    "path": "src/main/java/net/chickalo/bugsbugsandmorebugs/entity/myrmid/brood/MyrmidBroodStage.java",
+    "existed": false
+  },
+  {
+    "path": "src/main/java/net/chickalo/bugsbugsandmorebugs/entity/myrmid/client/MyrmidClientRegistration.java",
+    "existed": true
+  },
+  {
+    "path": "src/main/java/net/chickalo/bugsbugsandmorebugs/entity/myrmid/client/MyrmidRenderState.java",
+    "existed": true
+  },
+  {
+    "path": "src/main/java/net/chickalo/bugsbugsandmorebugs/entity/myrmid/client/MyrmidWorkerRenderer.java",
+    "existed": true
+  },
+  {
+    "path": "src/main/java/net/chickalo/bugsbugsandmorebugs/entity/myrmid/brood/client/MyrmidBroodClient.java",
+    "existed": false
+  },
+  {
+    "path": "src/main/java/net/chickalo/bugsbugsandmorebugs/entity/myrmid/brood/client/MyrmidBroodModel.java",
+    "existed": false
+  },
+  {
+    "path": "src/main/java/net/chickalo/bugsbugsandmorebugs/entity/myrmid/brood/client/MyrmidBroodRenderer.java",
+    "existed": false
+  },
+  {
+    "path": "src/main/java/net/chickalo/bugsbugsandmorebugs/entity/myrmid/brood/client/MyrmidBroodRenderState.java",
+    "existed": false
+  },
+  {
+    "path": "src/main/java/net/chickalo/bugsbugsandmorebugs/entity/myrmid/brood/client/MyrmidCarriedBroodLayer.java",
+    "existed": false
+  },
+  {
+    "path": "src/main/java/net/chickalo/bugsbugsandmorebugs/entity/myrmid/MyrmidWorkerEntity.java",
+    "existed": true
+  },
+  {
+    "path": "src/main/java/net/chickalo/bugsbugsandmorebugs/entity/myrmid/MyrmidContent.java",
+    "existed": true
+  },
+  {
+    "path": "src/main/resources/assets/bugsbugsandmorebugs/lang/en_us.json",
+    "existed": true
+  }
+]
