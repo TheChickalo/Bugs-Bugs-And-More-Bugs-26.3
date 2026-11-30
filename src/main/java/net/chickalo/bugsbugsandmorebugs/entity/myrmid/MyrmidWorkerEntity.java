@@ -3,6 +3,9 @@ package net.chickalo.bugsbugsandmorebugs.entity.myrmid;
 import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.UUID;
+import com.mojang.serialization.Codec;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.LivingEntity;
 import net.chickalo.bugsbugsandmorebugs.entity.myrmid.anim.*;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -30,7 +33,11 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
         REST_END = 111, WARNING = 112, RELAX = 113, FEUD_REFUSE = 114;
     private static final EntityDataAccessor<Integer> SOCIAL_POSE = SynchedEntityData.defineId(MyrmidWorkerEntity.class, EntityDataSerializers.INT);
     private static final int NEUTRAL = 0, TALK = 1, LISTEN = 2, REST = 3, CONSIDER = 4, DEFENSIVE = 5, RELUCTANT = 6;
+    private static final EntityDataAccessor<Integer> COLONY_PALETTE = SynchedEntityData.defineId(MyrmidWorkerEntity.class, EntityDataSerializers.INT);
+    private String colonyId = "", colonyDimension = "";
+    private MyrmidColonyData.Colony home;
     private boolean defensive;
+    private int nextColonyCheck;
     private final MyrmidInventory inventory = new MyrmidInventory();
     private final MyrmidMemory playerTrust = new MyrmidMemory();
     private final MyrmidMemory acquaintances = new MyrmidMemory();
@@ -53,6 +60,7 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(SOCIAL_POSE, NEUTRAL);
+        builder.define(COLONY_PALETTE, -1);
     }
     private void socialPose(int pose) { entityData.set(SOCIAL_POSE, pose); }
     private String poseClip() {
@@ -69,15 +77,48 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, new PanicGoal(this, 1.5));
-        goalSelector.addGoal(2, new SocialGoal());
-        goalSelector.addGoal(3, new RestGoal());
-        goalSelector.addGoal(4, new WaterAvoidingRandomStrollGoal(this, 0.8));
-        goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 6.0F));
-        goalSelector.addGoal(6, new RandomLookAroundGoal(this));
+        goalSelector.addGoal(2, new ReturnHomeGoal());
+        goalSelector.addGoal(3, new SocialGoal());
+        goalSelector.addGoal(4, new RestGoal());
+        goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.8));
+        goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 6.0F));
+        goalSelector.addGoal(7, new RandomLookAroundGoal(this));
     }
     @Override public boolean removeWhenFarAway(double distance) { return false; }
-    // Palette is not yet colony identity: same/different colors do not affect friendship.
-    @Override public int myrmidColony() { return Math.floorMod(getUUID().hashCode(), 4); }
+    @Override public int myrmidColony() {
+        int palette = entityData.get(COLONY_PALETTE);
+        return palette < 0 ? Math.floorMod(getUUID().hashCode(), 4) : palette;
+    }
+    public String colonyId() { return colonyId; }
+    public boolean isNestmate(MyrmidWorkerEntity other) {
+        return !colonyId.isEmpty() && colonyId.equals(other.colonyId) && colonyDimension.equals(other.colonyDimension);
+    }
+    private boolean foreignTo(MyrmidWorkerEntity other) {
+        return !(colonyId.isEmpty() && other.colonyId.isEmpty()) && !isNestmate(other);
+    }
+    private void refreshColony(ServerLevel level) {
+        if (tickCount < nextColonyCheck) return;
+        nextColonyCheck = tickCount + 80 + random.nextInt(40);
+        MyrmidColonyData data = MyrmidColonyData.get(level);
+        String dimension = level.dimension().identifier().toString();
+        if (colonyId.isEmpty()) {
+            home = data.nearest(level, blockPosition());
+            if (home != null) {
+                colonyId = home.id();
+                colonyDimension = dimension;
+                entityData.set(COLONY_PALETTE, home.palette());
+                if (partner != null && foreignTo(partner)) endEncounter();
+            }
+        } else {
+            // Destruction or interdimensional travel does not silently reassign a worker.
+            home = colonyDimension.equals(dimension) ? data.validate(level, colonyId) : null;
+            if (home != null) entityData.set(COLONY_PALETTE, home.palette());
+        }
+    }
+    private int colonyReputation(UUID player) { return home == null ? 0 : home.reputationOf(player); }
+    private boolean outsideHome() {
+        return home != null && home.anchor().distSqr(blockPosition()) > MyrmidColonyData.HOME_RADIUS * MyrmidColonyData.HOME_RADIUS;
+    }
     public MyrmidTraits traits() {
         UUID id = getUUID();
         if (!id.equals(traitId)) { traitId = id; traits = MyrmidTraits.from(id); }
@@ -108,6 +149,7 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
             return;
         }
         if (!(level() instanceof ServerLevel server) || !isAlive()) return;
+        refreshColony(server);
         if (greetingCooldown > 0) --greetingCooldown;
         if (investigateCooldown > 0) --investigateCooldown;
         if (socialCooldown > 0) --socialCooldown;
@@ -118,17 +160,26 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
         Player nearby = server.players().stream()
             .filter(p -> p.isAlive() && !p.isSpectator() && distanceToSqr(p) <= 16 && hasLineOfSight(p))
             .min(Comparator.comparingDouble(p -> distanceToSqr(p))).orElse(null);
-        // Personal trust only; true foreign-colony recognition requires colony IDs later.
-        boolean shouldDefend = nearby != null && trustOf(nearby.getUUID()) <= -20
-            && partner == null && !resting && hurtTime == 0;
+        // Treat a stranger as a visitor, not an automatic combat target.
+        Player distrusted = server.players().stream()
+            .filter(p -> p.isAlive() && !p.isSpectator() && distanceToSqr(p) <= 25 && hasLineOfSight(p)
+                && (trustOf(p.getUUID()) <= -20 || colonyReputation(p.getUUID()) <= -20))
+            .min(Comparator.comparingDouble(p -> distanceToSqr(p))).orElse(null);
+        MyrmidWorkerEntity foreign = colonyId.isEmpty() ? null : server.getEntitiesOfClass(MyrmidWorkerEntity.class,
+            getBoundingBox().inflate(4), m -> m != this && m.isAlive() && foreignTo(m)
+                && distanceToSqr(m) <= 16 && hasLineOfSight(m))
+            .stream().min(Comparator.comparingDouble(m -> distanceToSqr(m))).orElse(null);
+        LivingEntity threat = distrusted != null ? distrusted : foreign;
+        boolean shouldDefend = threat != null && hurtTime == 0 && !outsideHome();
+        if (shouldDefend && partner != null) endEncounter();
         if (shouldDefend != defensive) {
             defensive = shouldDefend;
-            socialPose(defensive ? DEFENSIVE : NEUTRAL);
+            socialPose(defensive ? DEFENSIVE : (resting && traits().laziness() >= 50 ? REST : NEUTRAL));
             server.broadcastEntityEvent(this, defensive ? WARNING : RELAX);
         }
-        if (defensive && nearby != null) getLookControl().setLookAt(nearby, 30F, 30F);
-        if (nearby != null && !playerWasNear && greetingCooldown == 0 && partner == null && hurtTime == 0) {
-            int trust = trustOf(nearby.getUUID());
+        if (defensive && threat != null) getLookControl().setLookAt(threat, 30F, 30F);
+        if (nearby != null && !playerWasNear && greetingCooldown == 0 && partner == null && !defensive && hurtTime == 0) {
+            int trust = Math.min(trustOf(nearby.getUUID()), colonyReputation(nearby.getUUID()));
             if (trust >= 0 && random.nextInt(100) < Math.clamp(traits().friendliness() + trust / 2, 5, 95)) {
                 getLookControl().setLookAt(nearby, 30F, 30F);
                 server.broadcastEntityEvent(this, GREET);
@@ -153,6 +204,7 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
                 } else {
                     if (!player.isCreative()) held.shrink(1);
                     playerTrust.change(player.getUUID(), preference == 2 ? 8 : 3);
+                    MyrmidColonyData.get(server).changeReputation(home, player.getUUID(), preference == 2 ? 3 : 1);
                     server.broadcastEntityEvent(this, preference == 2 ? GIFT_FAVORITE : GIFT_ORDINARY);
                 }
             }
@@ -165,7 +217,10 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
         if (hit) {
             endEncounter();
             greetingCooldown = 200;
-            if (source.getEntity() instanceof Player p) playerTrust.change(p.getUUID(), -20);
+            if (source.getEntity() instanceof Player p) {
+                playerTrust.change(p.getUUID(), -20);
+                MyrmidColonyData.get(level).changeReputation(home, p.getUUID(), -12);
+            }
         }
         return hit;
     }
@@ -192,7 +247,7 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
         }
     }
     private boolean available() {
-        return isAlive() && !isRemoved() && partner == null && !resting && !defensive && socialCooldown == 0
+        return isAlive() && !isRemoved() && partner == null && !resting && !defensive && !outsideHome() && socialCooldown == 0
             && hurtTime == 0 && onGround() && !isInWater() && investigateCooldown == 0;
     }
     private boolean feudingWith(MyrmidWorkerEntity other) {
@@ -202,7 +257,7 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
         return partner != null && partner.partner == this && partner.isAlive() && !partner.isRemoved()
             && partner.level() == level() && hurtTime == 0 && partner.hurtTime == 0
             && !isInWater() && !partner.isInWater() && onGround() && partner.onGround()
-            && distanceToSqr(partner) <= 100;
+            && !foreignTo(partner) && !outsideHome() && !partner.outsideHome() && distanceToSqr(partner) <= 100;
     }
     private void endEncounter() {
         MyrmidWorkerEntity other = partner;
@@ -231,7 +286,7 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
             if (random.nextInt(100) >= traits().sociability()) return false;
             boolean tryApology = random.nextInt(100) < (traits().generosity() + traits().friendliness()) / 3;
             MyrmidWorkerEntity next = server.getEntitiesOfClass(MyrmidWorkerEntity.class, getBoundingBox().inflate(7),
-                    m -> m != MyrmidWorkerEntity.this && m.available() && hasLineOfSight(m) && distanceToSqr(m) <= 49
+                    m -> m != MyrmidWorkerEntity.this && !foreignTo(m) && m.available() && hasLineOfSight(m) && distanceToSqr(m) <= 49
                         && (!feudingWith(m) || (tryApology && inventory.hasApologyGift(m.traits()))))
                 .stream().min(Comparator.comparingDouble(m -> distanceToSqr(m)
                     + (feudingWith(m) ? -8.0 : -familiarityWith(m.getUUID()) * 0.04)))
@@ -365,6 +420,37 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
         receiver.acquaintances.change(donor.getUUID(), 5);
         return true;
     }
+    private final class ReturnHomeGoal extends Goal {
+        private int retryAt, nextPath;
+        ReturnHomeGoal() { setFlags(EnumSet.of(Flag.MOVE)); }
+        @Override public boolean canUse() {
+            return tickCount >= retryAt && outsideHome() && !isInWater()
+                && level() instanceof ServerLevel server && server.isLoaded(home.anchor());
+        }
+        @Override public boolean canContinueToUse() {
+            return home != null && home.anchor().distSqr(blockPosition()) > 16 * 16
+                && !isInWater() && !getNavigation().isDone();
+        }
+        @Override public void start() {
+            endEncounter();
+            nextPath = 0;
+            tick();
+        }
+        @Override public boolean requiresUpdateEveryTick() { return true; }
+        @Override public void tick() {
+            if (home == null || tickCount < nextPath) return;
+            nextPath = tickCount + 20;
+            // Navigate toward the anchor, not into its solid model.
+            BlockPos pos = home.anchor();
+            for (net.minecraft.core.Direction direction : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                BlockPos target = pos.relative(direction);
+                if (level().getBlockState(target).isAir() && level().getBlockState(target.above()).isAir()
+                    && getNavigation().moveTo(target.getX() + 0.5, target.getY(), target.getZ() + 0.5, 0.9)) return;
+            }
+            getNavigation().stop();
+        }
+        @Override public void stop() { retryAt = tickCount + 60; getNavigation().stop(); }
+    }
     private final class RestGoal extends Goal {
         private int remaining;
         RestGoal() { setFlags(EnumSet.of(Flag.MOVE)); }
@@ -372,7 +458,7 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
             return partner == null && !defensive && restCooldown == 0 && onGround() && !isInWater() && hurtTime == 0;
         }
         @Override public boolean canContinueToUse() {
-            return remaining > 0 && partner == null && onGround() && !isInWater() && hurtTime == 0;
+            return remaining > 0 && partner == null && !defensive && !outsideHome() && onGround() && !isInWater() && hurtTime == 0;
         }
         @Override public boolean requiresUpdateEveryTick() { return true; }
         @Override public void start() {
@@ -394,12 +480,20 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
     }
     @Override protected void addAdditionalSaveData(ValueOutput out) {
         super.addAdditionalSaveData(out);
+        out.putString("MyrmidColonyId", colonyId);
+        out.putString("MyrmidColonyDimension", colonyDimension);
+        out.putInt("MyrmidColonyPalette", entityData.get(COLONY_PALETTE));
         inventory.save(out);
         playerTrust.save(out, "MyrmidTrust");
         acquaintances.save(out, "MyrmidFamiliar");
     }
     @Override protected void readAdditionalSaveData(ValueInput in) {
         super.readAdditionalSaveData(in);
+        colonyId = in.read("MyrmidColonyId", Codec.STRING).orElse("");
+        colonyDimension = in.read("MyrmidColonyDimension", Codec.STRING).orElse("");
+        entityData.set(COLONY_PALETTE, Math.clamp(in.getIntOr("MyrmidColonyPalette", -1), -1, 3));
+        home = null;
+        nextColonyCheck = 0;
         inventory.load(in);
         playerTrust.load(in, "MyrmidTrust");
         acquaintances.load(in, "MyrmidFamiliar");

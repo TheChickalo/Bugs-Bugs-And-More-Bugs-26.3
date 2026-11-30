@@ -1,6 +1,15 @@
 package net.chickalo.bugsbugsandmorebugs.block.custom;
 
 import net.minecraft.core.BlockPos;
+import net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidColonyData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.core.Direction;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -41,6 +50,29 @@ public final class MyrmidColonyBlocks {
             registerDefaultState(stateDefinition.any().setValue(STATE, ScentState.INACTIVE));
         }
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(STATE); }
+        private MyrmidColonyData.Colony activate(ServerLevel level, BlockPos pos) {
+            MyrmidColonyData.Colony colony = MyrmidColonyData.get(level).establish(level, pos);
+            BlockState state = level.getBlockState(pos);
+            if (state.is(this) && state.getValue(STATE) != ScentState.ACTIVE)
+                level.setBlock(pos, state.setValue(STATE, ScentState.ACTIVE), Block.UPDATE_ALL);
+            return colony;
+        }
+        @Override public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity by, ItemStack stack) {
+            super.setPlacedBy(level, pos, state, by, stack);
+            if (level instanceof ServerLevel server) activate(server, pos);
+        }
+        @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+            if (level instanceof ServerLevel server) {
+                MyrmidColonyData.Colony colony = activate(server, pos);
+                player.displayClientMessage(Component.literal("Colony " + colony.id().substring(0, 8)
+                    + " | " + colony.foundingBiome() + " | Reputation: " + colony.reputationOf(player.getUUID())), true);
+            }
+            return InteractionResult.SUCCESS;
+        }
+        @Override protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+            super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
+            if (!level.getBlockState(pos).is(this)) MyrmidColonyData.get(level).remove(pos);
+        }
         @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
             return net.minecraft.world.phys.shapes.Shapes.or(Block.box(0,0,0,16,3,16), Block.box(1,3,1,15,16,15));
         }
