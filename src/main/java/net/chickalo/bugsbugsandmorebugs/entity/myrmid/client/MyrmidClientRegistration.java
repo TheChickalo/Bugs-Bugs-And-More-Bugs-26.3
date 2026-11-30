@@ -11,6 +11,8 @@ public final class MyrmidClientRegistration {
     public static void register() {
         // Fabric API 26.1 renamed EntityModelLayerRegistry -> ModelLayerRegistry.
         ModelLayerRegistry.registerModelLayer(MyrmidWorkerModel.LAYER, MyrmidWorkerModel::createBodyLayer);
+        net.chickalo.bugsbugsandmorebugs.entity.myrmid.brood.client.MyrmidBroodClient.register();
         EntityRenderers.register(MyrmidContent.WORKER, MyrmidWorkerRenderer::new);
+        EntityRenderers.register(MyrmidContent.BROOD, net.chickalo.bugsbugsandmorebugs.entity.myrmid.brood.client.MyrmidBroodRenderer::new);
     }
 }

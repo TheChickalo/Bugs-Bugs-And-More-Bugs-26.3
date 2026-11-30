@@ -456,5 +456,9 @@
   "block.bugsbugsandmorebugs.supply_crate": "Supply Crate",
   "block.bugsbugsandmorebugs.bartering_mat": "Bartering Mat",
   "block.bugsbugsandmorebugs.fungal_bed": "Fungal Bed",
-  "block.bugsbugsandmorebugs.nest_fungus": "Nest Fungus"
+  "block.bugsbugsandmorebugs.nest_fungus": "Nest Fungus",
+  "entity.bugsbugsandmorebugs.aphid": "Aphid",
+  "item.bugsbugsandmorebugs.aphid_spawn_egg": "Aphid Spawn Egg",
+  "item.bugsbugsandmorebugs.honeydew": "Honeydew",
+  "entity.bugsbugsandmorebugs.myrmid_brood": "Myrmid Brood"
 }
