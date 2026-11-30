@@ -12,6 +12,7 @@ public class MyrmidWorkerRenderer<T extends Mob & MyrmidAnimated>
 
     public MyrmidWorkerRenderer(EntityRendererProvider.Context context) {
         super(context, new MyrmidWorkerModel(context.bakeLayer(MyrmidWorkerModel.LAYER)), 0.45F);
+        this.addLayer(new net.chickalo.bugsbugsandmorebugs.entity.myrmid.brood.client.MyrmidCarriedBroodLayer(this, context.getModelSet()));
     }
 
     @Override
@@ -24,6 +25,13 @@ public class MyrmidWorkerRenderer<T extends Mob & MyrmidAnimated>
         super.extractRenderState(entity, state, partialTick);
         state.colony = MyrmidColony.values()[Math.floorMod(entity.myrmidColony(), MyrmidColony.values().length)];
         entity.myrmidAnimator().extract(state.anim, partialTick);
+        if (entity instanceof net.chickalo.bugsbugsandmorebugs.entity.myrmid.brood.MyrmidBroodCarrier carrier) {
+            state.carriedBrood = carrier.carriedBrood();
+            state.carriedBroodPigmented = carrier.carriedBroodPigmented();
+        } else {
+            state.carriedBrood = net.chickalo.bugsbugsandmorebugs.entity.myrmid.brood.MyrmidBroodStage.NONE;
+            state.carriedBroodPigmented = false;
+        }
     }
 
     @Override

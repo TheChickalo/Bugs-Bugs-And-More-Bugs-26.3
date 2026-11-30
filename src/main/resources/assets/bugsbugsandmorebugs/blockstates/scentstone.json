@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "state=active": {
+      "model": "bugsbugsandmorebugs:block/scentstone_active"
+    },
+    "state=inactive": {
+      "model": "bugsbugsandmorebugs:block/scentstone_inactive"
+    },
+    "state=abandoned": {
+      "model": "bugsbugsandmorebugs:block/scentstone_abandoned"
+    }
+  }
+}

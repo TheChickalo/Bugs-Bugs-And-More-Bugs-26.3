@@ -5,6 +5,9 @@ import java.util.EnumSet;
 import java.util.UUID;
 import net.chickalo.bugsbugsandmorebugs.entity.myrmid.anim.*;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -22,6 +25,12 @@ import net.minecraft.world.level.storage.ValueOutput;
 
 public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAnimated {
     private static final byte GREET = 60, INVESTIGATE = 61, OFFER = 100, RECEIVE = 101, REJECT = 102, DISAGREE = 103;
+    private static final byte APOLOGY_OFFER = 104, APOLOGY_ACCEPT = 105, APOLOGY_REJECT = 106,
+        MAKE_UP = 107, GIFT_FAVORITE = 108, GIFT_ORDINARY = 109, GIFT_DISLIKE = 110,
+        REST_END = 111, WARNING = 112, RELAX = 113, FEUD_REFUSE = 114;
+    private static final EntityDataAccessor<Integer> SOCIAL_POSE = SynchedEntityData.defineId(MyrmidWorkerEntity.class, EntityDataSerializers.INT);
+    private static final int NEUTRAL = 0, TALK = 1, LISTEN = 2, REST = 3, CONSIDER = 4, DEFENSIVE = 5, RELUCTANT = 6;
+    private boolean defensive;
     private final MyrmidInventory inventory = new MyrmidInventory();
     private final MyrmidMemory playerTrust = new MyrmidMemory();
     private final MyrmidMemory acquaintances = new MyrmidMemory();
@@ -40,6 +49,22 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
     public static AttributeSupplier.Builder createAttributes() {
         return PathfinderMob.createLivingAttributes().add(Attributes.MAX_HEALTH, 20.0)
             .add(Attributes.MOVEMENT_SPEED, 0.27).add(Attributes.FOLLOW_RANGE, 16.0);
+    }
+    @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(SOCIAL_POSE, NEUTRAL);
+    }
+    private void socialPose(int pose) { entityData.set(SOCIAL_POSE, pose); }
+    private String poseClip() {
+        return switch (entityData.get(SOCIAL_POSE)) {
+            case TALK -> (getUUID().hashCode() & 1) == 0 ? "myrmid.talk.casual" : "myrmid.talk.casual_b";
+            case LISTEN -> (getUUID().hashCode() & 1) == 0 ? "myrmid.talk.listen" : "myrmid.talk.listen_b";
+            case REST -> "myrmid.rest.lazy";
+            case CONSIDER -> "myrmid.feud.reconcile_consider";
+            case DEFENSIVE -> "myrmid.colony.raise_gaster";
+            case RELUCTANT -> "myrmid.feud.reluctant_approach";
+            default -> null;
+        };
     }
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
@@ -70,7 +95,15 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
     @Override public void tick() {
         super.tick();
         if (level().isClientSide()) {
-            myrmidAnimator().tick(this);
+            MyrmidAnimator a = myrmidAnimator();
+            a.setState(poseClip());
+            // Subtle individual overlays, attenuated during authored action states.
+            float w = entityData.get(SOCIAL_POSE) == NEUTRAL ? 0.22F : 0.0F;
+            a.setEmotion("myrmid.personality.lazy", w * traits().laziness() / 100F);
+            a.setEmotion("myrmid.personality.industrious", w * traits().diligence() / 100F);
+            a.setEmotion("myrmid.personality.friendly", w * traits().friendliness() / 100F);
+            a.setEmotion("myrmid.personality.curious", w * traits().curiosity() / 100F);
+            a.tick(this);
             myrmidAnimator().drainEvents();
             return;
         }
@@ -85,6 +118,15 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
         Player nearby = server.players().stream()
             .filter(p -> p.isAlive() && !p.isSpectator() && distanceToSqr(p) <= 16 && hasLineOfSight(p))
             .min(Comparator.comparingDouble(p -> distanceToSqr(p))).orElse(null);
+        // Personal trust only; true foreign-colony recognition requires colony IDs later.
+        boolean shouldDefend = nearby != null && trustOf(nearby.getUUID()) <= -20
+            && partner == null && !resting && hurtTime == 0;
+        if (shouldDefend != defensive) {
+            defensive = shouldDefend;
+            socialPose(defensive ? DEFENSIVE : NEUTRAL);
+            server.broadcastEntityEvent(this, defensive ? WARNING : RELAX);
+        }
+        if (defensive && nearby != null) getLookControl().setLookAt(nearby, 30F, 30F);
         if (nearby != null && !playerWasNear && greetingCooldown == 0 && partner == null && hurtTime == 0) {
             int trust = trustOf(nearby.getUUID());
             if (trust >= 0 && random.nextInt(100) < Math.clamp(traits().friendliness() + trust / 2, 5, 95)) {
@@ -107,11 +149,11 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
             } else {
                 int preference = traits().preference(held);
                 if (preference < 0 || !inventory.insertOne(held)) {
-                    server.broadcastEntityEvent(this, REJECT);
+                    server.broadcastEntityEvent(this, preference < 0 ? GIFT_DISLIKE : REJECT);
                 } else {
                     if (!player.isCreative()) held.shrink(1);
                     playerTrust.change(player.getUUID(), preference == 2 ? 8 : 3);
-                    server.broadcastEntityEvent(this, RECEIVE);
+                    server.broadcastEntityEvent(this, preference == 2 ? GIFT_FAVORITE : GIFT_ORDINARY);
                 }
             }
             investigateCooldown = 65;
@@ -134,12 +176,23 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
             case OFFER -> myrmidAnimator().play("myrmid.trade.offer");
             case RECEIVE -> myrmidAnimator().play("myrmid.trade.receive");
             case REJECT -> myrmidAnimator().play("myrmid.trade.reject");
-            case DISAGREE -> myrmidAnimator().play("myrmid.trade.counteroffer");
+            case DISAGREE -> myrmidAnimator().play("myrmid.feud.mild_disagree");
+            case FEUD_REFUSE -> myrmidAnimator().play("myrmid.feud.refuse");
+            case APOLOGY_OFFER -> myrmidAnimator().play("myrmid.feud.reconcile_offer");
+            case APOLOGY_ACCEPT -> myrmidAnimator().play("myrmid.feud.reconcile_accept");
+            case APOLOGY_REJECT -> myrmidAnimator().play("myrmid.feud.reconcile_reject");
+            case MAKE_UP -> myrmidAnimator().play("myrmid.feud.make_up");
+            case GIFT_FAVORITE -> myrmidAnimator().play("myrmid.friend.gift_appreciate");
+            case GIFT_ORDINARY -> myrmidAnimator().play("myrmid.friend.gift_indifferent");
+            case GIFT_DISLIKE -> myrmidAnimator().play("myrmid.friend.gift_dislike");
+            case REST_END -> myrmidAnimator().play("myrmid.rest.reluctant_start");
+            case WARNING -> myrmidAnimator().play("myrmid.colony.warning");
+            case RELAX -> myrmidAnimator().play("myrmid.colony.relax");
             default -> super.handleEntityEvent(id);
         }
     }
     private boolean available() {
-        return isAlive() && !isRemoved() && partner == null && !resting && socialCooldown == 0
+        return isAlive() && !isRemoved() && partner == null && !resting && !defensive && socialCooldown == 0
             && hurtTime == 0 && onGround() && !isInWater() && investigateCooldown == 0;
     }
     private boolean feudingWith(MyrmidWorkerEntity other) {
@@ -155,11 +208,13 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
         MyrmidWorkerEntity other = partner;
         if (other == null) return;
         partner = null;
+        socialPose(NEUTRAL);
         socialInitiator = false;
         socialCooldown = traits().socialCooldown() + random.nextInt(100);
         getNavigation().stop();
         if (other.partner == this) {
             other.partner = null;
+            other.socialPose(NEUTRAL);
             other.socialInitiator = false;
             other.socialCooldown = other.traits().socialCooldown() + other.random.nextInt(100);
             other.getNavigation().stop();
@@ -187,6 +242,7 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
             socialTicks = 0;
             conversationTicks = 0;
             reconciliation = feudingWith(next);
+            if (reconciliation) socialPose(RELUCTANT);
             disagreement = false;
             forgiven = false;
             apologySlot = -1;
@@ -203,7 +259,7 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
             MyrmidWorkerEntity other = partner;
             getLookControl().setLookAt(other, 30F, 30F);
             if (!socialInitiator) { getNavigation().stop(); return; }
-            if (++socialTicks > 320) { endEncounter(); return; }
+            if (++socialTicks > 420) { endEncounter(); return; }
             float distance = Math.max(traits().personalSpace(), other.traits().personalSpace());
             if (distanceToSqr(other) > distance * distance || !hasLineOfSight(other)) {
                 if (conversationTicks > 0) { endEncounter(); return; }
@@ -220,11 +276,15 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
             }
             if (conversationTicks == 1) server.broadcastEntityEvent(MyrmidWorkerEntity.this, GREET);
             if (conversationTicks == 18) server.broadcastEntityEvent(other, GREET);
+            if (conversationTicks == 60) { socialPose(TALK); other.socialPose(LISTEN); }
+            if (conversationTicks == 112 && !disagreement) { socialPose(LISTEN); other.socialPose(TALK); }
             if (conversationTicks == 68) {
                 int chance = Math.clamp((100 - Math.min(traits().patience(), other.traits().patience())) / 8
                     + (100 - Math.min(traits().friendliness(), other.traits().friendliness())) / 20, 2, 16);
                 if (random.nextInt(100) < chance) {
                     disagreement = true;
+                    socialPose(NEUTRAL);
+                    other.socialPose(NEUTRAL);
                     acquaintances.set(other.getUUID(), -10 - (100 - traits().patience()) / 3);
                     other.acquaintances.set(getUUID(), -10 - (100 - other.traits().patience()) / 3);
                     server.broadcastEntityEvent(MyrmidWorkerEntity.this, DISAGREE);
@@ -235,13 +295,15 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
             }
             if (disagreement) {
                 if (conversationTicks == 96) {
-                    server.broadcastEntityEvent(other, REJECT);
+                    server.broadcastEntityEvent(other, FEUD_REFUSE);
                     socialParticles(server, other, false);
                 }
                 if (conversationTicks >= 140) endEncounter();
                 return;
             }
             if (conversationTicks == 145) {
+                socialPose(NEUTRAL);
+                other.socialPose(NEUTRAL);
                 boolean shared = false;
                 if (random.nextInt(100) < traits().generosity())
                     shared = shareWith(server, MyrmidWorkerEntity.this, other);
@@ -259,9 +321,13 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
             boolean thoughtful = random.nextInt(100) < traits().curiosity();
             apologySlot = inventory.selectApologyGift(other.traits(), thoughtful, random);
             if (apologySlot < 0) { endEncounter(); return; }
-            server.broadcastEntityEvent(this, OFFER);
+            socialPose(NEUTRAL);
+            other.socialPose(CONSIDER);
+            server.broadcastEntityEvent(this, APOLOGY_OFFER);
         }
-        if (conversationTicks == 36) {
+        // Allow the longer Stage 5 offer to finish before moving the item.
+        if (conversationTicks == 80) {
+            other.socialPose(NEUTRAL);
             ItemStack gift = inventory.item(apologySlot);
             int preference = other.traits().preference(gift);
             int chance = preference == 2 ? Math.min(95, 75 + other.traits().patience() / 4)
@@ -271,20 +337,20 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
             if (forgiven) {
                 acquaintances.set(other.getUUID(), 10);
                 other.acquaintances.set(getUUID(), 10);
-                server.broadcastEntityEvent(other, RECEIVE);
+                server.broadcastEntityEvent(other, APOLOGY_ACCEPT);
                 socialParticles(server, other, true);
             } else {
                 if (!gift.isEmpty() && preference < 0) other.acquaintances.change(getUUID(), -3);
-                server.broadcastEntityEvent(other, REJECT);
+                server.broadcastEntityEvent(other, APOLOGY_REJECT);
                 socialParticles(server, other, false);
             }
         }
-        if (forgiven && conversationTicks == 80) {
-            server.broadcastEntityEvent(this, GREET);
+        if (forgiven && conversationTicks == 145) {
+            server.broadcastEntityEvent(this, MAKE_UP);
             socialParticles(server, this, true);
         }
-        if (forgiven && conversationTicks == 105) server.broadcastEntityEvent(other, GREET);
-        if (conversationTicks >= (forgiven ? 160 : 85)) endEncounter();
+        if (forgiven && conversationTicks == 165) server.broadcastEntityEvent(other, MAKE_UP);
+        if (conversationTicks >= (forgiven ? 245 : 145)) endEncounter();
     }
     private static void socialParticles(ServerLevel server, MyrmidWorkerEntity worker, boolean happy) {
         if (happy) server.sendParticles(ParticleTypes.HAPPY_VILLAGER, worker.getX(), worker.getY() + 1.65,
@@ -303,7 +369,7 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
         private int remaining;
         RestGoal() { setFlags(EnumSet.of(Flag.MOVE)); }
         @Override public boolean canUse() {
-            return partner == null && restCooldown == 0 && onGround() && !isInWater() && hurtTime == 0;
+            return partner == null && !defensive && restCooldown == 0 && onGround() && !isInWater() && hurtTime == 0;
         }
         @Override public boolean canContinueToUse() {
             return remaining > 0 && partner == null && onGround() && !isInWater() && hurtTime == 0;
@@ -311,12 +377,18 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
         @Override public boolean requiresUpdateEveryTick() { return true; }
         @Override public void start() {
             resting = true;
+            if (traits().laziness() >= 50) socialPose(REST);
             remaining = traits().breakDurationTicks();
             getNavigation().stop();
         }
         @Override public void tick() { --remaining; getNavigation().stop(); }
         @Override public void stop() {
             resting = false;
+            if (entityData.get(SOCIAL_POSE) == REST) {
+                socialPose(NEUTRAL);
+                if (remaining <= 0 && level() instanceof ServerLevel server)
+                    server.broadcastEntityEvent(MyrmidWorkerEntity.this, REST_END);
+            }
             restCooldown = traits().breakIntervalTicks() + random.nextInt(80);
         }
     }

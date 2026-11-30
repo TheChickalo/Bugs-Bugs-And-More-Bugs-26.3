@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "bugsbugsandmorebugs:block/nest_bedding"
+    },
+    "facing=east": {
+      "model": "bugsbugsandmorebugs:block/nest_bedding",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "bugsbugsandmorebugs:block/nest_bedding",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "bugsbugsandmorebugs:block/nest_bedding",
+      "y": 270
+    }
+  }
+}

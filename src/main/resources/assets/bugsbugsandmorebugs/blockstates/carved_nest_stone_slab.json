@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "bugsbugsandmorebugs:block/carved_nest_stone_slab"
+    },
+    "type=top": {
+      "model": "bugsbugsandmorebugs:block/carved_nest_stone_slab_top"
+    },
+    "type=double": {
+      "model": "bugsbugsandmorebugs:block/carved_nest_stone"
+    }
+  }
+}

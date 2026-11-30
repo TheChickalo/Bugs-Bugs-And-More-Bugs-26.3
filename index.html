@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-ink-900">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StemLoop Studio — Loop, Slow Down &amp; Transpose Songs in Your Browser</title>
+  <meta name="description" content="Free online practice tool for musicians: A–B loop any section, slow songs down without changing pitch, transpose ±12 semitones, isolate basslines, cut vocals and detect notes live. 100% in-browser — your audio is never uploaded." />
+  <meta name="keywords" content="slow down music, loop song section, transpose song, change key, isolate bass, vocal remover, karaoke, pitch detector, practice tool, transcribe solos" />
+  <meta name="theme-color" content="#090b10" />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="StemLoop Studio — Practice any song, privately in your browser" />
+  <meta property="og:description" content="Loop A–B, slow down without pitch change, transpose, isolate bass, cut vocals and detect notes. Audio never leaves your device." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090b10'/%3E%3Cpath d='M10 32h6l4-12 6 26 6-20 5 12 4-6h13' fill='none' stroke='%232ee6c5' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    window.tailwind = window.tailwind || {};
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: { 950: '#06070b', 900: '#090b10', 850: '#0c0f15', 800: '#10131a', 700: '#161a23', 600: '#1e2330', 500: '#2a3142', 400: '#3b4457', 300: '#6b7690', 200: '#9aa4bb', 100: '#d5dae6' },
+            accent: { DEFAULT: '#2ee6c5', dim: '#1aa38b', glow: 'rgba(46,230,197,.35)' },
+            loop: { DEFAULT: '#f5b83d', dim: '#a87a1f' },
+            hot: '#ff5d73'
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          },
+          boxShadow: { panel: '0 1px 0 rgba(255,255,255,.04) inset, 0 20px 40px -24px rgba(0,0,0,.8)' }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root { color-scheme: dark; }
+    body { background: radial-gradient(1200px 600px at 70% -10%, rgba(46,230,197,.08), transparent 60%), radial-gradient(900px 500px at -10% 10%, rgba(245,184,61,.05), transparent 60%), #090b10; }
+    .num { font-variant-numeric: tabular-nums; }
+    /* Range sliders */
+    input[type=range].knob { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; cursor: pointer; }
+    input[type=range].knob:focus { outline: none; }
+    input[type=range].knob::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--fill, #2ee6c5) 0 var(--pct, 50%), #2a3142 var(--pct, 50%) 100%); }
+    input[type=range].knob::-moz-range-track { height: 6px; border-radius: 999px; background: #2a3142; }
+    input[type=range].knob::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--fill, #2ee6c5); }
+    input[type=range].knob::-webkit-slider-thumb { -webkit-appearance: none; margin-top: -6px; width: 18px; height: 18px; border-radius: 50%; background: #e9eef8; border: 3px solid var(--fill, #2ee6c5); box-shadow: 0 0 0 4px rgba(0,0,0,.35); }
+    input[type=range].knob::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #e9eef8; border: 3px solid var(--fill, #2ee6c5); }
+    input[type=range].knob:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(46,230,197,.35); }
+    .kbd { font-family: "JetBrains Mono", monospace; font-size: 11px; padding: 1px 6px; border-radius: 6px; border: 1px solid #2a3142; border-bottom-width: 2px; background: #10131a; color: #d5dae6; }
+    .btn-preset[aria-pressed="true"] { border-color: #2ee6c5; background: linear-gradient(180deg, rgba(46,230,197,.14), rgba(46,230,197,.04)); color: #e9fffb; box-shadow: 0 0 0 1px rgba(46,230,197,.25), 0 8px 24px -12px rgba(46,230,197,.6); }
+    .btn-preset[aria-pressed="true"] .led { background: #2ee6c5; box-shadow: 0 0 10px #2ee6c5; }
+    #btnLoop[aria-pressed="true"] { color: #090b10; background: #f5b83d; border-color: #f5b83d; box-shadow: 0 0 20px -4px rgba(245,184,61,.7); }
+    [data-needs-track][disabled] { opacity: .4; cursor: not-allowed; }
+    .dropzone.drag { border-color: #2ee6c5; background: rgba(46,230,197,.06); }
+    #wave { touch-action: none; }
+    .modal[hidden] { display: none; }
+    .fade-in { animation: fadeIn .18s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px) scale(.98); } to { opacity: 1; transform: none; } }
+    .spin { animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    details > summary { list-style: none; cursor: pointer; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .chev { transform: rotate(90deg); }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "StemLoop Studio",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any (modern web browser)",
+    "description": "Browser-based music practice tool: A–B looping, independent speed and pitch control, frequency isolation presets and real-time note detection. Audio is processed locally and never uploaded.",
+    "offers": [
+      { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free" },
+      { "@type": "Offer", "price": "5", "priceCurrency": "USD", "name": "Pro export unlock" }
+    ]
+  }
+  </script>
+</head>
+
+<body class="min-h-screen text-ink-100 font-sans antialiased selection:bg-accent/30">
+
+  <!-- ================= HEADER ================= -->
+  <header class="sticky top-0 z-30 border-b border-white/5 bg-ink-900/80 backdrop-blur">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 h-14 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 group" aria-label="StemLoop Studio home">
+        <svg class="w-7 h-7" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#10131a" stroke="#1e2330"/><path d="M10 32h6l4-12 6 26 6-20 5 12 4-6h13" fill="none" stroke="#2ee6c5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="font-extrabold tracking-tight text-[15px]">StemLoop<span class="text-accent">Studio</span></span>
+        <span id="proBadge" hidden class="ml-1 text-[10px] font-bold tracking-widest px-1.5 py-0.5 rounded bg-loop text-ink-900">PRO</span>
+      </a>
+      <nav class="flex items-center gap-2 text-sm">
+        <a href="#how" class="hidden sm:inline px-3 py-1.5 rounded-lg text-ink-200 hover:text-white hover:bg-white/5">How it works</a>
+        <a href="#faq" class="hidden sm:inline px-3 py-1.5 rounded-lg text-ink-200 hover:text-white hover:bg-white/5">FAQ</a>
+        <button id="btnUnlockHeader" class="px-3 py-1.5 rounded-lg border border-loop/40 text-loop hover:bg-loop/10 font-semibold">Unlock Pro — $5</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 pt-10 sm:pt-14 pb-6">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 text-xs font-medium text-accent bg-accent/10 border border-accent/20 rounded-full px-3 py-1 mb-5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          100% private · your audio never leaves your browser
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
+          Loop, slow down &amp; transpose any song —<span class="text-accent"> right in your browser.</span>
+        </h1>
+        <p class="mt-4 text-ink-200 text-base sm:text-lg leading-relaxed">
+          StemLoop Studio is a free practice tool for musicians. Drop in an MP3, WAV or OGG, set A–B loop markers around a tricky solo,
+          slow it to half speed <em>without</em> changing pitch, shift the key ±12 semitones, isolate the bassline or cut the vocals,
+          and read every note in real time. Everything runs locally with the Web Audio API — no uploads, no servers, no sign-up.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= STUDIO ================= -->
+    <section id="studio" class="mx-auto max-w-7xl px-4 sm:px-6 pb-10" aria-label="Audio workstation">
+      <div class="rounded-2xl border border-white/[.06] bg-ink-800/80 shadow-panel overflow-hidden">
+
+        <!-- Track bar / loader -->
+        <div class="border-b border-white/5 p-3 sm:p-4">
+          <div id="dropzone" class="dropzone rounded-xl border-2 border-dashed border-ink-500 px-4 py-8 sm:py-10 text-center transition-colors">
+            <input id="fileInput" type="file" accept="audio/*,.mp3,.wav,.ogg,.oga,.m4a,.flac" class="sr-only" />
+            <svg class="mx-auto w-10 h-10 text-accent mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <p class="font-semibold text-white">Drag &amp; drop an audio file here</p>
+            <p class="text-sm text-ink-300 mt-1">MP3, WAV or OGG · processed on your device</p>
+            <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+              <label for="fileInput" class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent text-ink-900 font-semibold hover:brightness-110">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Choose file
+              </label>
+              <button id="btnDemo" class="px-4 py-2 rounded-lg border border-ink-500 text-ink-100 hover:bg-white/5 font-medium">Try a demo loop</button>
+            </div>
+          </div>
+
+          <div id="trackBar" hidden class="flex flex-wrap items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-accent/10 border border-accent/20 grid place-items-center text-accent shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div id="trackName" class="font-semibold truncate text-white">—</div>
+              <div id="trackMeta" class="text-xs text-ink-300 font-mono num">—</div>
+            </div>
+            <label for="fileInput" class="cursor-pointer text-sm px-3 py-1.5 rounded-lg border border-ink-500 hover:bg-white/5">Load another</label>
+          </div>
+          <div id="loading" hidden class="mt-3 flex items-center gap-2 text-sm text-ink-200">
+            <svg class="w-4 h-4 spin text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg>
+            <span>Decoding audio locally…</span>
+          </div>
+        </div>
+
+        <!-- Waveform -->
+        <div class="px-3 sm:px-4 pt-3">
+          <div id="waveWrap" class="relative h-44 sm:h-52 rounded-xl bg-ink-850 border border-white/5 overflow-hidden select-none">
+            <canvas id="wave" class="absolute inset-0 w-full h-full" aria-label="Waveform. Click to seek, drag to create a loop, drag A and B flags to move loop markers." role="img"></canvas>
+            <div id="waveHint" class="pointer-events-none absolute bottom-2 right-3 text-[11px] text-ink-300 hidden sm:block">click = seek · drag = new loop · drag <span class="text-loop font-bold">A</span>/<span class="text-loop font-bold">B</span> flags = adjust</div>
+          </div>
+        </div>
+
+        <!-- Transport -->
+        <div class="px-3 sm:px-4 py-3 flex flex-wrap items-center gap-2 sm:gap-3 border-b border-white/5">
+          <div class="flex items-center gap-1.5">
+            <button id="btnToStart" data-needs-track disabled title="Back to loop start / beginning (Home)" class="w-10 h-10 grid place-items-center rounded-lg border border-ink-500 hover:bg-white/5" aria-label="Back to start">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>
+            </button>
+            <button id="btnBack" data-needs-track disabled title="Nudge back 1s (←, Shift+← = 5s)" class="w-10 h-10 grid place-items-center rounded-lg border border-ink-500 hover:bg-white/5" aria-label="Nudge back">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 6v12l-8.5-6zM21 6v12l-8.5-6z"/></svg>
+            </button>
+            <button id="btnPlay" data-needs-track disabled title="Play / Pause (Space)" class="w-12 h-12 grid place-items-center rounded-xl bg-accent text-ink-900 hover:brightness-110 shadow-[0_0_24px_-6px_rgba(46,230,197,.8)]" aria-label="Play">
+              <svg id="icoPlay" class="w-5 h-5 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+              <svg id="icoPause" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+            </button>
+            <button id="btnFwd" data-needs-track disabled title="Nudge forward 1s (→, Shift+→ = 5s)" class="w-10 h-10 grid place-items-center rounded-lg border border-ink-500 hover:bg-white/5" aria-label="Nudge forward">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 6v12l8.5-6zM3 6v12l8.5-6z"/></svg>
+            </button>
+            <button id="btnLoop" data-needs-track disabled aria-pressed="false" title="Toggle A–B loop (L)" class="h-10 px-3 inline-flex items-center gap-1.5 rounded-lg border border-ink-500 text-loop font-semibold hover:bg-loop/10">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>
+              <span>Loop</span>
+            </button>
+          </div>
+
+          <div class="font-mono num text-lg sm:text-xl px-3 py-1.5 rounded-lg bg-ink-950 border border-white/5 tracking-tight">
+            <span id="timeNow" class="text-white">0:00.0</span><span class="text-ink-400"> / </span><span id="timeDur" class="text-ink-300">0:00.0</span>
+          </div>
+
+          <div class="flex items-center gap-1.5 font-mono num text-xs">
+            <button id="btnSetA" data-needs-track disabled title="Set A at playhead ( [ )" class="px-2 py-1.5 rounded-md border border-loop/30 text-loop hover:bg-loop/10">A <span id="readA">0:00.000</span></button>
+            <button id="btnSetB" data-needs-track disabled title="Set B at playhead ( ] )" class="px-2 py-1.5 rounded-md border border-loop/30 text-loop hover:bg-loop/10">B <span id="readB">0:00.000</span></button>
+            <span class="text-ink-300 px-1">len <span id="readLen" class="text-ink-100">0.000s</span></span>
+          </div>
+
+          <div class="ml-auto flex items-center gap-2 w-full sm:w-44">
+            <svg class="w-4 h-4 text-ink-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+            <input id="volume" class="knob" type="range" min="0" max="1.25" step="0.01" value="0.9" aria-label="Output volume" />
+          </div>
+        </div>
+
+        <!-- Control panels -->
+        <div class="grid lg:grid-cols-3 gap-px bg-white/5">
+
+          <!-- Speed & pitch -->
+          <div class="bg-ink-800 p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-xs font-bold tracking-[.18em] text-ink-300 uppercase">Speed &amp; Pitch</h2>
+              <button id="btnResetSP" class="text-xs text-ink-300 hover:text-white">reset</button>
+            </div>
+
+            <div class="mb-5">
+              <div class="flex items-baseline justify-between">
+                <label for="speed" class="text-sm text-ink-200">Playback speed</label>
+                <span id="speedVal" class="font-mono num text-2xl font-bold text-white">1.00×</span>
+              </div>
+              <input id="speed" class="knob mt-1" type="range" min="0.5" max="1.5" step="0.01" value="1" aria-describedby="speedHelp" />
+              <div class="flex flex-wrap gap-1.5 mt-1" role="group" aria-label="Speed presets">
+                <button class="chip-speed text-xs font-mono px-2 py-1 rounded-md bg-ink-700 hover:bg-ink-600" data-speed="0.5">50%</button>
+                <button class="chip-speed text-xs font-mono px-2 py-1 rounded-md bg-ink-700 hover:bg-ink-600" data-speed="0.75">75%</button>
+                <button class="chip-speed text-xs font-mono px-2 py-1 rounded-md bg-ink-700 hover:bg-ink-600" data-speed="0.9">90%</button>
+                <button class="chip-speed text-xs font-mono px-2 py-1 rounded-md bg-ink-700 hover:bg-ink-600" data-speed="1">100%</button>
+                <button class="chip-speed text-xs font-mono px-2 py-1 rounded-md bg-ink-700 hover:bg-ink-600" data-speed="1.25">125%</button>
+              </div>
+              <p id="speedHelp" class="sr-only">Changes tempo without changing pitch.</p>
+            </div>
+
+            <div>
+              <div class="flex items-baseline justify-between">
+                <label for="pitch" class="text-sm text-ink-200">Pitch shift</label>
+                <span id="pitchVal" class="font-mono num text-2xl font-bold text-white">0 st</span>
+              </div>
+              <div class="flex items-center gap-2 mt-1">
+                <button id="btnPitchDown" class="w-8 h-8 shrink-0 rounded-md bg-ink-700 hover:bg-ink-600 font-mono" aria-label="Pitch down one semitone">−</button>
+                <input id="pitch" class="knob" style="--fill:#f5b83d" type="range" min="-12" max="12" step="1" value="0" />
+                <button id="btnPitchUp" class="w-8 h-8 shrink-0 rounded-md bg-ink-700 hover:bg-ink-600 font-mono" aria-label="Pitch up one semitone">+</button>
+              </div>
+              <div class="flex justify-between text-[10px] font-mono text-ink-400 mt-1 px-10"><span>−12</span><span>0</span><span>+12</span></div>
+            </div>
+            <p id="spSummary" class="mt-4 text-xs text-ink-300">Original tempo · original key</p>
+            <p id="shifterWarn" hidden class="mt-2 text-xs text-hot">Real-time pitch shifting needs AudioWorklet (HTTPS + a modern browser). Speed will change pitch in this browser.</p>
+          </div>
+
+          <!-- Frequency isolation -->
+          <div class="bg-ink-800 p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-xs font-bold tracking-[.18em] text-ink-300 uppercase">Frequency Isolation</h2>
+              <span class="text-[10px] text-ink-400 font-mono">keys 1–4</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2" role="group" aria-label="EQ presets">
+              <button class="btn-preset text-left p-3 rounded-xl border border-ink-500 bg-ink-700/40 hover:bg-ink-700 transition" data-preset="full" aria-pressed="true">
+                <div class="flex items-center gap-2"><span class="led w-1.5 h-1.5 rounded-full bg-ink-400"></span><span class="font-semibold text-sm">Full Mix</span></div>
+                <div class="text-[11px] text-ink-300 mt-1">Flat, untouched</div>
+              </button>
+              <button class="btn-preset text-left p-3 rounded-xl border border-ink-500 bg-ink-700/40 hover:bg-ink-700 transition" data-preset="bass" aria-pressed="false">
+                <div class="flex items-center gap-2"><span class="led w-1.5 h-1.5 rounded-full bg-ink-400"></span><span class="font-semibold text-sm">Isolate Bassline</span></div>
+                <div class="text-[11px] text-ink-300 mt-1">35–280 Hz focus</div>
+              </button>
+              <button class="btn-preset text-left p-3 rounded-xl border border-ink-500 bg-ink-700/40 hover:bg-ink-700 transition" data-preset="karaoke" aria-pressed="false">
+                <div class="flex items-center gap-2"><span class="led w-1.5 h-1.5 rounded-full bg-ink-400"></span><span class="font-semibold text-sm">Vocal Cut / Karaoke</span></div>
+                <div class="text-[11px] text-ink-300 mt-1">Center cancel + bass keep</div>
+              </button>
+              <button class="btn-preset text-left p-3 rounded-xl border border-ink-500 bg-ink-700/40 hover:bg-ink-700 transition" data-preset="drums" aria-pressed="false">
+                <div class="flex items-center gap-2"><span class="led w-1.5 h-1.5 rounded-full bg-ink-400"></span><span class="font-semibold text-sm">Drum &amp; Transient</span></div>
+                <div class="text-[11px] text-ink-300 mt-1">Kick, snap &amp; air boost</div>
+              </button>
+            </div>
+            <p id="presetDesc" class="mt-3 text-xs text-ink-300 leading-relaxed min-h-[2.5rem]">The original mix with all filters flat.</p>
+            <canvas id="spectrum" class="mt-2 w-full h-16 rounded-lg bg-ink-850 border border-white/5" aria-hidden="true"></canvas>
+          </div>
+
+          <!-- Note detector -->
+          <div class="bg-ink-800 p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-xs font-bold tracking-[.18em] text-ink-300 uppercase">Live Note Detector</h2>
+              <span id="detStatus" class="text-[10px] font-mono text-ink-400">idle</span>
+            </div>
+            <div class="flex items-end gap-4">
+              <div class="font-mono leading-none">
+                <span id="noteName" class="text-6xl sm:text-7xl font-bold text-ink-500 transition-colors">—</span><span id="noteOct" class="text-2xl text-ink-400 ml-1"></span>
+              </div>
+              <div class="pb-2 font-mono num text-sm">
+                <div><span id="noteHz" class="text-white">— Hz</span></div>
+                <div class="text-ink-300"><span id="noteCents">± 0</span> cents</div>
+              </div>
+            </div>
+            <div class="mt-5">
+              <div class="relative h-7 rounded-lg bg-ink-850 border border-white/5 overflow-hidden" aria-hidden="true">
+                <div class="absolute inset-y-0 left-1/2 w-px bg-accent/50"></div>
+                <div class="absolute inset-y-0 left-[45%] right-[45%] bg-accent/10"></div>
+                <div id="centsNeedle" class="absolute top-1 bottom-1 w-1 -ml-0.5 rounded bg-ink-400 transition-all duration-75" style="left:50%"></div>
+              </div>
+              <div class="flex justify-between text-[10px] font-mono text-ink-400 mt-1"><span>♭ −50</span><span>in tune</span><span>+50 ♯</span></div>
+            </div>
+            <p class="mt-4 text-xs text-ink-300 leading-relaxed">Autocorrelation pitch tracking on what you hear. Tip: combine with <span class="text-ink-100">Isolate Bassline</span> to transcribe bass parts.</p>
+          </div>
+        </div>
+
+        <!-- Export bar -->
+        <div class="border-t border-white/5 p-3 sm:p-4 flex flex-wrap items-center gap-3 justify-between bg-gradient-to-r from-ink-800 via-ink-800 to-loop/[.06]">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-300">
+            <span><span class="kbd">Space</span> play/pause</span>
+            <span><span class="kbd">L</span> loop</span>
+            <span><span class="kbd">←</span><span class="kbd">→</span> nudge</span>
+            <span><span class="kbd">[</span><span class="kbd">]</span> set A/B</span>
+            <span><span class="kbd">1–4</span> presets</span>
+          </div>
+          <button id="btnExport" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-loop text-ink-900 font-bold hover:brightness-110 shadow-[0_0_24px_-8px_rgba(245,184,61,.9)]">
+            <svg id="icoLock" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <svg id="icoDownload" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+            <span>Export Processed WAV / Loop Pack</span>
+            <span id="exportPrice" class="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-ink-900/20">$5 Pro Unlock</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section id="how" class="mx-auto max-w-7xl px-4 sm:px-6 py-10">
+      <h2 class="text-2xl font-bold tracking-tight">A private practice studio that runs entirely in your browser</h2>
+      <p class="mt-2 text-ink-300 max-w-3xl">No upload step, no account, no waiting on a server. Your file is decoded and processed in memory by your own browser and disappears when you close the tab.</p>
+      <div class="mt-6 grid sm:grid-cols-3 gap-4">
+        <article class="rounded-xl border border-white/5 bg-ink-800/60 p-5">
+          <div class="text-accent font-mono text-sm mb-2">01 · Loop</div>
+          <h3 class="font-semibold text-white">Gapless A–B looping</h3>
+          <p class="text-sm text-ink-300 mt-1.5">Drag across the waveform to loop a riff, then fine-tune the A and B flags. Loops are sample-accurate, so there are no gaps.</p>
+        </article>
+        <article class="rounded-xl border border-white/5 bg-ink-800/60 p-5">
+          <div class="text-accent font-mono text-sm mb-2">02 · Slow &amp; transpose</div>
+          <h3 class="font-semibold text-white">Speed and key, set separately</h3>
+          <p class="text-sm text-ink-300 mt-1.5">Slow a solo to 50% and keep the original pitch, or move a song into your vocal range in semitone steps.</p>
+        </article>
+        <article class="rounded-xl border border-white/5 bg-ink-800/60 p-5">
+          <div class="text-accent font-mono text-sm mb-2">03 · Isolate &amp; detect</div>
+          <h3 class="font-semibold text-white">Hear the part you're learning</h3>
+          <p class="text-sm text-ink-300 mt-1.5">Filter presets bring out the bass, reduce center-panned vocals or sharpen drums, while the note detector shows the pitch as it plays.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section id="faq" class="mx-auto max-w-4xl px-4 sm:px-6 py-8">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">FAQ</h2>
+      <div class="divide-y divide-white/5 rounded-xl border border-white/5 bg-ink-800/60">
+        <details class="p-4"><summary class="flex items-center gap-2 font-medium"><span class="chev transition-transform text-accent">›</span>Is my music uploaded anywhere?</summary><p class="mt-2 text-sm text-ink-300 pl-4">No. StemLoop Studio is a static web page. Files are read with the browser's File API and processed with the Web Audio API on your device. Nothing is sent to a server.</p></details>
+        <details class="p-4"><summary class="flex items-center gap-2 font-medium"><span class="chev transition-transform text-accent">›</span>How does the vocal cut work?</summary><p class="mt-2 text-sm text-ink-300 pl-4">Most mixes pan lead vocals to the center. The karaoke preset subtracts the right channel from the left to cancel centered content, then adds the low end back so the bass and kick survive. Results vary by mix, and it can't do much on mono files.</p></details>
+        <details class="p-4"><summary class="flex items-center gap-2 font-medium"><span class="chev transition-transform text-accent">›</span>What does Pro unlock?</summary><p class="mt-2 text-sm text-ink-300 pl-4">A one-time $5 license, sold through Gumroad, unlocks offline WAV export: render your loop region or the full track with your speed, pitch and filter settings applied, as a single file or a seamless loop pack (2×, 4× or 8× repeats), in 16- or 24-bit. Activating sends only your license key to Gumroad for verification. Your audio and file details are never sent.</p></details>
+        <details class="p-4"><summary class="flex items-center gap-2 font-medium"><span class="chev transition-transform text-accent">›</span>Which browsers are supported?</summary><p class="mt-2 text-sm text-ink-300 pl-4">Current versions of Chrome, Edge, Firefox and Safari on desktop and mobile. Real-time pitch shifting needs AudioWorklet, which requires HTTPS (GitHub Pages and Vercel both serve HTTPS).</p></details>
+      </div>
+    </section>
+
+    <!-- ================= AD PLACEHOLDER ================= -->
+    <aside class="mx-auto max-w-4xl px-4 sm:px-6 pb-6" aria-label="Advertisement">
+      <div id="ad-slot" class="min-h-[90px] rounded-xl border border-dashed border-ink-500/70 bg-ink-850/60 grid place-items-center text-[11px] tracking-widest uppercase text-ink-400">
+        <!-- Paste your ad network snippet (e.g. Google AdSense / Carbon / EthicalAds) here. Keep it to one unit below the fold. -->
+        Advertisement
+      </div>
+    </aside>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-white/5">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 py-6 flex flex-col sm:flex-row gap-4 items-center justify-between text-sm text-ink-300">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-ink-100">StemLoop<span class="text-accent">Studio</span></span>
+        <span class="text-ink-400">·</span>
+        <span>Built with the Web Audio API. Your audio stays on your device.</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a id="kofiLink" href="https://ko-fi.com/yourname" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#29abe0]/15 border border-[#29abe0]/30 text-[#7fd3f5] hover:bg-[#29abe0]/25 text-xs font-semibold">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6h14a4 4 0 0 1 0 8h-1.1A6 6 0 0 1 10 19H8a5 5 0 0 1-5-5zm14 2v4a2 2 0 0 0 0-4zM9.5 9.2c-.9-.9-2.4-.3-2.4 1 0 1.4 2.4 3.1 2.4 3.1s2.4-1.7 2.4-3.1c0-1.3-1.5-1.9-2.4-1z"/></svg>
+          Tip on Ko-fi
+        </a>
+        <span class="text-ink-400 text-xs">© <span id="year"></span></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODALS ================= -->
+  <div id="licenseModal" class="modal fixed inset-0 z-50 grid place-items-center p-4" hidden role="dialog" aria-modal="true" aria-labelledby="licTitle">
+    <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" data-close></div>
+    <div class="relative w-full max-w-md rounded-2xl border border-white/10 bg-ink-800 p-6 shadow-2xl fade-in">
+      <button class="absolute top-3 right-3 w-8 h-8 grid place-items-center rounded-lg text-ink-300 hover:bg-white/5" data-close aria-label="Close">✕</button>
+      <div class="w-11 h-11 rounded-xl bg-loop/15 border border-loop/30 grid place-items-center text-loop mb-4">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.8 7.8 5.5 5.5 0 0 1 7.8-7.8zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+      </div>
+      <h2 id="licTitle" class="text-xl font-bold">Unlock StemLoop Pro</h2>
+      <p class="text-sm text-ink-300 mt-1.5">One-time <span class="text-white font-semibold">$5</span>. Export processed WAVs and seamless loop packs, rendered offline on your device at full quality.</p>
+      <ul class="mt-4 space-y-1.5 text-sm text-ink-200">
+        <li class="flex gap-2"><span class="text-accent">✓</span>Speed, pitch &amp; filter presets baked in</li>
+        <li class="flex gap-2"><span class="text-accent">✓</span>Loop packs: 2×, 4× or 8× seamless repeats</li>
+        <li class="flex gap-2"><span class="text-accent">✓</span>16- or 24-bit WAV, original sample rate</li>
+      </ul>
+      <!-- View 1: purchase -->
+      <div id="licViewBuy" class="mt-5">
+        <a id="buyLink" href="#" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl bg-loop text-ink-900 font-bold hover:brightness-110 shadow-[0_0_24px_-8px_rgba(245,184,61,.9)]">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          Unlock Pro — $5
+        </a>
+        <p class="text-[11px] text-ink-400 text-center mt-2">Secure checkout on Gumroad. Your license key arrives by email and on your receipt.</p>
+        <button type="button" id="btnShowActivate" class="mt-4 w-full text-sm font-semibold text-accent hover:underline">Already purchased? Activate license</button>
+      </div>
+
+      <!-- View 2: activate -->
+      <form id="licenseForm" class="mt-5" autocomplete="off" hidden novalidate>
+        <label for="licenseInput" class="text-xs font-semibold text-ink-300 uppercase tracking-wider">Gumroad license key</label>
+        <input id="licenseInput" type="text" spellcheck="false" autocapitalize="characters" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" maxlength="128" class="mt-1.5 w-full font-mono text-sm tracking-wide px-3 py-2.5 rounded-lg bg-ink-950 border border-ink-500 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30" />
+
+        <div id="licStatus" class="mt-2 min-h-[1.25rem] text-xs flex items-start gap-2" role="status" aria-live="polite">
+          <svg id="licSpin" class="w-3.5 h-3.5 mt-px spin text-accent hidden shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg>
+          <span id="licenseError"></span>
+        </div>
+
+        <div class="flex gap-2 mt-2">
+          <button type="submit" id="btnActivate" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-accent text-ink-900 font-bold hover:brightness-110 disabled:opacity-60 disabled:cursor-wait">Activate license</button>
+          <button type="button" id="btnShowBuy" class="px-4 py-2.5 rounded-lg border border-loop/50 text-loop font-semibold hover:bg-loop/10">Buy — $5</button>
+        </div>
+        <p class="text-[11px] text-ink-400 mt-3">Only your license key is sent to Gumroad to check it. Your audio, file names and settings never leave this browser.</p>
+      </form>
+
+      <!-- View 3: success -->
+      <div id="licViewOk" class="mt-5 text-center" hidden>
+        <div class="mx-auto w-12 h-12 rounded-full bg-accent/15 border border-accent/40 grid place-items-center text-accent text-2xl">✓</div>
+        <p class="mt-3 font-semibold text-white">Pro unlocked</p>
+        <p id="licOkDetail" class="text-xs text-ink-300 mt-1"></p>
+        <button type="button" id="btnLicContinue" class="mt-4 w-full px-4 py-2.5 rounded-lg bg-accent text-ink-900 font-bold hover:brightness-110">Continue</button>
+      </div>
+
+      <p class="text-[11px] text-ink-400 mt-4">A verified license is remembered in this browser (localStorage) and re-checked with Gumroad from time to time.</p>
+    </div>
+  </div>
+
+  <div id="exportModal" class="modal fixed inset-0 z-50 grid place-items-center p-4" hidden role="dialog" aria-modal="true" aria-labelledby="expTitle">
+    <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" data-close></div>
+    <div class="relative w-full max-w-md rounded-2xl border border-white/10 bg-ink-800 p-6 shadow-2xl fade-in">
+      <button class="absolute top-3 right-3 w-8 h-8 grid place-items-center rounded-lg text-ink-300 hover:bg-white/5" data-close aria-label="Close">✕</button>
+      <div class="flex items-center gap-2"><h2 id="expTitle" class="text-xl font-bold">Export audio</h2><span class="text-[10px] font-bold tracking-widest px-1.5 py-0.5 rounded bg-loop text-ink-900">PRO</span></div>
+      <p class="text-sm text-ink-300 mt-1">Rendered offline with your current speed, pitch and filter preset.</p>
+      <div class="mt-5 grid gap-4">
+        <label class="grid gap-1.5 text-sm"><span class="text-xs font-semibold text-ink-300 uppercase tracking-wider">Range</span>
+          <select id="expRange" class="px-3 py-2.5 rounded-lg bg-ink-950 border border-ink-500 focus:border-accent focus:outline-none">
+            <option value="loop">A–B loop region</option>
+            <option value="full">Full track</option>
+          </select>
+        </label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="grid gap-1.5 text-sm"><span class="text-xs font-semibold text-ink-300 uppercase tracking-wider">Repeats</span>
+            <select id="expRepeats" class="px-3 py-2.5 rounded-lg bg-ink-950 border border-ink-500 focus:border-accent focus:outline-none">
+              <option value="1">1× single</option>
+              <option value="2">2× loop pack</option>
+              <option value="4">4× loop pack</option>
+              <option value="8">8× loop pack</option>
+            </select>
+          </label>
+          <label class="grid gap-1.5 text-sm"><span class="text-xs font-semibold text-ink-300 uppercase tracking-wider">Bit depth</span>
+            <select id="expBits" class="px-3 py-2.5 rounded-lg bg-ink-950 border border-ink-500 focus:border-accent focus:outline-none">
+              <option value="16">16-bit PCM</option>
+              <option value="24">24-bit PCM</option>
+            </select>
+          </label>
+        </div>
+        <div id="expSummary" class="text-xs font-mono num text-ink-200 bg-ink-950 border border-white/5 rounded-lg p-3 leading-relaxed"></div>
+      </div>
+      <button id="btnRender" class="mt-5 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-loop text-ink-900 font-bold hover:brightness-110 disabled:opacity-60">
+        <svg id="renderSpin" class="w-4 h-4 spin hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg>
+        <span id="renderLabel">Render &amp; download WAV</span>
+      </button>
+      <div class="mt-3 flex justify-between text-[11px] text-ink-400">
+        <span id="licInfo">Licensed in this browser</span>
+        <button id="btnDeactivate" class="hover:text-hot">Remove license</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="dragOverlay" hidden class="fixed inset-0 z-40 pointer-events-none grid place-items-center bg-ink-950/70 backdrop-blur-sm">
+    <div class="rounded-2xl border-2 border-dashed border-accent px-10 py-8 text-center">
+      <div class="text-accent text-lg font-bold">Drop to load</div>
+      <div class="text-ink-300 text-sm">Processed locally, never uploaded</div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl bg-ink-700 border border-white/10 text-sm shadow-2xl transition-all duration-200 opacity-0 translate-y-3 pointer-events-none" role="status" aria-live="polite"></div>
+
+  <noscript><div class="fixed inset-x-0 bottom-0 p-3 bg-hot text-white text-center text-sm">StemLoop Studio needs JavaScript to process audio in your browser.</div></noscript>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =====================================================================
+   * CONFIG — edit these before deploying
+   * ===================================================================== */
+  const CONFIG = {
+    KOFI_URL: 'https://ko-fi.com/yourname',                   // your Ko-fi page
+
+    // ---- Gumroad licensing (public values only, never put an access token here) ----
+    GUMROAD_PRODUCT_ID: '',                                    // Product → Content → License key module → "product_id"
+    GUMROAD_PRODUCT_URL: 'https://yourname.gumroad.com/l/stemloop-pro',
+    // Tried in order. '/api/verify-license' is the optional same-origin relay
+    // (netlify/functions/verify-license.mjs or api/verify-license.js). If it isn't
+    // deployed, the app falls back to calling Gumroad directly.
+    LICENSE_ENDPOINTS: ['/api/verify-license', 'https://api.gumroad.com/v2/licenses/verify'],
+    REVALIDATE_HOURS: 24,          // re-check a saved license this often
+    OFFLINE_GRACE_DAYS: 14,        // keep Pro working this long if Gumroad can't be reached
+    VERIFY_TIMEOUT_MS: 12000,
+    STORAGE_KEY: 'stemloop.license.v2',
+    LEGACY_STORAGE_KEYS: ['stemloop.proKey'],
+
+    NUDGE: 1, NUDGE_BIG: 5,       // seconds
+    MIN_LOOP: 0.05,               // seconds
+    SHIFTER_WINDOW: 0.06,         // pitch-shifter grain size in seconds
+    SHIFTER_SEARCH: 0.012         // phase-alignment search range in seconds
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+  /* =====================================================================
+   * Pitch-shifter AudioWorklet (dual-tap granular delay line, sin² crossfade)
+   * Loaded from a Blob URL so the app stays a single static file.
+   * ===================================================================== */
+  const WORKLET_SRC = `
+class StemLoopPitchShifter extends AudioWorkletProcessor {
+  static get parameterDescriptors() {
+    return [{ name: 'ratio', defaultValue: 1, minValue: 0.25, maxValue: 4, automationRate: 'k-rate' }];
+  }
+  constructor(options) {
+    super();
+    const po = (options && options.processorOptions) || {};
+    this.win = Math.max(256, Math.round(sampleRate * (po.windowSec || 0.06)));
+    this.S = Math.round(sampleRate * (po.searchSec || 0.012));   // splice search range (one side)
+    this.M = Math.round(sampleRate * 0.004);                      // correlation length
+    let size = 1; while (size < this.win + 2 * this.S + this.M + 16) size <<= 1;
+    this.size = size; this.mask = size - 1;
+    this.bL = new Float32Array(size); this.bR = new Float32Array(size); this.bM = new Float32Array(size);
+    this.w = 0; this.phase = 0; this.mix = po.startMix || 0;
+    this.off = [this.S, this.S];
+  }
+  // pick an extra delay (0..2S) for a re-spawned grain so it lines up in phase with the other grain
+  search(base, dOther) {
+    const b = this.bM, mask = this.mask, M = this.M, S2 = 2 * this.S, w = this.w;
+    const ref = (w - Math.round(dOther)) | 0;
+    let best = this.S, bestScore = -Infinity;
+    for (let off = 0; off <= S2; off += 2) {
+      const r = (w - Math.round(base + off)) | 0;
+      let dot = 0, en = 1e-9;
+      for (let j = 0; j < M; j += 2) {
+        const a = b[(r - j) & mask];
+        dot += a * b[(ref - j) & mask]; en += a * a;
+      }
+      const sc = dot / Math.sqrt(en);
+      if (sc > bestScore) { bestScore = sc; best = off; }
+    }
+    return best;
+  }
+  process(inputs, outputs, parameters) {
+    const input = inputs[0], output = outputs[0];
+    const outL = output[0], outR = output[1] || output[0];
+    const n = outL.length;
+    const inCh = input ? input.length : 0;
+    const inL = inCh > 0 ? input[0] : null;
+    const inR = inCh > 1 ? input[1] : inL;
+    const ratio = parameters.ratio[0];
+    const target = Math.abs(ratio - 1) < 0.0005 ? 0 : 1;
+    const step = (1 - ratio) / this.win;
+    const win = this.win, mask = this.mask, size = this.size, bL = this.bL, bR = this.bR, bM = this.bM, off = this.off;
+    let w = this.w, phase = this.phase, mix = this.mix;
+    for (let i = 0; i < n; i++) {
+      const xl = inL ? inL[i] : 0, xr = inR ? inR[i] : 0;
+      bL[w] = xl; bR[w] = xr; bM[w] = (xl + xr) * 0.5;
+      let yl = xl, yr = xr;
+      let p2 = phase + 0.5; if (p2 >= 1) p2 -= 1;
+      if (mix > 0.0001 || target === 1) {
+        const s = Math.sin(Math.PI * phase), g1 = s * s, g2 = 1 - g1;
+        const r1 = w - (phase * win + 2 + off[0]) + size, r2 = w - (p2 * win + 2 + off[1]) + size;
+        const i1 = Math.floor(r1), f1 = r1 - i1, i2 = Math.floor(r2), f2 = r2 - i2;
+        const a0 = i1 & mask, a1 = (i1 + 1) & mask, c0 = i2 & mask, c1 = (i2 + 1) & mask;
+        const wl = (bL[a0] + (bL[a1] - bL[a0]) * f1) * g1 + (bL[c0] + (bL[c1] - bL[c0]) * f2) * g2;
+        const wr = (bR[a0] + (bR[a1] - bR[a0]) * f1) * g1 + (bR[c0] + (bR[c1] - bR[c0]) * f2) * g2;
+        yl = xl + (wl - xl) * mix; yr = xr + (wr - xr) * mix;
+      }
+      outL[i] = yl; if (outR !== outL) outR[i] = yr;
+      w = (w + 1) & mask; this.w = w;
+      let np = phase + step; if (np >= 1) np -= 1; else if (np < 0) np += 1;
+      let np2 = np + 0.5; if (np2 >= 1) np2 -= 1;
+      if (target === 1) {
+        // a grain wraps exactly when its window weight is zero: re-spawn it phase-aligned
+        if (Math.abs(np - phase) > 0.5) off[0] = this.search(np * win + 2, np2 * win + 2 + off[1]);
+        if (Math.abs(np2 - p2) > 0.5) off[1] = this.search(np2 * win + 2, np * win + 2 + off[0]);
+      }
+      phase = np;
+      mix += (target - mix) * 0.003;
+    }
+    this.w = w; this.phase = phase; this.mix = mix;
+    return true;
+  }
+}
+registerProcessor('stemloop-pitch-shifter', StemLoopPitchShifter);
+`;
+
+  let workletURL = null;
+  const getWorkletURL = () => workletURL || (workletURL = URL.createObjectURL(new Blob([WORKLET_SRC], { type: 'application/javascript' })));
+
+  /* =====================================================================
+   * EQ / isolation presets (BiquadFilterNodes)
+   * Lowpass/highpass Q is in dB in Web Audio; peaking Q is linear; shelves ignore Q.
+   * ===================================================================== */
+  const F = (type, f, g = 0, Q = 1) => ({ type, f, g, Q });
+  const FLAT = F('peaking', 1000, 0, 1);
+  const PRESETS = {
+    full:    { dry: 1, side: 0,   bass: 0,   trim: 1,    filters: [FLAT, FLAT, FLAT, FLAT],
+               desc: 'The original mix with all filters flat.' },
+    bass:    { dry: 1, side: 0,   bass: 0,   trim: 1.15, filters: [F('highpass', 35, 0, 0), F('lowpass', 260, 0, 0), F('lowpass', 320, 0, -3), F('lowshelf', 90, 4)],
+               desc: 'Steep low-pass stack (≈35–280 Hz) with a low-shelf lift, so bass lines and kick pitch stand out.' },
+    karaoke: { dry: 0, side: 0.8, bass: 1,   trim: 1,    filters: [F('peaking', 2000, -3, 0.9), F('highshelf', 7000, 1.5), FLAT, FLAT],
+               desc: 'Cancels center-panned content (usually lead vocals) with L−R phase inversion, adds the low end back through a 140 Hz low-pass, and dips the presence band.' },
+    karaokeMono: { dry: 1, side: 0, bass: 0, trim: 1.1,  filters: [F('peaking', 350, -3, 1), F('peaking', 1100, -9, 0.8), F('peaking', 2800, -8, 1), F('peaking', 5000, -4, 1.2)],
+               desc: 'This file is mono, so center cancellation can’t work. Using a vocal-band EQ cut (350 Hz–5 kHz) instead.' },
+    drums:   { dry: 1, side: 0,   bass: 0,   trim: 0.72, filters: [F('lowshelf', 75, 5), F('peaking', 450, -5, 1), F('peaking', 3800, 5, 1.1), F('highshelf', 9500, 4)],
+               desc: 'Kick weight (+5 dB @ 75 Hz), mud cut (−5 dB @ 450 Hz), snare/pick attack (+5 dB @ 3.8 kHz) and cymbal air (+4 dB shelf).' }
+  };
+  const PRESET_KEYS = ['full', 'bass', 'karaoke', 'drums'];
+
+  /* =====================================================================
+   * State
+   * ===================================================================== */
+  const S = {
+    ctx: null, fx: null, analyser: null, master: null, shifterOK: false,
+    buffer: null, fileName: '', mono: false, peaksMin: null, peaksMax: null,
+    source: null, srcGain: null, playing: false, starting: false,
+    pos: 0, lastT: 0, rate: 1, semis: 0, loopOn: false, A: 0, B: 0,
+    preset: 'full', volume: 0.9, isPro: false, dirty: true, hoverX: -1
+  };
+
+  /* =====================================================================
+   * Audio graph
+   * ===================================================================== */
+  function buildFX(ac, withShifter, startMix = 0) {
+    const input = ac.createGain();
+    let shifter = null;
+    if (withShifter) {
+      shifter = new AudioWorkletNode(ac, 'stemloop-pitch-shifter', {
+        numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2],
+        processorOptions: { windowSec: CONFIG.SHIFTER_WINDOW, searchSec: CONFIG.SHIFTER_SEARCH, startMix }
+      });
+      input.connect(shifter);
+    }
+    const pre = ac.createGain();
+    pre.channelCount = 2; pre.channelCountMode = 'explicit'; pre.channelInterpretation = 'speakers';
+    (shifter || input).connect(pre);
+
+    const dry = ac.createGain(), side = ac.createGain(), inv = ac.createGain();
+    const bassLP = ac.createBiquadFilter(), bass = ac.createGain(), mix = ac.createGain(), output = ac.createGain();
+    const splitter = ac.createChannelSplitter(2);
+    inv.gain.value = -1;
+    bassLP.type = 'lowpass'; bassLP.frequency.value = 140; bassLP.Q.value = 0;
+    side.gain.value = 0; bass.gain.value = 0; dry.gain.value = 1;
+
+    pre.connect(dry); dry.connect(mix);
+    pre.connect(splitter); splitter.connect(side, 0); splitter.connect(inv, 1); inv.connect(side); side.connect(mix);
+    pre.connect(bassLP); bassLP.connect(bass); bass.connect(mix);
+
+    const filters = [0, 1, 2, 3].map(() => {
+      const f = ac.createBiquadFilter(); f.type = 'peaking'; f.frequency.value = 1000; f.gain.value = 0; f.Q.value = 1; return f;
+    });
+    mix.connect(filters[0]);
+    for (let i = 0; i < 3; i++) filters[i].connect(filters[i + 1]);
+    filters[3].connect(output);
+    return { input, shifter, dry, side, bass, filters, output };
+  }
+
+  function resolvePresetKey(key) { return (key === 'karaoke' && S.mono) ? 'karaokeMono' : key; }
+
+  function applyPresetTo(fx, key, t, smooth) {
+    const p = PRESETS[resolvePresetKey(key)];
+    const set = (param, v) => {
+      if (smooth) { param.cancelScheduledValues(t); param.setTargetAtTime(v, t, 0.025); }
+      else param.setValueAtTime(v, t);
+    };
+    set(fx.dry.gain, p.dry); set(fx.side.gain, p.side); set(fx.bass.gain, p.bass); set(fx.output.gain, p.trim);
+    p.filters.forEach((cfg, i) => {
+      const f = fx.filters[i];
+      f.type = cfg.type;
+      set(f.frequency, cfg.f); set(f.gain, cfg.g); set(f.Q, cfg.Q);
+    });
+  }
+
+  async function ensureContext() {
+    if (S.ctx) { if (S.ctx.state === 'suspended') { try { await S.ctx.resume(); } catch (e) {} } return S.ctx; }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) throw new Error('Web Audio API is not supported in this browser.');
+    S.ctx = new AC({ latencyHint: 'interactive' });
+    try {
+      await S.ctx.audioWorklet.addModule(getWorkletURL());
+      S.shifterOK = true;
+    } catch (e) {
+      console.warn('AudioWorklet unavailable — pitch shifting disabled.', e);
+      S.shifterOK = false;
+      $('shifterWarn').hidden = false;
+      $('pitch').disabled = true; $('btnPitchDown').disabled = true; $('btnPitchUp').disabled = true;
+    }
+    S.fx = buildFX(S.ctx, S.shifterOK);
+    S.analyser = S.ctx.createAnalyser();
+    S.analyser.fftSize = 4096; S.analyser.smoothingTimeConstant = 0.78;
+    S.master = S.ctx.createGain(); S.master.gain.value = S.volume;
+    S.fx.output.connect(S.analyser); S.analyser.connect(S.master); S.master.connect(S.ctx.destination);
+    applyPresetTo(S.fx, S.preset, S.ctx.currentTime, false);
+    updateShifter();
+    if (S.ctx.state === 'suspended') { try { await S.ctx.resume(); } catch (e) {} }
+    return S.ctx;
+  }
+
+  const shiftRatio = () => clamp(Math.pow(2, S.semis / 12) / S.rate, 0.25, 4);
+  function updateShifter() {
+    if (!S.ctx || !S.fx || !S.fx.shifter) return;
+    S.fx.shifter.parameters.get('ratio').setValueAtTime(shiftRatio(), S.ctx.currentTime);
+  }
+
+  /* =====================================================================
+   * Transport
+   * ===================================================================== */
+  function startSource(at) {
+    const ctx = S.ctx, now = ctx.currentTime;
+    const src = ctx.createBufferSource();
+    src.buffer = S.buffer;
+    src.playbackRate.value = S.rate;
+    src.loopStart = S.A; src.loopEnd = S.B; src.loop = S.loopOn;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0, now); g.gain.linearRampToValueAtTime(1, now + 0.006);
+    src.connect(g); g.connect(S.fx.input);
+    src.onended = () => {
+      if (S.source !== src) return;          // stopped manually
+      S.source = null; S.srcGain = null; S.playing = false;
+      S.pos = S.buffer ? S.buffer.duration : 0;
+      try { g.disconnect(); } catch (e) {}
+      updatePlayUI(); markDirty();
+    };
+    src.start(now, at);
+    S.source = src; S.srcGain = g; S.lastT = now; S.pos = at;
+  }
+
+  function stopSource() {
+    const src = S.source, g = S.srcGain;
+    if (!src) return;
+    S.source = null; S.srcGain = null;
+    const now = S.ctx.currentTime;
+    try {
+      g.gain.cancelScheduledValues(now); g.gain.setValueAtTime(g.gain.value, now);
+      g.gain.linearRampToValueAtTime(0, now + 0.01);
+      src.stop(now + 0.012);
+    } catch (e) { try { src.stop(); } catch (_) {} }
+    setTimeout(() => { try { g.disconnect(); } catch (e) {} }, 150);
+  }
+
+  function syncPos() {
+    if (!S.playing || !S.ctx || !S.buffer) return;
+    const now = S.ctx.currentTime;
+    let p = S.pos + (now - S.lastT) * S.rate;
+    S.lastT = now;
+    if (S.loopOn && S.source && p >= S.B) {
+      const L = S.B - S.A;
+      p = L > 0 ? S.A + ((p - S.A) % L) : S.A;
+    }
+    S.pos = Math.min(p, S.buffer.duration);
+  }
+
+  async function play() {
+    if (!S.buffer || S.playing || S.starting) return;
+    S.starting = true;
+    try { await ensureContext(); } finally { S.starting = false; }
+    if (S.playing) return;
+    let at = S.pos;
+    if (S.loopOn && at >= S.B - 0.005) at = S.A;
+    if (!S.loopOn && at >= S.buffer.duration - 0.02) at = 0;
+    startSource(at);
+    S.playing = true;
+    updatePlayUI(); markDirty();
+  }
+  function pause() {
+    if (!S.playing) return;
+    syncPos(); stopSource(); S.playing = false;
+    updatePlayUI(); markDirty();
+  }
+  const togglePlay = () => (S.playing ? pause() : play());
+
+  function seek(t) {
+    if (!S.buffer) return;
+    t = clamp(t, 0, S.buffer.duration);
+    if (S.loopOn && t >= S.B) t = S.A;
+    S.pos = t;
+    if (S.playing) { stopSource(); startSource(t); }
+    markDirty();
+  }
+  function nudge(sec) { if (!S.buffer) return; syncPos(); seek(S.pos + sec); }
+
+  function setRate(r) {
+    r = clamp(Math.round(r * 100) / 100, 0.5, 1.5);
+    syncPos();
+    S.rate = r;
+    if (S.source) S.source.playbackRate.setValueAtTime(r, S.ctx.currentTime);
+    updateShifter(); updateSpeedPitchUI();
+  }
+  function setSemis(s) {
+    S.semis = clamp(Math.round(s), -12, 12);
+    updateShifter(); updateSpeedPitchUI();
+  }
+
+  function setLoop(on) {
+    if (!S.buffer) return;
+    syncPos();
+    S.loopOn = on;
+    if (S.source) {
+      if (on && S.pos >= S.B) { seek(S.A); }
+      else { S.source.loopStart = S.A; S.source.loopEnd = S.B; S.source.loop = on; }
+    }
+    $('btnLoop').setAttribute('aria-pressed', String(on));
+    markDirty();
+  }
+
+  function setRegion(a, b) {
+    if (!S.buffer) return;
+    const d = S.buffer.duration;
+    a = clamp(a, 0, d - CONFIG.MIN_LOOP); b = clamp(b, a + CONFIG.MIN_LOOP, d);
+    syncPos();
+    S.A = a; S.B = b;
+    if (S.source) {
+      S.source.loopStart = a; S.source.loopEnd = b;
+      if (S.loopOn && S.pos >= b) seek(a);
+    }
+    updateRegionUI(); markDirty();
+  }
+
+  function setPreset(key) {
+    if (!PRESETS[key]) return;
+    S.preset = key;
+    if (S.fx) applyPresetTo(S.fx, key, S.ctx.currentTime, true);
+    document.querySelectorAll('.btn-preset').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.preset === key)));
+    $('presetDesc').textContent = PRESETS[resolvePresetKey(key)].desc;
+  }
+
+  /* =====================================================================
+   * Loading
+   * ===================================================================== */
+  function decode(ab) {
+    return new Promise((resolve, reject) => {
+      const p = S.ctx.decodeAudioData(ab, resolve, reject);
+      if (p && typeof p.then === 'function') p.then(resolve, reject);
+    });
+  }
+
+  async function loadFile(file) {
+    if (!file) return;
+    const okType = /^audio\//.test(file.type) || /\.(mp3|wav|ogg|oga|m4a|flac|aac|webm)$/i.test(file.name);
+    if (!okType) { toast('That doesn’t look like an audio file. Try MP3, WAV or OGG.'); return; }
+    $('loading').hidden = false;
+    try {
+      await ensureContext();
+      const buf = await decode(await file.arrayBuffer());
+      setBuffer(buf, file.name);
+    } catch (e) {
+      console.error(e);
+      toast('Couldn’t decode that file in this browser.');
+    } finally {
+      $('loading').hidden = true;
+      $('fileInput').value = '';
+    }
+  }
+
+  function setBuffer(buf, name) {
+    if (S.playing) pause();
+    stopSource();
+    S.buffer = buf; S.fileName = name;
+    S.mono = buf.numberOfChannels < 2;
+    S.pos = 0; S.A = 0; S.B = buf.duration; S.loopOn = false;
+    $('btnLoop').setAttribute('aria-pressed', 'false');
+    computePeaks(buf);
+    setPreset(S.preset); // re-resolve mono fallback
+    $('dropzone').hidden = true; $('trackBar').hidden = false;
+    $('trackName').textContent = name;
+    $('trackMeta').textContent = `${fmtTime(buf.duration, 1)} · ${(buf.sampleRate / 1000).toFixed(1)} kHz · ${S.mono ? 'mono' : buf.numberOfChannels + ' ch'}`;
+    $('timeDur').textContent = fmtTime(buf.duration, 1);
+    document.querySelectorAll('[data-needs-track]').forEach((el) => { el.disabled = false; });
+    updateRegionUI(); resizeCanvases(); markDirty();
+  }
+
+  /* Procedurally generated demo: Am–F–C–G, centered "vocal" + bass + kick, wide pads & hats */
+  async function loadDemo() {
+    await ensureContext();
+    const sr = S.ctx.sampleRate, bpm = 100, beat = 60 / bpm, dur = 16 * beat;
+    const n = Math.floor(dur * sr);
+    const buf = S.ctx.createBuffer(2, n, sr);
+    const L = buf.getChannelData(0), R = buf.getChannelData(1);
+    const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+    const chords = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]];
+    const roots = [45, 41, 36, 43];
+    const melody = [76, 74, 72, 69, 72, 72, 74, 76, 79, 77, 76, 72, 74, 72, 71, 67];
+    const TAU = Math.PI * 2;
+    let seed = 12345; const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff) * 2 - 1;
+    let melPh = 0;
+    for (let i = 0; i < n; i++) {
+      const t = i / sr, bi = Math.floor(t / beat), bar = Math.floor(bi / 4) % 4, tb = t - bi * beat;
+      const ei = Math.floor(t / (beat / 2)), te = t - ei * (beat / 2);
+      // kick (center)
+      const kick = Math.sin(TAU * (48 * tb + (100 / 28) * (1 - Math.exp(-28 * tb)))) * Math.exp(-tb * 9) * 0.55;
+      // bass eighths (center)
+      const bf = mtof(roots[bar]), benv = Math.min(1, te * 200) * Math.exp(-te * 5);
+      const bass = (Math.sin(TAU * bf * t) + 0.45 * Math.sin(TAU * 2 * bf * t) + 0.2 * Math.sin(TAU * 3 * bf * t)) * benv * 0.22;
+      // lead "vocal" (center) with vibrato
+      const mf = mtof(melody[bi % 16]) * (1 + 0.006 * Math.sin(TAU * 5.5 * t));
+      melPh += TAU * mf / sr; if (melPh > TAU) melPh -= TAU;
+      const menv = Math.min(1, tb * 25) * Math.min(1, (beat - tb) * 20);
+      const mel = (Math.sin(melPh) + 0.3 * Math.sin(2 * melPh) + 0.12 * Math.sin(3 * melPh)) * menv * 0.16;
+      // pad (wide: different detune per side)
+      const tBar = t - Math.floor(t / (4 * beat)) * 4 * beat, penv = Math.min(1, tBar * 6);
+      let pl = 0, pr = 0;
+      for (const m of chords[bar]) { const f = mtof(m); pl += Math.sin(TAU * f * 0.997 * t); pr += Math.sin(TAU * f * 1.003 * t + 1.3); }
+      pl *= 0.045 * penv; pr *= 0.045 * penv;
+      // hats alternating L/R
+      const hat = rnd() * Math.exp(-te * 70) * 0.11, hl = (ei % 2 === 0) ? 1 : 0.25, hr = (ei % 2 === 0) ? 0.25 : 1;
+      const c = kick + bass + mel;
+      L[i] = c + pl + hat * hl; R[i] = c + pr + hat * hr;
+    }
+    let pk = 0; for (let i = 0; i < n; i++) pk = Math.max(pk, Math.abs(L[i]), Math.abs(R[i]));
+    const g = 0.9 / (pk || 1); for (let i = 0; i < n; i++) { L[i] *= g; R[i] *= g; }
+    setBuffer(buf, 'StemLoop demo — Am F C G @ 100 BPM');
+    setRegion(4 * beat, 8 * beat); setLoop(true); seek(4 * beat);
+    toast('Demo loaded: try “Vocal Cut / Karaoke” and watch the note detector.');
+  }
+
+  /* =====================================================================
+   * Waveform
+   * ===================================================================== */
+  const wave = $('wave'), wctx = wave.getContext('2d');
+  const spec = $('spectrum'), sctx = spec.getContext('2d');
+  const RULER = 18;
+
+  function computePeaks(buf) {
+    const N = Math.min(6000, buf.length), len = buf.length, chs = [], nc = buf.numberOfChannels;
+    for (let c = 0; c < nc; c++) chs.push(buf.getChannelData(c));
+    const mins = new Float32Array(N), maxs = new Float32Array(N);
+    const per = len / N; let gmax = 0;
+    for (let b = 0; b < N; b++) {
+      const s = Math.floor(b * per), e = Math.max(s + 1, Math.floor((b + 1) * per));
+      let mn = 1, mx = -1;
+      for (let i = s; i < e; i++) {
+        let v = 0; for (let c = 0; c < nc; c++) v += chs[c][i];
+        v /= nc; if (v < mn) mn = v; if (v > mx) mx = v;
+      }
+      mins[b] = mn; maxs[b] = mx; gmax = Math.max(gmax, Math.abs(mn), Math.abs(mx));
+    }
+    const k = gmax > 0 ? 1 / gmax : 1;
+    for (let b = 0; b < N; b++) { mins[b] *= k; maxs[b] *= k; }
+    S.peaksMin = mins; S.peaksMax = maxs;
+  }
+
+  function resizeCanvases() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    for (const cv of [wave, spec]) {
+      const r = cv.getBoundingClientRect();
+      cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+    }
+    markDirty();
+  }
+
+  const waveW = () => wave.clientWidth;
+  const timeToX = (t) => (S.buffer ? (t / S.buffer.duration) * waveW() : 0);
+  const xToTime = (x) => (S.buffer ? clamp(x / waveW(), 0, 1) * S.buffer.duration : 0);
+
+  function niceStep(dur, w) {
+    const steps = [0.1, 0.25, 0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600];
+    for (const s of steps) if ((s / dur) * w >= 70) return s;
+    return 900;
+  }
+
+  function drawWave() {
+    const dpr = wave.width / Math.max(1, wave.clientWidth);
+    const w = wave.clientWidth, h = wave.clientHeight;
+    wctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    wctx.clearRect(0, 0, w, h);
+    wctx.fillStyle = '#0c0f15'; wctx.fillRect(0, 0, w, h);
+    wctx.fillStyle = '#0a0c11'; wctx.fillRect(0, 0, w, RULER);
+    wctx.fillStyle = 'rgba(255,255,255,.05)'; wctx.fillRect(0, RULER, w, 1);
+
+    if (!S.buffer) {
+      // idle placeholder: faint sine
+      wctx.strokeStyle = 'rgba(107,118,144,.35)'; wctx.lineWidth = 1.5; wctx.beginPath();
+      const mid = RULER + (h - RULER) / 2;
+      for (let x = 0; x <= w; x += 3) { const y = mid + Math.sin(x / 22) * Math.sin(x / 140) * (h - RULER) * 0.28; x ? wctx.lineTo(x, y) : wctx.moveTo(x, y); }
+      wctx.stroke();
+      wctx.fillStyle = '#6b7690'; wctx.font = '500 13px Inter, system-ui, sans-serif'; wctx.textAlign = 'center';
+      wctx.fillText('Load a track to see its waveform', w / 2, RULER + 20);
+      return;
+    }
+
+    const d = S.buffer.duration, top = RULER + 4, wh = h - RULER - 8, mid = top + wh / 2, amp = wh / 2 * 0.94;
+    const xa = timeToX(S.A), xb = timeToX(S.B), xp = timeToX(S.pos);
+    const fullRegion = S.A <= 0.0005 && S.B >= d - 0.0005;
+
+    // loop region
+    if (!fullRegion || S.loopOn) {
+      wctx.fillStyle = S.loopOn ? 'rgba(245,184,61,.11)' : 'rgba(245,184,61,.04)';
+      wctx.fillRect(xa, RULER + 1, xb - xa, h - RULER - 1);
+    }
+
+    // center line
+    wctx.fillStyle = 'rgba(255,255,255,.04)'; wctx.fillRect(0, mid, w, 1);
+
+    // waveform bars
+    const N = S.peaksMin.length, colW = 2;
+    for (let x = 0; x < w; x += colW) {
+      const i0 = Math.floor((x / w) * N), i1 = Math.max(i0 + 1, Math.floor(((x + colW) / w) * N));
+      let mn = 1, mx = -1;
+      for (let i = i0; i < i1 && i < N; i++) { if (S.peaksMin[i] < mn) mn = S.peaksMin[i]; if (S.peaksMax[i] > mx) mx = S.peaksMax[i]; }
+      if (mx < mn) continue;
+      const inLoop = x >= xa && x <= xb && (S.loopOn || !fullRegion);
+      const played = x <= xp;
+      wctx.fillStyle = played ? (inLoop ? '#f5c766' : '#2ee6c5') : (inLoop ? '#7d7356' : '#3b4457');
+      const y0 = mid - mx * amp, hh = Math.max(1, (mx - mn) * amp);
+      wctx.fillRect(x, y0, colW - 0.6, hh);
+    }
+
+    // ruler
+    const step = niceStep(d, w);
+    wctx.font = '10px "JetBrains Mono", ui-monospace, monospace'; wctx.textAlign = 'left'; wctx.textBaseline = 'middle';
+    for (let t = 0; t <= d + 1e-6; t += step) {
+      const x = Math.round(timeToX(t)) + 0.5;
+      wctx.fillStyle = 'rgba(255,255,255,.14)'; wctx.fillRect(x, RULER - 6, 1, 6);
+      wctx.fillStyle = '#6b7690'; wctx.fillText(fmtTime(t, step < 1 ? 1 : 0), x + 3, RULER / 2);
+    }
+
+    // hover
+    if (S.hoverX >= 0) {
+      wctx.fillStyle = 'rgba(255,255,255,.18)'; wctx.fillRect(S.hoverX, RULER, 1, h - RULER);
+    }
+
+    // markers
+    if (!fullRegion || S.loopOn) {
+      for (const [x, label] of [[xa, 'A'], [xb, 'B']]) {
+        const xx = Math.round(x);
+        wctx.fillStyle = S.loopOn ? '#f5b83d' : 'rgba(245,184,61,.6)';
+        wctx.fillRect(xx - 1, RULER, 2, h - RULER);
+        const fw = 16, fx = label === 'A' ? xx : xx - fw;
+        wctx.beginPath(); wctx.roundRect ? wctx.roundRect(fx, 1, fw, RULER - 2, 3) : wctx.rect(fx, 1, fw, RULER - 2); wctx.fill();
+        wctx.fillStyle = '#090b10'; wctx.font = 'bold 11px Inter, system-ui, sans-serif'; wctx.textAlign = 'center';
+        wctx.fillText(label, fx + fw / 2, RULER / 2 + 0.5);
+      }
+    }
+
+    // playhead
+    const px = Math.round(xp);
+    wctx.fillStyle = '#ffffff'; wctx.fillRect(px - 0.5, RULER, 1.5, h - RULER);
+    wctx.beginPath(); wctx.moveTo(px - 5, RULER); wctx.lineTo(px + 5.5, RULER); wctx.lineTo(px + 0.25, RULER + 7); wctx.closePath(); wctx.fill();
+  }
+
+  // Pointer interaction
+  let drag = null;
+  const localX = (e) => e.clientX - wave.getBoundingClientRect().left;
+  function hitMarker(x, touch) {
+    if (!S.buffer) return null;
+    const d = S.buffer.duration, full = S.A <= 0.0005 && S.B >= d - 0.0005;
+    if (full && !S.loopOn) return null;
+    const tol = touch ? 16 : 9, da = Math.abs(x - timeToX(S.A)), db = Math.abs(x - timeToX(S.B));
+    if (da <= tol && da <= db) return 'A';
+    if (db <= tol) return 'B';
+    return null;
+  }
+  wave.addEventListener('pointerdown', (e) => {
+    if (!S.buffer || e.button > 0) return;
+    wave.setPointerCapture(e.pointerId);
+    const x = localX(e), m = hitMarker(x, e.pointerType === 'touch');
+    drag = m ? { type: m } : { type: 'pending', x0: x, t0: xToTime(x) };
+  });
+  wave.addEventListener('pointermove', (e) => {
+    if (!S.buffer) return;
+    const x = localX(e), t = xToTime(x);
+    S.hoverX = e.pointerType === 'mouse' ? clamp(x, 0, waveW()) : -1;
+    if (!drag) { wave.style.cursor = hitMarker(x, false) ? 'ew-resize' : 'pointer'; markDirty(); return; }
+    if (drag.type === 'A') setRegion(Math.min(t, S.B - CONFIG.MIN_LOOP), S.B);
+    else if (drag.type === 'B') setRegion(S.A, Math.max(t, S.A + CONFIG.MIN_LOOP));
+    else if (drag.type === 'pending' && Math.abs(x - drag.x0) > 5) { drag.type = 'new'; }
+    if (drag.type === 'new') {
+      const a = Math.min(drag.t0, t), b = Math.max(drag.t0, t);
+      if (b - a >= CONFIG.MIN_LOOP) { setRegion(a, b); if (!S.loopOn) setLoop(true); }
+    }
+    markDirty();
+  });
+  const endDrag = (e) => {
+    if (!drag) return;
+    if (drag.type === 'pending') seek(drag.t0);
+    else if (drag.type === 'new' && S.playing && (S.pos < S.A || S.pos >= S.B)) seek(S.A);
+    drag = null;
+  };
+  wave.addEventListener('pointerup', endDrag);
+  wave.addEventListener('pointercancel', () => { drag = null; });
+  wave.addEventListener('pointerleave', () => { S.hoverX = -1; markDirty(); });
+
+  /* =====================================================================
+   * Spectrum + pitch detection (McLeod normalized autocorrelation)
+   * ===================================================================== */
+  let timeBuf = null, freqBuf = null, dsBuf = null, nsdf = null, prefix = null;
+  const NOTE_NAMES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
+
+  function detectPitch(buf, sr) {
+    const n = buf.length >> 1;
+    if (!dsBuf || dsBuf.length !== n) { dsBuf = new Float32Array(n); prefix = new Float64Array(n + 1); }
+    let rms = 0;
+    for (let i = 0; i < n; i++) { const v = (buf[2 * i] + buf[2 * i + 1]) * 0.5; dsBuf[i] = v; rms += v * v; }
+    rms = Math.sqrt(rms / n);
+    if (rms < 0.008) return null;
+    const fs = sr / 2, maxLag = Math.min(Math.floor(n / 2), Math.ceil(fs / 38)), W = n - maxLag;
+    prefix[0] = 0; for (let i = 0; i < n; i++) prefix[i + 1] = prefix[i] + dsBuf[i] * dsBuf[i];
+    if (!nsdf || nsdf.length !== maxLag + 1) nsdf = new Float32Array(maxLag + 1);
+    const e0 = prefix[W];
+    for (let tau = 0; tau <= maxLag; tau++) {
+      let acc = 0;
+      for (let j = 0; j < W; j++) acc += dsBuf[j] * dsBuf[j + tau];
+      const den = e0 + (prefix[tau + W] - prefix[tau]);
+      nsdf[tau] = den > 0 ? (2 * acc) / den : 0;
+    }
+    // collect key maxima between positive-going zero crossings
+    const peaks = []; let inPos = false, bestV = -1, bestT = -1;
+    for (let tau = 1; tau <= maxLag; tau++) {
+      const prev = nsdf[tau - 1], cur = nsdf[tau];
+      if (prev <= 0 && cur > 0) { inPos = true; bestV = -1; bestT = -1; }
+      if (inPos && cur > bestV) { bestV = cur; bestT = tau; }
+      if (inPos && prev > 0 && cur <= 0) { if (bestT > 0) peaks.push(bestT); inPos = false; }
+    }
+    if (inPos && bestT > 0 && bestT < maxLag) peaks.push(bestT);
+    if (!peaks.length) return null;
+    let gmax = 0; for (const p of peaks) gmax = Math.max(gmax, nsdf[p]);
+    const thr = 0.88 * gmax; let T = peaks.find((p) => nsdf[p] >= thr);
+    const clarity = nsdf[T];
+    if (clarity < 0.55) return null;
+    // parabolic interpolation
+    const a = nsdf[T - 1] || 0, b = nsdf[T], c = nsdf[T + 1] || 0, den = a - 2 * b + c;
+    const shift = den !== 0 ? 0.5 * (a - c) / den : 0;
+    const f = fs / (T + clamp(shift, -0.5, 0.5));
+    if (f < 38 || f > 1600) return null;
+    return { f, clarity };
+  }
+
+  let lastNoteAt = 0;
+  function showPitch(res) {
+    const now = performance.now();
+    if (!res) {
+      if (now - lastNoteAt > 350) {
+        $('noteName').textContent = '—'; $('noteName').className = 'text-6xl sm:text-7xl font-bold text-ink-500 transition-colors';
+        $('noteOct').textContent = ''; $('noteHz').textContent = '— Hz'; $('noteCents').textContent = '± 0';
+        const nd = $('centsNeedle'); nd.style.left = '50%'; nd.style.background = '#3b4457';
+      }
+      return;
+    }
+    lastNoteAt = now;
+    const midi = 69 + 12 * Math.log2(res.f / 440), nr = Math.round(midi), cents = Math.round((midi - nr) * 100);
+    const name = NOTE_NAMES[((nr % 12) + 12) % 12], oct = Math.floor(nr / 12) - 1;
+    const inTune = Math.abs(cents) <= 6;
+    $('noteName').textContent = name;
+    $('noteName').className = 'text-6xl sm:text-7xl font-bold transition-colors ' + (inTune ? 'text-accent' : 'text-white');
+    $('noteOct').textContent = oct;
+    $('noteHz').textContent = res.f.toFixed(1) + ' Hz';
+    $('noteCents').textContent = (cents > 0 ? '+' : cents < 0 ? '−' : '± ') + Math.abs(cents);
+    const nd = $('centsNeedle'); nd.style.left = (50 + cents) + '%'; nd.style.background = inTune ? '#2ee6c5' : (Math.abs(cents) > 25 ? '#ff5d73' : '#f5b83d');
+  }
+
+  function drawSpectrum(active) {
+    const dpr = spec.width / Math.max(1, spec.clientWidth), w = spec.clientWidth, h = spec.clientHeight;
+    sctx.setTransform(dpr, 0, 0, dpr, 0, 0); sctx.clearRect(0, 0, w, h);
+    if (!active || !S.analyser) return;
+    if (!freqBuf || freqBuf.length !== S.analyser.frequencyBinCount) freqBuf = new Uint8Array(S.analyser.frequencyBinCount);
+    S.analyser.getByteFrequencyData(freqBuf);
+    const bars = 56, sr = S.ctx.sampleRate, nyq = sr / 2, bins = freqBuf.length, gap = 2, bw = (w - gap * (bars - 1)) / bars;
+    for (let i = 0; i < bars; i++) {
+      const f0 = 30 * Math.pow(16000 / 30, i / bars), f1 = 30 * Math.pow(16000 / 30, (i + 1) / bars);
+      const b0 = Math.floor((f0 / nyq) * bins), b1 = Math.max(b0 + 1, Math.floor((f1 / nyq) * bins));
+      let m = 0; for (let b = b0; b < b1 && b < bins; b++) m = Math.max(m, freqBuf[b]);
+      const v = m / 255, bh = Math.max(1, v * (h - 4));
+      sctx.fillStyle = `rgba(46,230,197,${0.25 + v * 0.75})`;
+      sctx.fillRect(i * (bw + gap), h - bh - 2, bw, bh);
+    }
+  }
+
+  /* =====================================================================
+   * UI helpers
+   * ===================================================================== */
+  function fmtTime(t, decimals = 1) {
+    if (!isFinite(t)) t = 0;
+    const m = Math.floor(t / 60), s = t - m * 60;
+    const ss = s.toFixed(decimals).padStart(decimals ? 3 + decimals : 2, '0');
+    return `${m}:${ss}`;
+  }
+  const markDirty = () => { S.dirty = true; };
+
+  function updatePlayUI() {
+    $('icoPlay').classList.toggle('hidden', S.playing);
+    $('icoPause').classList.toggle('hidden', !S.playing);
+    $('btnPlay').setAttribute('aria-label', S.playing ? 'Pause' : 'Play');
+    $('detStatus').textContent = S.playing ? 'listening' : 'idle';
+    if (!S.playing) { drawSpectrum(false); showPitch(null); }
+  }
+  function updateRegionUI() {
+    $('readA').textContent = fmtTime(S.A, 3);
+    $('readB').textContent = fmtTime(S.B, 3);
+    $('readLen').textContent = (S.B - S.A).toFixed(3) + 's';
+  }
+  function setRangeFill(el) {
+    const pct = ((el.value - el.min) / (el.max - el.min)) * 100;
+    el.style.setProperty('--pct', pct + '%');
+  }
+  function updateSpeedPitchUI() {
+    const sp = $('speed'), pi = $('pitch');
+    sp.value = S.rate; pi.value = S.semis; setRangeFill(sp); setRangeFill(pi);
+    $('speedVal').textContent = S.rate.toFixed(2) + '×';
+    $('pitchVal').textContent = (S.semis > 0 ? '+' : S.semis < 0 ? '−' : '') + Math.abs(S.semis) + ' st';
+    const tempo = S.rate === 1 ? 'original tempo' : Math.round(S.rate * 100) + '% tempo';
+    const key = S.semis === 0 ? 'original key' : (S.semis > 0 ? 'up ' : 'down ') + Math.abs(S.semis) + ' semitone' + (Math.abs(S.semis) === 1 ? '' : 's');
+    $('spSummary').textContent = `${tempo[0].toUpperCase() + tempo.slice(1)} · ${key}` + (S.shifterOK || !S.ctx ? '' : ' (pitch follows speed in this browser)');
+    document.querySelectorAll('.chip-speed').forEach((c) => {
+      const on = Math.abs(+c.dataset.speed - S.rate) < 0.001;
+      c.classList.toggle('bg-accent', on); c.classList.toggle('text-ink-900', on);
+      c.classList.toggle('bg-ink-700', !on);
+    });
+  }
+
+  let toastTimer = 0;
+  function toast(msg) {
+    const t = $('toast'); t.textContent = msg;
+    t.classList.remove('opacity-0', 'translate-y-3');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.add('opacity-0', 'translate-y-3'), 3200);
+  }
+
+  /* =====================================================================
+   * Main loop
+   * ===================================================================== */
+  let lastDetect = 0, lastTimeText = '';
+  function frame(ts) {
+    if (S.playing) { syncPos(); S.dirty = true; }
+    if (S.dirty) {
+      drawWave();
+      const tt = fmtTime(S.pos, 1);
+      if (tt !== lastTimeText) { $('timeNow').textContent = tt; lastTimeText = tt; }
+      S.dirty = false;
+    }
+    if (S.playing && S.analyser) {
+      drawSpectrum(true);
+      if (ts - lastDetect > 55) {
+        lastDetect = ts;
+        if (!timeBuf || timeBuf.length !== S.analyser.fftSize) timeBuf = new Float32Array(S.analyser.fftSize);
+        S.analyser.getFloatTimeDomainData(timeBuf);
+        showPitch(detectPitch(timeBuf, S.ctx.sampleRate));
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* =====================================================================
+   * Licensing — Gumroad license verification
+   * Only product_id, license_key and increment_uses_count=false are sent.
+   * No audio, file names, metadata or settings are ever transmitted.
+   * ===================================================================== */
+  const LIC = { key: '', verifiedAt: 0, checkedAt: 0, email: '', busy: false, retryAt: 0, stale: false };
+  const lstore = {
+    load() {
+      try {
+        const raw = localStorage.getItem(CONFIG.STORAGE_KEY); if (!raw) return null;
+        const o = JSON.parse(raw);
+        return o && typeof o.key === 'string' && o.key ? o : null;
+      } catch (e) { return null; }
+    },
+    save() {
+      try { localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify({ key: LIC.key, verifiedAt: LIC.verifiedAt, checkedAt: LIC.checkedAt, email: LIC.email })); } catch (e) {}
+    },
+    clear() { try { localStorage.removeItem(CONFIG.STORAGE_KEY); } catch (e) {} }
+  };
+
+  class LicenseError extends Error { constructor(kind, msg) { super(msg); this.kind = kind; } } // kind: invalid | network | config
+
+  async function postVerify(url, key) {
+    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), CONFIG.VERIFY_TIMEOUT_MS);
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ product_id: CONFIG.GUMROAD_PRODUCT_ID, license_key: key, increment_uses_count: 'false' }),
+        credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', signal: ctrl.signal
+      });
+      let data = null; try { data = await res.json(); } catch (e) {}
+      return { status: res.status, data };
+    } finally { clearTimeout(timer); }
+  }
+
+  function evaluatePurchase(d) {
+    if (!d.success) {
+      const m = String(d.message || '');
+      throw new LicenseError('invalid', /disabled/i.test(m) ? 'This license key has been disabled by the seller.' : 'That license key wasn’t found for StemLoop Pro. Check it against your Gumroad receipt and try again.');
+    }
+    const p = d.purchase || {};
+    if (p.product_id && p.product_id !== CONFIG.GUMROAD_PRODUCT_ID) throw new LicenseError('invalid', 'This key belongs to a different Gumroad product.');
+    if (p.refunded) throw new LicenseError('invalid', 'This purchase was refunded, so the license is no longer active.');
+    if (p.chargebacked) throw new LicenseError('invalid', 'This purchase was charged back, so the license is no longer active.');
+    if (p.disputed && !p.dispute_won) throw new LicenseError('invalid', 'This purchase has an unresolved payment dispute. The license will work again once it is resolved.');
+    if (p.subscription_ended_at || p.subscription_failed_at) throw new LicenseError('invalid', 'The membership attached to this license has ended.');
+    return { email: p.email || '' };
+  }
+
+  async function verifyWithGumroad(rawKey) {
+    const key = String(rawKey || '').trim();
+    if (!key) throw new LicenseError('invalid', 'Paste the license key from your Gumroad receipt.');
+    if (!CONFIG.GUMROAD_PRODUCT_ID) throw new LicenseError('config', 'Licensing isn’t configured yet (GUMROAD_PRODUCT_ID is empty).');
+    for (const url of CONFIG.LICENSE_ENDPOINTS) {
+      let r;
+      try { r = await postVerify(url, key); } catch (e) { continue; }       // offline, CORS-blocked, timeout → next route
+      const d = r.data;
+      // Not a Gumroad-shaped answer (e.g. relay not deployed → HTML 404), rate limit, or upstream failure → next route
+      if (!d || typeof d.success !== 'boolean' || d.upstream_error || r.status === 429 || r.status >= 500) continue;
+      return evaluatePurchase(d);
+    }
+    throw new LicenseError('network', 'Couldn’t reach Gumroad to verify your key. Check your connection and try again.');
+  }
+
+  const maskEmail = (e) => { const m = /^(.)(.*)(@.+)$/.exec(e || ''); return m ? m[1] + '•••' + m[3] : ''; };
+  const withinGrace = () => LIC.verifiedAt > 0 && Date.now() - LIC.verifiedAt < CONFIG.OFFLINE_GRACE_DAYS * 864e5;
+  function ago(ts) {
+    const m = Math.round((Date.now() - ts) / 60000);
+    if (m < 1) return 'just now'; if (m < 60) return m + ' min ago';
+    const h = Math.round(m / 60); if (h < 48) return h + ' h ago';
+    return Math.round(h / 24) + ' days ago';
+  }
+
+  function setPro(on) {
+    S.isPro = on;
+    $('proBadge').hidden = !on;
+    $('icoLock').classList.toggle('hidden', on);
+    $('icoDownload').classList.toggle('hidden', !on);
+    $('exportPrice').textContent = on ? 'Pro' : '$5 Pro Unlock';
+    $('btnUnlockHeader').textContent = on ? 'Pro active' : 'Unlock Pro — $5';
+    $('licInfo').textContent = on ? `Licensed${LIC.email ? ' to ' + LIC.email : ''} · verified ${ago(LIC.verifiedAt)}` : 'Not licensed';
+  }
+
+  function revoke(msg) {
+    LIC.key = ''; LIC.verifiedAt = LIC.checkedAt = 0; LIC.email = ''; LIC.stale = false;
+    lstore.clear(); setPro(false);
+    if (!$('exportModal').hidden) closeModal('exportModal');
+    if (msg) toast(msg);
+  }
+
+  async function revalidate(force) {
+    if (!LIC.key || LIC.busy) return;
+    const due = Math.max(LIC.checkedAt + CONFIG.REVALIDATE_HOURS * 36e5, LIC.retryAt);
+    if (!force && Date.now() < due) return;
+    LIC.busy = true;
+    try {
+      const info = await verifyWithGumroad(LIC.key);
+      LIC.verifiedAt = LIC.checkedAt = Date.now(); LIC.retryAt = 0; LIC.stale = false;
+      if (info.email) LIC.email = maskEmail(info.email);
+      lstore.save(); setPro(true);
+    } catch (e) {
+      if (e.kind === 'invalid') { revoke('Your StemLoop Pro license is no longer active: ' + e.message); return; }
+      LIC.retryAt = Date.now() + 15 * 60000;            // offline or misconfigured: retry in 15 min, keep the key
+      if (!withinGrace()) { LIC.stale = true; setPro(false); }
+    } finally { LIC.busy = false; }
+  }
+
+  // ---- license modal views & states ----
+  function showLicView(view) {
+    $('licViewBuy').hidden = view !== 'buy';
+    $('licenseForm').hidden = view !== 'activate';
+    $('licViewOk').hidden = view !== 'ok';
+    const focusEl = view === 'activate' ? $('licenseInput') : view === 'ok' ? $('btnLicContinue') : $('buyLink');
+    setTimeout(() => focusEl.focus(), 30);
+  }
+  function setLicState(state, msg) {
+    const txt = $('licenseError'), btn = $('btnActivate'), spin = $('licSpin');
+    spin.classList.toggle('hidden', state !== 'loading');
+    btn.disabled = state === 'loading'; $('licenseInput').readOnly = state === 'loading';
+    btn.textContent = state === 'loading' ? 'Verifying…' : state === 'network' ? 'Try again' : 'Activate license';
+    txt.className = { loading: 'text-ink-200', invalid: 'text-hot', network: 'text-loop', config: 'text-hot', idle: '' }[state] || '';
+    txt.textContent = msg || (state === 'loading' ? 'Verifying your key with Gumroad…' : '');
+    $('licenseInput').setAttribute('aria-invalid', String(state === 'invalid'));
+  }
+  function openLicense(view, msg) {
+    openModal('licenseModal');
+    setLicState(msg ? 'network' : 'idle', msg || '');
+    if (view === 'activate' && LIC.key && !$('licenseInput').value) $('licenseInput').value = LIC.key;
+    showLicView(view);
+  }
+  async function activate() {
+    const key = $('licenseInput').value.trim();
+    setLicState('loading');
+    try {
+      const info = await verifyWithGumroad(key);
+      LIC.key = key; LIC.verifiedAt = LIC.checkedAt = Date.now(); LIC.retryAt = 0; LIC.stale = false;
+      LIC.email = maskEmail(info.email);
+      lstore.save(); setPro(true);
+      setLicState('idle');
+      $('licOkDetail').textContent = (LIC.email ? `Licensed to ${LIC.email}. ` : '') + 'WAV and loop-pack export are ready.';
+      $('licenseInput').value = '';
+      showLicView('ok');
+    } catch (e) {
+      setLicState(e.kind || 'network', e.message);
+    }
+  }
+
+  let lastFocus = null;
+  function openModal(id) {
+    lastFocus = document.activeElement;
+    const m = $(id); m.hidden = false;
+    const f = m.querySelector('input, select, button:not([data-close])'); if (f) setTimeout(() => f.focus(), 30);
+  }
+  function closeModal(id) { $(id).hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  const anyModalOpen = () => !$('licenseModal').hidden || !$('exportModal').hidden;
+
+  function openExport() {
+    if (!S.buffer) { toast('Load a track first, then export.'); return; }
+    if (!S.isPro) {
+      if (LIC.key && LIC.stale) openLicense('activate', `We couldn\u2019t re-check your license for ${CONFIG.OFFLINE_GRACE_DAYS} days. Connect to the internet and tap Try again.`);
+      else openLicense('buy');
+      return;
+    }
+    revalidate(false);   // background check if one is due
+    setPro(true);        // refresh "verified … ago" line
+    const full = S.A <= 0.0005 && S.B >= S.buffer.duration - 0.0005;
+    $('expRange').value = full ? 'full' : 'loop';
+    updateExportSummary();
+    openModal('exportModal');
+  }
+
+  function exportPlan() {
+    const range = $('expRange').value, reps = +$('expRepeats').value, bits = +$('expBits').value;
+    const start = range === 'loop' ? S.A : 0, end = range === 'loop' ? S.B : S.buffer.duration;
+    const seg = end - start, outDur = (seg * reps) / S.rate, sr = S.buffer.sampleRate;
+    const bytes = Math.round(outDur * sr) * 2 * (bits / 8) + 44;
+    return { range, reps, bits, start, end, seg, outDur, sr, bytes };
+  }
+  function updateExportSummary() {
+    if (!S.buffer) return;
+    const p = exportPlan();
+    const presetLabel = { full: 'Full Mix', bass: 'Isolate Bassline', karaoke: 'Vocal Cut / Karaoke', drums: 'Drum & Transient' }[S.preset];
+    $('expSummary').innerHTML =
+      `Source&nbsp; ${fmtTime(p.start, 3)} → ${fmtTime(p.end, 3)} (${p.seg.toFixed(2)}s)<br>` +
+      `Speed&nbsp;&nbsp; ${S.rate.toFixed(2)}× · Pitch ${S.semis > 0 ? '+' : ''}${S.semis} st<br>` +
+      `Preset&nbsp; ${presetLabel}<br>` +
+      `Output&nbsp; ${fmtTime(p.outDur, 2)} · ${(p.sr / 1000).toFixed(1)} kHz stereo · ${p.bits}-bit · ≈${(p.bytes / 1048576).toFixed(1)} MB`;
+  }
+
+  /* =====================================================================
+   * Offline render + WAV encode
+   * ===================================================================== */
+  function encodeWAV(chans, sr, bits) {
+    const nc = chans.length, len = chans[0].length, bps = bits / 8, block = nc * bps, dataSize = len * block;
+    const ab = new ArrayBuffer(44 + dataSize), v = new DataView(ab);
+    const str = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    str(0, 'RIFF'); v.setUint32(4, 36 + dataSize, true); str(8, 'WAVE');
+    str(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, nc, true);
+    v.setUint32(24, sr, true); v.setUint32(28, sr * block, true); v.setUint16(32, block, true); v.setUint16(34, bits, true);
+    str(36, 'data'); v.setUint32(40, dataSize, true);
+    let o = 44;
+    for (let i = 0; i < len; i++) {
+      for (let c = 0; c < nc; c++) {
+        const s = clamp(chans[c][i], -1, 1);
+        if (bits === 16) { v.setInt16(o, s < 0 ? s * 0x8000 : s * 0x7fff, true); o += 2; }
+        else { const x = Math.round(s < 0 ? s * 0x800000 : s * 0x7fffff); v.setUint8(o, x & 255); v.setUint8(o + 1, (x >> 8) & 255); v.setUint8(o + 2, (x >> 16) & 255); o += 3; }
+      }
+    }
+    return new Blob([ab], { type: 'audio/wav' });
+  }
+
+  async function renderExport() {
+    const p = exportPlan();
+    if (p.outDur > 30 * 60) { toast('Export is limited to 30 minutes of output.'); return; }
+    const btn = $('btnRender'); btn.disabled = true; $('renderSpin').classList.remove('hidden'); $('renderLabel').textContent = 'Rendering offline…';
+    try {
+      const sr = p.sr, outLen = Math.max(1, Math.round(p.outDur * sr));
+      const ratio = shiftRatio(), shifting = S.shifterOK && Math.abs(ratio - 1) >= 0.0005;
+      const trim = shifting ? Math.round(sr * (CONFIG.SHIFTER_WINDOW / 2 + CONFIG.SHIFTER_SEARCH)) + 2 : 0;   // compensate shifter latency
+      const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      const off = new OAC(2, outLen + trim, sr);
+      if (shifting) await off.audioWorklet.addModule(getWorkletURL());
+      const fx = buildFX(off, shifting, 1);
+      if (shifting) fx.shifter.parameters.get('ratio').setValueAtTime(ratio, 0);
+      applyPresetTo(fx, S.preset, 0, false);
+      fx.output.connect(off.destination);
+      const src = off.createBufferSource();
+      src.buffer = S.buffer; src.playbackRate.value = S.rate;
+      if (p.reps > 1) { src.loopStart = p.start; src.loopEnd = p.end; src.loop = true; }
+      src.connect(fx.input); src.start(0, p.start);
+      const rendered = await off.startRendering();
+      const chans = [0, 1].map((c) => rendered.getChannelData(c).slice(trim, trim + outLen));
+      // safety: never clip — normalise down only
+      let peak = 0; for (const ch of chans) for (let i = 0; i < ch.length; i++) { const a = Math.abs(ch[i]); if (a > peak) peak = a; }
+      if (peak > 0.989) { const g = 0.989 / peak; for (const ch of chans) for (let i = 0; i < ch.length; i++) ch[i] *= g; }
+      // micro-fades (≈1.5 ms) to avoid boundary clicks
+      const fl = Math.min(Math.round(sr * 0.0015), outLen >> 2);
+      for (const ch of chans) for (let i = 0; i < fl; i++) { const g = i / fl; ch[i] *= g; ch[ch.length - 1 - i] *= g; }
+      const blob = encodeWAV(chans, sr, p.bits);
+      const base = (S.fileName || 'stemloop').replace(/\.[a-z0-9]+$/i, '').replace(/[^\w\-]+/g, '_').slice(0, 60);
+      const name = `${base}_${S.preset}_${S.rate.toFixed(2)}x_${S.semis >= 0 ? '+' : ''}${S.semis}st${p.reps > 1 ? '_loop' + p.reps + 'x' : ''}.wav`;
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      toast('Exported ' + name);
+      closeModal('exportModal');
+    } catch (e) {
+      console.error(e);
+      toast('Export failed: ' + (e && e.message ? e.message : 'unknown error'));
+    } finally {
+      btn.disabled = false; $('renderSpin').classList.add('hidden'); $('renderLabel').textContent = 'Render & download WAV';
+    }
+  }
+
+  /* =====================================================================
+   * Wiring
+   * ===================================================================== */
+  // file input + drag/drop
+  $('fileInput').addEventListener('change', (e) => loadFile(e.target.files[0]));
+  $('btnDemo').addEventListener('click', () => loadDemo().catch((e) => toast(e.message)));
+  const dz = $('dropzone');
+  dz.addEventListener('click', (e) => { if (e.target === dz || e.target.tagName === 'P' || e.target.tagName === 'svg') $('fileInput').click(); });
+  let dragDepth = 0;
+  const hasFiles = (e) => e.dataTransfer && [...(e.dataTransfer.types || [])].includes('Files');
+  window.addEventListener('dragenter', (e) => { if (!hasFiles(e)) return; e.preventDefault(); dragDepth++; $('dragOverlay').hidden = false; dz.classList.add('drag'); });
+  window.addEventListener('dragover', (e) => { if (hasFiles(e)) e.preventDefault(); });
+  window.addEventListener('dragleave', () => { dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) { $('dragOverlay').hidden = true; dz.classList.remove('drag'); } });
+  window.addEventListener('drop', (e) => {
+    if (!hasFiles(e)) return;
+    e.preventDefault(); dragDepth = 0; $('dragOverlay').hidden = true; dz.classList.remove('drag');
+    loadFile(e.dataTransfer.files[0]);
+  });
+
+  // transport
+  $('btnPlay').addEventListener('click', togglePlay);
+  $('btnBack').addEventListener('click', () => nudge(-CONFIG.NUDGE));
+  $('btnFwd').addEventListener('click', () => nudge(CONFIG.NUDGE));
+  $('btnToStart').addEventListener('click', () => seek(S.loopOn ? S.A : 0));
+  $('btnLoop').addEventListener('click', () => setLoop(!S.loopOn));
+  $('btnSetA').addEventListener('click', () => { syncPos(); setRegion(Math.min(S.pos, S.B - CONFIG.MIN_LOOP), S.B); });
+  $('btnSetB').addEventListener('click', () => { syncPos(); setRegion(S.A, Math.max(S.pos, S.A + CONFIG.MIN_LOOP)); if (!S.loopOn) setLoop(true); });
+  $('volume').addEventListener('input', (e) => {
+    S.volume = +e.target.value; setRangeFill(e.target);
+    if (S.master) S.master.gain.setTargetAtTime(S.volume, S.ctx.currentTime, 0.02);
+  });
+
+  // speed/pitch
+  $('speed').addEventListener('input', (e) => setRate(+e.target.value));
+  $('speed').addEventListener('dblclick', () => setRate(1));
+  $('pitch').addEventListener('input', (e) => setSemis(+e.target.value));
+  $('pitch').addEventListener('dblclick', () => setSemis(0));
+  $('btnPitchDown').addEventListener('click', () => setSemis(S.semis - 1));
+  $('btnPitchUp').addEventListener('click', () => setSemis(S.semis + 1));
+  $('btnResetSP').addEventListener('click', () => { setRate(1); setSemis(0); });
+  document.querySelectorAll('.chip-speed').forEach((c) => c.addEventListener('click', () => setRate(+c.dataset.speed)));
+
+  // presets
+  document.querySelectorAll('.btn-preset').forEach((b) => b.addEventListener('click', () => setPreset(b.dataset.preset)));
+
+  // export + license
+  $('btnExport').addEventListener('click', openExport);
+  $('btnUnlockHeader').addEventListener('click', () => {
+    if (S.isPro) { toast('StemLoop Pro is active in this browser.'); return; }
+    openLicense(LIC.stale ? 'activate' : 'buy');
+  });
+  $('btnShowActivate').addEventListener('click', () => { setLicState('idle'); showLicView('activate'); });
+  $('btnShowBuy').addEventListener('click', () => showLicView('buy'));
+  $('licenseInput').addEventListener('input', () => { if (!$('btnActivate').disabled) setLicState('idle'); });
+  $('licenseForm').addEventListener('submit', (e) => { e.preventDefault(); if (!$('btnActivate').disabled) activate(); });
+  $('btnLicContinue').addEventListener('click', () => { closeModal('licenseModal'); if (S.buffer) openExport(); });
+  $('btnDeactivate').addEventListener('click', () => revoke('License removed from this browser.'));
+  ['expRange', 'expRepeats', 'expBits'].forEach((id) => $(id).addEventListener('change', updateExportSummary));
+  $('btnRender').addEventListener('click', renderExport);
+  document.querySelectorAll('[data-close]').forEach((el) => el.addEventListener('click', () => closeModal(el.closest('.modal').id)));
+
+  // keyboard shortcuts
+  const isTyping = (el) => el && (el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable || (el.tagName === 'INPUT' && !['range', 'button', 'checkbox'].includes(el.type)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && anyModalOpen()) { if (!$('licenseModal').hidden) closeModal('licenseModal'); if (!$('exportModal').hidden) closeModal('exportModal'); return; }
+    if (anyModalOpen() || isTyping(e.target) || e.metaKey || e.ctrlKey || e.altKey) return;
+    const onRange = e.target && e.target.type === 'range';
+    switch (e.code) {
+      case 'Space': e.preventDefault(); togglePlay(); break;
+      case 'KeyL': setLoop(!S.loopOn); break;
+      case 'ArrowLeft': if (onRange) return; e.preventDefault(); nudge(-(e.shiftKey ? CONFIG.NUDGE_BIG : CONFIG.NUDGE)); break;
+      case 'ArrowRight': if (onRange) return; e.preventDefault(); nudge(e.shiftKey ? CONFIG.NUDGE_BIG : CONFIG.NUDGE); break;
+      case 'Home': e.preventDefault(); seek(S.loopOn ? S.A : 0); break;
+      case 'BracketLeft': $('btnSetA').click(); break;
+      case 'BracketRight': $('btnSetB').click(); break;
+      case 'Digit1': case 'Digit2': case 'Digit3': case 'Digit4': setPreset(PRESET_KEYS[+e.code.slice(-1) - 1]); break;
+      default: return;
+    }
+  });
+  // stop Space from also "clicking" a focused button on keyup
+  document.addEventListener('keyup', (e) => { if (e.code === 'Space' && e.target && e.target.tagName === 'BUTTON' && !anyModalOpen()) e.preventDefault(); });
+
+  // resize
+  if ('ResizeObserver' in window) new ResizeObserver(resizeCanvases).observe($('waveWrap'));
+  window.addEventListener('resize', resizeCanvases);
+
+  // init
+  $('year').textContent = new Date().getFullYear();
+  $('kofiLink').href = CONFIG.KOFI_URL;
+  $('buyLink').href = CONFIG.GUMROAD_PRODUCT_URL;
+  setRangeFill($('volume'));
+  updateSpeedPitchUI(); updateRegionUI(); setPreset('full');
+  // licensing: drop legacy test-key storage, restore a verified license, then re-check periodically
+  CONFIG.LEGACY_STORAGE_KEYS.forEach((k) => { try { localStorage.removeItem(k); } catch (e) {} });
+  const savedLic = lstore.load();
+  if (savedLic) {
+    Object.assign(LIC, { key: savedLic.key, verifiedAt: +savedLic.verifiedAt || 0, checkedAt: +savedLic.checkedAt || 0, email: savedLic.email || '' });
+    LIC.stale = !withinGrace();
+    setPro(!LIC.stale);
+    revalidate(false);
+  } else { lstore.clear(); setPro(false); }
+  setInterval(() => revalidate(false), 30 * 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) revalidate(false); });
+  window.addEventListener('online', () => revalidate(false));
+  resizeCanvases();
+  requestAnimationFrame(frame);
+
+  // expose for debugging
+  window.StemLoop = { state: S, presets: PRESETS, license: { revalidate: () => revalidate(true), get status() { return { pro: S.isPro, verifiedAt: LIC.verifiedAt, stale: LIC.stale }; } } };
+})();
+</script>
+</body>
+</html>

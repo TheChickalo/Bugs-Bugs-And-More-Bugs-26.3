@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "bugsbugsandmorebugs:block/mossy_nest_bricks",
+    "top": "bugsbugsandmorebugs:block/mossy_nest_bricks",
+    "side": "bugsbugsandmorebugs:block/mossy_nest_bricks"
+  }
+}

@@ -1,5 +1,16 @@
 {
   "values": [
+    "bugsbugsandmorebugs:packed_nest_earth",
+    "bugsbugsandmorebugs:packed_nest_earth_slab",
+    "bugsbugsandmorebugs:packed_nest_earth_stairs",
+    "bugsbugsandmorebugs:smoothed_nest_earth",
+    "bugsbugsandmorebugs:smoothed_nest_earth_slab",
+    "bugsbugsandmorebugs:smoothed_nest_earth_stairs",
+    "bugsbugsandmorebugs:clay_lining",
+    "bugsbugsandmorebugs:clay_lining_slab",
+    "bugsbugsandmorebugs:resin_reinforced_nest_earth",
+    "bugsbugsandmorebugs:decayed_resin_reinforced_nest_earth",
+    "bugsbugsandmorebugs:fungal_bed",
     "bugsbugsandmorebugs:lapilli",
     "bugsbugsandmorebugs:loam",
     "bugsbugsandmorebugs:grassy_loam",

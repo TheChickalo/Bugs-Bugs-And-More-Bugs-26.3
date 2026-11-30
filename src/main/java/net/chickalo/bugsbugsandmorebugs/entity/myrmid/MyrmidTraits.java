@@ -24,9 +24,10 @@ public record MyrmidTraits(int friendliness, int sociability, int diligence, int
         return List.of(Items.HONEY_BOTTLE, Items.HONEYCOMB, Items.BROWN_MUSHROOM,
             Items.RED_MUSHROOM, ModItems.PERSIMMON_FRUIT, ModItems.COOKED_RICE);
     }
-    public boolean acceptsGiftType(ItemStack stack) { return !stack.isEmpty() && gifts().contains(stack.getItem()); }
+    public boolean acceptsGiftType(ItemStack stack) { return !stack.isEmpty() && (gifts().contains(stack.getItem()) || stack.is(net.chickalo.bugsbugsandmorebugs.entity.aphid.AphidContent.HONEYDEW)); }
     /** -1 disliked, 0 ordinary, 2 favorite; unsupported items cannot be gifts. */
     public int preference(ItemStack stack) {
+        if (stack.is(net.chickalo.bugsbugsandmorebugs.entity.aphid.AphidContent.HONEYDEW)) return 0;
         int i = gifts().indexOf(stack.getItem());
         return i < 0 || i == disliked ? -1 : i == favorite ? 2 : 0;
     }
