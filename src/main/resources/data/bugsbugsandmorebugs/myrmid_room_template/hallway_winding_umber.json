@@ -27,7 +27,10 @@
   "q": "bugsbugsandmorebugs:cave_fern",
   "r": "bugsbugsandmorebugs:decayed_amber_reinforced_nest_earth",
   "x": "bugsbugsandmorebugs:glowshroom_cluster",
-  "~": "bugsbugsandmorebugs:liverwort[segment_amount=4]"
+  "~": "bugsbugsandmorebugs:liverwort[segment_amount=4]",
+  "J": "bugsbugsandmorebugs:glowworm_threads[base=false,tip=false]",
+  "K": "bugsbugsandmorebugs:glowworm_threads[base=false,tip=true]",
+  "M": "bugsbugsandmorebugs:glowworm_threads[base=true,tip=false]"
  },
  "layers_bottom_up": [
   [
@@ -65,7 +68,7 @@
    "    EdEE        ",
    "  EE....m    br ",
    " d.......EEEm.FE",
-   "E...E.d......F.A",
+   "EK..E.d......F.A",
    "G...mI E..F...G ",
    " dIG    Em.b.E  ",
    "          E d   "
@@ -75,7 +78,7 @@
    "    dErm        ",
    "  bE....E    bE ",
    " d.......EdGE.Hd",
-   "m...E.b.....DH.m",
+   "mJ..E.b.....DH.m",
    "b...rE d..H...d ",
    " mEb    EELADd  ",
    "          E E   "
@@ -85,7 +88,7 @@
    "    A           ",
    "   d.AEE        ",
    " dEEEEdEEG   dE ",
-   "mBEd A dE.EEEdd ",
+   "mMEd A dE.EEEdd ",
    "d.Ed    EEEEEd  ",
    " G        E E   ",
    "                "

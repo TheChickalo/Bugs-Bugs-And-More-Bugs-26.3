@@ -23,7 +23,10 @@
   "S": "bugsbugsandmorebugs:smoothed_nest_earth",
   "W": "bugsbugsandmorebugs:weathered_carved_nest_stone",
   "X": "bugsbugsandmorebugs:chiseled_nest_bricks",
-  "~": "bugsbugsandmorebugs:liverwort[segment_amount=4]"
+  "~": "bugsbugsandmorebugs:liverwort[segment_amount=4]",
+  "I": "bugsbugsandmorebugs:flowstone_curtain[base=false,tip=false]",
+  "J": "bugsbugsandmorebugs:flowstone_curtain[base=false,tip=true]",
+  "L": "bugsbugsandmorebugs:flowstone_curtain[base=true,tip=false]"
  },
  "layers_bottom_up": [
   [
@@ -54,7 +57,7 @@
    "                ",
    " BAFADFABFKAFKD ",
    "K..............A",
-   "B..............K",
+   "B.J...J...J...JK",
    "D..............A",
    " BKFDAFAAFBBFBD "
   ],
@@ -62,7 +65,7 @@
    "                ",
    " ABFBBFBBFKDFBK ",
    "B..............D",
-   "W..............B",
+   "W.I...I...I...IB",
    "K....G.........K",
    " AAFBAFABFKKFAB "
   ],
@@ -70,7 +73,7 @@
    "                ",
    "                ",
    " EAABCKAKEAADBE ",
-   "B.H...H...H...HA",
+   "B.L...L...L...LA",
    " AKBBCBADAAACKA ",
    "                "
   ],

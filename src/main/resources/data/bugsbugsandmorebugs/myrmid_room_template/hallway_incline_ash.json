@@ -22,7 +22,12 @@
   "K": "bugsbugsandmorebugs:crystal_cluster",
   "L": "bugsbugsandmorebugs:polished_schist_slab[type=bottom]",
   ".": "minecraft:air",
-  "W": "bugsbugsandmorebugs:weathered_carved_nest_stone"
+  "W": "bugsbugsandmorebugs:weathered_carved_nest_stone",
+  "M": "bugsbugsandmorebugs:cave_root_strands[base=false,tip=true]",
+  "N": "bugsbugsandmorebugs:cave_root_strands[base=true,tip=false]",
+  "O": "bugsbugsandmorebugs:glowworm_threads[base=false,tip=false]",
+  "P": "bugsbugsandmorebugs:glowworm_threads[base=false,tip=true]",
+  "Q": "bugsbugsandmorebugs:glowworm_threads[base=true,tip=false]"
  },
  "layers_bottom_up": [
   [
@@ -49,35 +54,35 @@
   [
    " CDCIEJ         ",
    "C....KLDW       ",
-   "C.....LGW       ",
+   "CP....LGW       ",
    " I.IEEJ         ",
    "  C             "
   ],
   [
    " CIWCDDWE       ",
    "J.......LGDGDWG ",
-   "I.......LWGGGDG ",
+   "IO......LWGGGDG ",
    " CEWIDCDC       ",
    "                "
   ],
   [
    "   DJFDECWEDDCJ ",
    " EC............C",
-   "IAE............C",
+   "IQE............C",
    " C CCECDCEICECW ",
    "                "
   ],
   [
    "     DCWWCWIEDD ",
    "   CC..........C",
-   " C FE..........W",
+   " C FE..M.......W",
    "     CJCICCWJCI ",
    "                "
   ],
   [
    "       FDWCICIC ",
    "     EE......A.D",
-   "     CFB.......I",
+   "     CFN.......I",
    "       DDCCECID ",
    "                "
   ],

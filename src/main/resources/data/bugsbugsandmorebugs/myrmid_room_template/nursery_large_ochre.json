@@ -24,7 +24,9 @@
   "W": "bugsbugsandmorebugs:weathered_carved_nest_stone",
   "X": "bugsbugsandmorebugs:chiseled_nest_bricks",
   "c": "bugsbugsandmorebugs:supply_crate[facing=north]",
-  "o": "bugsbugsandmorebugs:brood_bedding"
+  "o": "bugsbugsandmorebugs:brood_bedding",
+  "H": "bugsbugsandmorebugs:lantern_vine[base=false]",
+  "I": "bugsbugsandmorebugs:lantern_vine[base=true]"
  },
  "layers_bottom_up": [
   [
@@ -100,7 +102,7 @@
    "  AB......KD  ",
    "   BDD...DB   ",
    "     B...B    ",
-   "     A...K    ",
+   "     A.L.K    ",
    "     AABAD    "
   ],
   [
@@ -119,7 +121,7 @@
    "  BA......DD  ",
    "   AADG.FBB   ",
    "     A...A    ",
-   "     A.L.B    ",
+   "     A.I.B    ",
    "     ABKAB    "
   ],
   [
@@ -147,12 +149,12 @@
    "  DX......EK  ",
    " AD........KB ",
    "BB..........KD",
-   "BX..........XB",
+   "BX.........LXB",
    "AA..........DB",
    "BB..........AB",
    "KX..........XB",
    "BW..........DB",
-   " A..........XD",
+   " A.......L..XD",
    " BD........KAB",
    "  KB......KK  ",
    "   KEBABDBA   ",
@@ -166,12 +168,12 @@
    "  DB......AA  ",
    " AB........BK ",
    " A..........D ",
-   " A..........B ",
+   " A.........HB ",
    " B..........A ",
    " K..........W ",
    " K..........B ",
    " A..........B ",
-   " W..........B ",
+   " W.......H..B ",
    " DB........AB ",
    "  BA......DK  ",
    "   EBDBBDAK   ",
@@ -185,12 +187,12 @@
    "  BD......WB  ",
    " AA........AK ",
    " BA.........A ",
-   " B.........LB ",
+   " B.........IB ",
    " B..........K ",
    " D..........A ",
    " A..........K ",
    " A..........K ",
-   " D.......L..B ",
+   " D.......I..B ",
    " AD........BA ",
    "  BA......AE  ",
    "   AABKBBAD   ",

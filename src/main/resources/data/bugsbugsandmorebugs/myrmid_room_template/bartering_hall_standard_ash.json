@@ -26,7 +26,8 @@
   "2": "bugsbugsandmorebugs:bartering_mat[goods=fungi]",
   "3": "bugsbugsandmorebugs:bartering_mat[goods=mixed]",
   "W": "bugsbugsandmorebugs:weathered_carved_nest_stone",
-  "t": "bugsbugsandmorebugs:bartering_mat"
+  "t": "bugsbugsandmorebugs:bartering_mat",
+  "M": "bugsbugsandmorebugs:glowworm_threads[base=false,tip=false]"
  },
  "layers_bottom_up": [
   [
@@ -104,7 +105,7 @@
    "   B......CH  ",
    "  DH.......B  ",
    "  H........C  ",
-   "ID.........BIE",
+   "ID....K....BIE",
    "D......K.....B",
    "DCW........HBB",
    "BWH........DDB",
@@ -126,7 +127,7 @@
    "   CBBDDBBBC  ",
    "  BBDBE.DDBI  ",
    "  BBBB.BDEDB  ",
-   "BCWDBB..EDBBID",
+   "BCWDBBM.EDBBID",
    "BBBEDD.LDEDBDH",
    "HCBDEB..DBEDEW",
    "BBIBBB..BBBBBH",
@@ -148,7 +149,7 @@
    "              ",
    "       B      ",
    "      B       ",
-   "     DAB      ",
+   "     DLB      ",
    "      BD      ",
    "      BB      ",
    "     H.B      ",

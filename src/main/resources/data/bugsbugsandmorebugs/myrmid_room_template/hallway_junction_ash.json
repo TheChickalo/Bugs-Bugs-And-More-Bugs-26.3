@@ -19,7 +19,9 @@
   "H": "bugsbugsandmorebugs:cracked_schist_bricks",
   "I": "bugsbugsandmorebugs:cracked_serpentinite_bricks",
   ".": "minecraft:air",
-  "W": "bugsbugsandmorebugs:weathered_carved_nest_stone"
+  "W": "bugsbugsandmorebugs:weathered_carved_nest_stone",
+  "J": "bugsbugsandmorebugs:glowworm_threads[base=false,tip=true]",
+  "K": "bugsbugsandmorebugs:glowworm_threads[base=true,tip=false]"
  },
  "layers_bottom_up": [
   [
@@ -53,8 +55,8 @@
    "  DDI  ",
    " B...B ",
    "D.....H",
-   "W.....C",
-   "B.....D",
+   "W..J..C",
+   "B...J.D",
    " C...B ",
    "  DBI  "
   ],
@@ -62,8 +64,8 @@
    "       ",
    "  BBD  ",
    " B...D ",
-   " W.A.W ",
-   " B..AB ",
+   " W.K.W ",
+   " B..KB ",
    "  BWE  ",
    "       "
   ],

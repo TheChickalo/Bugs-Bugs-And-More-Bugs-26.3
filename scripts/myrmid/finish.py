@@ -3,8 +3,8 @@
   * supports(): decoration only where the real block could stand - floor plants, crystals and carpets on a full solid
     block (never on water, slabs, stairs or air), hanging roots / glowworms / bulbs / curtains under a sturdy ceiling or
     under their own chain. Anything else is removed (it would float, or pop off in game).
-  * chains(): hanging roots, glowworm threads and flowstone curtains get their base/tip states, and dangle() grows them
-    to a seeded length (1-5 blocks) without reaching the floor.
+  * chains(): hanging roots, glowworm threads, curtains and moss get base/tip states; lanterns receive base vines
+    and a terminal bulb. Seeded length (2-5 blocks where clearance permits).
   * seal(): every open cell (air, water, decoration, slab, stair, furniture) must be enclosed by something the build
     placed. Missing neighbours become wall / ceiling / floor, so a nest dropped into open air or onto a hillside has no
     holes - stepped ceilings, niches and terrace edges included. Doorway mouths and the surface entrance are exempt.
@@ -19,8 +19,11 @@ FLOOR_DECOR = {NS + n for n in ("crystal_cluster", "cave_fern", "glowshroom_clus
                                 "pink_clover", "anemone_flowers", "bellflowers", "wild_violet")} | {"minecraft:moss_carpet"}
 NEEDS_SOIL = {NS + n for n in ("anemone_flowers", "bellflowers", "wild_violet")}
 HANGING = {NS + n for n in ("cave_root_strands", "glowworm_threads", "flowstone_curtain", "lantern_bulb",
-                            "hanging_forest_moss")}
-CHAIN = {NS + n for n in ("cave_root_strands", "glowworm_threads", "flowstone_curtain")}  # CaveHangingBlock: base/tip
+                            "hanging_forest_moss", "lantern_vine")}
+CHAIN = {NS + n for n in ("cave_root_strands", "glowworm_threads", "flowstone_curtain", "hanging_forest_moss")}  # base/tip chains
+LANTERN_VINE = NS + "lantern_vine"
+LANTERN_BULB = NS + "lantern_bulb"
+LANTERNS = {LANTERN_VINE, LANTERN_BULB}
 SPELEOTHEM = NS + "limestone_speleothem"
 AIR = "minecraft:air"
 
@@ -70,8 +73,10 @@ def supports(blocks, protect=()):
                 ok = full_solid(sup) or base(sup) == SPELEOTHEM
             elif b == NS + "hanging_forest_moss":
                 ok = base(above) == b or "leaves" in (above or "")
+            elif b in LANTERNS:
+                ok = full_solid(above) or base(above) == LANTERN_VINE
             elif b in HANGING:
-                ok = full_solid(above) or base(above) == b or (b == NS + "lantern_bulb" and base(above) == NS + "lantern_vine")
+                ok = full_solid(above) or base(above) == b
             if not ok:
                 blocks[p] = AIR
                 removed += 1
@@ -80,15 +85,57 @@ def supports(blocks, protect=()):
 
 
 def chains(blocks):
-    """base/tip states for hanging chains (CaveHangingBlock), as placement and neighbour updates would set them."""
+    """Derive all segment flags from the finished geometry, including lantern vines and hanging moss."""
     for p, st in list(blocks.items()):
         b = base(st)
+        x, y, z = p
         if b in CHAIN:
-            x, y, z = p
-            blocks[p] = _with(st, base=base(blocks.get((x, y + 1, z))) != b, tip=base(blocks.get((x, y - 1, z))) != b)
+            blocks[p] = _with(st, base=base(blocks.get((x, y + 1, z))) != b,
+                              tip=base(blocks.get((x, y - 1, z))) != b)
+        elif b == LANTERN_VINE:
+            blocks[p] = _with(st, base=base(blocks.get((x, y + 1, z))) != LANTERN_VINE)
 
 
-LENGTHS = (1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 5)  # long tails are rare
+def complete_hanging(blocks, seed=0, floor_gap=2):
+    """Finish the actual assembled geometry, not the original room fragments.
+
+    Extend short supported chains into explicitly carved air only. Two blocks of clear air remain
+    below every added segment. A lantern chain is vines followed by exactly one terminal bulb.
+    Short ceilings retain legitimate singleton decorations. Never carve or replace fixtures.
+    """
+    for (x, y, z), state in sorted(((p, s) for p, s in blocks.items() if base(s) in CHAIN | LANTERNS),
+                                    key=lambda e: -e[0][1]):
+        b = base(state)
+        if b not in CHAIN | LANTERNS or base(blocks.get((x, y, z))) != b:
+            continue
+        family = LANTERNS if b in LANTERNS else {b}
+        above = blocks.get((x, y + 1, z))
+        if base(above) in family:
+            continue
+        if b == NS + "hanging_forest_moss":
+            supported = "leaves" in (above or "")
+        else:
+            supported = full_solid(above)
+        if not supported:
+            continue  # placement validates the actual world support, including preserved geology
+        length = 1
+        while base(blocks.get((x, y - length, z))) in family:
+            length += 1
+        # Prefer visible bases/middles/tips; retain irregular seeded lengths instead of uniform curtains.
+        target = max(length, chain_length(seed, x, y, z))
+        while length < target:
+            q = (x, y - length, z)
+            if not all(blocks.get((x, q[1] - j, z)) == AIR for j in range(floor_gap + 1)):
+                break
+            blocks[q] = LANTERN_BULB if b in LANTERNS else b
+            length += 1
+        if b in LANTERNS:
+            for i in range(length):
+                blocks[(x, y - i, z)] = LANTERN_BULB if i == length - 1 else LANTERN_VINE
+    chains(blocks)
+
+
+LENGTHS = (2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 5)  # ceiling clearance still limits length
 
 
 def chain_length(seed, *pos, longest=5):
@@ -101,7 +148,7 @@ def dangle(blocks, top, state, seed, floor_gap=1, longest=5, free=None):
     if free is None:
         free = lambda q: blocks.get(q) == AIR
     b = base(state)
-    n = chain_length(seed, *top, longest=longest) if b in CHAIN else 1
+    n = chain_length(seed, *top, longest=longest) if b in CHAIN | LANTERNS else 1
     x, y, z = top
     placed = 0
     for k in range(n):
@@ -110,12 +157,13 @@ def dangle(blocks, top, state, seed, floor_gap=1, longest=5, free=None):
             break
         # keep floor_gap air cells above whatever is below the chain's end
         clear = all(blocks.get((x, y - k - j, z)) == AIR for j in range(1, floor_gap + 1))
-        if not clear and k > 0:
+        if not clear:
             break
         blocks[p] = state
         placed += 1
-        if not clear:
-            break
+    if b in LANTERNS and placed:
+        for i in range(placed):
+            blocks[(x, y - i, z)] = LANTERN_BULB if i == placed - 1 else LANTERN_VINE
     return placed
 
 
@@ -151,8 +199,9 @@ def style_fill(style):
 
 def finish_states(blocks, fill, exempt=frozenset(), protect=()):
     supports(blocks, protect)
-    chains(blocks)
-    return seal(blocks, fill, exempt)
+    added = seal(blocks, fill, exempt)
+    complete_hanging(blocks)
+    return added
 
 
 def finish_grid(grid, style, exempt=frozenset()):

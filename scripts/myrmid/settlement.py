@@ -720,6 +720,8 @@ class Settlement:
         self.place_rooms()
         self.connect()
         self.place_network()
+        from finish import complete_hanging
+        complete_hanging(self.w.blocks, self.seed)
         return self
 
 

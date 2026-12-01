@@ -62,6 +62,7 @@ public final class MyrmidSettlements {
             JsonArray runs = root.getAsJsonArray("runs");
             int placed = 0;
             List<BlockPos> scentstones = new ArrayList<>();
+            Map<BlockPos, BlockState> hanging = new HashMap<>();
             BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
             for (int pass = 0; pass < 2; pass++) {
                 for (JsonElement e : runs) {
@@ -72,12 +73,17 @@ public final class MyrmidSettlements {
                     if ((pass == 0) == attachment) continue;
                     for (int x = x0; x < x0 + len; x++) {
                         cursor.set(entrance.getX() + x, entrance.getY() + y, entrance.getZ() + z);
+                        if (MyrmidHangingPlacement.isHanging(s)) {
+                            hanging.put(cursor.immutable(), s);
+                            continue;
+                        }
                         level.setBlock(cursor, s, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
                         placed++;
                         if (s.getBlock() instanceof MyrmidColonyBlocks.Scentstone) scentstones.add(cursor.immutable());
                     }
                 }
             }
+            placed += MyrmidHangingPlacement.place(level, hanging);
             for (BlockPos p : scentstones) {
                 if (level.getBlockState(p).getBlock() instanceof MyrmidColonyBlocks.Scentstone stone) stone.activate(level, p);
             }

@@ -162,6 +162,7 @@ public final class MyrmidRoomTemplates {
         BlockPos origin = feet.offset(-sx / 2, -1, -sz / 2);
         int placed = 0;
         List<BlockPos> scentstones = new ArrayList<>();
+        Map<BlockPos, BlockState> hanging = new HashMap<>();
         // Structure first, then attachments (plants, lanterns, lichen) that need support.
         for (int pass = 0; pass < 2; pass++) {
             for (Map.Entry<BlockPos, BlockState> e : t.blocks().entrySet()) {
@@ -169,11 +170,16 @@ public final class MyrmidRoomTemplates {
                 boolean attachment = !s.isAir() && s.getCollisionShape(level, origin).isEmpty();
                 if ((pass == 0) == attachment) continue;
                 BlockPos at = origin.offset(rotate(e.getKey(), k, t));
+                if (MyrmidHangingPlacement.isHanging(s)) {
+                    hanging.put(at, s);
+                    continue;
+                }
                 level.setBlock(at, s, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
                 if (s.getBlock() instanceof net.chickalo.bugsbugsandmorebugs.block.custom.MyrmidColonyBlocks.Scentstone) scentstones.add(at);
                 placed++;
             }
         }
+        placed += MyrmidHangingPlacement.place(level, hanging);
         // setBlock does not call setPlacedBy: found the colony here so recognition starts at once.
         for (BlockPos p : scentstones)
             if (level.getBlockState(p).getBlock() instanceof net.chickalo.bugsbugsandmorebugs.block.custom.MyrmidColonyBlocks.Scentstone stone)

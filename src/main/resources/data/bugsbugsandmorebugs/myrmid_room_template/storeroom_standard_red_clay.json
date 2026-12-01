@@ -28,7 +28,8 @@
   "M": "bugsbugsandmorebugs:supply_crate[facing=east]",
   "N": "bugsbugsandmorebugs:supply_crate[facing=south]",
   "P": "bugsbugsandmorebugs:supply_crate[facing=west]",
-  "r": "bugsbugsandmorebugs:decayed_amber_reinforced_nest_earth"
+  "r": "bugsbugsandmorebugs:decayed_amber_reinforced_nest_earth",
+  "S": "bugsbugsandmorebugs:lantern_vine[base=true]"
  },
  "layers_bottom_up": [
   [
@@ -112,13 +113,13 @@
    "AA...........DA",
    "AHDr.......ArRD",
    "DDRD.......ARAA",
-   "  AB.......IA  ",
+   "  AB......LIA  ",
    "  DRR.....FHB  ",
    "  DDDBA..DBAR  ",
    "   IBBB..RBA   ",
-   "     RR..rA    ",
+   "     RR.LrA    ",
    "     ID..DR    ",
-   "     RD..DI    ",
+   "     RDL.DI    ",
    "     HD..AB    ",
    "     DDAIIR    ",
    "     BDDHAD    "
@@ -135,13 +136,13 @@
    "IDAB.......ABIA",
    "RBDB.......RADB",
    "IIBB.......ADHB",
-   "  rD......LII  ",
+   "  rD......SII  ",
    "  DBI.....IRA  ",
    "  DRBDDKKDRBD  ",
    "   BADB..IFD   ",
-   "     RD.LBH    ",
+   "     RD.SBH    ",
    "     AH..DR    ",
-   "     DRL.DB    ",
+   "     DRS.DB    ",
    "     rB..DH    ",
    "     RAHDDR    ",
    "     AADIRR    "

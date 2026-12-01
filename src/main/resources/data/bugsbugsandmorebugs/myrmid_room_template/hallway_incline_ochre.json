@@ -25,7 +25,8 @@
   "O": "bugsbugsandmorebugs:glowing_amber",
   "S": "bugsbugsandmorebugs:smoothed_nest_earth",
   "W": "bugsbugsandmorebugs:weathered_carved_nest_stone",
-  "X": "bugsbugsandmorebugs:chiseled_nest_bricks"
+  "X": "bugsbugsandmorebugs:chiseled_nest_bricks",
+  "M": "bugsbugsandmorebugs:lantern_vine[base=true]"
  },
  "layers_bottom_up": [
   [
@@ -74,14 +75,14 @@
    "   XBBBGBAKGBDA ",
    "  AX...........D",
    " EAX...........K",
-   "  EX...........A",
+   "  EX...L.......A",
    "   XKBAGABBGDDK "
   ],
   [
    "      AGAABGKBB ",
    "    EA.......I.B",
    "    AA........IB",
-   "    AA.L.......D",
+   "    AA.M.......D",
    "      KGABBGAAA "
   ],
   [

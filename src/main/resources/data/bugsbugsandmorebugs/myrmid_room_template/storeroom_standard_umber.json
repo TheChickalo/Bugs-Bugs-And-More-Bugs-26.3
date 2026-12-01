@@ -32,7 +32,8 @@
   "m": "bugsbugsandmorebugs:cave_moss",
   "q": "bugsbugsandmorebugs:cave_fern",
   "r": "bugsbugsandmorebugs:decayed_amber_reinforced_nest_earth",
-  "~": "bugsbugsandmorebugs:liverwort[segment_amount=4]"
+  "~": "bugsbugsandmorebugs:liverwort[segment_amount=4]",
+  "P": "bugsbugsandmorebugs:lantern_vine[base=true]"
  },
  "layers_bottom_up": [
   [
@@ -97,10 +98,10 @@
    "  E.......E ",
    " dEH.D....rE",
    "b..D.......E",
-   " Em.......Em",
-   "d..........G",
+   " Em.....LDEm",
+   "d..DD....D.G",
    " Ed.....DdNb",
-   "  E......G  ",
+   "  E...L..G  ",
    "  EG....GA  ",
    "   ddCC.E   ",
    "    EC..m   ",
@@ -115,10 +116,10 @@
    "  NE......E ",
    " EmI.F....GE",
    " bdF......EE",
-   " dm.....LCdb",
-   " mdCC....CEb",
+   " dm.....PFdb",
+   " mdFF....FEb",
    " mE.....FErm",
-   "  A...L..d  ",
+   "  A...P..d  ",
    "  Eb....dE  ",
    "   bEdddm   ",
    "    ENddN   ",

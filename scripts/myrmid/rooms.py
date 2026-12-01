@@ -300,14 +300,18 @@ def put(grid, ch, c, k, dy=0):
 def hang(grid, ch, c, k, longest=5):
     """Hang k from the ceiling over column c; roots, glowworm threads and curtains form seeded-length chains that
     stop at least two blocks above the floor."""
-    from finish import CHAIN, chain_length
+    from finish import CHAIN, LANTERNS, LANTERN_BULB, LANTERN_VINE, chain_length
     top = ch.cells[c]
-    n = chain_length(ch.seed, *c, longest=longest) if PALETTE[k].split("[")[0] in CHAIN else 1
+    block = PALETTE[k].split("[")[0]
+    n = chain_length(ch.seed, *c, longest=longest) if block in CHAIN | LANTERNS else 1
+    positions = []
     for i in range(n):
         y = top - i
-        if grid.get((c[0], y, c[1])) != "." or (i > 0 and y < ch.level(c) + 2):
+        if grid.get((c[0], y, c[1])) != "." or y < ch.level(c) + 2:
             break
-        grid[(c[0], y, c[1])] = k
+        positions.append((c[0], y, c[1]))
+    for i, pos in enumerate(positions):
+        grid[pos] = key(LANTERN_BULB if i == len(positions) - 1 else LANTERN_VINE) if block in LANTERNS else k
 
 
 def ring_cells(ch, rn, count, phase=0.0, cells=None):

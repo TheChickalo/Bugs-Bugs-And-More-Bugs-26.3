@@ -569,7 +569,8 @@ def build_hallway(world, pid, kind, start, facing, length=14, hh0=0, seed=0, env
         elif pid == "ash":
             for q in ((cx - 2, wy + 1, cz), (cx + 2, wy + 1, cz)):
                 cv.put(q, key("bugsbugsandmorebugs:crystal_cluster"))
-            cv.put((cx, wy + 3, cz), key("bugsbugsandmorebugs:glowworm_threads"))
+            dangle(cv.w.blocks, (cx, wy + 3, cz), "bugsbugsandmorebugs:glowworm_threads", cv.seed, floor_gap=2,
+                   free=lambda q: q in cv.free and cv.get(q) == PALETTE["."])
         elif pid == "umber":
             for q in ((cx - 1, wy, cz - 1), (cx + 1, wy, cz + 1), (cx, wy, cz)):
                 cv.put(q, key("minecraft:moss_carpet"))
