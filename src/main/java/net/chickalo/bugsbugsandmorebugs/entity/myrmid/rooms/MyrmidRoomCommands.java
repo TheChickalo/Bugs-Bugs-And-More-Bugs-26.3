@@ -6,7 +6,9 @@ import com.mojang.brigadier.context.CommandContext;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import net.chickalo.bugsbugsandmorebugs.block.custom.MyrmidColonyBlocks;
 import net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidColonyData;
+import net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidNetwork;
 import net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidRooms;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
@@ -36,6 +38,8 @@ import net.minecraft.server.level.ServerPlayer;
  *                                carve a whole settlement with its entrance at your feet; it extends south and down.
  *                                Its Scentstone is activated, so the colony and its rooms are registered at once.
  * /myrmid culture                show which architectural culture this position maps to
+ * /myrmid network                 show the colony's Scentnode network: anchor, every node with its state and
+ *                                (dis)connection, and which nearby rooms are currently in/out of territory
  * </pre>
  */
 public final class MyrmidRoomCommands {
@@ -75,6 +79,7 @@ public final class MyrmidRoomCommands {
                             .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(MyrmidSettlements.SIZES, builder))
                             .executes(MyrmidRoomCommands::placeSettlement)))))
                 .then(Commands.literal("show").executes(MyrmidRoomCommands::show))
+                .then(Commands.literal("network").executes(MyrmidRoomCommands::network))
                 .then(Commands.literal("culture").executes(ctx -> {
                     CommandSourceStack source = ctx.getSource();
                     String culture = MyrmidArchitecture.forPosition(source.getLevel(), BlockPos.containing(source.getPosition()));
@@ -102,7 +107,7 @@ public final class MyrmidRoomCommands {
     }
 
     private static MyrmidColonyData.Colony colonyAt(CommandSourceStack source) {
-        return MyrmidColonyData.get(source.getLevel()).owner(BlockPos.containing(source.getPosition()));
+        return MyrmidColonyData.get(source.getLevel()).owner(source.getLevel(), BlockPos.containing(source.getPosition()));
     }
 
     private static int rooms(CommandContext<CommandSourceStack> ctx) {
@@ -136,7 +141,8 @@ public final class MyrmidRoomCommands {
             source.sendFailure(Component.literal("No Myrmid colony owns this position."));
             return 0;
         }
-        MyrmidColonyData.get(source.getLevel()).rooms().rescan(colony.id());
+        MyrmidColonyData data = MyrmidColonyData.get(source.getLevel());
+        data.rooms().rescan(source.getLevel(), data, colony);
         source.sendSuccess(() -> Component.literal("Rescanning colony " + colony.id().substring(0, 8)
             + " (about 20 seconds while a worker or the Scentstone is active)."), false);
         return 1;
@@ -180,6 +186,52 @@ public final class MyrmidRoomCommands {
         source.sendSuccess(() -> Component.literal("Placed " + culture.get() + " " + size + " settlement ("
             + placed.get().blocks() + " blocks, " + placed.get().scentstones() + " Scentstone activated). Rooms are"
             + " recognised over the next seconds; use /myrmid rooms inside it."), true);
+        return 1;
+    }
+
+    /**
+     * Debug visualisation of a colony's physical network: the founding anchor, every registered Scentnode
+     * (grouped by state), and which of the colony's recognised rooms currently fall outside territory coverage
+     * (e.g. because the only node connecting them was destroyed) - the live-world analogue of settlement.py's
+     * "uncovered" report at generation time.
+     */
+    private static int network(CommandContext<CommandSourceStack> ctx) {
+        CommandSourceStack source = ctx.getSource();
+        ServerLevel level = source.getLevel();
+        MyrmidColonyData data = MyrmidColonyData.get(level);
+        MyrmidColonyData.Colony colony = colonyAt(source);
+        if (colony == null) {
+            source.sendFailure(Component.literal("No Myrmid colony's network (Scentstone + connected Scentnodes) reaches this position."));
+            return 0;
+        }
+        MyrmidNetwork network = MyrmidNetwork.get(level);
+        List<BlockPos> nodes = network.nodesOf(colony.id());
+        List<BlockPos> active = new ArrayList<>(), isolated = new ArrayList<>();
+        for (BlockPos p : nodes) {
+            MyrmidColonyBlocks.NodeState st = network.stateOf(p);
+            (st == MyrmidColonyBlocks.NodeState.ACTIVE ? active : isolated).add(p);
+        }
+        source.sendSuccess(() -> Component.literal("Colony " + colony.id().substring(0, 8) + " network: anchor "
+            + colony.anchor().toShortString() + " | " + active.size() + " connected node(s), " + isolated.size()
+            + " isolated/abandoned"), false);
+        MyrmidRoomDebug.show(level, List.of(colony.anchor()), ParticleTypes.SOUL_FIRE_FLAME, 1);
+        MyrmidRoomDebug.show(level, active, ParticleTypes.HAPPY_VILLAGER, 1);
+        MyrmidRoomDebug.show(level, isolated, ParticleTypes.ANGRY_VILLAGER, 1);
+        List<MyrmidRoom> uncoveredRooms = new ArrayList<>();
+        for (MyrmidRoom r : data.rooms().rooms(level, colony.id())) {
+            if (!data.ownsFixture(level, colony, r.center())) uncoveredRooms.add(r);
+        }
+        if (uncoveredRooms.isEmpty()) {
+            source.sendSuccess(() -> Component.literal("Every recognised room is currently within territory."), false);
+        } else {
+            source.sendSuccess(() -> Component.literal(uncoveredRooms.size()
+                + " room(s) now OUTSIDE territory (their connecting node may have been destroyed):"), false);
+            for (MyrmidRoom r : uncoveredRooms) {
+                source.sendSuccess(() -> Component.literal(" - " + r.roomType().displayName() + " " + r.shortId()
+                    + " @ " + r.center().toShortString()), false);
+            }
+            MyrmidRoomDebug.show(level, uncoveredRooms.stream().map(MyrmidRoom::center).toList(), ParticleTypes.SMOKE, 1);
+        }
         return 1;
     }
 

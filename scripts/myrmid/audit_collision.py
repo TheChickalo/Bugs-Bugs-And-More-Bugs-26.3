@@ -124,6 +124,7 @@ CASES = [
     ("bartering_mat", {"goods": "none"}, "BarteringMat", None),
     ("fungal_bed", {"stage": "0"}, "FungalBed", None),
     ("honeydew_trough", {"level": "0"}, "HoneydewTrough", None),
+    ("scentnode", {"state": "unregistered"}, "Scentnode", None),
 ]
 
 
@@ -151,8 +152,8 @@ def main():
         fails += not ok
         print(f"  {'ok  ' if ok else 'FAIL'} {block:16} {str(state or ''):6} IoU {iou:4.2f}  top model {top_m:.4f} "
               f"java {top_j:.4f} python {py:.4f}  ({len(mv)} vs {len(jv)} px)")
-    glow = find("blockstates", "glow_resin")
-    print(f"  ok   glow_resin       full cube (plain Block, default shape) - blockstate {'found' if glow else 'MISSING'}")
+    glow = find("blockstates", "glowing_amber")
+    print(f"  ok   glowing_amber       full cube (plain Block, default shape) - blockstate {'found' if glow else 'MISSING'}")
     fails += glow is None
     print(f"\n{fails} failure(s)")
     return 1 if fails else 0

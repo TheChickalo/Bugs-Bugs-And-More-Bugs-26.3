@@ -3,33 +3,37 @@
  "variant": "incline",
  "size": [
   16,
-  10,
-  5
+  11,
+  6
  ],
  "notes": "Umber: Earthen incline: a long slab-stepped slope that follows the rock.",
  "legend": {
   " ": "keep existing block (surrounding geology)",
   "A": "minecraft:moss_block",
-  "B": "minecraft:moss_carpet",
-  "C": "bugsbugsandmorebugs:nest_fungus[fungi=2]",
-  "D": "bugsbugsandmorebugs:packed_nest_earth_slab[type=bottom]",
+  "B": "bugsbugsandmorebugs:glowworm_threads[base=true,tip=true]",
+  "C": "minecraft:moss_carpet",
+  "D": "bugsbugsandmorebugs:nest_fungus[fungi=2]",
+  "F": "bugsbugsandmorebugs:cave_root_strands[base=true,tip=true]",
+  "H": "bugsbugsandmorebugs:cave_root_strands[base=false,tip=true]",
+  "I": "bugsbugsandmorebugs:packed_nest_earth_slab[type=bottom]",
+  "J": "bugsbugsandmorebugs:cave_root_strands[base=true,tip=false]",
+  "K": "bugsbugsandmorebugs:glowworm_threads[base=false,tip=true]",
+  "M": "bugsbugsandmorebugs:glowworm_threads[base=true,tip=false]",
   ".": "minecraft:air",
   "E": "bugsbugsandmorebugs:packed_nest_earth",
   "G": "bugsbugsandmorebugs:loam",
   "L": "bugsbugsandmorebugs:lantern_bulb",
-  "O": "bugsbugsandmorebugs:glow_resin",
+  "O": "bugsbugsandmorebugs:glowing_amber",
   "S": "bugsbugsandmorebugs:smoothed_nest_earth",
   "b": "bugsbugsandmorebugs:mossy_nest_bricks",
   "d": "bugsbugsandmorebugs:rooted_loam",
-  "F": "bugsbugsandmorebugs:coarse_loam",
+  "N": "bugsbugsandmorebugs:coarse_loam",
   "m": "bugsbugsandmorebugs:cave_moss",
-  "r": "bugsbugsandmorebugs:decayed_resin_reinforced_nest_earth",
-  "s": "bugsbugsandmorebugs:hanging_forest_moss",
-  "v": "bugsbugsandmorebugs:cave_root_strands",
-  "y": "bugsbugsandmorebugs:glowworm_threads"
+  "r": "bugsbugsandmorebugs:decayed_amber_reinforced_nest_earth"
  },
  "layers_bottom_up": [
   [
+   "                ",
    "                ",
    " ES             ",
    " SE             ",
@@ -37,66 +41,83 @@
    "                "
   ],
   [
-   " E              ",
-   "E.DES           ",
-   "E.DEE           ",
-   "G.DSA           ",
-   " d              "
-  ],
-  [
-   " Emr            ",
-   "b...DES         ",
-   "E...DSd         ",
-   "G...DES         ",
-   " mEm            "
-  ],
-  [
-   " EEEEE          ",
-   "E....CDES       ",
-   "E.....DSS       ",
-   "G....BDES       ",
-   " dFGFb          "
-  ],
-  [
-   " EbEGEEE        ",
-   "d.......DSEddSS ",
-   "m.......DdSSSAd ",
-   "b.......DSAESES ",
-   " mEbEOEE        "
-  ],
-  [
-   "   dEdEmdmGmEEE ",
-   " EE............A",
-   " EEv...........d",
-   " Eb............d",
-   "   EdEbEmEddAbE "
-  ],
-  [
-   "     bdEdGArdEA ",
-   "   db.v........b",
-   "   EE..........A",
-   "   EAy.........d",
-   "     EEEEEEEmEE "
-  ],
-  [
-   "       bEdEmmEE ",
-   "     dd.v......E",
-   "     AEv.......E",
-   "     Ed........r",
-   "       EEAEdEFd "
-  ],
-  [
-   "         rEbEEm ",
-   "       Ebv...v.m",
-   "       dA....LvE",
-   "       dG.s..s.d",
-   "         EAdGbA "
+   "                ",
+   " EE             ",
+   "E.IES           ",
+   "E.IEE           ",
+   "G.ISA           ",
+   " dd             "
   ],
   [
    "                ",
-   "         GdAEEE ",
-   "         EdAdEd ",
-   "         AEEdEE ",
+   " EmrE           ",
+   "b...IES         ",
+   "E...ISd         ",
+   "G...IES         ",
+   " mEmd           "
+  ],
+  [
+   "                ",
+   " EEEEEd         ",
+   "E....DIES       ",
+   "E.....ISS       ",
+   "G....CIES       ",
+   " dNGNbm         "
+  ],
+  [
+   "                ",
+   " EbEGEESE       ",
+   "d.......ISEddSS ",
+   "m..H....IdSSSAd ",
+   "b.......ISAESES ",
+   " mEbEOEEE       "
+  ],
+  [
+   "       E        ",
+   "  ddEdE.dmGmEES ",
+   " d.............A",
+   "mB.J...........d",
+   "d..............d",
+   " GAEdEbEmEddAbE "
+  ],
+  [
+   "              E ",
+   "    EbdddGArdE.E",
+   "  dm...........b",
+   " EEAF..........A",
+   " EEm.F.........d",
+   "    dEEEEEEEmEE "
+  ],
+  [
+   "                ",
+   "      mbEdEmmEE ",
+   "    Ed..H....H.E",
+   "    Ed.F......HE",
+   "    EE....K....r",
+   "      dEEAEdENd "
+  ],
+  [
+   "                ",
+   "        GrEbEEm ",
+   "      EEJF...J.m",
+   "      ddF....LJE",
+   "      Ed..M..B.d",
+   "        EEAdGbA "
+  ],
+  [
+   "                ",
+   "                ",
+   "        EEdAEEE ",
+   "        E.GAdEd ",
+   "        EAEEdEE ",
+   "                "
+  ],
+  [
+   "                ",
+   "                ",
+   "                ",
+   "         d      ",
+   "                ",
    "                "
   ]
  ],
@@ -105,7 +126,7 @@
    "pos": [
     1,
     1,
-    2
+    3
    ],
    "facing": "west"
   },
@@ -113,7 +134,7 @@
    "pos": [
     14,
     5,
-    2
+    3
    ],
    "facing": "east"
   }

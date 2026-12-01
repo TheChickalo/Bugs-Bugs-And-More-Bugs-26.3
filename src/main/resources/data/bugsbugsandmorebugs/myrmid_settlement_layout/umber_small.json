@@ -3,8 +3,8 @@
  "size": "small",
  "surface_entrance": [
   -4,
-  5,
-  -39
+  -1,
+  -40
  ],
  "rooms": [
   {
@@ -14,7 +14,7 @@
    "seed": 124026,
    "origin": [
     -8,
-    -3,
+    -12,
     -8
    ],
    "rotation": 180,
@@ -28,8 +28,8 @@
    "seed": 294500,
    "origin": [
     30,
-    -6,
-    -23
+    -30,
+    -24
    ],
    "rotation": 90,
    "local_environment": null,
@@ -42,7 +42,7 @@
    "seed": 189846,
    "origin": [
     39,
-    -6,
+    -29,
     2
    ],
    "rotation": 90,
@@ -56,7 +56,7 @@
    "seed": 916901,
    "origin": [
     -51,
-    -6,
+    -30,
     16
    ],
    "rotation": 270,
@@ -70,8 +70,8 @@
    "seed": 771081,
    "origin": [
     10,
-    -10,
-    52
+    -51,
+    54
    ],
    "rotation": 180,
    "local_environment": null,
@@ -82,32 +82,32 @@
   {
    "route": "surface->scent/in",
    "type": "root_gallery",
-   "cells": 12
+   "cells": 6
   },
   {
    "route": "surface->scent/out",
    "type": "root_gallery",
-   "cells": 7
+   "cells": 8
   },
   {
    "route": "surface->scent",
    "type": "incline",
-   "cells": 12
+   "cells": 6
   },
   {
    "route": "scent->dorm/in",
    "type": "winding",
-   "cells": 23
+   "cells": 24
   },
   {
    "route": "scent->dorm/out",
    "type": "winding",
-   "cells": 32
+   "cells": 62
   },
   {
    "route": "scent->dorm",
    "type": "incline",
-   "cells": 23
+   "cells": 24
   },
   {
    "route": "scent->store/in",
@@ -117,11 +117,11 @@
   {
    "route": "scent->store/out",
    "type": "winding",
-   "cells": 19
+   "cells": 31
   },
   {
    "route": "scent->store",
-   "type": "incline",
+   "type": "spiral_stair",
    "cells": 15
   },
   {
@@ -132,32 +132,32 @@
   {
    "route": "scent->garden/out",
    "type": "root_gallery",
-   "cells": 22
+   "cells": 23
   },
   {
    "route": "scent->garden",
-   "type": "incline",
+   "type": "spiral_stair",
    "cells": 16
   },
   {
    "route": "dorm->nursery/in",
    "type": "winding",
-   "cells": 43
+   "cells": 34
   },
   {
    "route": "dorm->nursery/out",
    "type": "winding",
-   "cells": 34
+   "cells": 64
   },
   {
    "route": "dorm->nursery",
-   "type": "incline",
-   "cells": 43
+   "type": "spiral_stair",
+   "cells": 34
   },
   {
    "route": "store~garden",
    "type": "winding",
-   "cells": 89
+   "cells": 88
   }
  ],
  "vertical_modules": [
@@ -171,15 +171,15 @@
   },
   {
    "route": "scent->store",
-   "type": "incline"
+   "type": "spiral_stair"
   },
   {
    "route": "scent->garden",
-   "type": "incline"
+   "type": "spiral_stair"
   },
   {
    "route": "dorm->nursery",
-   "type": "incline"
+   "type": "spiral_stair"
   }
  ],
  "notes": "Organisation graph + culture placement + seeded rooms + district passages; see scripts/myrmid/settlement.py"

@@ -25,6 +25,8 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(__file__))
 import export  # noqa: E402
+import network  # noqa: E402
+import satellites  # noqa: E402
 import tunnels  # noqa: E402
 from architecture import PROFILE_IDS, PROFILES, h01  # noqa: E402
 from blocks import PALETTE, collision, key  # noqa: E402
@@ -110,7 +112,36 @@ def links(ids):
 # ---------------------------------------------------------------------------------------------------------------
 # Culture placement: desired (x, z, y) per room, before overlap resolution
 # ---------------------------------------------------------------------------------------------------------------
+SPREAD = 1.0                                                     # horizontal footprint vs the flat layouts
+# (Tried compressing this below 1.0 to read as more "built up and down": every value from 0.6 to 0.9 leaves at
+#  least one culture/size unable to route every room walkably with STEP_TICKS-bounded A* in the tighter footprint.
+#  The "taller, not wider" request is delivered at the room level instead - see nursery()'s height bump below -
+#  which doesn't carry this risk.)
+VSPACE = {"umber": 16, "red_clay": 20, "ochre": 18, "ash": 16}   # vertical distance between storeys
+
+
 def desired(pid, rid, ids, seed):
+    """3-D placement: the culture's plan, pulled in horizontally and stacked in storeys, so a settlement is taller
+    than it is wide. The market sits up by the surface (a mound level); every later tier is a storey deeper."""
+    x, z, _ = flat_plan(pid, rid, ids, seed)
+    j = lambda tag, amp: (h01(seed, pid, rid, tag) - 0.5) * 2 * amp
+    vs = VSPACE[pid]
+    d = district(rid)
+    t = tier(rid)
+    idx = sorted(i for i in ids if district(i) == d and i not in ("market", "scent")).index(rid) \
+        if rid not in ("market", "scent") else 0
+    if rid == "market" or (d == "public" and rid != "scent"):
+        y = 0
+    elif rid == "scent":
+        y = -round(vs * 0.75)
+    else:
+        y = -vs * t
+        y += {"umber": round(j("y", 3)), "red_clay": 0, "ochre": -5 * (idx % 2),
+              "ash": -(vs // 2) * (idx % 2)}[pid]
+    return (x * SPREAD, z * SPREAD, y)
+
+
+def flat_plan(pid, rid, ids, seed):
     j = lambda tag, amp: (h01(seed, pid, rid, tag) - 0.5) * 2 * amp
     d = district(rid)
     t = tier(rid)
@@ -227,11 +258,30 @@ class Settlement:
     def __init__(self, pid, size, seed=0):
         self.pid, self.size, self.seed = pid, size, seed
         self.w = World()
-        self.blocked = set()
+        self.blocked3 = {}   # (x, z) -> [(ylo, yhi)]: room volumes with margins
+        self._blk = {}
+        self.nodes = []      # Scentnode positions (in rooms or satellites)
+        self.satellites = []
         self.rooms = {}
         self.paths = []
         self.modules = []
         self.occupied = {}  # (x, z) -> set of walk levels used by tunnels (with a one-block margin)
+
+    # -- 3-D room blocking --------------------------------------------------------------------------------
+    def block(self, x, z, ylo, yhi):
+        self.blocked3.setdefault((x, z), []).append((ylo, yhi))
+        self._blk.clear()
+
+    def blk(self, lo, hi):
+        """Columns where a room volume overlaps [lo, hi] (tunnels at other heights may pass over or under)."""
+        k = (lo, hi)
+        if k not in self._blk:
+            self._blk[k] = {c for c, ivs in self.blocked3.items() if any(a <= hi and lo <= b for a, b in ivs)}
+        return self._blk[k]
+
+    @property
+    def blocked(self):
+        return self.blk(-10 ** 6, 10 ** 6)
 
     # -- rooms ---------------------------------------------------------------------------------------------
     def place_rooms(self):
@@ -249,29 +299,37 @@ class Settlement:
             par = parent(rid, ids)
             px, pz = (0, -60) if par == "surface" else desired(self.pid, par, ids, self.seed)[:2]
             dxp, dzp = px - x, pz - z
+            if math.hypot(dxp, dzp) < 14 and par != "surface":  # stacked under its parent: open away from the hub
+                dxp, dzp = x + 1e-3, z
             want = ("east" if dxp > 0 else "west") if abs(dxp) > abs(dzp) else ("south" if dzp > 0 else "north")
             k = (FACINGS.index(want) - FACINGS.index(t.connectors[0][3])) % 4
             t = t.rotated(k)
-            (x0, _, z0), (x1, _, z1) = t.bounds()
+            (x0, y0b, z0), (x1, y1b, z1) = t.bounds()
             ox, oz = round(x - (x1 + 1) / 2), round(z - (z1 + 1) / 2)
-            # resolve overlaps by pushing away from the hub
+            y = round(y)
+            # resolve overlaps in 3-D (rooms may stack when a storey lies between them), pushing away from the hub
             for _ in range(80):
-                bb = (ox - 8, oz - 8, ox + x1 + 8, oz + z1 + 8)
-                if not any(bb[0] <= b[2] and b[0] <= bb[2] and bb[1] <= b[3] and b[1] <= bb[3] for b in boxes):
+                bb = (ox - 8, oz - 8, ox + x1 + 8, oz + z1 + 8, y + y0b - 6, y + y1b + 6)
+                if not any(bb[0] <= b[2] and b[0] <= bb[2] and bb[1] <= b[3] and b[1] <= bb[3]
+                           and bb[4] <= b[5] and b[4] <= bb[5] for b in boxes):
                     break
                 ang = math.atan2(oz + z1 / 2, ox + x1 / 2 + 1e-6)
                 ox += round(3 * math.cos(ang)) or 1
                 oz += round(3 * math.sin(ang))
-            boxes.append((ox, oz, ox + x1, oz + z1))
-            y = round(y)
+            boxes.append((ox, oz, ox + x1, oz + z1, y + y0b, y + y1b))
             for (tx, ty, tz), kk in t.grid.items():
                 self.w.blocks[(tx + ox, ty + y, tz + oz)] = PALETTE[kk]
             for tx in range(x0 - 2, x1 + 3):
                 for tz in range(z0 - 2, z1 + 3):
-                    self.blocked.add((tx + ox, tz + oz))
+                    self.block(tx + ox, tz + oz, y + y0b - 2, y + y1b + 2)
             conns = [(cx + ox, cy + y, cz + oz, f) for cx, cy, cz, f in t.connectors]
+            interior = {(tx + ox, ty + y, tz + oz) for (tx, ty, tz), kk in t.grid.items()
+                        if collision(PALETTE[kk]) < 1.0}
+            fixtures = sorted((tx + ox, ty + y, tz + oz) for (tx, ty, tz), kk in t.grid.items()
+                              if fixture_type(PALETTE[kk]) == room)
             self.rooms[rid] = dict(room=room, variant=variant, template=t.name, origin=(ox, y, oz), rotation=k * 90,
-                                   seed=rseed, conns=conns, used=set(), env=(env, round(strength, 2)))
+                                   seed=rseed, conns=conns, used=set(), env=(env, round(strength, 2)),
+                                   interior=interior, box=boxes[-1], fixtures=fixtures)
         self.envf = envf
         # doorway approaches stay clear: only tunnels that use that doorway may enter them
         self.approach = {}
@@ -298,15 +356,17 @@ class Settlement:
         bx, by, bz, bf = b
         ux, uz = STEP[af]
         vx, vz = STEP[bf]
-        def stub(x, z, dx, dz):  # leave the doorway straight until clear of every room's footprint
+        band = self.blk(min(ay, by) - 2, max(ay, by) + 5)     # whole height range: vertical modules
+        def stub(x, z, dx, dz, y):  # leave the doorway straight until clear of every room at this height
+            lv = self.blk(y - 2, y + 5)
             out = [(x + dx * k, z + dz * k) for k in range(0, 4)]
             k = 4
-            while out[-1] in self.blocked and k < 12:
+            while out[-1] in lv and k < 12:
                 out.append((x + dx * k, z + dz * k))
                 k += 1
             return out
-        head = stub(ax, az, ux, uz)
-        tail = stub(bx, bz, vx, vz)[::-1]
+        head = stub(ax, az, ux, uz, ay)
+        tail = stub(bx, bz, vx, vz, by)[::-1]
         others = set().union(*[cells for c, cells in self.approach.items() if c not in (a, b)]) if self.approach else set()
         free = (self.avoid(ay, by) | others) - set(head) - set(tail) - self.approach.get(a, set()) - self.approach.get(b, set())
         pts = astar(head[-1], tail[0], free)
@@ -314,10 +374,24 @@ class Settlement:
             raise RuntimeError(f"{self.pid} {self.size}: no route {label}")
         pts = head[:-1] + pts + tail[1:]
         drop = by - ay
+
+        def clear_slope(path, stairs=False):
+            """A sloped tunnel may pass over or under rooms, never through one at the height it is at there."""
+            n = len(path)
+            for i, (x, z) in enumerate(path):
+                if stairs:
+                    y = ay + round(drop * min(1, max(0, (i - 4) / max(1, n - 8))))
+                else:
+                    y = ay + round(drop * i / max(1, n - 1))
+                if (x, z) in self.blk(y - 2, y + 5) and (x, z) not in head and (x, z) not in tail:
+                    return False
+            return True
         if abs(drop) * 2 <= len(pts) - 6 and (abs(drop) < 3 or mode == "incline"):
+            if not clear_slope(pts):
+                raise RuntimeError(f"{self.pid} {self.size}: slope would cut a room on {label}")
             return self._carve(pts, ay, by, kind, label, seed)
         if mode == "stairs":  # a stairway: one full block per step, flat landings at both doorways
-            if abs(drop) > len(pts) - 8:
+            if abs(drop) > len(pts) - 8 or not clear_slope(pts, stairs=True):
                 raise RuntimeError(f"{self.pid} {self.size}: too short for a stairway on {label}")
             return self._carve(pts, ay, by, kind, label, seed, stairs=True)
         if mode == "incline":
@@ -327,7 +401,8 @@ class Settlement:
         # vertical module part-way along the route
         primary = tunnels.vertical_kind(self.pid)
         tries = []
-        for vk in (primary, "spiral") if primary != "spiral" else ("spiral",):
+        kinds = [primary, "spiral_stair", "spiral"]
+        for vk in [k for i, k in enumerate(kinds) if k not in kinds[:i]]:
             for frac in (0.35, 0.5, 0.25, 0.65, 0.15, 0.8, 0.05):
                 i = max(2, min(len(pts) - 4, int(len(pts) * frac)))
                 d = (pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1])
@@ -337,7 +412,7 @@ class Settlement:
         for vk, i, facing in (tries if tries_modules else []):
             sx, sz = pts[i]
             nx_, nz_ = STEP[facing]
-            if (sx + nx_, sz + nz_) in self.blocked:
+            if (sx + nx_, sz + nz_) in band:
                 continue
             scratch = World(default=None)
             segs, cv = tunnels.build_hallway(scratch, self.pid, vk, (sx, sz), facing, length=6, hh0=0,
@@ -347,7 +422,7 @@ class Settlement:
             busy = {c for c, ys in self.occupied.items() if any(lo_y <= y <= hi_y for y in ys)}
             inbound = set(pts[:max(0, i - 1)])  # the module may only touch the last two inbound cells
             ahead = set(pts[i + 1:])             # and must not sit on the part of the route it replaces either way
-            if foot & (self.blocked - set(pts[i - 1:i + 1])) or foot & self.module_cells() \
+            if foot & (band - set(pts[i - 1:i + 1])) or foot & self.module_cells() \
                     or foot & (busy - set(pts[i - 1:i + 1])) or foot & inbound:
                 continue
             # plan the exit before carving anything (scratch geometry is identical, only shifted in y)
@@ -358,7 +433,7 @@ class Settlement:
             for k in range(1, 10):
                 c = (ex + end["d"][0] * k, ez + end["d"][1] * k)
                 exit_stub.append(c)
-                if c not in foot and c not in self.blocked:
+                if c not in foot and c not in band:
                     break
             rest = astar(exit_stub[-1], tail[0], (self.avoid(ey, by) | foot) - set(tail) - set(exit_stub))
             if rest is None:
@@ -366,7 +441,7 @@ class Settlement:
             out_pts = exit_stub[:-1] + rest + tail[1:]
             tunnels.build_hallway(self.w, self.pid, vk, (sx, sz), facing, length=6, hh0=0, seed=seed,
                                   rise_half=2 * drop, env_at=self.envf, y0=ay)
-            self.modules.append((label, vk, foot))
+            self.modules.append((label, vk, foot, (min(ay, by) - 2, max(ay, by) + 5)))
             self._carve(pts[:i + 1], ay, ay, kind, label + "/in", seed)
             self._carve(out_pts, ey, by, kind, label + "/out", seed)
             self.paths.append((label, vk, [(x, ay, z) for x, z in pts[:i + 1]]))
@@ -375,7 +450,7 @@ class Settlement:
         if mode == "module":
             raise RuntimeError(f"{self.pid} {self.size}: no module fits on {label}")
         need = 2 * abs(drop) + 8
-        if len(pts) >= need:
+        if len(pts) >= need and clear_slope(pts):
             return self._carve(pts, ay, by, kind, label + "/incline", seed)
         mx, mz = (head[-1][0] + tail[0][0]) / 2, (head[-1][1] + tail[0][1]) / 2
         dx, dz = tail[0][0] - head[-1][0], tail[0][1] - head[-1][1]
@@ -390,7 +465,7 @@ class Settlement:
                 p2 = astar(wp, tail[0], free - set(p1 or [])) if p1 else None
                 if p1 and p2:
                     full = head[:-1] + p1 + p2[1:] + tail[1:]
-                    if len(full) >= need:
+                    if len(full) >= need and clear_slope(full):
                         return self._carve(full, ay, by, kind, label + "/incline", seed)
         raise RuntimeError(f"{self.pid} {self.size}: no vertical connection on {label}")
 
@@ -400,7 +475,8 @@ class Settlement:
         lv = {level} if level2 is None else {level, level2}
         lo, hi = min(lv) - 6, max(lv) + 6
         bad = {c for c, ys in self.occupied.items() if any(y not in lv and lo <= y <= hi for y in ys)}
-        return self.blocked | self.module_cells() | bad
+        rooms = set().union(*[self.blk(y - 3, y + 6) for y in lv])
+        return rooms | self.module_cells(min(lv) - 4, max(lv) + 6) | bad
 
     def occupy(self, cells_levels):
         for (x, z), y in cells_levels:
@@ -408,10 +484,13 @@ class Settlement:
                 for dz in (-1, 0, 1):
                     self.occupied.setdefault((x + dx, z + dz), set()).add(y)
 
-    def module_cells(self):
+    def module_cells(self, lo=-10 ** 6, hi=10 ** 6):
         out = set()
-        for _, _, foot in self.modules:
-            out |= foot
+        for m in self.modules:
+            _, _, foot = m[:3]
+            ylo, yhi = m[3] if len(m) > 3 else (-10 ** 6, 10 ** 6)
+            if ylo <= hi and lo <= yhi:
+                out |= foot
         return out
 
     def _carve(self, pts, ya, yb, kind, label, seed, stairs=False):
@@ -457,9 +536,7 @@ class Settlement:
         from recognize import analyze
         out = {}
         for rid, r in self.rooms.items():
-            fx = [p for p, st in self.w.blocks.items() if fixture_type(st)
-                  and r["origin"][0] <= p[0] <= r["origin"][0] + 40 and r["origin"][2] <= p[2] <= r["origin"][2] + 40]
-            for f in fx:
+            for f in r["fixtures"]:
                 res = analyze(self.w, f)
                 rr = [x for x in res.rooms if x["type"] == r["room"]]
                 if rr:
@@ -509,9 +586,11 @@ class Settlement:
         top_z = min(r["origin"][2] for r in self.rooms.values())
         sx = first["conns"][0][0]
         sz = min(top_z, first["conns"][0][2]) - 16
-        while (sx, sz) in self.blocked or (sx, sz + 1) in self.blocked:
+        sy = max(r["box"][5] for r in self.rooms.values()) + 3   # entrance at the top of the settlement
+        band = self.blk(sy - 4, sy + 4)
+        while (sx, sz) in band or (sx, sz + 1) in band:
             sz -= 2
-        self.surface = (sx, first["origin"][1] + 8, sz, "south")
+        self.surface = (sx, sy, sz, "south")
         reached = set()
         n = 0
         for rid in ids:
@@ -547,9 +626,100 @@ class Settlement:
                 self.restore(snap)
             n += 1
 
+    # -- colony network: scentnodes extend territory past the one fixed radius around the anchor ---------------
+    def _room_node_site(self, rid):
+        """A wall-adjacent interior cell of a room, away from every doorway: where a Scentnode can be placed
+        inside the room itself with no new chamber (the spec's preference over generating a satellite)."""
+        r = self.rooms[rid]
+        approach = set().union(*(self.approach.get(c, set()) for c in r["conns"])) if r["conns"] else set()
+        best, best_score = None, -1
+        for (x, y, z) in r["interior"]:
+            if (x, z) in approach:
+                continue
+            wall = sum(1 for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)) if (x + dx, y, z + dz) not in r["interior"])
+            if wall == 0:
+                continue
+            score = wall + 0.01 * h01(self.seed, rid, "nodesite", x, z)
+            if score > best_score:
+                best, best_score = (x, y, z), score
+        return best
+
+    def _satellite_candidates(self):
+        """Corridor waypoints (position, axis) where a satellite chamber could be carved, sampled along every
+        tunnel path at a stride so candidates stay sparse rather than one per block."""
+        out = []
+        for label, kind, path in self.paths:
+            if len(path) < 6:
+                continue
+            for i in range(4, len(path) - 4, 10):
+                x, y, z = path[i]
+                nx, ny, nz = path[min(i + 2, len(path) - 1)]
+                axis = (1 if nx > x else -1 if nx < x else 0, 1 if nz > z else -1 if nz < z else 0)
+                if axis == (0, 0):
+                    continue
+                if (x, z) in self.blk(y - 2, y + satellites.HEIGHT + 3):
+                    continue
+                out.append(((x, y, z), axis))
+        return out
+
+    def place_network(self):
+        anchor = self.rooms["scent"]["fixtures"][0] if self.rooms["scent"]["fixtures"] else self.rooms["scent"]["origin"]
+        targets = []
+        target_rid = {}
+        for rid, r in self.rooms.items():
+            if rid == "scent":
+                continue
+            x0, z0, x1, z1, ylo, yhi = r["box"]
+            t = ((x0 + x1) // 2, (ylo + yhi) // 2, (z0 + z1) // 2)
+            targets.append(t)
+            target_rid[t] = rid
+        candidates = []
+        room_site = {}
+        for rid in self.rooms:
+            if rid == "scent":
+                continue
+            site = self._room_node_site(rid)
+            if site is not None:
+                candidates.append((site, "room"))
+                room_site[site] = rid
+        sat_candidates = self._satellite_candidates()
+        candidates += [(pos, "satellite") for pos, axis in sat_candidates]
+        sat_axis = {pos: axis for pos, axis in sat_candidates}
+        chosen, remaining = network.plan_coverage(anchor, targets, candidates)
+        # Everything already carved (room volumes, and every tunnel/module cell already written into self.w.blocks)
+        # is off-limits to the satellite carver: it may only dig into rock that is still genuinely untouched.
+        carved_cols = set()
+        for _label, _kind, path in self.paths:
+            for (x, y, z) in path:
+                for dy in range(-2, satellites.HEIGHT + 3):
+                    carved_cols.add((x, y + dy, z))
+
+        def keep(p):
+            x, y, z = p
+            if (x, z) in self.blk(y, y):
+                return True
+            if p in self.w.blocks or p in carved_cols:
+                return True
+            return False
+
+        for pos, kind in chosen:
+            if kind == "room":
+                x, y, z = pos
+                self.w.blocks[pos] = satellites.NODE
+                self.nodes.append(pos)
+            else:
+                x, y, z = pos
+                node = satellites.carve(self.w.blocks, self.pid, "throughway", (x, z), y, sat_axis[pos],
+                                        seed=self.seed, envf=self.envf, keep=keep)
+                if node is not None:
+                    self.nodes.append(node)
+                    self.satellites.append((pos, node))
+        self.uncovered = sorted({target_rid[t] for t in remaining if t in target_rid})
+
     def build(self):
         self.place_rooms()
         self.connect()
+        self.place_network()
         return self
 
 
@@ -633,7 +803,7 @@ def layout_json(s):
                    "origin": list(r["origin"]), "rotation": r["rotation"],
                    "local_environment": r["env"][0], "adaptation": r["env"][1]} for rid, r in s.rooms.items()],
         "tunnels": [{"route": label, "type": kind, "cells": len(path)} for label, kind, path in s.paths],
-        "vertical_modules": [{"route": label, "type": kind} for label, kind, _ in s.modules],
+        "vertical_modules": [{"route": m[0], "type": m[1]} for m in s.modules],
         "notes": "Organisation graph + culture placement + seeded rooms + district passages; see scripts/myrmid/settlement.py",
     }
 
@@ -682,7 +852,8 @@ def render(s, scale=6):
         mx, my, mz = path[len(path) // 3]
         draw.text(((mx - x0) * scale + 4, (mz - z0) * scale - 4), kind, fill=(255, 226, 150), stroke_width=2,
                   stroke_fill=(0, 0, 0))
-    for label, kind, foot in s.modules:
+    for m in s.modules:
+        label, kind, foot = m[:3]
         fx = min(f[0] for f in foot)
         fz = min(f[1] for f in foot)
         draw.text(((fx - x0) * scale, (fz - z0) * scale - 10), kind, fill=(150, 230, 255), stroke_width=2,

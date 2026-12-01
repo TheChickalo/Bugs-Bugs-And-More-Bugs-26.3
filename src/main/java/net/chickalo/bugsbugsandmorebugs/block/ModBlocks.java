@@ -748,9 +748,9 @@ public class ModBlocks {
     public static final Block CRACKED_NEST_BRICKS = registerBlock("cracked_nest_bricks", p -> new Block(p.strength(1.8F, 4F).sound(SoundType.STONE)));
     public static final Block MOSSY_NEST_BRICKS = registerBlock("mossy_nest_bricks", p -> new Block(p.strength(1.8F, 4F).sound(SoundType.STONE)));
     public static final Block CLAY_LINING = registerBlock("clay_lining", p -> new Block(p.strength(0.8F, 1.5F).sound(SoundType.GRAVEL)));
-    public static final Block RESIN_REINFORCED_NEST_EARTH = registerBlock("resin_reinforced_nest_earth", p -> new Block(p.strength(0.8F, 1.5F).sound(SoundType.GRAVEL)));
-    public static final Block DECAYED_RESIN_REINFORCED_NEST_EARTH = registerBlock("decayed_resin_reinforced_nest_earth", p -> new Block(p.strength(0.8F, 1.5F).sound(SoundType.GRAVEL)));
-    public static final Block RESIN_BRICKS = registerBlock("resin_bricks", p -> new Block(p.strength(1.8F, 4F).sound(SoundType.STONE)));
+    public static final Block AMBER_REINFORCED_NEST_EARTH = registerBlock("amber_reinforced_nest_earth", p -> new Block(p.strength(0.8F, 1.5F).sound(SoundType.GRAVEL)));
+    public static final Block DECAYED_AMBER_REINFORCED_NEST_EARTH = registerBlock("decayed_amber_reinforced_nest_earth", p -> new Block(p.strength(0.8F, 1.5F).sound(SoundType.GRAVEL)));
+    public static final Block AMBER_BRICKS = registerBlock("amber_bricks", p -> new Block(p.strength(1.8F, 4F).sound(SoundType.STONE)));
     public static final Block CARVED_NEST_STONE = registerBlock("carved_nest_stone", p -> new Block(p.strength(1.8F, 4F).sound(SoundType.STONE)));
     public static final Block WEATHERED_CARVED_NEST_STONE = registerBlock("weathered_carved_nest_stone", p -> new Block(p.strength(1.8F, 4F).sound(SoundType.STONE)));
     public static final Block NEST_PILLAR = registerBlock("nest_pillar", p -> new RotatedPillarBlock(p.strength(1.8F, 4F).sound(SoundType.STONE)));
@@ -766,9 +766,9 @@ public class ModBlocks {
     public static final Block MOSSY_NEST_BRICK_STAIRS = registerBlock("mossy_nest_brick_stairs", p -> new StairBlock(MOSSY_NEST_BRICKS.defaultBlockState(), p.strength(1.8F, 4F).sound(SoundType.STONE)));
     public static final Block MOSSY_NEST_BRICK_WALL = registerBlock("mossy_nest_brick_wall", p -> new WallBlock(p.strength(1.8F, 4F).sound(SoundType.STONE)));
     public static final Block CLAY_LINING_SLAB = registerBlock("clay_lining_slab", p -> new SlabBlock(p.strength(0.8F, 1.5F).sound(SoundType.GRAVEL)));
-    public static final Block RESIN_BRICK_SLAB = registerBlock("resin_brick_slab", p -> new SlabBlock(p.strength(1.8F, 4F).sound(SoundType.STONE)));
-    public static final Block RESIN_BRICK_STAIRS = registerBlock("resin_brick_stairs", p -> new StairBlock(RESIN_BRICKS.defaultBlockState(), p.strength(1.8F, 4F).sound(SoundType.STONE)));
-    public static final Block RESIN_BRICK_WALL = registerBlock("resin_brick_wall", p -> new WallBlock(p.strength(1.8F, 4F).sound(SoundType.STONE)));
+    public static final Block AMBER_BRICK_SLAB = registerBlock("amber_brick_slab", p -> new SlabBlock(p.strength(1.8F, 4F).sound(SoundType.STONE)));
+    public static final Block AMBER_BRICK_STAIRS = registerBlock("amber_brick_stairs", p -> new StairBlock(AMBER_BRICKS.defaultBlockState(), p.strength(1.8F, 4F).sound(SoundType.STONE)));
+    public static final Block AMBER_BRICK_WALL = registerBlock("amber_brick_wall", p -> new WallBlock(p.strength(1.8F, 4F).sound(SoundType.STONE)));
     public static final Block CARVED_NEST_STONE_SLAB = registerBlock("carved_nest_stone_slab", p -> new SlabBlock(p.strength(1.8F, 4F).sound(SoundType.STONE)));
     public static final Block CARVED_NEST_STONE_STAIRS = registerBlock("carved_nest_stone_stairs", p -> new StairBlock(CARVED_NEST_STONE.defaultBlockState(), p.strength(1.8F, 4F).sound(SoundType.STONE)));
     public static final Block CARVED_NEST_STONE_WALL = registerBlock("carved_nest_stone_wall", p -> new WallBlock(p.strength(1.8F, 4F).sound(SoundType.STONE)));
@@ -780,8 +780,31 @@ public class ModBlocks {
     public static final Block BARTERING_MAT = registerBlock("bartering_mat", p -> new MyrmidColonyBlocks.BarteringMat(p.strength(0.3F).sound(SoundType.WOOL).noOcclusion()));
     public static final Block FUNGAL_BED = registerBlock("fungal_bed", p -> new MyrmidColonyBlocks.FungalBed(p.strength(0.8F).sound(SoundType.GRAVEL).noOcclusion()));
     public static final Block NEST_FUNGUS = registerBlock("nest_fungus", p -> new MyrmidColonyBlocks.NestFungus(p.instabreak().sound(SoundType.FUNGUS).noOcclusion().noCollision()));
-    public static final Block GLOW_RESIN = registerBlock("glow_resin", p -> new Block(p.strength(1.2F, 3F).sound(SoundType.STONE).lightLevel(s -> 13)));
+    public static final Block GLOWING_AMBER = registerBlock("glowing_amber", p -> new Block(p.strength(1.2F, 3F).sound(SoundType.STONE).lightLevel(s -> 13)));
     public static final Block HONEYDEW_TROUGH = registerBlock("honeydew_trough", p -> new MyrmidColonyBlocks.HoneydewTrough(p.strength(1.0F, 2F).sound(SoundType.STONE).noOcclusion()));
+    // Satellite network anchor: a squat architectural relative of Scentstone that extends colony territory.
+    public static final Block SCENTNODE = registerBlock("scentnode", p -> new MyrmidColonyBlocks.Scentnode(p.strength(2F, 4F)
+            .sound(SoundType.STONE).noOcclusion()
+            .lightLevel(s -> s.getValue(MyrmidColonyBlocks.Scentnode.STATE) == MyrmidColonyBlocks.NodeState.UNREGISTERED ? 0 : 7)));
+    // Myrmid regional building families: serpentinite (Ash culture, replaces eclogite in Myrmid architecture)
+    // and red clay / red loam (Red Clay culture).
+    public static final Block SERPENTINITE_BRICKS = registerBlock("serpentinite_bricks", p -> new Block(p.strength(3.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final Block SERPENTINITE_BRICK_STAIRS = registerBlock("serpentinite_brick_stairs", p -> new StairBlock(SERPENTINITE_BRICKS.defaultBlockState(), p.strength(3.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final Block SERPENTINITE_BRICK_SLAB = registerBlock("serpentinite_brick_slab", p -> new SlabBlock(p.strength(3.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final Block SERPENTINITE_BRICK_WALL = registerBlock("serpentinite_brick_wall", p -> new WallBlock(p.strength(3.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final Block SMOOTH_RED_CLAY = registerBlock("smooth_red_clay", p -> new Block(p.strength(1.5F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.PACKED_MUD)));
+    public static final Block SMOOTH_RED_CLAY_STAIRS = registerBlock("smooth_red_clay_stairs", p -> new StairBlock(SMOOTH_RED_CLAY.defaultBlockState(), p.strength(1.5F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.PACKED_MUD)));
+    public static final Block SMOOTH_RED_CLAY_SLAB = registerBlock("smooth_red_clay_slab", p -> new SlabBlock(p.strength(1.5F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.PACKED_MUD)));
+    public static final Block SMOOTH_RED_CLAY_WALL = registerBlock("smooth_red_clay_wall", p -> new WallBlock(p.strength(1.5F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.PACKED_MUD)));
+    public static final Block RED_CLAY_BRICKS = registerBlock("red_clay_bricks", p -> new Block(p.strength(1.5F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
+    public static final Block RED_CLAY_BRICK_STAIRS = registerBlock("red_clay_brick_stairs", p -> new StairBlock(RED_CLAY_BRICKS.defaultBlockState(), p.strength(1.5F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
+    public static final Block RED_CLAY_BRICK_SLAB = registerBlock("red_clay_brick_slab", p -> new SlabBlock(p.strength(1.5F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
+    public static final Block RED_CLAY_BRICK_WALL = registerBlock("red_clay_brick_wall", p -> new WallBlock(p.strength(1.5F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
+    public static final Block CHISELED_SERPENTINITE = registerBlock("chiseled_serpentinite", p -> new Block(p.strength(3.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final Block CRACKED_SERPENTINITE_BRICKS = registerBlock("cracked_serpentinite_bricks", p -> new Block(p.strength(3.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final Block RED_CLAY = registerBlock("red_clay", p -> new Block(p.strength(1.0F, 2.0F).sound(SoundType.PACKED_MUD)));
+    public static final Block RED_LOAM = registerBlock("red_loam", p -> new Block(p.strength(0.6F, 0.6F).sound(SoundType.ROOTED_DIRT)));
+    public static final Block CHISELED_RED_CLAY = registerBlock("chiseled_red_clay", p -> new Block(p.strength(1.5F, 3.0F).requiresCorrectToolForDrops().sound(SoundType.MUD_BRICKS)));
     public static final List<Block> MYRMID_COLONY_BLOCKS = List.of(
             PACKED_NEST_EARTH,
             SMOOTHED_NEST_EARTH,
@@ -790,9 +813,9 @@ public class ModBlocks {
             CRACKED_NEST_BRICKS,
             MOSSY_NEST_BRICKS,
             CLAY_LINING,
-            RESIN_REINFORCED_NEST_EARTH,
-            DECAYED_RESIN_REINFORCED_NEST_EARTH,
-            RESIN_BRICKS,
+            AMBER_REINFORCED_NEST_EARTH,
+            DECAYED_AMBER_REINFORCED_NEST_EARTH,
+            AMBER_BRICKS,
             CARVED_NEST_STONE,
             WEATHERED_CARVED_NEST_STONE,
             NEST_PILLAR,
@@ -808,9 +831,9 @@ public class ModBlocks {
             MOSSY_NEST_BRICK_STAIRS,
             MOSSY_NEST_BRICK_WALL,
             CLAY_LINING_SLAB,
-            RESIN_BRICK_SLAB,
-            RESIN_BRICK_STAIRS,
-            RESIN_BRICK_WALL,
+            AMBER_BRICK_SLAB,
+            AMBER_BRICK_STAIRS,
+            AMBER_BRICK_WALL,
             CARVED_NEST_STONE_SLAB,
             CARVED_NEST_STONE_STAIRS,
             CARVED_NEST_STONE_WALL,
@@ -822,8 +845,26 @@ public class ModBlocks {
             BARTERING_MAT,
             FUNGAL_BED,
             NEST_FUNGUS,
-            GLOW_RESIN,
-            HONEYDEW_TROUGH);
+            GLOWING_AMBER,
+            HONEYDEW_TROUGH,
+            SCENTNODE,
+            SERPENTINITE_BRICKS,
+            SERPENTINITE_BRICK_STAIRS,
+            SERPENTINITE_BRICK_SLAB,
+            SERPENTINITE_BRICK_WALL,
+            SMOOTH_RED_CLAY,
+            SMOOTH_RED_CLAY_STAIRS,
+            SMOOTH_RED_CLAY_SLAB,
+            SMOOTH_RED_CLAY_WALL,
+            RED_CLAY_BRICKS,
+            RED_CLAY_BRICK_STAIRS,
+            RED_CLAY_BRICK_SLAB,
+            RED_CLAY_BRICK_WALL,
+            CHISELED_SERPENTINITE,
+            CRACKED_SERPENTINITE_BRICKS,
+            RED_CLAY,
+            RED_LOAM,
+            CHISELED_RED_CLAY);
 
     public static ResourceKey<Block> getRK(Block block) {
         return BuiltInRegistries.BLOCK.getResourceKey(block).get();
@@ -872,8 +913,33 @@ public class ModBlocks {
 
     }
 
+    /**
+     * The Myrmid resin family was renamed to amber (vanilla 1.21.4 added its own resin blocks). Aliases keep
+     * existing worlds, inventories and commands working: chunks and item stacks saved with the old ids load as the
+     * amber blocks, keeping their block-state properties.
+     */
+    private static final String[][] RENAMED = {
+        {"resin_reinforced_nest_earth", "amber_reinforced_nest_earth"},
+        {"decayed_resin_reinforced_nest_earth", "decayed_amber_reinforced_nest_earth"},
+        {"resin_bricks", "amber_bricks"},
+        {"resin_brick_slab", "amber_brick_slab"},
+        {"resin_brick_stairs", "amber_brick_stairs"},
+        {"resin_brick_wall", "amber_brick_wall"},
+        {"glow_resin", "glowing_amber"},
+    };
+
+    private static void registerRenameAliases() {
+        for (String[] r : RENAMED) {
+            Identifier old = Identifier.fromNamespaceAndPath(BugsBugsAndMoreBugs.MOD_ID, r[0]);
+            Identifier now = Identifier.fromNamespaceAndPath(BugsBugsAndMoreBugs.MOD_ID, r[1]);
+            BuiltInRegistries.BLOCK.addAlias(old, now);
+            BuiltInRegistries.ITEM.addAlias(old, now);
+        }
+    }
+
     public static void registerModBlocks() {
         BugsBugsAndMoreBugs.LOGGER.info("Registering Mod Blocks for " + BugsBugsAndMoreBugs.MOD_ID);
+        registerRenameAliases();
         // 26.3 block transformers replace the removed Fabric tilling registry.
         BlockTransformerHelper.registerTilling(LOAM, TILLED_LOAM);
         BlockTransformerHelper.registerTilling(GRASSY_LOAM, TILLED_LOAM);

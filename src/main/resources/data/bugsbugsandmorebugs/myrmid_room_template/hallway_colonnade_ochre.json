@@ -3,8 +3,8 @@
  "variant": "colonnade",
  "size": [
   16,
-  7,
-  5
+  8,
+  6
  ],
  "notes": "Ochre: Colonnade gallery: tall ribbed passage with chiseled lintels and flowstone curtains.",
  "legend": {
@@ -15,11 +15,11 @@
   "D": "bugsbugsandmorebugs:weathered_limestone",
   "E": "bugsbugsandmorebugs:flowstone",
   "F": "bugsbugsandmorebugs:limestone_pillar[axis=y]",
-  "G": "bugsbugsandmorebugs:flowstone_curtain",
-  "H": "bugsbugsandmorebugs:limestone_speleothem[segment=0,up=false]",
+  "G": "bugsbugsandmorebugs:limestone_speleothem[segment=0,up=false]",
+  "H": "bugsbugsandmorebugs:flowstone_curtain[base=true,tip=true]",
   ".": "minecraft:air",
   "K": "bugsbugsandmorebugs:carved_nest_stone",
-  "O": "bugsbugsandmorebugs:glow_resin",
+  "O": "bugsbugsandmorebugs:glowing_amber",
   "S": "bugsbugsandmorebugs:smoothed_nest_earth",
   "W": "bugsbugsandmorebugs:weathered_carved_nest_stone",
   "X": "bugsbugsandmorebugs:chiseled_nest_bricks",
@@ -28,52 +28,67 @@
  "layers_bottom_up": [
   [
    "                ",
+   "                ",
    " SCCCBCBCCCSSCC ",
    " BCCCSBCCCCCBCB ",
    " CCBCCCCCCCBBCC ",
    "                "
   ],
   [
-   " CCFKAFCCFCKFKK ",
+   "                ",
+   " CCFKAFCCFCBFKK ",
    "K..............A",
    "K..............C",
    "A............~.K",
    " KKFCKFDCFWKFCC "
   ],
   [
-   " AWFAAFBBFBAFEA ",
+   "           B    ",
+   " AWFAAFBBFB.FEA ",
    "A..............B",
    "B..............A",
    "A..............B",
    " DKFOAFEEFADFAB "
   ],
   [
-   " BAFADFABFKBFKD ",
+   "                ",
+   " BAFADFABFKAFKD ",
    "K..............A",
    "B..............K",
    "D..............A",
    " BKFDAFAAFBBFBD "
   ],
   [
+   "                ",
    " ABFBBFBBFKDFBK ",
    "B..............D",
    "W..............B",
-   "K....H.........K",
+   "K....G.........K",
    " AAFBAFABFKKFAB "
   ],
   [
    "                ",
+   "                ",
    " EAABCKAKEAADBE ",
-   "BHG...G...G...GA",
+   "B.H...H...H...HA",
    " AKBBCBADAAACKA ",
    "                "
   ],
   [
+   "                ",
    "   X  X  X  X   ",
-   "   X  X  X  X   ",
-   " EAXACXEAXAAXAA ",
-   "   X  X  X  X   ",
+   " K X  X  X  X   ",
+   "A.AXACXEAXAAXAA ",
+   " D X  X  X  X   ",
    "   X  X  X  X   "
+  ],
+  [
+   "                ",
+   "                ",
+   "                ",
+   " A              ",
+   "                ",
+   "                "
   ]
  ],
  "connectors": [
@@ -81,7 +96,7 @@
    "pos": [
     1,
     1,
-    2
+    3
    ],
    "facing": "west"
   },
@@ -89,7 +104,7 @@
    "pos": [
     14,
     1,
-    2
+    3
    ],
    "facing": "east"
   }

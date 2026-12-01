@@ -1,0 +1,127 @@
+{
+ "room_type": "bugsbugsandmorebugs:hallway",
+ "variant": "spiral_stair",
+ "size": [
+  9,
+  11,
+  5
+ ],
+ "notes": "Ochre: Carved turret stair: limestone steps winding round a pillar newel in a 5x5 shaft.",
+ "legend": {
+  " ": "keep existing block (surrounding geology)",
+  "A": "bugsbugsandmorebugs:limestone",
+  "B": "bugsbugsandmorebugs:limestone_bricks",
+  "C": "bugsbugsandmorebugs:polished_limestone",
+  "D": "bugsbugsandmorebugs:weathered_limestone",
+  "E": "bugsbugsandmorebugs:flowstone",
+  "F": "bugsbugsandmorebugs:limestone_pillar[axis=y]",
+  "G": "bugsbugsandmorebugs:limestone_speleothem[segment=0,up=false]",
+  "H": "bugsbugsandmorebugs:limestone_brick_stairs[facing=east,half=bottom]",
+  "I": "bugsbugsandmorebugs:limestone_brick_stairs[facing=north,half=bottom]",
+  "J": "bugsbugsandmorebugs:limestone_brick_stairs[facing=west,half=bottom]",
+  "M": "bugsbugsandmorebugs:limestone_brick_stairs[facing=south,half=bottom]",
+  ".": "minecraft:air",
+  "K": "bugsbugsandmorebugs:carved_nest_stone",
+  "L": "bugsbugsandmorebugs:lantern_bulb",
+  "O": "bugsbugsandmorebugs:glowing_amber",
+  "S": "bugsbugsandmorebugs:smoothed_nest_earth",
+  "W": "bugsbugsandmorebugs:weathered_carved_nest_stone"
+ },
+ "layers_bottom_up": [
+  [
+   "         ",
+   "         ",
+   " BCCF    ",
+   "   BC    ",
+   "         "
+  ],
+  [
+   "         ",
+   " EKK     ",
+   "K...FS   ",
+   " KD.HC   ",
+   "   AC    "
+  ],
+  [
+   "         ",
+   " BBKCB   ",
+   "B...FIB  ",
+   " KD...A  ",
+   "   ODA   "
+  ],
+  [
+   "    AD   ",
+   " BKCJ.D  ",
+   "B...F.B  ",
+   " BB...A  ",
+   "   EDA   "
+  ],
+  [
+   "   KBB   ",
+   " AB...B  ",
+   "W.CMF.D  ",
+   " A B.GK  ",
+   "    BA   "
+  ],
+  [
+   "   AAA   ",
+   "  A...K  ",
+   " EB.F.K  ",
+   "  K.HC   ",
+   "   BK    "
+  ],
+  [
+   "   AB    ",
+   "  DL.D   ",
+   "  B.FIBC ",
+   "  A...B  ",
+   "   BKB   "
+  ],
+  [
+   "         ",
+   "   AEEKK ",
+   "  B.F...A",
+   "  B...KB ",
+   "   BKA   "
+  ],
+  [
+   "         ",
+   "     ABA ",
+   "   AF...D",
+   "   AG.OB ",
+   "    AB   "
+  ],
+  [
+   "         ",
+   "     BDB ",
+   "    F...D",
+   "    ECAA ",
+   "         "
+  ],
+  [
+   "         ",
+   "         ",
+   "    FCCA ",
+   "         ",
+   "         "
+  ]
+ ],
+ "connectors": [
+  {
+   "pos": [
+    1,
+    1,
+    2
+   ],
+   "facing": "west"
+  },
+  {
+   "pos": [
+    7,
+    7,
+    2
+   ],
+   "facing": "east"
+  }
+ ]
+}

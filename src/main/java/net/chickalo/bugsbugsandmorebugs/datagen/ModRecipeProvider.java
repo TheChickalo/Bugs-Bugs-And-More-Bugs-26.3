@@ -48,9 +48,24 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 stairBuilder(ModBlocks.MOSSY_NEST_BRICK_STAIRS, Ingredient.of(ModBlocks.MOSSY_NEST_BRICKS)).unlockedBy(getHasName(ModBlocks.MOSSY_NEST_BRICKS), has(ModBlocks.MOSSY_NEST_BRICKS)).save(output);
                 wallBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.MOSSY_NEST_BRICK_WALL, Ingredient.of(ModBlocks.MOSSY_NEST_BRICKS)).unlockedBy(getHasName(ModBlocks.MOSSY_NEST_BRICKS), has(ModBlocks.MOSSY_NEST_BRICKS)).save(output);
                 slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CLAY_LINING_SLAB, ModBlocks.CLAY_LINING);
-                slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RESIN_BRICK_SLAB, ModBlocks.RESIN_BRICKS);
-                stairBuilder(ModBlocks.RESIN_BRICK_STAIRS, Ingredient.of(ModBlocks.RESIN_BRICKS)).unlockedBy(getHasName(ModBlocks.RESIN_BRICKS), has(ModBlocks.RESIN_BRICKS)).save(output);
-                wallBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RESIN_BRICK_WALL, Ingredient.of(ModBlocks.RESIN_BRICKS)).unlockedBy(getHasName(ModBlocks.RESIN_BRICKS), has(ModBlocks.RESIN_BRICKS)).save(output);
+                slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.AMBER_BRICK_SLAB, ModBlocks.AMBER_BRICKS);
+                stairBuilder(ModBlocks.AMBER_BRICK_STAIRS, Ingredient.of(ModBlocks.AMBER_BRICKS)).unlockedBy(getHasName(ModBlocks.AMBER_BRICKS), has(ModBlocks.AMBER_BRICKS)).save(output);
+                wallBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.AMBER_BRICK_WALL, Ingredient.of(ModBlocks.AMBER_BRICKS)).unlockedBy(getHasName(ModBlocks.AMBER_BRICKS), has(ModBlocks.AMBER_BRICKS)).save(output);
+                // Myrmid regional families: red clay (Red Clay culture) and serpentinite masonry (Ash culture).
+                slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SMOOTH_RED_CLAY_SLAB, ModBlocks.SMOOTH_RED_CLAY);
+                stairBuilder(ModBlocks.SMOOTH_RED_CLAY_STAIRS, Ingredient.of(ModBlocks.SMOOTH_RED_CLAY)).unlockedBy(getHasName(ModBlocks.SMOOTH_RED_CLAY), has(ModBlocks.SMOOTH_RED_CLAY)).save(output);
+                wallBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SMOOTH_RED_CLAY_WALL, Ingredient.of(ModBlocks.SMOOTH_RED_CLAY)).unlockedBy(getHasName(ModBlocks.SMOOTH_RED_CLAY), has(ModBlocks.SMOOTH_RED_CLAY)).save(output);
+                slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RED_CLAY_BRICK_SLAB, ModBlocks.RED_CLAY_BRICKS);
+                stairBuilder(ModBlocks.RED_CLAY_BRICK_STAIRS, Ingredient.of(ModBlocks.RED_CLAY_BRICKS)).unlockedBy(getHasName(ModBlocks.RED_CLAY_BRICKS), has(ModBlocks.RED_CLAY_BRICKS)).save(output);
+                wallBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RED_CLAY_BRICK_WALL, Ingredient.of(ModBlocks.RED_CLAY_BRICKS)).unlockedBy(getHasName(ModBlocks.RED_CLAY_BRICKS), has(ModBlocks.RED_CLAY_BRICKS)).save(output);
+                slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SERPENTINITE_BRICK_SLAB, ModBlocks.SERPENTINITE_BRICKS);
+                stairBuilder(ModBlocks.SERPENTINITE_BRICK_STAIRS, Ingredient.of(ModBlocks.SERPENTINITE_BRICKS)).unlockedBy(getHasName(ModBlocks.SERPENTINITE_BRICKS), has(ModBlocks.SERPENTINITE_BRICKS)).save(output);
+                wallBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SERPENTINITE_BRICK_WALL, Ingredient.of(ModBlocks.SERPENTINITE_BRICKS)).unlockedBy(getHasName(ModBlocks.SERPENTINITE_BRICKS), has(ModBlocks.SERPENTINITE_BRICKS)).save(output);
+                polished(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SMOOTH_RED_CLAY, ModBlocks.RED_CLAY);
+                polished(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RED_CLAY_BRICKS, ModBlocks.SMOOTH_RED_CLAY);
+                polished(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SERPENTINITE_BRICKS, ModBlocks.POLISHED_SERPENTINITE);
+                chiseled(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_RED_CLAY, ModBlocks.SMOOTH_RED_CLAY_SLAB);
+                chiseled(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_SERPENTINITE, ModBlocks.SERPENTINITE_BRICK_SLAB);
                 slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CARVED_NEST_STONE_SLAB, ModBlocks.CARVED_NEST_STONE);
                 stairBuilder(ModBlocks.CARVED_NEST_STONE_STAIRS, Ingredient.of(ModBlocks.CARVED_NEST_STONE)).unlockedBy(getHasName(ModBlocks.CARVED_NEST_STONE), has(ModBlocks.CARVED_NEST_STONE)).save(output);
                 wallBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CARVED_NEST_STONE_WALL, Ingredient.of(ModBlocks.CARVED_NEST_STONE)).unlockedBy(getHasName(ModBlocks.CARVED_NEST_STONE), has(ModBlocks.CARVED_NEST_STONE)).save(output);

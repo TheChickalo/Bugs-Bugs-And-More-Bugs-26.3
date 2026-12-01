@@ -3,7 +3,7 @@
  "variant": "switchback",
  "size": [
   9,
-  10,
+  11,
   9
  ],
  "notes": "Ochre: Switchback ramp: two slab inclines joined by a landing, climbing in a small footprint.",
@@ -18,8 +18,7 @@
   "G": "bugsbugsandmorebugs:limestone_pillar[axis=y]",
   ".": "minecraft:air",
   "K": "bugsbugsandmorebugs:carved_nest_stone",
-  "L": "bugsbugsandmorebugs:lantern_bulb",
-  "O": "bugsbugsandmorebugs:glow_resin",
+  "O": "bugsbugsandmorebugs:glowing_amber",
   "S": "bugsbugsandmorebugs:smoothed_nest_earth",
   "W": "bugsbugsandmorebugs:weathered_carved_nest_stone",
   "X": "bugsbugsandmorebugs:chiseled_nest_bricks"
@@ -37,10 +36,10 @@
    "         "
   ],
   [
-   " C       ",
+   " CC      ",
    "K.FCC    ",
    "K.FCC    ",
-   " K       ",
+   " KD      ",
    "         ",
    "         ",
    "         ",
@@ -48,10 +47,10 @@
    "         "
   ],
   [
-   " AWG     ",
+   " AWGA    ",
    "A...FBC  ",
    "B...FSBC ",
-   " KDG  CC ",
+   " KCGD CC ",
    "      BB ",
    "      CC ",
    "         ",
@@ -59,59 +58,59 @@
    "         "
   ],
   [
-   " BAGAD   ",
-   "K.....F  ",
-   "B.....FF ",
-   " BBOBBFF ",
-   "      FF ",
-   "      FF ",
-   "     BS  ",
+   " BAGADA  ",
+   "K.....FD ",
+   "B.....FFB",
+   " B.OBBFFD",
+   "  K  AFFA",
+   "     AFFA",
+   "     BSB ",
    "     BC  ",
    "         "
   ],
   [
-   "   GBBA  ",
-   " AB....B ",
-   " AC.....G",
-   "   GDK..B",
+   " ABGBBA  ",
+   "B......B ",
+   "W.......G",
+   " AAGDK..B",
    "     A..B",
    "     A..E",
    "   BCF.A ",
    "   CCF.B ",
-   "      G  "
+   "     DG  "
   ],
   [
-   "   X AD  ",
-   "   XE..A ",
-   "   XD...G",
-   "   X E.LD",
+   "   XAAD  ",
+   " EA....A ",
+   "B.A.....G",
+   " B XBE..D",
    "     K..B",
-   "    EA..A",
+   "   KEA..A",
    "  BF...K ",
    "  BF...A ",
-   "    KAG  "
+   "   BKAG  "
   ],
   [
-   "         ",
-   "     AA  ",
-   "     XXXX",
-   "      CA ",
-   "      EA ",
-   "  GDOAGA ",
+   "     BB  ",
+   "   EA..K ",
+   " E CA...X",
+   "     A..A",
+   "     B..A",
+   "  GDOA..D",
    " A.....E ",
    " A.....D ",
    "  GKBAG  "
   ],
   [
    "         ",
-   "         ",
-   "         ",
-   "         ",
-   "         ",
-   "  GKD X  ",
-   " B...EX  ",
-   " W...AX  ",
-   "  GBB X  "
+   "     AA  ",
+   "     ECA ",
+   "      AE ",
+   "      AE ",
+   "  GKDBXA ",
+   " B.....K ",
+   " W.....A ",
+   "  GBBAX  "
   ],
   [
    "         ",
@@ -119,10 +118,10 @@
    "         ",
    "         ",
    "         ",
-   "  G      ",
-   " A.EA    ",
-   " K.KA    ",
-   "  G      "
+   "  GBB    ",
+   " A...AA  ",
+   " K...EA  ",
+   "  GBE    "
   ],
   [
    "         ",
@@ -131,9 +130,20 @@
    "         ",
    "         ",
    "  X      ",
-   "  X      ",
-   "  X      ",
-   "  X      "
+   "  XAE    ",
+   "  X.K    ",
+   "  XW     "
+  ],
+  [
+   "         ",
+   "         ",
+   "         ",
+   "         ",
+   "         ",
+   "         ",
+   "         ",
+   "   C     ",
+   "         "
   ]
  ],
  "connectors": [

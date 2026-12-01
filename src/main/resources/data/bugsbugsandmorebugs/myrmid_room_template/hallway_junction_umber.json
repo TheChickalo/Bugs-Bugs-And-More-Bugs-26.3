@@ -10,21 +10,22 @@
  "legend": {
   " ": "keep existing block (surrounding geology)",
   "A": "minecraft:moss_block",
-  "B": "minecraft:moss_carpet",
-  "C": "bugsbugsandmorebugs:nest_fungus[fungi=2]",
+  "B": "bugsbugsandmorebugs:glowworm_threads[base=true,tip=true]",
+  "C": "minecraft:moss_carpet",
+  "D": "bugsbugsandmorebugs:nest_fungus[fungi=2]",
+  "F": "bugsbugsandmorebugs:cave_root_strands[base=false,tip=true]",
+  "H": "bugsbugsandmorebugs:cave_root_strands[base=true,tip=false]",
   ".": "minecraft:air",
   "E": "bugsbugsandmorebugs:packed_nest_earth",
   "G": "bugsbugsandmorebugs:loam",
-  "O": "bugsbugsandmorebugs:glow_resin",
+  "O": "bugsbugsandmorebugs:glowing_amber",
   "S": "bugsbugsandmorebugs:smoothed_nest_earth",
   "b": "bugsbugsandmorebugs:mossy_nest_bricks",
   "d": "bugsbugsandmorebugs:rooted_loam",
-  "D": "bugsbugsandmorebugs:coarse_loam",
+  "I": "bugsbugsandmorebugs:coarse_loam",
   "m": "bugsbugsandmorebugs:cave_moss",
   "q": "bugsbugsandmorebugs:cave_fern",
-  "r": "bugsbugsandmorebugs:decayed_resin_reinforced_nest_earth",
-  "s": "bugsbugsandmorebugs:hanging_forest_moss",
-  "v": "bugsbugsandmorebugs:cave_root_strands",
+  "r": "bugsbugsandmorebugs:decayed_amber_reinforced_nest_earth",
   "~": "bugsbugsandmorebugs:liverwort[segment_amount=4]"
  },
  "layers_bottom_up": [
@@ -38,12 +39,12 @@
    "       "
   ],
   [
-   "  EED  ",
-   " Gq.Cr ",
-   "E.B..~d",
-   "D..B..E",
-   "E...B.E",
-   " EB..D ",
+   "  EEI  ",
+   " Gq.Dr ",
+   "E.C..~d",
+   "I..C..E",
+   "E...C.E",
+   " EC..I ",
    "  EEE  "
   ],
   [
@@ -51,25 +52,25 @@
    " m...G ",
    "E.....r",
    "E.....r",
-   "D.....m",
-   " D...G ",
+   "I.....m",
+   " I...G ",
    "  EEG  "
   ],
   [
-   "  mDA  ",
+   "  mIA  ",
    " G...E ",
-   "m.....r",
+   "m...F.r",
    "d.....E",
-   "D.....E",
+   "I.F...E",
    " b...E ",
-   "  dDE  "
+   "  dIE  "
   ],
   [
    "       ",
    "  AdE  ",
-   " A..vE ",
+   " A..HE ",
    " b...E ",
-   " Av.sd ",
+   " AH.Bd ",
    "  dmd  ",
    "       "
   ],
@@ -77,7 +78,7 @@
    "       ",
    "       ",
    "  Add  ",
-   "  DOD  ",
+   "  IOI  ",
    "  EEG  ",
    "       ",
    "       "

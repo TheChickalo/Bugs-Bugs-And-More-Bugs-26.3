@@ -3,63 +3,83 @@
  "variant": "crawl",
  "size": [
   16,
-  6,
-  4
+  7,
+  6
  ],
  "notes": "Ash: Narrow crawl: two wide, frequent single steps up and down, crystal niches.",
  "legend": {
   " ": "keep existing block (surrounding geology)",
-  "A": "bugsbugsandmorebugs:schist",
-  "B": "bugsbugsandmorebugs:schist_bricks",
-  "C": "bugsbugsandmorebugs:amphibolite",
-  "D": "bugsbugsandmorebugs:eclogite",
-  "E": "bugsbugsandmorebugs:polished_schist",
-  "F": "bugsbugsandmorebugs:eclogite_bricks",
-  "G": "bugsbugsandmorebugs:cracked_schist_bricks",
-  "H": "bugsbugsandmorebugs:crystal_cluster",
-  "I": "bugsbugsandmorebugs:schist_bricks_stairs[facing=east,half=bottom]",
-  "J": "bugsbugsandmorebugs:schist_bricks_stairs[facing=west,half=bottom]",
+  "A": "bugsbugsandmorebugs:glowworm_threads[base=true,tip=true]",
+  "B": "bugsbugsandmorebugs:schist",
+  "C": "bugsbugsandmorebugs:schist_bricks",
+  "D": "bugsbugsandmorebugs:serpentinite",
+  "E": "bugsbugsandmorebugs:amphibolite",
+  "F": "bugsbugsandmorebugs:polished_schist",
+  "G": "bugsbugsandmorebugs:serpentinite_bricks",
+  "H": "bugsbugsandmorebugs:cracked_schist_bricks",
+  "I": "bugsbugsandmorebugs:cracked_serpentinite_bricks",
+  "J": "bugsbugsandmorebugs:crystal_cluster",
+  "K": "bugsbugsandmorebugs:schist_bricks_stairs[facing=east,half=bottom]",
+  "L": "bugsbugsandmorebugs:schist_bricks_stairs[facing=west,half=bottom]",
   ".": "minecraft:air",
   "W": "bugsbugsandmorebugs:weathered_carved_nest_stone",
-  "v": "bugsbugsandmorebugs:cave_root_strands",
-  "x": "bugsbugsandmorebugs:glowshroom_cluster",
-  "y": "bugsbugsandmorebugs:glowworm_threads"
+  "x": "bugsbugsandmorebugs:glowshroom_cluster"
  },
  "layers_bottom_up": [
   [
    "                ",
-   " WEW   BWE   WE ",
-   " EEE   EWW   BE ",
+   "                ",
+   " WFWF WCWFC CWF ",
+   " FFFF FFWWF FCF ",
+   "                ",
    "                "
   ],
   [
-   " GEF   ECW   EE ",
-   "E...IEJ...IEJ..D",
-   "G...IEJ...IEJx.D",
-   " EGD   EEE   FF "
-  ],
-  [
-   " WGWABDACDDGCAD ",
-   "A..............A",
-   "B..............A",
-   " AHAWABGHWCAADH "
-  ],
-  [
-   " ABAGHDCGAWHAAG ",
-   "D..v...........A",
-   "A..y....y....y.A",
-   " GAGWADAAABAAWD "
-  ],
-  [
-   "    DAB   BBG   ",
-   " ADA...AAD...AA ",
-   " AAB...AAC..yWD ",
-   "    GBA   ABB   "
+   "                ",
+   " HGFF FGEWB HGF ",
+   "F...KFL...KFL..B",
+   "H...KFL...KFLx.B",
+   " GHBG BGFGG BFW ",
+   "                "
   ],
   [
    "                ",
-   "    CCD   AAA   ",
-   "    AAC   AAA   ",
+   " DHWBCIBEIBHEBB ",
+   "B..............B",
+   "D..............B",
+   " BJ.WBC.JWEBBB.H",
+   "  DB   DD     D "
+  ],
+  [
+   "    DD     E    ",
+   " BCB.JIEHDWJDBH ",
+   "B..............C",
+   "B.......A......B",
+   " HBHDDIDDBDBBDE ",
+   "                "
+  ],
+  [
+   "                ",
+   "   WBCCW BCCHD  ",
+   " BI.....B.....H ",
+   "H.B.....B...AAB ",
+   " B WHCBC IBCCW  ",
+   "                "
+  ],
+  [
+   "                ",
+   "                ",
+   "   BEEBB DBBBD  ",
+   " B DBBEBC.IBDB  ",
+   "         D      ",
+   "                "
+  ],
+  [
+   "                ",
+   "                ",
+   "                ",
+   "         E      ",
+   "                ",
    "                "
   ]
  ],
@@ -68,7 +88,7 @@
    "pos": [
     1,
     1,
-    2
+    3
    ],
    "facing": "west"
   },
@@ -76,7 +96,7 @@
    "pos": [
     14,
     1,
-    2
+    3
    ],
    "facing": "east"
   }

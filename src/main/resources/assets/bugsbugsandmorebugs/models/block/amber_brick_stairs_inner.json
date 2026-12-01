@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "bugsbugsandmorebugs:block/amber_bricks",
+    "top": "bugsbugsandmorebugs:block/amber_bricks",
+    "side": "bugsbugsandmorebugs:block/amber_bricks"
+  }
+}

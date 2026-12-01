@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "state=unregistered": {
+      "model": "bugsbugsandmorebugs:block/scentnode_unregistered"
+    },
+    "state=active": {
+      "model": "bugsbugsandmorebugs:block/scentnode_active"
+    },
+    "state=isolated": {
+      "model": "bugsbugsandmorebugs:block/scentnode_isolated"
+    },
+    "state=abandoned": {
+      "model": "bugsbugsandmorebugs:block/scentnode_abandoned"
+    }
+  }
+}

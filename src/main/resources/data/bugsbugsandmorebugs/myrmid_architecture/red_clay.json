@@ -10,53 +10,66 @@
  ],
  "materials": {
   "floor": {
-   "bugsbugsandmorebugs:polished_rhyolite": 4,
-   "bugsbugsandmorebugs:rhyolite_bricks": 2,
-   "bugsbugsandmorebugs:resin_reinforced_nest_earth": 1
+   "bugsbugsandmorebugs:polished_rhyolite": 3,
+   "bugsbugsandmorebugs:smooth_red_clay": 3,
+   "bugsbugsandmorebugs:rhyolite_bricks": 1,
+   "bugsbugsandmorebugs:red_clay_bricks": 1,
+   "bugsbugsandmorebugs:amber_reinforced_nest_earth": 1
   },
   "floor_accent": {
-   "bugsbugsandmorebugs:resin_bricks": 2,
+   "bugsbugsandmorebugs:amber_bricks": 2,
+   "bugsbugsandmorebugs:chiseled_red_clay": 1,
    "bugsbugsandmorebugs:polished_rhyolite": 1
   },
   "wall": {
-   "bugsbugsandmorebugs:rhyolite_bricks": 5,
-   "bugsbugsandmorebugs:resin_reinforced_nest_earth": 2,
-   "bugsbugsandmorebugs:polished_rhyolite": 1,
+   "bugsbugsandmorebugs:red_clay_bricks": 4,
+   "bugsbugsandmorebugs:rhyolite_bricks": 3,
+   "bugsbugsandmorebugs:red_clay": 2,
+   "bugsbugsandmorebugs:amber_reinforced_nest_earth": 2,
+   "bugsbugsandmorebugs:red_loam": 1,
    "bugsbugsandmorebugs:cracked_rhyolite_bricks": 1
   },
   "wall_base": {
-   "bugsbugsandmorebugs:resin_bricks": 3,
+   "bugsbugsandmorebugs:amber_bricks": 2,
+   "bugsbugsandmorebugs:smooth_red_clay": 2,
    "bugsbugsandmorebugs:polished_rhyolite": 1
   },
   "lining": {
-   "bugsbugsandmorebugs:clay_lining": 1
+   "bugsbugsandmorebugs:clay_lining": 2,
+   "bugsbugsandmorebugs:smooth_red_clay": 1
   },
   "ceiling": {
-   "bugsbugsandmorebugs:rhyolite_bricks": 3,
-   "bugsbugsandmorebugs:resin_reinforced_nest_earth": 2,
-   "bugsbugsandmorebugs:polished_rhyolite": 1
+   "bugsbugsandmorebugs:red_clay": 3,
+   "bugsbugsandmorebugs:rhyolite_bricks": 2,
+   "bugsbugsandmorebugs:red_clay_bricks": 2,
+   "bugsbugsandmorebugs:amber_reinforced_nest_earth": 1
   },
   "reinforcement": {
-   "bugsbugsandmorebugs:resin_bricks": 2,
-   "bugsbugsandmorebugs:resin_reinforced_nest_earth": 1
+   "bugsbugsandmorebugs:amber_bricks": 2,
+   "bugsbugsandmorebugs:amber_reinforced_nest_earth": 1
   },
   "ornament": {
    "bugsbugsandmorebugs:chiseled_rhyolite": 2,
-   "bugsbugsandmorebugs:resin_bricks": 1
+   "bugsbugsandmorebugs:chiseled_red_clay": 2,
+   "bugsbugsandmorebugs:amber_bricks": 1
   },
   "trim": {
+   "bugsbugsandmorebugs:chiseled_red_clay": 1,
    "bugsbugsandmorebugs:chiseled_rhyolite": 1
   },
   "pillar": "bugsbugsandmorebugs:polished_rhyolite",
-  "stairs": "bugsbugsandmorebugs:rhyolite_brick_stairs",
-  "slab": "bugsbugsandmorebugs:rhyolite_brick_slab",
+  "stairs": "bugsbugsandmorebugs:red_clay_brick_stairs",
+  "slab": "bugsbugsandmorebugs:red_clay_brick_slab",
   "geology": {
    "bugsbugsandmorebugs:rhyolite": 3,
+   "bugsbugsandmorebugs:red_loam": 2,
+   "bugsbugsandmorebugs:red_clay": 1,
    "bugsbugsandmorebugs:cobbled_rhyolite": 1
   },
   "weathered": {
    "bugsbugsandmorebugs:cracked_rhyolite_bricks": 2,
-   "bugsbugsandmorebugs:decayed_resin_reinforced_nest_earth": 1
+   "bugsbugsandmorebugs:red_loam": 1,
+   "bugsbugsandmorebugs:decayed_amber_reinforced_nest_earth": 1
   }
  },
  "vegetation": {
@@ -72,9 +85,9 @@
  },
  "lighting": {
   "tone": "amber",
-  "embedded": "bugsbugsandmorebugs:glow_resin",
+  "embedded": "bugsbugsandmorebugs:glowing_amber",
   "hanging": "bugsbugsandmorebugs:lantern_bulb",
-  "niche": "bugsbugsandmorebugs:glow_resin",
+  "niche": "bugsbugsandmorebugs:glowing_amber",
   "spacing": 6
  },
  "geometry": {
@@ -89,7 +102,8 @@
   "entrance": "recessed",
   "entrance_depth": 4,
   "alcove_depth": 2,
-  "pillars": "engaged"
+  "pillars": "engaged",
+  "roughness": 0.15
  },
  "weathering": 0.06,
  "geology_exposure": 0.05,

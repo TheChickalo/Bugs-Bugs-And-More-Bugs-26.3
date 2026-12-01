@@ -1,0 +1,126 @@
+{
+ "room_type": "bugsbugsandmorebugs:hallway",
+ "variant": "spiral_stair",
+ "size": [
+  9,
+  11,
+  5
+ ],
+ "notes": "Ash: Narrow mineral stair: a cramped spiral stair around a stone newel, glowworm lit.",
+ "legend": {
+  " ": "keep existing block (surrounding geology)",
+  "A": "bugsbugsandmorebugs:glowworm_threads[base=true,tip=true]",
+  "B": "bugsbugsandmorebugs:cave_root_strands[base=true,tip=true]",
+  "C": "bugsbugsandmorebugs:schist",
+  "D": "bugsbugsandmorebugs:schist_bricks",
+  "E": "bugsbugsandmorebugs:serpentinite",
+  "F": "bugsbugsandmorebugs:amphibolite",
+  "G": "bugsbugsandmorebugs:polished_schist",
+  "H": "bugsbugsandmorebugs:serpentinite_bricks",
+  "I": "bugsbugsandmorebugs:cracked_schist_bricks",
+  "J": "bugsbugsandmorebugs:cracked_serpentinite_bricks",
+  "K": "bugsbugsandmorebugs:schist_bricks_stairs[facing=east,half=bottom]",
+  "L": "bugsbugsandmorebugs:schist_bricks_stairs[facing=west,half=bottom]",
+  "M": "bugsbugsandmorebugs:schist_bricks_stairs[facing=north,half=bottom]",
+  "N": "bugsbugsandmorebugs:schist_bricks_stairs[facing=south,half=bottom]",
+  ".": "minecraft:air",
+  "W": "bugsbugsandmorebugs:weathered_carved_nest_stone"
+ },
+ "layers_bottom_up": [
+  [
+   "         ",
+   "         ",
+   " GGGG    ",
+   "   GG    ",
+   "         "
+  ],
+  [
+   "         ",
+   " CGG     ",
+   "I...GG   ",
+   " HI.KD   ",
+   "   FG    "
+  ],
+  [
+   "         ",
+   " ECEGG   ",
+   "E...GMC  ",
+   " CI...D  ",
+   "   CIJ   "
+  ],
+  [
+   "    IE   ",
+   " CIWL.E  ",
+   "C...G.E  ",
+   " IC...J  ",
+   "   CCE   "
+  ],
+  [
+   "   WCD   ",
+   " IJ...C  ",
+   "I.CNG.F  ",
+   " C G.AC  ",
+   "    CD   "
+  ],
+  [
+   "   DJF   ",
+   "  I..AC  ",
+   " CC.G.E  ",
+   "  C.KD   ",
+   "   WC    "
+  ],
+  [
+   "   FW    ",
+   "  J..C   ",
+   "  C.GMGG ",
+   "  I...J  ",
+   "   EEW   "
+  ],
+  [
+   "         ",
+   "   CCECC ",
+   "  DBG...I",
+   "  D...CD ",
+   "   ECC   "
+  ],
+  [
+   "         ",
+   "     FID ",
+   "   CG...W",
+   "   EABCW ",
+   "    IC   "
+  ],
+  [
+   "         ",
+   "     DEC ",
+   "    G...C",
+   "    FCDE ",
+   "         "
+  ],
+  [
+   "         ",
+   "         ",
+   "    GCCE ",
+   "         ",
+   "         "
+  ]
+ ],
+ "connectors": [
+  {
+   "pos": [
+    1,
+    1,
+    2
+   ],
+   "facing": "west"
+  },
+  {
+   "pos": [
+    7,
+    7,
+    2
+   ],
+   "facing": "east"
+  }
+ ]
+}

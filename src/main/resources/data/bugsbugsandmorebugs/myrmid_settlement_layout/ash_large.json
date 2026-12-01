@@ -3,8 +3,8 @@
  "size": "large",
  "surface_entrance": [
   -1,
-  8,
-  -86
+  9,
+  -88
  ],
  "rooms": [
   {
@@ -27,9 +27,9 @@
    "variant": "grand",
    "seed": 366152,
    "origin": [
-    -36,
-    -3,
-    -38
+    -30,
+    -12,
+    -72
    ],
    "rotation": 180,
    "local_environment": null,
@@ -42,8 +42,8 @@
    "seed": 996010,
    "origin": [
     20,
-    -9,
-    -14
+    -32,
+    -15
    ],
    "rotation": 90,
    "local_environment": null,
@@ -55,8 +55,8 @@
    "variant": "large",
    "seed": 666926,
    "origin": [
-    14,
-    -15,
+    13,
+    -56,
     14
    ],
    "rotation": 180,
@@ -69,9 +69,9 @@
    "variant": "standard",
    "seed": 441451,
    "origin": [
-    -16,
-    -12,
-    20
+    -17,
+    -48,
+    19
    ],
    "rotation": 180,
    "local_environment": null,
@@ -83,8 +83,8 @@
    "variant": "large",
    "seed": 518642,
    "origin": [
-    -64,
-    -12,
+    -46,
+    -40,
     -8
    ],
    "rotation": 270,
@@ -97,9 +97,9 @@
    "variant": "standard",
    "seed": 367434,
    "origin": [
-    20,
+    18,
     0,
-    -36
+    -34
    ],
    "rotation": 90,
    "local_environment": null,
@@ -111,9 +111,9 @@
    "variant": "large",
    "seed": 950215,
    "origin": [
-    -85,
-    -9,
-    -31
+    -76,
+    -32,
+    -29
    ],
    "rotation": 270,
    "local_environment": null,
@@ -125,9 +125,9 @@
    "variant": "standard",
    "seed": 432133,
    "origin": [
-    -4,
-    -15,
-    -59
+    -12,
+    -56,
+    -35
    ],
    "rotation": 90,
    "local_environment": null,
@@ -140,7 +140,7 @@
    "seed": 16054,
    "origin": [
     43,
-    -9,
+    -32,
     -43
    ],
    "rotation": 90,
@@ -154,7 +154,7 @@
    "seed": 661433,
    "origin": [
     34,
-    -15,
+    -56,
     8
    ],
    "rotation": 180,
@@ -167,9 +167,9 @@
    "variant": "large",
    "seed": 554218,
    "origin": [
-    -42,
-    -12,
-    45
+    -31,
+    -48,
+    46
    ],
    "rotation": 270,
    "local_environment": null,
@@ -181,8 +181,8 @@
    "variant": "standard",
    "seed": 134426,
    "origin": [
-    -89,
-    -18,
+    -37,
+    -72,
     -7
    ],
    "rotation": 270,
@@ -195,9 +195,9 @@
    "variant": "standard",
    "seed": 849605,
    "origin": [
-    -25,
-    -15,
-    -70
+    -23,
+    -64,
+    -60
    ],
    "rotation": 0,
    "local_environment": null,
@@ -206,146 +206,127 @@
  ],
  "tunnels": [
   {
-   "route": "surface->market/in",
-   "type": "causeway",
-   "cells": 41
-  },
-  {
-   "route": "surface->market/out",
-   "type": "causeway",
-   "cells": 60
-  },
-  {
    "route": "surface->market",
-   "type": "spiral",
-   "cells": 41
+   "type": "causeway",
+   "cells": 50
   },
   {
-   "route": "market->scent",
+   "route": "market->scent/incline",
    "type": "causeway",
-   "cells": 33
+   "cells": 57
   },
   {
    "route": "scent->dorm_a/in",
    "type": "crawl",
-   "cells": 19
+   "cells": 28
   },
   {
    "route": "scent->dorm_a/out",
    "type": "crawl",
-   "cells": 38
+   "cells": 52
   },
   {
    "route": "scent->dorm_a",
    "type": "spiral",
-   "cells": 19
+   "cells": 28
   },
   {
    "route": "dorm_a->dorm_b",
    "type": "crawl",
-   "cells": 31
-  },
-  {
-   "route": "scent->dorm_c/in",
-   "type": "crawl",
-   "cells": 18
-  },
-  {
-   "route": "scent->dorm_c/out",
-   "type": "crawl",
-   "cells": 32
+   "cells": 145
   },
   {
    "route": "scent->dorm_c",
-   "type": "spiral",
-   "cells": 18
+   "type": "crawl",
+   "cells": 147
+  },
+  {
+   "route": "scent->store_food/in",
+   "type": "crawl",
+   "cells": 36
+  },
+  {
+   "route": "scent->store_food/out",
+   "type": "crawl",
+   "cells": 60
   },
   {
    "route": "scent->store_food",
-   "type": "crawl",
-   "cells": 37
+   "type": "spiral_stair",
+   "cells": 36
   },
   {
    "route": "market->store_build",
    "type": "causeway",
-   "cells": 40
+   "cells": 38
   },
   {
    "route": "scent->garden_a",
    "type": "causeway",
-   "cells": 37
+   "cells": 79
   },
   {
    "route": "garden_a->garden_b",
    "type": "causeway",
-   "cells": 175
+   "cells": 92
   },
   {
    "route": "garden_a->pasture_a",
    "type": "causeway",
-   "cells": 58
+   "cells": 150
   },
   {
    "route": "garden_b->pasture_b",
    "type": "causeway",
-   "cells": 160
+   "cells": 101
   },
   {
    "route": "dorm_a->nursery_a",
    "type": "crawl",
-   "cells": 109
+   "cells": 102
   },
   {
    "route": "dorm_b->nursery_b",
    "type": "crawl",
-   "cells": 231
+   "cells": 61
+  },
+  {
+   "route": "dorm_c->nursery_c/in",
+   "type": "crawl",
+   "cells": 50
+  },
+  {
+   "route": "dorm_c->nursery_c/out",
+   "type": "crawl",
+   "cells": 89
   },
   {
    "route": "dorm_c->nursery_c",
-   "type": "crawl",
-   "cells": 24
-  },
-  {
-   "route": "nursery_b~nursery_a/in",
-   "type": "crawl",
-   "cells": 57
-  },
-  {
-   "route": "nursery_b~nursery_a/out",
-   "type": "crawl",
-   "cells": 71
-  },
-  {
-   "route": "nursery_b~nursery_a",
    "type": "spiral",
-   "cells": 57
+   "cells": 50
+  },
+  {
+   "route": "nursery_b~nursery_a/incline",
+   "type": "crawl",
+   "cells": 319
   },
   {
    "route": "pasture_b~garden_b",
    "type": "causeway",
-   "cells": 160
-  },
-  {
-   "route": "dorm_c~garden_b",
-   "type": "crawl",
-   "cells": 91
+   "cells": 101
   }
  ],
  "vertical_modules": [
-  {
-   "route": "surface->market",
-   "type": "spiral"
-  },
   {
    "route": "scent->dorm_a",
    "type": "spiral"
   },
   {
-   "route": "scent->dorm_c",
-   "type": "spiral"
+   "route": "scent->store_food",
+   "type": "spiral_stair"
   },
   {
-   "route": "nursery_b~nursery_a",
+   "route": "dorm_c->nursery_c",
    "type": "spiral"
   }
  ],

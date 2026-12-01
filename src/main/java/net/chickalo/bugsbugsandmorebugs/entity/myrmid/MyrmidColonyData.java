@@ -39,6 +39,20 @@ public final class MyrmidColonyData extends SavedData {
     private final Map<String, Colony> colonies = new HashMap<>();
     private final MyrmidRooms rooms = new MyrmidRooms();
     public MyrmidRooms rooms() { return rooms; }
+    public java.util.Collection<Colony> all() { return colonies.values(); }
+    /**
+     * Whether this position lies in this colony's territory and no nearer colony also covers it. Territory is now
+     * the physical network (Scentstone plus every connected Scentnode), not one fixed HOME_RADIUS around the anchor;
+     * see {@link MyrmidNetwork}. A level is required to look the network up, so callers without one (older, purely
+     * data-driven call sites) fall back to the legacy fixed-radius check as a safe default.
+     */
+    public boolean ownsFixture(ServerLevel level, Colony colony, BlockPos pos) {
+        MyrmidNetwork net = MyrmidNetwork.get(level);
+        if (!net.inTerritory(colony, pos)) return false;
+        Colony nearest = net.owner(this, pos);
+        return nearest != null && nearest.id().equals(colony.id());
+    }
+    /** Legacy fixed-radius fallback (used only when no level is available to query the network). */
     public boolean ownsFixture(Colony colony, BlockPos pos) {
         double distance = colony.anchor().distSqr(pos);
         if (distance > HOME_RADIUS * HOME_RADIUS) return false;
@@ -49,7 +63,11 @@ public final class MyrmidColonyData extends SavedData {
         }
         return true;
     }
-    /** The colony whose home range owns this position (nearest anchor within HOME_RADIUS), or null. */
+    /** The colony whose territory owns this position (network-aware), or null. */
+    public Colony owner(ServerLevel level, BlockPos pos) {
+        return MyrmidNetwork.get(level).owner(this, pos);
+    }
+    /** The colony whose home range owns this position (legacy fixed-radius anchor distance), or null. */
     public Colony owner(BlockPos pos) {
         for (Colony c : colonies.values()) if (ownsFixture(c, pos)) return c;
         return null;
@@ -96,7 +114,7 @@ public final class MyrmidColonyData extends SavedData {
             case "bugsbugsandmorebugs:volcanic_peak", "bugsbugsandmorebugs:ashen_foothills",
                  "bugsbugsandmorebugs:rhyolite_caverns" -> 1;
             case "bugsbugsandmorebugs:mineral_galleries", "bugsbugsandmorebugs:stillwater_caverns",
-                 "bugsbugsandmorebugs:schist_chasms", "bugsbugsandmorebugs:eclogite_depths" -> 3;
+                 "bugsbugsandmorebugs:schist_chasms", "bugsbugsandmorebugs:glowworm_caverns" -> 3;
             default -> 0;
         };
     }
@@ -104,11 +122,15 @@ public final class MyrmidColonyData extends SavedData {
         String id = anchors.remove(pos);
         if (id != null) { colonies.remove(id); rooms.remove(id); setDirty(); }
     }
-    /** Removes a colony and its persisted rooms. */
+    /** Removes a colony and its persisted rooms. Its Scentnodes are never silently handed to another colony: they
+     * become ABANDONED and stay that way, keeping their old colony id for reference. */
     public void remove(ServerLevel level, BlockPos pos) {
         String id = anchors.get(pos);
         remove(pos);
-        if (id != null) rooms.remove(level, id);
+        if (id != null) {
+            rooms.remove(level, id);
+            MyrmidNetwork.get(level).abandon(id);
+        }
     }
     /** An unloaded anchor is not evidence of destruction. Never force-load chunks. */
     public Colony validate(ServerLevel level, String id) {
@@ -119,6 +141,11 @@ public final class MyrmidColonyData extends SavedData {
             return null;
         }
         return colony;
+    }
+    /** Recruiting colony at pos (network-aware: the union of every connected element's recruitment radius, not one
+     * fixed JOIN_RADIUS around a single anchor). Prefer this over {@link #nearest} wherever a level is on hand. */
+    public Colony recruiterAt(ServerLevel level, BlockPos pos) {
+        return MyrmidNetwork.get(level).recruiter(this, pos);
     }
     public Colony nearest(ServerLevel level, BlockPos pos) {
         Colony best = null;

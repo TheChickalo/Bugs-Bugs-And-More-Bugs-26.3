@@ -3,35 +3,37 @@
  "variant": "root_gallery",
  "size": [
   16,
-  6,
-  7
+  7,
+  8
  ],
  "notes": "Umber: Root-arched gallery: curtains of root strands, mossy floor, fungus along the edges.",
  "legend": {
   " ": "keep existing block (surrounding geology)",
   "A": "minecraft:moss_block",
-  "B": "minecraft:moss_carpet",
-  "C": "bugsbugsandmorebugs:nest_fungus[fungi=2]",
+  "B": "bugsbugsandmorebugs:glowworm_threads[base=true,tip=true]",
+  "C": "minecraft:moss_carpet",
+  "D": "bugsbugsandmorebugs:nest_fungus[fungi=2]",
+  "F": "bugsbugsandmorebugs:cave_root_strands[base=true,tip=true]",
+  "H": "bugsbugsandmorebugs:cave_root_strands[base=false,tip=true]",
+  "I": "bugsbugsandmorebugs:cave_root_strands[base=true,tip=false]",
   ".": "minecraft:air",
   "E": "bugsbugsandmorebugs:packed_nest_earth",
   "G": "bugsbugsandmorebugs:loam",
   "L": "bugsbugsandmorebugs:lantern_bulb",
-  "O": "bugsbugsandmorebugs:glow_resin",
+  "O": "bugsbugsandmorebugs:glowing_amber",
   "S": "bugsbugsandmorebugs:smoothed_nest_earth",
   "b": "bugsbugsandmorebugs:mossy_nest_bricks",
   "d": "bugsbugsandmorebugs:rooted_loam",
-  "D": "bugsbugsandmorebugs:coarse_loam",
+  "J": "bugsbugsandmorebugs:coarse_loam",
   "m": "bugsbugsandmorebugs:cave_moss",
   "q": "bugsbugsandmorebugs:cave_fern",
-  "r": "bugsbugsandmorebugs:decayed_resin_reinforced_nest_earth",
-  "s": "bugsbugsandmorebugs:hanging_forest_moss",
-  "v": "bugsbugsandmorebugs:cave_root_strands",
+  "r": "bugsbugsandmorebugs:decayed_amber_reinforced_nest_earth",
   "x": "bugsbugsandmorebugs:glowshroom_cluster",
-  "y": "bugsbugsandmorebugs:glowworm_threads",
   "~": "bugsbugsandmorebugs:liverwort[segment_amount=4]"
  },
  "layers_bottom_up": [
   [
+   "                ",
    "                ",
    "    SSS         ",
    "  SESESES    SS ",
@@ -41,48 +43,63 @@
    "                "
   ],
   [
-   "    EEE         ",
-   "  EEx.BEG    dE ",
-   " D~~...q~DdEEB.d",
-   "EB.C~B.~.BqBB..m",
-   "GB.dEEDEB..x.B.m",
-   "Eqd     EBBEqEG ",
-   " d       DD E   "
+   "                ",
+   "    EdE         ",
+   "  EEx.CEG    dE ",
+   " J~~...q~JdEEC.d",
+   "EC.D~C.~.CqCC..m",
+   "GC.dEEJEC..x.C.m",
+   "Eqd     ECCEqEG ",
+   " d       JJ E   "
   ],
   [
-   "    rEd         ",
-   "  mr...dd    Dd ",
+   "     b          ",
+   "    r.d         ",
+   "  mr...dd    Jd ",
    " E.......EArA..E",
    "E..............A",
-   "G..EEOdr.......d",
-   "G.E     D..d.md ",
+   "G...EOd........d",
+   "G.Em   GJ..d.md ",
    " E       bE E   "
   ],
   [
-   "    EmE         ",
-   "  EE...Dm    br ",
-   " d.......EEEm..E",
-   "E..............A",
-   "G..mmDAE.......b",
-   "E.D     E..b.EE ",
+   "                ",
+   "    EdE         ",
+   "  EE...Jm    br ",
+   " d.......EEEm.HE",
+   "E.....H........A",
+   "G.HmmJAE..H.H..b",
+   "E.J     E..b.EE ",
    " E       EE d   "
   ],
   [
+   "                ",
    "    dEr         ",
-   "  bEv..EE    bE ",
-   " dv.vvvvvEdGEsyd",
-   "mvv..vvsv.yvyLvm",
-   "b.vmrEEd..yvvv.d",
-   "DsE     EvvAydd ",
+   "  bEH..EE    bE ",
+   " dF.FFFFFEdGEBId",
+   "m.F..FIBFHBFFLFm",
+   "b.ImrEEd..IFIF.d",
+   "JBE     EFFAFdd ",
    " E       EE E   "
   ],
   [
    "                ",
-   "    EAE         ",
-   "  EEEEdEE    dE ",
-   " EEdEAEdEEdEEdd ",
-   " EE     EEEEEdA ",
+   "    A           ",
+   "   dIAE         ",
+   " dEEEEdEEG   dE ",
+   "mBEdEAEdEIEEEdd ",
+   "d.E     EEEEEdA ",
    " d       EE E   ",
+   "                "
+  ],
+  [
+   "                ",
+   "                ",
+   "    d           ",
+   "                ",
+   " E       E      ",
+   " E              ",
+   "                ",
    "                "
   ]
  ],
@@ -91,7 +108,7 @@
    "pos": [
     1,
     1,
-    4
+    5
    ],
    "facing": "west"
   },
@@ -99,7 +116,7 @@
    "pos": [
     14,
     1,
-    3
+    4
    ],
    "facing": "east"
   }

@@ -23,7 +23,9 @@ ROOM_TYPES = ("scent_chamber", "nursery", "sleeping_quarters", "storeroom", "fun
 VARIANTS = {"scent_chamber": ("standard", "grand")}
 BASE = {  # (w, d) per variant before the culture's size factor
     ("scent_chamber", "standard"): (11, 11), ("scent_chamber", "grand"): (15, 15),
-    ("nursery", "standard"): (9, 11), ("nursery", "large"): (11, 12),
+    # Nests read taller than wide: footprint pulled in to about 3/4 of the old width/depth, made up for (and then
+    # some) by a much taller chamber - see the height bump in nursery() below.
+    ("nursery", "standard"): (7, 8), ("nursery", "large"): (8, 9),
     ("sleeping_quarters", "standard"): (9, 10), ("sleeping_quarters", "large"): (11, 13),
     ("storeroom", "standard"): (7, 9), ("storeroom", "large"): (9, 12),
     ("fungal_garden", "standard"): (11, 13), ("fungal_garden", "large"): (15, 15),
@@ -118,6 +120,12 @@ class Chamber:
                 if r <= limit * 0.999 + 0.02:
                     self.cells[(x, z)] = height + self._ceil(style, dome, dx, dz, r)
         self.style = style
+        self.seed = seed
+        # imperfect ceilings: shallow pockets where the earth or stone came away (never lowers headroom)
+        self.rough = g.get("roughness", 0.2)
+        for (x, z) in list(self.cells):
+            if self.rnorm(x, z) < 0.9 and h01(seed, "cpocket", x, z) < self.rough * 0.3:
+                self.cells[(x, z)] += 1
 
     def _ceil(self, style, dome, dx, dz, r):
         if style == "vault":  # barrel vault along the long axis
@@ -205,10 +213,26 @@ class Chamber:
                 self.cells[c] = max(self.cells[c], self.fy[c] + 3)
 
     # -- realisation ---------------------------------------------------------------------------------------
+    def step_cells(self):
+        out = set()
+        for (x, z) in self.cells:
+            f = self.fy.get((x, z), 0)
+            if (x, z) in self.water:
+                continue
+            if any(self.fy.get((x + dx, z + dz), 0) == f + 1 and (x + dx, z + dz) in self.cells
+                   for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                out.add((x, z))
+        return out
+
     def build(self):
         st = self.st
         shell_w = st.geo.get("shell", 1)
         grid = {}
+        # headroom: three full blocks above every floor, including above a terrace half-step (no 2.5-high spots)
+        for c in self.cells:
+            self.cells[c] = max(self.cells[c], self.fy.get(c, 0) + 3)
+        for c in self.step_cells():
+            self.cells[c] = max(self.cells[c], self.fy.get(c, 0) + 4)
         for (x, z), h in self.cells.items():
             fy = self.fy.get((x, z), 0)
             for y in range(0, fy + 1):
@@ -232,6 +256,23 @@ class Chamber:
             low = -1 if any((x + dx, z + dz) in self.water for dx in (-1, 0, 1) for dz in (-1, 0, 1)) else 0
             for y in range(low, h + 2):
                 grid[(x, y, z)] = st.wall(x, y, z)
+        # imperfect walls: head-height notches cut back into the wall, and stone "drips" along tall ceiling edges
+        for c in self.perimeter():
+            if c in self.reserved or c in self.water:
+                continue
+            o = self.outward(c)
+            if o == (0, 0):
+                continue
+            w = (c[0] + o[0], c[1] + o[1])
+            lv, top = self.level(c), self.cells[c]
+            u = h01(self.seed, "notch", *c)
+            if w not in self.cells and u < self.rough * 0.35 and top >= lv + 2:
+                grid[(w[0], lv + 2, w[1])] = "."
+                if u < self.rough * 0.12 and top >= lv + 3:
+                    grid[(w[0], lv + 3, w[1])] = "."
+            elif u > 1 - self.rough * 0.4 and top - self.fy.get(c, 0) >= 5:
+                grid[(c[0], top, c[1])] = st.ceiling(c[0], c[1], top)
+                self.cells[c] = top - 1
         # terrace edges: a slab half-step on the lower side so the rise is walked, never jumped
         for (x, z) in self.cells:
             f = self.fy.get((x, z), 0)
@@ -256,8 +297,17 @@ def put(grid, ch, c, k, dy=0):
     grid[(c[0], ch.level(c) + dy, c[1])] = k
 
 
-def hang(grid, ch, c, k):
-    grid[(c[0], ch.cells[c], c[1])] = k
+def hang(grid, ch, c, k, longest=5):
+    """Hang k from the ceiling over column c; roots, glowworm threads and curtains form seeded-length chains that
+    stop at least two blocks above the floor."""
+    from finish import CHAIN, chain_length
+    top = ch.cells[c]
+    n = chain_length(ch.seed, *c, longest=longest) if PALETTE[k].split("[")[0] in CHAIN else 1
+    for i in range(n):
+        y = top - i
+        if grid.get((c[0], y, c[1])) != "." or (i > 0 and y < ch.level(c) + 2):
+            break
+        grid[(c[0], y, c[1])] = k
 
 
 def ring_cells(ch, rn, count, phase=0.0, cells=None):
@@ -296,7 +346,7 @@ def door_set(ch, st, angles, width=None, length=None, height=None):
     style = g["entrance"]
     width = width or {"root": 3, "recessed": 2, "arched": 3, "slot": 2}[style]
     length = length or max(3, g.get("entrance_depth", 2) + g.get("shell", 1))
-    height = height or (4 if style == "arched" else 3)
+    height = height or (4 if style in ("arched", "recessed") else 3)  # lintels sit above 3 clear blocks
     per = ch.perimeter()
     conns = [ch.doorway(ch.at_angle(a, per), width=width, length=length, height=height) for a in angles]
     return conns
@@ -345,7 +395,7 @@ def dress_doors(grid, ch, st):
 
 
 def lights(grid, ch, st, spacing=None, agricultural=False, bright=1.0):
-    """Culture lighting: embedded resin niches, hung bulbs or glowworms, accents — never over a walkable approach."""
+    """Culture lighting: embedded amber niches, hung bulbs or glowworms, accents — never over a walkable approach."""
     lp = st.p["lighting"]
     spacing = max(3, int((spacing or lp.get("spacing", 6)) / bright))
     cells = sorted(ch.cells, key=lambda c: (c[0], c[1]))
@@ -381,7 +431,7 @@ def growth(grid, ch, st, agricultural=False, scale=1.0):
         if grid.get(top) == "." and h - ch.level(c) >= 3:
             v = st.veg("hanging", *c, agricultural=agricultural, scale=scale)
             if v:
-                grid[top] = v
+                hang(grid, ch, c, v)
         floor = (c[0], ch.level(c), c[1])
         if grid.get(floor) == "." and c not in ch.reserved and c not in ch.water:
             v = st.veg("ground", *c, agricultural=agricultural, scale=scale)
@@ -525,12 +575,15 @@ def nursery(st, variant, seed):
     arr = st.p["rooms"]["nursery"]["arrangement"]
     large = variant == "large"
     w, d = dims("nursery", variant, st, seed)
-    ch = Chamber(st, w, d, height=3 if arr == "low_sheltered" else 4, dome=0,
+    # Narrower than the old footprint (see BASE above) but noticeably taller: a nest reads as a vertical shaft of
+    # brood cells, not a wide flat room.
+    tall = 6 if arr == "low_sheltered" else 8
+    ch = Chamber(st, w, d, height=tall, dome=0,
                  ceiling="low" if arr != "stone_niches" else "dome", seed=seed)
     conns = door_set(ch, st, [90 + h01(seed, "nd") * 20 - 10])
     n = 8 if large else 6
     depth = {"mossy_alcoves": 1, "insulated_compartments": 2, "stone_niches": 1, "low_sheltered": 2}[arr]
-    alc = perimeter_alcoves(ch, n, depth, height=3, start=135 + h01(seed, "na") * 20, span=270)
+    alc = perimeter_alcoves(ch, n, depth, height=min(5, tall - 2), start=135 + h01(seed, "na") * 20, span=270)
     grid = ch.build()
     for inner, mouth, o in alc:
         for cell in inner:
@@ -881,9 +934,26 @@ def clear_access(grid):
                 break
 
 
+def mouths(conns, half_width=2, height=4):
+    """Cells just outside each doorway: never sealed (that is where the tunnel continues)."""
+    out = set()
+    step = {"east": (1, 0), "west": (-1, 0), "south": (0, 1), "north": (0, -1)}
+    for x, y, z, f in conns:
+        dx, dz = step[f]
+        px, pz = -dz, dx
+        for k in (1, 2):
+            for wv in range(-half_width, half_width + 1):
+                for dy in range(-1, height + 1):
+                    out.add((x + dx * k + px * wv, y + dy, z + dz * k + pz * wv))
+    return frozenset(out)
+
+
 def build(room, variant, pid, seed=0, environment=None, env_strength=0.0):
     st = Style(pid, seed, environment, env_strength)
     grid, conns, notes = BUILDERS[room](st, variant, seed)
+    clear_access(grid)
+    from finish import finish_grid
+    finish_grid(grid, st, exempt=mouths(conns))
     clear_access(grid)
     name = f"{room}_{variant}_{pid}" if seed == 0 else f"{room}_{variant}_{pid}_s{seed}"
     t = Template(name, room, variant, grid, conns, notes=f"{PROFILES[pid]['name']}: {notes}", profile=pid)

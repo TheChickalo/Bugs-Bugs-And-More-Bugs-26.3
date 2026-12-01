@@ -3,59 +3,83 @@
  "variant": "buttressed",
  "size": [
   16,
-  5,
-  5
+  6,
+  7
  ],
- "notes": "Red Clay: Buttressed corridor: pillar buttresses and chiseled lintels every few blocks, glow-resin niches.",
+ "notes": "Red Clay: Buttressed corridor: pillar buttresses and chiseled lintels every few blocks, glow-amber niches.",
  "legend": {
   " ": "keep existing block (surrounding geology)",
-  "A": "bugsbugsandmorebugs:polished_rhyolite",
-  "B": "bugsbugsandmorebugs:rhyolite_bricks",
-  "C": "bugsbugsandmorebugs:rhyolite",
-  "D": "bugsbugsandmorebugs:cracked_rhyolite_bricks",
-  "E": "bugsbugsandmorebugs:chiseled_rhyolite",
+  "A": "bugsbugsandmorebugs:rhyolite_bricks",
+  "B": "bugsbugsandmorebugs:red_clay",
+  "C": "bugsbugsandmorebugs:polished_rhyolite",
+  "D": "bugsbugsandmorebugs:red_clay_bricks",
+  "E": "bugsbugsandmorebugs:smooth_red_clay",
+  "F": "bugsbugsandmorebugs:rhyolite",
+  "G": "bugsbugsandmorebugs:red_loam",
+  "H": "bugsbugsandmorebugs:cracked_rhyolite_bricks",
+  "I": "bugsbugsandmorebugs:chiseled_red_clay",
+  "J": "bugsbugsandmorebugs:chiseled_rhyolite",
   ".": "minecraft:air",
   "L": "bugsbugsandmorebugs:lantern_bulb",
-  "O": "bugsbugsandmorebugs:glow_resin",
-  "Q": "bugsbugsandmorebugs:resin_bricks",
-  "R": "bugsbugsandmorebugs:resin_reinforced_nest_earth",
-  "r": "bugsbugsandmorebugs:decayed_resin_reinforced_nest_earth"
+  "O": "bugsbugsandmorebugs:glowing_amber",
+  "Q": "bugsbugsandmorebugs:amber_bricks",
+  "R": "bugsbugsandmorebugs:amber_reinforced_nest_earth",
+  "r": "bugsbugsandmorebugs:decayed_amber_reinforced_nest_earth"
  },
  "layers_bottom_up": [
   [
    "                ",
-   " AARRAABABABAAB ",
-   " BRBBAAAABAABAB ",
-   " RABABABABRBBAA ",
+   "                ",
+   " CRAEDCEDECERCE ",
+   " EAEERCCDERCERE ",
+   " ACECECECEAEECC ",
+   "                ",
    "                "
-  ],
-  [
-   " AQAQQQAQrQAQAQ ",
-   "A..............Q",
-   "A..............D",
-   "Q..............D",
-   " QQAQQrAQADACAQ "
-  ],
-  [
-   " RDARDRABDRABRr ",
-   "B..............B",
-   "R..............B",
-   "C..............R",
-   " DBAODCARBBAABD "
   ],
   [
    "                ",
-   " BRBABDDBRBABRB ",
-   "B.........L....B",
-   " BBrRDDBBRBBABR ",
+   " QECEECCEGCCQQC ",
+   "Q..............C",
+   "Q..............H",
+   "C..............H",
+   " EECQQrCEQrCFQE ",
    "                "
   ],
   [
-   "   E   E   E    ",
-   "   E   E   E    ",
-   " BREAAAERAREBRB ",
-   "   E   E   E    ",
-   "   E   E   E    "
+   "           D    ",
+   " BHCBRBCARB.DDr ",
+   "D..............D",
+   "H..............A",
+   "F..............B",
+   " HDCORGCBG.CHDR ",
+   "          D     "
+  ],
+  [
+   "                ",
+   " DRCABDCGGDCDBH ",
+   "B..............D",
+   "G.........L....D",
+   "B..............B",
+   " GDCDDDCRDDCBDA ",
+   "                "
+  ],
+  [
+   "                ",
+   "   I   J   I    ",
+   " BDJBDBJDBRIDDB ",
+   "G.BIRRRJBRBJDBA ",
+   " DRJABBJARBJDDA ",
+   "   I   J   J    ",
+   "                "
+  ],
+  [
+   "                ",
+   "                ",
+   "                ",
+   " D              ",
+   "                ",
+   "                ",
+   "                "
   ]
  ],
  "connectors": [
@@ -63,7 +87,7 @@
    "pos": [
     1,
     1,
-    2
+    3
    ],
    "facing": "west"
   },
@@ -71,7 +95,7 @@
    "pos": [
     14,
     1,
-    2
+    3
    ],
    "facing": "east"
   }

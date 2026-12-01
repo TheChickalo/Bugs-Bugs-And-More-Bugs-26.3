@@ -4,7 +4,7 @@
     "plinth": "bugsbugsandmorebugs:block/scentstone_plinth_abandoned",
     "side": "bugsbugsandmorebugs:block/scentstone_side_abandoned",
     "top": "bugsbugsandmorebugs:block/scentstone_top_abandoned",
-    "band": "bugsbugsandmorebugs:block/resin_band",
+    "band": "bugsbugsandmorebugs:block/amber_band",
     "particle": "bugsbugsandmorebugs:block/scentstone_plinth_abandoned"
   },
   "elements": [
@@ -140,7 +140,7 @@
           "texture": "#band"
         }
       },
-      "name": "resin_collar"
+      "name": "amber_collar"
     },
     {
       "from": [

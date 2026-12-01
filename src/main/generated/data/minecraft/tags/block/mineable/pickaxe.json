@@ -1,7 +1,7 @@
 {
   "values": [
     "bugsbugsandmorebugs:honeydew_trough",
-    "bugsbugsandmorebugs:glow_resin",
+    "bugsbugsandmorebugs:glowing_amber",
     "bugsbugsandmorebugs:nest_bricks",
     "bugsbugsandmorebugs:chiseled_nest_bricks",
     "bugsbugsandmorebugs:cracked_nest_bricks",
@@ -12,10 +12,10 @@
     "bugsbugsandmorebugs:mossy_nest_brick_slab",
     "bugsbugsandmorebugs:mossy_nest_brick_stairs",
     "bugsbugsandmorebugs:mossy_nest_brick_wall",
-    "bugsbugsandmorebugs:resin_bricks",
-    "bugsbugsandmorebugs:resin_brick_slab",
-    "bugsbugsandmorebugs:resin_brick_stairs",
-    "bugsbugsandmorebugs:resin_brick_wall",
+    "bugsbugsandmorebugs:amber_bricks",
+    "bugsbugsandmorebugs:amber_brick_slab",
+    "bugsbugsandmorebugs:amber_brick_stairs",
+    "bugsbugsandmorebugs:amber_brick_wall",
     "bugsbugsandmorebugs:carved_nest_stone",
     "bugsbugsandmorebugs:carved_nest_stone_slab",
     "bugsbugsandmorebugs:carved_nest_stone_stairs",
@@ -163,6 +163,21 @@
     "bugsbugsandmorebugs:eclogite_bricks_slab",
     "bugsbugsandmorebugs:eclogite_bricks_wall",
     "bugsbugsandmorebugs:ashstone",
-    "bugsbugsandmorebugs:shatterstone"
+    "bugsbugsandmorebugs:shatterstone",
+    "bugsbugsandmorebugs:serpentinite_bricks",
+    "bugsbugsandmorebugs:serpentinite_brick_stairs",
+    "bugsbugsandmorebugs:serpentinite_brick_slab",
+    "bugsbugsandmorebugs:serpentinite_brick_wall",
+    "bugsbugsandmorebugs:smooth_red_clay",
+    "bugsbugsandmorebugs:smooth_red_clay_stairs",
+    "bugsbugsandmorebugs:smooth_red_clay_slab",
+    "bugsbugsandmorebugs:smooth_red_clay_wall",
+    "bugsbugsandmorebugs:red_clay_bricks",
+    "bugsbugsandmorebugs:red_clay_brick_stairs",
+    "bugsbugsandmorebugs:red_clay_brick_slab",
+    "bugsbugsandmorebugs:red_clay_brick_wall",
+    "bugsbugsandmorebugs:chiseled_serpentinite",
+    "bugsbugsandmorebugs:cracked_serpentinite_bricks",
+    "bugsbugsandmorebugs:chiseled_red_clay"
   ]
 }

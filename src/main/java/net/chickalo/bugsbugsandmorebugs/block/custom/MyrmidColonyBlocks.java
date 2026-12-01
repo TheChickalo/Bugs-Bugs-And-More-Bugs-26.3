@@ -39,6 +39,16 @@ public final class MyrmidColonyBlocks {
         ScentState(String id) { this.id = id; }
         public String getSerializedName() { return id; }
     }
+    /** Scentnode visual/registration state; mirrors network.py's UNREGISTERED/ACTIVE/ISOLATED/ABANDONED. */
+    public enum NodeState implements StringRepresentable {
+        UNREGISTERED("unregistered"), ACTIVE("active"), ISOLATED("isolated"), ABANDONED("abandoned");
+        private final String id;
+        NodeState(String id) { this.id = id; }
+        public String getSerializedName() { return id; }
+        public static final com.mojang.serialization.Codec<NodeState> CODEC = com.mojang.serialization.Codec.STRING.xmap(
+            s -> { for (NodeState v : values()) if (v.id.equals(s)) return v; return UNREGISTERED; },
+            NodeState::getSerializedName);
+    }
     public enum Goods implements StringRepresentable {
         NONE("none"), SEEDS("seeds"), FUNGI("fungi"), MIXED("mixed");
         private final String id;
@@ -53,10 +63,23 @@ public final class MyrmidColonyBlocks {
             registerDefaultState(stateDefinition.any().setValue(STATE, ScentState.INACTIVE));
         }
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(STATE); }
-        /** Founds (or wakes) the colony anchored here. Also used by the creative placement commands. */
+        /** Biomes Myrmids never settle in (data tag; Eclogite Depths by default). */
+        public static final net.minecraft.tags.TagKey<net.minecraft.world.level.biome.Biome> UNINHABITABLE =
+            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BIOME,
+                net.minecraft.resources.Identifier.fromNamespaceAndPath("bugsbugsandmorebugs", "myrmid_uninhabitable"));
+
+        public static boolean habitable(ServerLevel level, BlockPos pos) {
+            return !level.getBiome(pos).is(UNINHABITABLE);
+        }
+
+        /**
+         * Founds (or wakes) the colony anchored here. Also used by the creative placement commands. Returns null when
+         * no colony exists here yet and the biome is uninhabitable for Myrmids: the stone stays inactive.
+         */
         public MyrmidColonyData.Colony activate(ServerLevel level, BlockPos pos) {
             MyrmidColonyData data = MyrmidColonyData.get(level);
             boolean fresh = data.at(pos) == null;
+            if (fresh && !habitable(level, pos)) return null;
             MyrmidColonyData.Colony colony = data.establish(level, pos);
             if (fresh) level.sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX()+0.5, pos.getY()+1.2, pos.getZ()+0.5, 8, 0.35, 0.25, 0.35, 0.02);
             BlockState state = level.getBlockState(pos);
@@ -71,6 +94,10 @@ public final class MyrmidColonyBlocks {
         @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
             if (level instanceof ServerLevel server) {
                 MyrmidColonyData.Colony colony = activate(server, pos);
+                if (colony == null) {
+                    player.sendOverlayMessage(Component.literal("Myrmids will not settle here."));
+                    return InteractionResult.SUCCESS;
+                }
                 MyrmidColonyData data = MyrmidColonyData.get(server);
                 data.rooms().tick(server, data, colony);
                 if (player.isShiftKeyDown()) { // show every recognised room's centre and entrances
@@ -291,7 +318,7 @@ public final class MyrmidColonyBlocks {
         }
     }
 
-    /** Resin-lined basin where farmers collect aphid honeydew. Counts as aphid-pasture infrastructure. */
+    /** Amber-lined basin where farmers collect aphid honeydew. Counts as aphid-pasture infrastructure. */
     public static class HoneydewTrough extends Block {
         public static final IntegerProperty LEVEL = IntegerProperty.create("level", 0, 3);
         private static final VoxelShape SHAPE = net.minecraft.world.phys.shapes.Shapes.or(
@@ -337,6 +364,56 @@ public final class MyrmidColonyBlocks {
                 Block.popResource(level, pos.above(), new ItemStack(net.chickalo.bugsbugsandmorebugs.entity.aphid.AphidContent.HONEYDEW));
             }
             return InteractionResult.SUCCESS;
+        }
+    }
+
+    /**
+     * Scentnode: a smaller, squat satellite anchor that extends a colony's physical network instead of one fixed
+     * central radius (see {@link net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidNetwork}). A Scentnode never
+     * founds a colony on its own; it only registers when placed inside its colony's already-connected territory.
+     */
+    public static class Scentnode extends Block {
+        public static final EnumProperty<NodeState> STATE = EnumProperty.create("state", NodeState.class);
+        public Scentnode(Properties p) {
+            super(p);
+            registerDefaultState(stateDefinition.any().setValue(STATE, NodeState.UNREGISTERED));
+        }
+        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(STATE); }
+        @Override public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity by, ItemStack stack) {
+            super.setPlacedBy(level, pos, state, by, stack);
+            if (level instanceof ServerLevel server) {
+                MyrmidColonyData data = MyrmidColonyData.get(server);
+                NodeState result = net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidNetwork.get(server).placeNode(server, pos, data);
+                BlockState now = server.getBlockState(pos);
+                if (now.is(this) && now.getValue(STATE) != result)
+                    server.setBlock(pos, now.setValue(STATE, result), Block.UPDATE_ALL);
+                if (result == NodeState.UNREGISTERED && by instanceof Player player)
+                    player.sendOverlayMessage(Component.literal("Outside any colony's territory: this Scentnode is unregistered."));
+            }
+        }
+        @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+            if (level instanceof ServerLevel server) {
+                net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidNetwork net = net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidNetwork.get(server);
+                String cid = net.colonyOf(pos);
+                MyrmidColonyData.Colony colony = cid == null ? null : MyrmidColonyData.get(server).byId(cid);
+                String status = net.stateOf(pos);
+                player.sendOverlayMessage(Component.literal(colony == null
+                    ? "Unregistered Scentnode."
+                    : "Colony " + colony.id().substring(0, 8) + " | node " + status));
+            }
+            return InteractionResult.SUCCESS;
+        }
+        @Override protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+            super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
+            if (!level.getBlockState(pos).is(this))
+                net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidNetwork.get(level).destroyNode(pos, true);
+        }
+        // Model-derived (scentnode_*.json): a 14x14 plinth to 2 px, then a narrower 12x12 collar/column/capstone
+        // up to 11 px - squarely in the spec's ~8-12 px range.
+        private static final VoxelShape SHAPE = net.minecraft.world.phys.shapes.Shapes.or(
+            Block.box(1, 0, 1, 15, 2, 15), Block.box(2, 2, 2, 14, 11, 14));
+        @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+            return SHAPE;
         }
     }
 }

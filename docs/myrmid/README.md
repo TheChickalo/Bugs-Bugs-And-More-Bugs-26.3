@@ -23,7 +23,7 @@ recognition design and validation status): https://claude.ai/artifact/4beHVBbJoe
 | 0 | Umber (earthen) | everything not listed below, incl. lantern meadows, fungal grotto, rooted hollows |
 | 1 | Red Clay (volcanic) | volcanic peak, ashen foothills, rhyolite caverns |
 | 2 | Ochre (limestone) | limestone terraces/scrubland, highland karst, stone forest |
-| 3 | Ash (deep mineral) | mineral galleries, stillwater caverns, schist chasms, eclogite depths |
+| 3 | Ash (deep mineral) | mineral galleries, stillwater caverns, schist chasms, glowworm caverns |
 
 Cultures differ in materials, geometry, plants, light and layout only. Recognition, capacity and behaviour are the
 same for every culture.
@@ -47,3 +47,29 @@ overlooks, pockets), and `assign_ids` in sync with `MyrmidRooms.toRoom`.
   e.g. `/myrmid template place nursery_standard 0 umber`, `/myrmid template place hallway_spiral 0 ash`
 - `/myrmid settlement list`, `/myrmid settlement place <auto|culture> <small|established|large>` — entrance at your
   feet, extends south and down; its Scentstone is activated so the colony registers immediately.
+- `/myrmid network` — the colony's Scentnode network: anchor (orange flame), connected nodes (green), isolated/
+  abandoned nodes (angry clouds), and any recognised rooms currently outside territory (grey smoke).
+
+## Round 5: physical colony network (Scentnodes + satellite chambers)
+Territory is no longer one fixed radius around the Scentstone. A colony's territory is now the union of cylindrical
+coverage (horizontal `R=32`, vertical `V=48`, both well past the old `+-16`) around the founding anchor and every
+*connected* Scentnode — a small, squat relative of Scentstone with four states (`unregistered` / `active` /
+`isolated` / `abandoned`). Scentnodes only register when placed inside already-connected territory; they never found
+a colony on their own, and a node cut off from the anchor goes `isolated` (keeping its colony id) rather than being
+silently reassigned or forgotten. Recruitment, fixture ownership and a worker's return-home navigation all go through
+the network (`MyrmidNetwork.java`, mirrored by `scripts/myrmid/network.py`), so a worker now heads for its nearest
+connected section instead of always the original Scentstone.
+
+Settlement generation (`settlement.py`'s `place_network()`) plans the smallest node set that reaches every room,
+strongly preferring to host a node inside an existing room over carving a new satellite chamber (`satellites.py`:
+~6x6x4 throughway/alcove/junction chambers, regional variants). Across all 12 baked settlements this preference alone
+was always enough — no satellite chambers were needed in the shipped data, though the carver is exercised directly
+by `test_recognition.py`. A room genuinely out of reach is reported (`Settlement.uncovered`) rather than forced into
+coverage or silently dropped; this is also what `/myrmid network` shows in a live world.
+
+Other round 5 changes: nests (`nursery`) are now taller than wide — footprint pulled in to ~3/4 of the old
+width/depth, with a much taller chamber (6-8 blocks) to compensate; the settlement-wide `SPREAD` compaction that an
+interrupted earlier pass had set to `0.6` was reverted to `1.0` after it was found to break walkable routing for
+several ochre/ash rooms — the "taller, not wider" request is delivered at the individual nest's geometry instead,
+which doesn't carry that regression risk; and "resin" is renamed to "amber" throughout (old block/item ids kept as
+registry aliases for save compatibility).

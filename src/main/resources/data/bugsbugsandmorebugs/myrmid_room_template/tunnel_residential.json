@@ -6,12 +6,12 @@
   7,
   7
  ],
- "notes": "Residential way: smoothed earth, resin courses, glowworm light.",
+ "notes": "Residential way: smoothed earth, amber courses, glowworm light.",
  "legend": {
   " ": "keep existing block (surrounding geology)",
   ".": "minecraft:air",
   "E": "bugsbugsandmorebugs:packed_nest_earth",
-  "R": "bugsbugsandmorebugs:resin_reinforced_nest_earth",
+  "R": "bugsbugsandmorebugs:amber_reinforced_nest_earth",
   "S": "bugsbugsandmorebugs:smoothed_nest_earth",
   "A": "bugsbugsandmorebugs:smoothed_nest_earth_stairs[facing=east,half=bottom]",
   "y": "bugsbugsandmorebugs:glowworm_threads"

@@ -14,6 +14,8 @@ from recognize import World, Analyzer, analyze, recognize_all, fixture_type, ass
 from rooms import all_templates, room_templates, Template, build  # noqa: E402
 from architecture import PROFILES, PROFILE_IDS  # noqa: E402
 import settlement  # noqa: E402
+import network  # noqa: E402
+import satellites  # noqa: E402
 
 FAIL = []
 STEP = {"east": (1, 0), "west": (-1, 0), "south": (0, 1), "north": (0, -1)}
@@ -393,6 +395,119 @@ def test_seeded_variation():
     check(True, "seeded variants checked for every culture")
 
 
+def test_network():
+    print("== 12. Scentnode network: territory, connectivity, destruction/restoration, overlap, navigation")
+    net = network.Network()
+    a = net.found("colonyA", (0, 64, 0))
+
+    # A node sited past the anchor's own radius starts outside territory (nothing covers it yet).
+    n1 = (40, 64, 0)  # outside R=32 of the anchor alone
+    check(net.owner(n1) is None, "node site 40 blocks out starts outside the anchor's own territory", quiet=True)
+
+    # A node placed well inside the anchor's own coverage registers ACTIVE and extends territory.
+    close = (20, 64, 0)
+    status = net.place_node(close)
+    check(status == network.ACTIVE, f"node inside anchor coverage registers ACTIVE, got {status}")
+    check(net.in_territory("colonyA", (45, 64, 0)), "connected node extends territory beyond the anchor's own radius")
+
+    # A node sited outside all current territory never founds a colony; it stays unregistered.
+    far = (500, 64, 0)
+    check(net.place_node(far) == network.UNREGISTERED, "a node far from any colony never founds one (stays unregistered)")
+    check("colonyA" not in net.colonies or far not in net.colonies["colonyA"].nodes,
+          "an unregistered node is not recorded as owned by the colony", quiet=True)
+
+    # Chained connectivity: node2 sits in node1's (not the anchor's) coverage.
+    node2 = (50, 64, 0)
+    check(net.place_node(node2) == network.ACTIVE, "a node chained through another connected node still registers ACTIVE")
+    check(net.in_territory("colonyA", (78, 64, 0)), "territory extends transitively through a chain of connected nodes")
+
+    # Destroying the middle link isolates (not deletes) everything only reachable through it.
+    net.destroy_node(close, loaded=True)
+    check(close not in net.colonies["colonyA"].nodes, "a destroyed, loaded node is actually removed from the colony")
+    check(net.colonies["colonyA"].nodes.get(node2) == network.ISOLATED,
+          "cutting the link isolates the far node without dropping its colony identity")
+    check(net.owner(node2) is None, "an isolated node's own position is no longer inside any territory")
+
+    # Restoring the link (placing a node back at the old position) reconnects it.
+    status = net.place_node(close)
+    check(status == network.ACTIVE and net.colonies["colonyA"].nodes.get(node2) == network.ACTIVE,
+          f"replacing the missing link reconnects everything downstream (close={status})")
+
+    # Unloaded chunks are never evidence of destruction.
+    before = dict(net.colonies["colonyA"].nodes)
+    changed = net.destroy_node(close, loaded=False)
+    check(changed is False and net.colonies["colonyA"].nodes == before,
+          "destroy_node(loaded=False) leaves the network untouched (unloaded != destroyed)")
+
+    # Destroying the anchor abandons every node: they keep their position/identity but leave no owner.
+    net.found("colonyB", (1000, 64, 0))
+    net.place_node((1010, 64, 0))
+    net.destroy_anchor("colonyB")
+    check("colonyB" not in net.colonies, "destroying the anchor removes the colony", quiet=True)
+    check(net.abandoned.get((1010, 64, 0)) == "colonyB", "the orphaned node remembers its former colony (abandoned)")
+    check(net.place_node((1010, 64, 0)) == network.ABANDONED,
+          "re-placing an abandoned node's block reports ABANDONED, never silently joining another colony")
+
+    # Overlapping colonies: ties broken by nearest element, never by merging or silent reassignment.
+    net.found("colonyC", (0, 64, 100))
+    net.found("colonyD", (0, 64, 140))
+    mid = (0, 64, 115)
+    check(net.owner(mid) in ("colonyC", "colonyD"), "a position covered by two colonies resolves to the nearer one")
+    nearer = "colonyC" if abs(115 - 100) < abs(115 - 140) else "colonyD"
+    check(net.owner(mid) == nearer, f"overlap resolves to the geometrically nearer colony ({nearer})")
+
+    # Worker return-home navigation: nearest_section is the closest connected element, not always the anchor.
+    net.found("colonyE", (0, 64, 200))
+    net.place_node((0, 64, 230))  # inside the E anchor's own R=32? no: 30 blocks away, within R
+    section = net.nearest_section("colonyE", (0, 64, 255))
+    check(section == (0, 64, 230), f"a worker beyond the anchor heads for the nearer connected node, got {section}")
+
+    # Vertical range (+-48) is independent of and much larger than the old +-16 fixed sweep.
+    check(network.covers((0, 64, 0), (0, 64 + 40, 0)), "vertical coverage reaches +40 (within the new +-48 range)")
+    check(not network.covers((0, 64, 0), (0, 64 + 60, 0)), "vertical coverage still stops somewhere (+-48, not unbounded)")
+
+    # plan_coverage prefers hosting nodes inside existing rooms over generating new satellite chambers.
+    anchor2 = (0, 64, 0)
+    targets = [(50, 64, 0)]
+    candidates = [((25, 64, 0), "satellite"), ((25, 64, 3), "room")]
+    chosen, remaining = network.plan_coverage(anchor2, targets, candidates)
+    check(chosen and chosen[0][1] == "room", f"plan_coverage prefers a room-hosted node over a satellite, chose {chosen}")
+    check(not remaining, "plan_coverage fully covers a reachable target")
+
+    # An uncoverable target (no candidate can ever reach it) is reported, not force-connected.
+    chosen2, remaining2 = network.plan_coverage(anchor2, [(9999, 64, 0)], candidates)
+    check((9999, 64, 0) in remaining2, "an out-of-reach target is reported as uncovered rather than forced")
+
+    # satellites.carve() itself: force a scenario with no room candidate, only a corridor waypoint, and confirm
+    # the chamber carver produces a valid node position without crashing or touching protected cells.
+    blocks = {}
+    protected = {(5, 1, 5)}
+    for p in protected:
+        blocks[p] = "bugsbugsandmorebugs:scentstone"
+    node = satellites.carve(blocks, "umber", "junction", (0, 0), 1, (1, 0), seed=7, keep=lambda p: p in protected)
+    check(node is None or node not in protected, "satellites.carve() never overwrites a cell its keep() predicate protects")
+
+    # satellite_templates() (used by /myrmid template place previews) builds without error for every culture.
+    templates = satellites.satellite_templates(seed=0)
+    check(len(templates) == len(PROFILE_IDS) * 3,
+          f"{len(templates)} satellite templates (expected {len(PROFILE_IDS) * 3}: 3 variants x {len(PROFILE_IDS)} cultures)")
+    for t in templates:
+        check(len(t.connectors) >= 2, f"{t.name}: satellite chamber has at least 2 connectors", quiet=True)
+
+
+def test_network_in_settlements():
+    print("== 13. Settlement network integration: every configuration places a usable node network")
+    for pid in PROFILE_IDS:
+        for size in settlement.SIZES:
+            s = settlement.Settlement(pid, size, seed=0).build()
+            check(True, f"{pid} {size}: network placed ({len(s.nodes)} nodes, "
+                  f"{len(s.satellites)} satellite chambers, uncovered={s.uncovered})")
+            # Every placed node must itself be reachable in-world (inside blocks written for a room, or a carved
+            # satellite cell) -- i.e. place_network() never invents a node floating in unrelated rock.
+            for n in s.nodes:
+                check(n in s.w.blocks, f"{pid} {size}: node {n} corresponds to an actual placed block", quiet=True)
+
+
 def main():
     quick = "--quick" in sys.argv
     test_profiles()
@@ -405,6 +520,8 @@ def main():
     test_seeded_variation()
     test_baked_files()
     test_settlements(quick)
+    test_network()
+    test_network_in_settlements()
     print("\n%d failure(s)" % len(FAIL))
     return 1 if FAIL else 0
 

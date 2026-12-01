@@ -129,7 +129,7 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
         MyrmidColonyData data = MyrmidColonyData.get(level);
         String dimension = level.dimension().identifier().toString();
         if (colonyId.isEmpty()) {
-            home = data.nearest(level, blockPosition());
+            home = data.recruiterAt(level, blockPosition());
             if (home != null) {
                 colonyId = home.id();
                 colonyDimension = dimension;
@@ -145,8 +145,11 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
         }
     }
     private int colonyReputation(UUID player) { return home == null ? 0 : home.reputationOf(player); }
+    /** Outside the colony's physical network territory (Scentstone + every connected Scentnode), not just far from
+     * the founding anchor - a worker near a satellite Scentnode is still "home" even far from the Scentstone. */
     private boolean outsideHome() {
-        return home != null && home.anchor().distSqr(blockPosition()) > MyrmidColonyData.HOME_RADIUS * MyrmidColonyData.HOME_RADIUS;
+        return home != null && level() instanceof ServerLevel server
+            && !net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidNetwork.get(server).inTerritory(home, blockPosition());
     }
     public MyrmidTraits traits() {
         UUID id = getUUID();
@@ -492,13 +495,15 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
     }
     private final class ReturnHomeGoal extends Goal {
         private int retryAt, nextPath;
+        private BlockPos section;  // the nearest connected network element to navigate toward, not always the anchor
         ReturnHomeGoal() { setFlags(EnumSet.of(Flag.MOVE)); }
         @Override public boolean canUse() {
-            return tickCount >= retryAt && outsideHome() && !isInWater()
-                && level() instanceof ServerLevel server && server.isLoaded(home.anchor());
+            if (tickCount < retryAt || !outsideHome() || isInWater() || !(level() instanceof ServerLevel server)) return false;
+            section = net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidNetwork.get(server).nearestSection(home, blockPosition());
+            return server.isLoaded(section);
         }
         @Override public boolean canContinueToUse() {
-            return home != null && home.anchor().distSqr(blockPosition()) > 16 * 16
+            return home != null && section != null && section.distSqr(blockPosition()) > 16 * 16
                 && !isInWater() && !getNavigation().isDone();
         }
         @Override public void start() {
@@ -510,8 +515,11 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
         @Override public void tick() {
             if (home == null || tickCount < nextPath) return;
             nextPath = tickCount + 20;
-            // Navigate toward the anchor, not into its solid model.
-            BlockPos pos = home.anchor();
+            // Re-pick the nearest section each path (it may change as nodes come and go) and navigate beside it,
+            // not into its solid model.
+            if (level() instanceof ServerLevel server)
+                section = net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidNetwork.get(server).nearestSection(home, blockPosition());
+            BlockPos pos = section != null ? section : home.anchor();
             for (net.minecraft.core.Direction direction : net.minecraft.core.Direction.Plane.HORIZONTAL) {
                 BlockPos target = pos.relative(direction);
                 if (level().getBlockState(target).isAir() && level().getBlockState(target.above()).isAir()

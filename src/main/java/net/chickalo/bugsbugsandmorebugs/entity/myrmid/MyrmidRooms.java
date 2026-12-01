@@ -27,14 +27,19 @@ import net.minecraft.world.phys.AABB;
  */
 public final class MyrmidRooms {
     public static final int STEP_TICKS = 5, REFRESH_TICKS = 600, MAX_FIXTURES_PER_KIND = 512;
-    private static final int R = MyrmidColonyData.HOME_RADIUS, V = 16;
+    // Each element (anchor or connected Scentnode) gets its own bounded cylinder: horizontal radius R, vertical
+    // range V - these match MyrmidNetwork's territory coverage exactly, so a surveyed colony never outgrows what
+    // its network actually owns. Horizontal and vertical are separate so a tall, multilevel settlement doesn't
+    // need an enormous spherical scan to reach every storey.
+    private static final int R = MyrmidNetwork.R, V = MyrmidNetwork.V;
 
     private final Map<String, Pass> passes = new HashMap<>();
     /** Last analysis status per fixture position, for debugging and player feedback. */
     private final Map<Long, Status> diagnostics = new HashMap<>();
 
     private static final class Pass {
-        int x = -R;
+        List<BlockPos> elements = List.of();  // anchor + connected Scentnodes, snapshotted at restart()
+        int elemIdx = 0, x = -R;
         long nextStep, nextRefresh;
         boolean sweeping = true, everCompleted, truncated;
         final Map<MyrmidRoomType, Integer> perKind = new HashMap<>();
@@ -107,9 +112,9 @@ public final class MyrmidRooms {
     }
 
     /** Forces a fresh full pass for a colony. */
-    public void rescan(String colony) {
-        Pass pass = passes.get(colony);
-        if (pass != null) { restart(pass); pass.nextStep = 0; }
+    public void rescan(ServerLevel level, MyrmidColonyData data, MyrmidColonyData.Colony colony) {
+        Pass pass = passes.get(colony.id());
+        if (pass != null) { restart(level, data, colony, pass); pass.nextStep = 0; }
     }
 
     // ---------------------------------------------------------------------------------------------------------
@@ -118,7 +123,7 @@ public final class MyrmidRooms {
     /** A functional block was placed or removed at {@code pos}. Cheap: only queues work for the owning colony. */
     public static void fixtureChanged(ServerLevel level, BlockPos pos) {
         MyrmidColonyData data = MyrmidColonyData.get(level);
-        MyrmidColonyData.Colony owner = data.owner(pos);
+        MyrmidColonyData.Colony owner = data.owner(level, pos);
         if (owner == null) return;
         Pass pass = data.rooms().passes.computeIfAbsent(owner.id(), k -> new Pass());
         if (pass.dirty.size() < 256) pass.dirty.add(pos.asLong());
@@ -142,12 +147,12 @@ public final class MyrmidRooms {
             return;
         }
         if (pass.sweeping) {
-            if (pass.x > R) {
+            if (pass.elemIdx >= pass.elements.size()) {
                 if (now < pass.nextRefresh) return;
-                restart(pass);
+                restart(level, data, colony, pass);
             }
             sweepPlane(level, data, colony, pass);
-            if (pass.x > R) {
+            if (pass.elemIdx >= pass.elements.size()) {
                 pass.sweeping = false;
                 List<BlockPos> seeds = new ArrayList<>(pass.queue);
                 seeds.sort(Comparator.comparingLong(BlockPos::asLong));
@@ -166,7 +171,11 @@ public final class MyrmidRooms {
         commit(level, colony, pass, now);
     }
 
-    private static void restart(Pass pass) {
+    private static void restart(ServerLevel level, MyrmidColonyData data, MyrmidColonyData.Colony colony, Pass pass) {
+        // Snapshot the network's connected elements for this pass: each gets its own bounded cylinder, so a
+        // settlement with several Scentnodes is surveyed element-by-element rather than one huge scan.
+        pass.elements = MyrmidNetwork.get(level).elements(colony);
+        pass.elemIdx = 0;
         pass.x = -R;
         pass.sweeping = true;
         pass.truncated = false;
@@ -178,20 +187,24 @@ public final class MyrmidRooms {
     }
 
     private void sweepPlane(ServerLevel level, MyrmidColonyData data, MyrmidColonyData.Colony colony, Pass pass) {
+        if (pass.elemIdx >= pass.elements.size()) return;
         BlockPos anchor = colony.anchor();
+        BlockPos centre = pass.elements.get(pass.elemIdx);
         int dx = pass.x++;
+        if (pass.x > R) { pass.x = -R; pass.elemIdx++; }
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         for (int dz = -R; dz <= R; dz++) {
             if (dx * dx + dz * dz > R * R) continue;
-            p.set(anchor.getX() + dx, anchor.getY(), anchor.getZ() + dz);
+            // (Columns are not de-duplicated across elements: two elements at very different heights but the same
+            // (x, z) footprint - stacked storeys - need their own independent vertical ranges swept.)
+            p.set(centre.getX() + dx, centre.getY(), centre.getZ() + dz);
             if (!level.isLoaded(p)) continue;
             for (int dy = -V; dy <= V; dy++) {
-                if (dx * dx + dy * dy + dz * dz > R * R) continue;
-                p.setY(anchor.getY() + dy);
+                p.setY(centre.getY() + dy);
                 MyrmidRoomType type = MyrmidRoomTypes.of(level.getBlockState(p));
                 if (type == null) continue;
                 if (type == MyrmidRoomTypes.SCENT_CHAMBER && !p.equals(anchor)) continue;
-                if (!data.ownsFixture(colony, p)) continue;
+                if (!data.ownsFixture(level, colony, p)) continue;
                 int n = pass.perKind.merge(type, 1, Integer::sum);
                 if (n <= MAX_FIXTURES_PER_KIND) pass.queue.add(p.immutable());
                 else pass.truncated = true;
@@ -245,7 +258,7 @@ public final class MyrmidRooms {
                 seeds.addAll(r.auxiliary());
             }
         }
-        if (MyrmidRoomTypes.of(level.getBlockState(pos)) != null && data.ownsFixture(colony, pos)) seeds.add(pos);
+        if (MyrmidRoomTypes.of(level.getBlockState(pos)) != null && data.ownsFixture(level, colony, pos)) seeds.add(pos);
         List<MyrmidRoom> fresh = new ArrayList<>();
         Set<Long> covered = new HashSet<>();
         boolean deferred = false;

@@ -3,7 +3,7 @@
   "textures": {
     "side": "bugsbugsandmorebugs:block/supply_crate_side",
     "lid": "bugsbugsandmorebugs:block/supply_crate_lid",
-    "band": "bugsbugsandmorebugs:block/resin_band",
+    "band": "bugsbugsandmorebugs:block/amber_band",
     "tag": "bugsbugsandmorebugs:block/supply_crate_tag",
     "contents": "bugsbugsandmorebugs:block/supply_crate_contents",
     "particle": "bugsbugsandmorebugs:block/supply_crate_side"
@@ -443,7 +443,7 @@
           "cullface": "down"
         }
       },
-      "name": "resin_post"
+      "name": "amber_post"
     },
     {
       "from": [
@@ -513,7 +513,7 @@
           "cullface": "down"
         }
       },
-      "name": "resin_post"
+      "name": "amber_post"
     },
     {
       "from": [
@@ -583,7 +583,7 @@
           "cullface": "down"
         }
       },
-      "name": "resin_post"
+      "name": "amber_post"
     },
     {
       "from": [
@@ -653,7 +653,7 @@
           "cullface": "down"
         }
       },
-      "name": "resin_post"
+      "name": "amber_post"
     },
     {
       "from": [

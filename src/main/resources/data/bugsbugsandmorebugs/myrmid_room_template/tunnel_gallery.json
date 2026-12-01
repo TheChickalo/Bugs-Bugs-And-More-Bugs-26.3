@@ -6,12 +6,12 @@
   8,
   7
  ],
- "notes": "Processional gallery: carved stone, pillar ribs, glow-resin niches.",
+ "notes": "Processional gallery: carved stone, pillar ribs, glow-amber niches.",
  "legend": {
   " ": "keep existing block (surrounding geology)",
   ".": "minecraft:air",
   "K": "bugsbugsandmorebugs:carved_nest_stone",
-  "O": "bugsbugsandmorebugs:glow_resin",
+  "O": "bugsbugsandmorebugs:glowing_amber",
   "P": "bugsbugsandmorebugs:nest_pillar",
   "S": "bugsbugsandmorebugs:smoothed_nest_earth",
   "W": "bugsbugsandmorebugs:weathered_carved_nest_stone",

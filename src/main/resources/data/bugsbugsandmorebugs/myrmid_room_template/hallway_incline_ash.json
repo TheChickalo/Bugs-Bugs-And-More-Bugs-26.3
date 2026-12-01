@@ -3,77 +3,96 @@
  "variant": "incline",
  "size": [
   16,
-  9,
-  4
+  10,
+  5
  ],
  "notes": "Ash: Mineral incline: a narrow slab slope.",
  "legend": {
   " ": "keep existing block (surrounding geology)",
-  "A": "bugsbugsandmorebugs:schist",
-  "B": "bugsbugsandmorebugs:schist_bricks",
-  "C": "bugsbugsandmorebugs:amphibolite",
-  "D": "bugsbugsandmorebugs:eclogite",
-  "E": "bugsbugsandmorebugs:polished_schist",
-  "F": "bugsbugsandmorebugs:cracked_schist_bricks",
-  "G": "bugsbugsandmorebugs:crystal_cluster",
-  "H": "bugsbugsandmorebugs:polished_schist_slab[type=bottom]",
+  "A": "bugsbugsandmorebugs:glowworm_threads[base=true,tip=true]",
+  "B": "bugsbugsandmorebugs:cave_root_strands[base=true,tip=true]",
+  "C": "bugsbugsandmorebugs:schist",
+  "D": "bugsbugsandmorebugs:schist_bricks",
+  "E": "bugsbugsandmorebugs:serpentinite",
+  "F": "bugsbugsandmorebugs:amphibolite",
+  "G": "bugsbugsandmorebugs:polished_schist",
+  "H": "bugsbugsandmorebugs:serpentinite_bricks",
+  "I": "bugsbugsandmorebugs:cracked_schist_bricks",
+  "J": "bugsbugsandmorebugs:cracked_serpentinite_bricks",
+  "K": "bugsbugsandmorebugs:crystal_cluster",
+  "L": "bugsbugsandmorebugs:polished_schist_slab[type=bottom]",
   ".": "minecraft:air",
-  "W": "bugsbugsandmorebugs:weathered_carved_nest_stone",
-  "y": "bugsbugsandmorebugs:glowworm_threads"
+  "W": "bugsbugsandmorebugs:weathered_carved_nest_stone"
  },
  "layers_bottom_up": [
   [
    "                ",
-   " WE             ",
-   " EE             ",
+   " WG             ",
+   " GG             ",
+   "                ",
    "                "
   ],
   [
-   " F              ",
-   "E.HWE           ",
-   "F.HEE           ",
-   " E              "
+   " IH             ",
+   "G.LWG           ",
+   "I.LGG           ",
+   " HI             ",
+   "                "
   ],
   [
-   " WFW            ",
-   "A...HEW         ",
-   "B...HEE         ",
-   " AFA            "
+   " EIWC           ",
+   "C...LGW         ",
+   "E...LGG         ",
+   " CGCW           ",
+   "                "
   ],
   [
-   " ABAFB          ",
-   "D....GHBW       ",
-   "A.....HEW       ",
-   " FAFWA          "
+   " CDCIEJ         ",
+   "C....KLDW       ",
+   "C.....LGW       ",
+   " I.IEEJ         ",
+   "  C             "
   ],
   [
-   "   WDABW        ",
-   " AD.....HEBEBWE ",
-   " AAy....HWEEEBE ",
-   "   WFBAB        "
+   " CIWCDDWE       ",
+   "J.......LGDGDWG ",
+   "I.......LWGGGDG ",
+   " CEWIDCDC       ",
+   "                "
   ],
   [
-   "     CBBAWAABAD ",
-   "   AC..........A",
-   "   AF..........D",
-   "     AABDAFAAAW "
+   "   DJFDECWEDDCJ ",
+   " EC............C",
+   "IAE............C",
+   " C CCECDCEICECW ",
+   "                "
   ],
   [
-   "       WWDWFABB ",
-   "     AD........A",
-   "     AC.y......W",
-   "       AFDAWDDF "
+   "     DCWWCWIEDD ",
+   "   CC..........C",
+   " C FE..........W",
+   "     CJCICCWJCI ",
+   "                "
   ],
   [
-   "         WAFAFA ",
-   "       DC......B",
-   "       AA....y.F",
-   "         AAWDFB "
+   "       FDWCICIC ",
+   "     EE........D",
+   "     CFB.....A.I",
+   "       DDCCECID ",
+   "                "
   ],
   [
    "                ",
-   "         ACDAAD ",
-   "         AAADDA ",
+   "       CCEFCCCC ",
+   "       CW.CECCC ",
+   "         D      ",
+   "                "
+  ],
+  [
+   "                ",
+   "                ",
+   "         F      ",
+   "                ",
    "                "
   ]
  ],

@@ -3,7 +3,7 @@
   "textures": {
     "top": "bugsbugsandmorebugs:block/bartering_mat_top",
     "side": "bugsbugsandmorebugs:block/bartering_mat_side",
-    "band": "bugsbugsandmorebugs:block/resin_band",
+    "band": "bugsbugsandmorebugs:block/amber_band",
     "particle": "bugsbugsandmorebugs:block/bartering_mat_top"
   },
   "elements": [
@@ -134,7 +134,7 @@
           "texture": "#band"
         }
       },
-      "name": "resin_weight"
+      "name": "amber_weight"
     },
     {
       "from": [
@@ -194,7 +194,7 @@
           "texture": "#band"
         }
       },
-      "name": "resin_weight"
+      "name": "amber_weight"
     },
     {
       "from": [
@@ -254,7 +254,7 @@
           "texture": "#band"
         }
       },
-      "name": "resin_weight"
+      "name": "amber_weight"
     },
     {
       "from": [
@@ -314,7 +314,7 @@
           "texture": "#band"
         }
       },
-      "name": "resin_weight"
+      "name": "amber_weight"
     }
   ]
 }

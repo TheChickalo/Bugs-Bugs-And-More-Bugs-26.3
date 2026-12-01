@@ -38,7 +38,7 @@
    "minecraft:moss_block": 1
   },
   "reinforcement": {
-   "bugsbugsandmorebugs:resin_reinforced_nest_earth": 1
+   "bugsbugsandmorebugs:amber_reinforced_nest_earth": 1
   },
   "ornament": {
    "bugsbugsandmorebugs:nest_bricks": 2,
@@ -56,7 +56,7 @@
    "bugsbugsandmorebugs:rooted_loam": 1
   },
   "weathered": {
-   "bugsbugsandmorebugs:decayed_resin_reinforced_nest_earth": 1,
+   "bugsbugsandmorebugs:decayed_amber_reinforced_nest_earth": 1,
    "bugsbugsandmorebugs:cave_moss": 1
   }
  },
@@ -65,8 +65,7 @@
   "density": 0.2,
   "hanging": {
    "bugsbugsandmorebugs:cave_root_strands": 5,
-   "bugsbugsandmorebugs:hanging_forest_moss": 2,
-   "bugsbugsandmorebugs:glowworm_threads": 1
+   "bugsbugsandmorebugs:glowworm_threads": 2
   },
   "ground": {
    "minecraft:moss_carpet": 4,
@@ -82,7 +81,7 @@
  },
  "lighting": {
   "tone": "warm",
-  "embedded": "bugsbugsandmorebugs:glow_resin",
+  "embedded": "bugsbugsandmorebugs:glowing_amber",
   "hanging": "bugsbugsandmorebugs:lantern_bulb",
   "niche": "bugsbugsandmorebugs:glowshroom_cluster",
   "spacing": 7
@@ -99,7 +98,8 @@
   "entrance": "root",
   "entrance_depth": 2,
   "alcove_depth": 1,
-  "pillars": "none"
+  "pillars": "none",
+  "roughness": 0.4
  },
  "weathering": 0.1,
  "geology_exposure": 0.18,

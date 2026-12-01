@@ -3,8 +3,8 @@
  "variant": "arcade",
  "size": [
   16,
-  6,
-  5
+  7,
+  6
  ],
  "notes": "Ochre: Ornamented arcade: arched passage with pillars in the wall line and a mosaic strip.",
  "legend": {
@@ -15,13 +15,14 @@
   "D": "bugsbugsandmorebugs:weathered_limestone",
   "E": "bugsbugsandmorebugs:flowstone",
   "F": "bugsbugsandmorebugs:limestone_pillar[axis=y]",
-  "G": "bugsbugsandmorebugs:flowstone_curtain",
-  "H": "bugsbugsandmorebugs:limestone_speleothem[segment=0,up=false]",
+  "G": "bugsbugsandmorebugs:limestone_speleothem[segment=0,up=false]",
+  "H": "bugsbugsandmorebugs:flowstone_curtain[base=false,tip=true]",
+  "I": "bugsbugsandmorebugs:flowstone_curtain[base=true,tip=false]",
   ".": "minecraft:air",
   "K": "bugsbugsandmorebugs:carved_nest_stone",
   "L": "bugsbugsandmorebugs:lantern_bulb",
   "M": "bugsbugsandmorebugs:nest_mosaic",
-  "O": "bugsbugsandmorebugs:glow_resin",
+  "O": "bugsbugsandmorebugs:glowing_amber",
   "S": "bugsbugsandmorebugs:smoothed_nest_earth",
   "W": "bugsbugsandmorebugs:weathered_carved_nest_stone",
   "X": "bugsbugsandmorebugs:chiseled_nest_bricks",
@@ -30,12 +31,14 @@
  "layers_bottom_up": [
   [
    "                ",
+   "                ",
    " SCCCBCBCCCSSCC ",
    " MXXMMMMMMXMMMM ",
    " CCBCCCCCCCBBCC ",
    "                "
   ],
   [
+   "                ",
    " CCFKAKFCKCFKKK ",
    "K..............A",
    "K..............C",
@@ -43,32 +46,44 @@
    " KKFCKKFCCWFECC "
   ],
   [
-   " AWFAAKFBBBFDEA ",
+   "           B    ",
+   " AWFAAKFBBB.DEA ",
    "A..............B",
    "B..............A",
    "A..............B",
    " DKFOAAFEKAFAAB "
   ],
   [
+   "                ",
    " BAFADAFBAKFKKD ",
    "K..............A",
-   "B..............K",
-   "D...H..........A",
+   "B............H.K",
+   "D...G..........A",
    " BKFDAAFAABFBBD "
   ],
   [
    "                ",
+   "                ",
    " ABWBBEAACCEBCW ",
-   "W.........L.HG.B",
+   "W.........L.GI.B",
    " AADCAKEBAEBEAA ",
    "                "
   ],
   [
+   "                ",
    "   X   X   X    ",
-   "   X   X   X    ",
-   " EAXAEEXAEAXAAA ",
-   "   X   X   X    ",
+   " E X   X   X    ",
+   "BGAXAEEXAEAXAAA ",
+   " B X   X   X    ",
    "   X   X   X    "
+  ],
+  [
+   "                ",
+   "                ",
+   "                ",
+   " E              ",
+   "                ",
+   "                "
   ]
  ],
  "connectors": [
@@ -76,7 +91,7 @@
    "pos": [
     1,
     1,
-    2
+    3
    ],
    "facing": "west"
   },
@@ -84,7 +99,7 @@
    "pos": [
     14,
     1,
-    2
+    3
    ],
    "facing": "east"
   }

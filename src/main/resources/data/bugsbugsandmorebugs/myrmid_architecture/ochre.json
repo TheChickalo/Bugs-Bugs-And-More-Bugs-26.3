@@ -73,7 +73,7 @@
  },
  "lighting": {
   "tone": "warm",
-  "embedded": "bugsbugsandmorebugs:glow_resin",
+  "embedded": "bugsbugsandmorebugs:glowing_amber",
   "hanging": "bugsbugsandmorebugs:lantern_bulb",
   "niche": "bugsbugsandmorebugs:glowshroom_cluster",
   "spacing": 6
@@ -90,7 +90,8 @@
   "entrance": "arched",
   "entrance_depth": 2,
   "alcove_depth": 1,
-  "pillars": "colonnade"
+  "pillars": "colonnade",
+  "roughness": 0.12
  },
  "weathering": 0.05,
  "geology_exposure": 0.12,

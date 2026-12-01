@@ -17,7 +17,7 @@
   "F": "bugsbugsandmorebugs:limestone_pillar[axis=y]",
   ".": "minecraft:air",
   "K": "bugsbugsandmorebugs:carved_nest_stone",
-  "O": "bugsbugsandmorebugs:glow_resin",
+  "O": "bugsbugsandmorebugs:glowing_amber",
   "S": "bugsbugsandmorebugs:smoothed_nest_earth"
  },
  "layers_bottom_up": [

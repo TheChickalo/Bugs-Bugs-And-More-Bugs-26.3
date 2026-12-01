@@ -1,0 +1,129 @@
+{
+ "room_type": "bugsbugsandmorebugs:hallway",
+ "variant": "spiral_stair",
+ "size": [
+  9,
+  11,
+  5
+ ],
+ "notes": "Red Clay: Newel stair: a compact enclosed stairwell around a rhyolite newel, one block per step.",
+ "legend": {
+  " ": "keep existing block (surrounding geology)",
+  "A": "bugsbugsandmorebugs:rhyolite_bricks",
+  "B": "bugsbugsandmorebugs:red_clay",
+  "C": "bugsbugsandmorebugs:polished_rhyolite",
+  "D": "bugsbugsandmorebugs:red_clay_bricks",
+  "E": "bugsbugsandmorebugs:smooth_red_clay",
+  "F": "bugsbugsandmorebugs:rhyolite",
+  "G": "bugsbugsandmorebugs:cobbled_rhyolite",
+  "H": "bugsbugsandmorebugs:red_loam",
+  "I": "bugsbugsandmorebugs:cracked_rhyolite_bricks",
+  "J": "bugsbugsandmorebugs:red_clay_brick_stairs[facing=east,half=bottom]",
+  "K": "bugsbugsandmorebugs:red_clay_brick_stairs[facing=north,half=bottom]",
+  "M": "bugsbugsandmorebugs:red_clay_brick_stairs[facing=west,half=bottom]",
+  "N": "bugsbugsandmorebugs:red_clay_brick_stairs[facing=south,half=bottom]",
+  ".": "minecraft:air",
+  "L": "bugsbugsandmorebugs:lantern_bulb",
+  "O": "bugsbugsandmorebugs:glowing_amber",
+  "Q": "bugsbugsandmorebugs:amber_bricks",
+  "R": "bugsbugsandmorebugs:amber_reinforced_nest_earth",
+  "r": "bugsbugsandmorebugs:decayed_amber_reinforced_nest_earth"
+ },
+ "layers_bottom_up": [
+  [
+   "         ",
+   "         ",
+   " EAEC    ",
+   "   EC    ",
+   "         "
+  ],
+  [
+   "         ",
+   " FQE     ",
+   "Q...CR   ",
+   " Er.JE   ",
+   "   EQ    "
+  ],
+  [
+   "         ",
+   " IADED   ",
+   "I...CKD  ",
+   " ID...D  ",
+   "   OAR   "
+  ],
+  [
+   "    AB   ",
+   " ABAM.R  ",
+   "H...C.D  ",
+   " DA...R  ",
+   "   DDD   "
+  ],
+  [
+   "   HDR   ",
+   " RR...R  ",
+   "H.BNC.I  ",
+   " D E..D  ",
+   "    HA   "
+  ],
+  [
+   "   RIG   ",
+   "  B...A  ",
+   " DR.C.D  ",
+   "  D.JE   ",
+   "   RD    "
+  ],
+  [
+   "   ID    ",
+   "  BL.R   ",
+   "  R.CKCC ",
+   "  D...D  ",
+   "   BID   "
+  ],
+  [
+   "         ",
+   "   RRHAI ",
+   "  A.C...D",
+   "  H...DR ",
+   "   DDR   "
+  ],
+  [
+   "         ",
+   "     RDD ",
+   "   RC...D",
+   "   A..OI ",
+   "    DH   "
+  ],
+  [
+   "         ",
+   "     AAD ",
+   "    C...D",
+   "    AAHH ",
+   "         "
+  ],
+  [
+   "         ",
+   "         ",
+   "    CABA ",
+   "         ",
+   "         "
+  ]
+ ],
+ "connectors": [
+  {
+   "pos": [
+    1,
+    1,
+    2
+   ],
+   "facing": "west"
+  },
+  {
+   "pos": [
+    7,
+    7,
+    2
+   ],
+   "facing": "east"
+  }
+ ]
+}

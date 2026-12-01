@@ -10,22 +10,21 @@
  "legend": {
   " ": "keep existing block (surrounding geology)",
   "A": "minecraft:moss_block",
-  "B": "bugsbugsandmorebugs:nest_fungus[fungi=2]",
-  "C": "bugsbugsandmorebugs:packed_nest_earth_slab[type=bottom]",
+  "B": "bugsbugsandmorebugs:glowworm_threads[base=true,tip=true]",
+  "C": "bugsbugsandmorebugs:nest_fungus[fungi=2]",
+  "D": "bugsbugsandmorebugs:cave_root_strands[base=true,tip=true]",
+  "F": "bugsbugsandmorebugs:packed_nest_earth_slab[type=bottom]",
   ".": "minecraft:air",
   "E": "bugsbugsandmorebugs:packed_nest_earth",
   "G": "bugsbugsandmorebugs:loam",
   "L": "bugsbugsandmorebugs:lantern_bulb",
-  "O": "bugsbugsandmorebugs:glow_resin",
+  "O": "bugsbugsandmorebugs:glowing_amber",
   "S": "bugsbugsandmorebugs:smoothed_nest_earth",
   "b": "bugsbugsandmorebugs:mossy_nest_bricks",
   "d": "bugsbugsandmorebugs:rooted_loam",
-  "D": "bugsbugsandmorebugs:coarse_loam",
+  "H": "bugsbugsandmorebugs:coarse_loam",
   "m": "bugsbugsandmorebugs:cave_moss",
-  "r": "bugsbugsandmorebugs:decayed_resin_reinforced_nest_earth",
-  "s": "bugsbugsandmorebugs:hanging_forest_moss",
-  "v": "bugsbugsandmorebugs:cave_root_strands",
-  "y": "bugsbugsandmorebugs:glowworm_threads"
+  "r": "bugsbugsandmorebugs:decayed_amber_reinforced_nest_earth"
  },
  "layers_bottom_up": [
   [
@@ -40,8 +39,8 @@
   ],
   [
    " EE      ",
-   "E..d     ",
-   "E...CSd  ",
+   "E..dd    ",
+   "E...FSd  ",
    " Emd.ES  ",
    "    EE   ",
    "         ",
@@ -50,8 +49,8 @@
   ],
   [
    " Em      ",
-   "b..AEb   ",
-   "E.....CS ",
+   "b..AEbA  ",
+   "E.....FS ",
    " EmE..SE ",
    "    dE   ",
    "         ",
@@ -62,50 +61,50 @@
    " EE      ",
    "E..EGEEr ",
    "E.......m",
-   " mAmy..C ",
-   "    DOdS ",
+   " mAm...FG",
+   "    HOdS ",
    "      ES ",
    "         ",
    "         "
   ],
   [
    "         ",
-   " EA  EbG ",
-   " ddEE...E",
-   "    rs..G",
-   "     E..E",
-   "      EC ",
+   " dA dEbG ",
+   "m.dE....E",
+   " m m.B..G",
+   "    EE..E",
+   "      EFG",
    "      Sd ",
    "         "
   ],
   [
    "         ",
-   "       E ",
-   "     AE.E",
-   "     E..G",
+   "      EE ",
+   " E  Em..E",
+   "    dE..G",
    "     E..m",
    "    Sd..E",
-   "    ddC.m",
-   "       b "
+   "    ddF.m",
+   "      bb "
   ],
   [
    "         ",
    "         ",
-   "       A ",
-   "      mE ",
+   "      dG ",
+   "     m..A",
    "     E..E",
-   "    SB..r",
-   "   SCB..E",
-   "     bEE "
+   "    SC..r",
+   "   SFC..E",
+   "    AbEE "
   ],
   [
    "         ",
    "         ",
    "         ",
-   "         ",
-   "    EEEd ",
-   "   E...d ",
-   "  D...v.E",
+   "      dd ",
+   "    EEEE ",
+   "   E....m",
+   "  H.....E",
    "   GmEGE "
   ],
   [
@@ -113,20 +112,20 @@
    "         ",
    "         ",
    "         ",
-   "    EE   ",
-   "   d..E  ",
-   "  E..LEA ",
-   "   EmE   "
+   "    EEE  ",
+   "   d...E ",
+   "  E..L.d ",
+   "   EmEd  "
   ],
   [
    "         ",
    "         ",
    "         ",
    "         ",
-   "    DE   ",
-   "   E.b   ",
-   "  bvEE   ",
-   "   E     "
+   "    HE   ",
+   "   E.bA  ",
+   "  bDDEd  ",
+   "   EE    "
   ],
   [
    "         ",
@@ -135,7 +134,7 @@
    "         ",
    "     E   ",
    "    E    ",
-   "   E     ",
+   "   EG    ",
    "         "
   ]
  ],

@@ -7,7 +7,7 @@
   "bugsbugsandmorebugs:mineral_galleries",
   "bugsbugsandmorebugs:stillwater_caverns",
   "bugsbugsandmorebugs:schist_chasms",
-  "bugsbugsandmorebugs:eclogite_depths"
+  "bugsbugsandmorebugs:glowworm_caverns"
  ],
  "materials": {
   "floor": {
@@ -17,40 +17,42 @@
   },
   "floor_accent": {
    "bugsbugsandmorebugs:chiseled_schist": 1,
-   "bugsbugsandmorebugs:polished_eclogite": 1
+   "bugsbugsandmorebugs:polished_serpentinite": 1
   },
   "wall": {
    "bugsbugsandmorebugs:schist": 4,
    "bugsbugsandmorebugs:schist_bricks": 3,
-   "bugsbugsandmorebugs:weathered_carved_nest_stone": 2,
-   "bugsbugsandmorebugs:eclogite": 1,
-   "bugsbugsandmorebugs:cracked_schist_bricks": 1
+   "bugsbugsandmorebugs:serpentinite": 2,
+   "bugsbugsandmorebugs:weathered_carved_nest_stone": 1,
+   "bugsbugsandmorebugs:cracked_schist_bricks": 1,
+   "bugsbugsandmorebugs:cracked_serpentinite_bricks": 1
   },
   "wall_base": {
    "bugsbugsandmorebugs:polished_schist": 2,
-   "bugsbugsandmorebugs:eclogite_bricks": 1
+   "bugsbugsandmorebugs:serpentinite_bricks": 1
   },
   "ceiling": {
    "bugsbugsandmorebugs:schist": 4,
-   "bugsbugsandmorebugs:eclogite": 1,
+   "bugsbugsandmorebugs:serpentinite": 1,
    "bugsbugsandmorebugs:amphibolite": 1
   },
   "reinforcement": {
-   "bugsbugsandmorebugs:resin_reinforced_nest_earth": 1
+   "bugsbugsandmorebugs:amber_reinforced_nest_earth": 1
   },
   "ornament": {
    "bugsbugsandmorebugs:chiseled_schist": 2,
-   "bugsbugsandmorebugs:polished_eclogite": 1
+   "bugsbugsandmorebugs:chiseled_serpentinite": 1
   },
   "trim": {
-   "bugsbugsandmorebugs:chiseled_schist": 1
+   "bugsbugsandmorebugs:chiseled_schist": 1,
+   "bugsbugsandmorebugs:chiseled_serpentinite": 1
   },
   "pillar": "bugsbugsandmorebugs:polished_schist",
   "stairs": "bugsbugsandmorebugs:schist_bricks_stairs",
   "slab": "bugsbugsandmorebugs:polished_schist_slab",
   "geology": {
    "bugsbugsandmorebugs:schist": 3,
-   "bugsbugsandmorebugs:eclogite": 2,
+   "bugsbugsandmorebugs:serpentinite": 2,
    "bugsbugsandmorebugs:amphibolite": 1
   },
   "weathered": {
@@ -73,7 +75,7 @@
  },
  "lighting": {
   "tone": "cool",
-  "embedded": "bugsbugsandmorebugs:glow_resin",
+  "embedded": "bugsbugsandmorebugs:glowing_amber",
   "hanging": "bugsbugsandmorebugs:glowworm_threads",
   "niche": "bugsbugsandmorebugs:crystal_cluster",
   "accent": "bugsbugsandmorebugs:glowshroom_cluster",
@@ -93,7 +95,8 @@
   "entrance_depth": 3,
   "alcove_depth": 2,
   "pillars": "none",
-  "water": true
+  "water": true,
+  "roughness": 0.28
  },
  "weathering": 0.12,
  "geology_exposure": 0.25,

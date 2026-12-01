@@ -14,6 +14,7 @@ import math
 
 from architecture import PROFILE_IDS, PROFILES, Style, h01
 from blocks import PALETTE, key
+from finish import dangle, full_solid
 
 DIRS = {"east": (1, 0), "west": (-1, 0), "south": (0, 1), "north": (0, -1)}
 FACE = {v: k for k, v in DIRS.items()}
@@ -24,22 +25,26 @@ CATALOGUE = {
               "root_gallery": "Root-arched gallery: curtains of root strands, mossy floor, fungus along the edges.",
               "incline": "Earthen incline: a long slab-stepped slope that follows the rock.",
               "spiral": "Burrowed spiral: a helical earth ramp around a central earth column.",
+              "spiral_stair": "Root-braced spiral stair: a tight earthen stairwell around a packed-earth newel, landings at the turns.",
               "junction": "Mossy knuckle: a rounded widening with a lit moss bed where passages meet."},
-    "red_clay": {"reinforced": "Reinforced corridor: straight runs with a right-angle jog, resin-banded thick walls.",
-                 "buttressed": "Buttressed corridor: pillar buttresses and chiseled lintels every few blocks, glow-resin niches.",
+    "red_clay": {"reinforced": "Reinforced corridor: straight runs with a right-angle jog, amber-banded thick walls.",
+                 "buttressed": "Buttressed corridor: pillar buttresses and chiseled lintels every few blocks, glow-amber niches.",
                  "stairway": "Protected stairway: an enclosed stair with landings, one block per step.",
                  "spiral": "Stair spiral: a tight helical ramp around a rhyolite column.",
-                 "junction": "Guard court: a square widening lit in amber."},
+                 "spiral_stair": "Newel stair: a compact enclosed stairwell around a rhyolite newel, one block per step.",
+              "junction": "Guard court: a square widening lit in amber."},
     "ochre": {"arcade": "Ornamented arcade: arched passage with pillars in the wall line and a mosaic strip.",
               "colonnade": "Colonnade gallery: tall ribbed passage with chiseled lintels and flowstone curtains.",
               "switchback": "Switchback ramp: two slab inclines joined by a landing, climbing in a small footprint.",
               "incline": "Grand incline: a wide ceremonial slope with lintels.",
+              "spiral_stair": "Carved turret stair: limestone steps winding round a pillar newel in a 5x5 shaft.",
               "junction": "Rotunda: a widening around a central limestone pillar."},
     "ash": {"crawl": "Narrow crawl: two wide, frequent single steps up and down, crystal niches.",
             "causeway": "Causeway: a raised walkway beside a still water channel.",
             "spiral": "Mineral spiral: a helical ramp around a schist column, glowworm lit.",
             "incline": "Mineral incline: a narrow slab slope.",
-            "junction": "Crystal grotto: a small cavern where passages meet, crystals in the walls."},
+            "spiral_stair": "Narrow mineral stair: a cramped spiral stair around a stone newel, glowworm lit.",
+              "junction": "Crystal grotto: a small cavern where passages meet, crystals in the walls."},
 }
 
 
@@ -81,6 +86,55 @@ def spiral(centre, hh0=0, turns=1.0, h=3, clockwise=True, rise=1):
         cross = [c] + ([(ix, iz)] if (ix, iz) != (cx, cz) else [])
         nx, nz = ring[(i + 1) % len(ring)]
         segs.append(dict(c=c, hh=hh0 + i * rise, cross=cross, h=h, d=(nx - rx, nz - rz), core=(cx, cz)))
+    return segs
+
+
+def spiral_stair(start, facing, blocks, hh0=0, sign=1, h=3):
+    """Compact spiral staircase: a one-wide ring around a 1x1 newel (5x5 shaft with its walls). Stairs sit on the
+    ring's edge cells, landings on the corners, so each quarter turn climbs one block and a full turn four - three full
+    blocks of headroom under the turn above. Enters straight along `facing`, leaves outward from an edge cell."""
+    dx, dz = DIRS[facing]
+    px, pz = -dz, dx
+    cx, cz = start[0] + dx * 3, start[1] + dz * 3         # newel centre
+    entry = (-dx, -dz)                                     # entry edge cell, relative to the newel
+    # walk the ring starting at the entry edge, turning toward +p first
+    order = [entry, (entry[0] + px, entry[1] + pz)]
+    # build the 8-cell loop by stepping around the square
+    loop = [(i, j) for i, j in ((-1, -1), (0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0))]
+    k0 = loop.index(entry)
+    nxt = loop[(k0 + 1) % 8]
+    direction = 1 if nxt == order[1] else -1
+    seq = [loop[(k0 + direction * i) % 8] for i in range(2 * abs(blocks) + 16)]
+    n_blocks = max(1, abs(blocks))
+    # cells: entry edge (level 0), then (corner, edge) pairs; the edge after a corner is a stair up one block
+    cells, levels = [seq[0]], [0]
+    lvl, i = 0, 1
+    while lvl < n_blocks:
+        cells.append(seq[i]); levels.append(lvl)          # corner landing
+        lvl += 1
+        cells.append(seq[i + 1]); levels.append(lvl)      # edge: stair up one block
+        i += 2
+    # exit: never straight above the entry on its own side unless a full storey clears it
+    exit_side = cells[-1]
+    if exit_side == entry and n_blocks < 4:
+        cells += [seq[i], seq[i + 1]]; levels += [lvl, lvl]
+    out = (cells[-1][0], cells[-1][1])
+    lead = [(start[0] + dx * k, start[1] + dz * k) for k in range(2)]
+    segs = [dict(c=c, hh=hh0, cross=[c], h=h, d=(dx, dz)) for c in lead]
+    ring = []
+    for (rx, rz), lv in zip(cells, levels):
+        c = (cx + rx, cz + rz)
+        ring.append(dict(c=c, hh=hh0 + 2 * lv, cross=[c], h=h, d=(0, 0), core=(cx, cz)))
+    for a, b in zip(ring, ring[1:]):
+        a["d"] = (b["c"][0] - a["c"][0], b["c"][1] - a["c"][1])
+    exit_cells = [(cx + out[0] * k, cz + out[1] * k) for k in (2, 3)]
+    ring[-1]["d"] = out
+    tail = [dict(c=c, hh=ring[-1]["hh"], cross=[c], h=h, d=out) for c in exit_cells]
+    segs += ring + tail
+    if sign < 0:  # descend: same stairwell, levels mirrored downward from hh0
+        top = segs[-1]["hh"]
+        for sg in segs:
+            sg["hh"] = hh0 - (sg["hh"] - hh0)
     return segs
 
 
@@ -163,23 +217,60 @@ class Carver:
         return st is not None and st != "minecraft:stone" and collision(st) >= 1.0 and not _fixture(st) \
             and "stairs" not in st and "slab" not in st
 
-    def carve(self, segs, arch=False, stairs=False):
-        """stairs=True: every full-block rise gets a stair block; otherwise half-steps use slabs."""
+    def carve(self, segs, arch=False, stairs=False, rough=None):
+        """stairs=True: every full-block rise gets a stair block; otherwise half-steps use slabs.
+        Headroom is never under three full blocks above the walking surface (half-steps and stairs included), and on
+        a slope each column's ceiling is lifted to its higher neighbour's, so stairs never pass under a 2-high lip.
+        rough: imperfection (ceiling pockets, head-height notches); defaults to the culture's geometry roughness."""
         air = PALETTE["."]
+        if rough is None:
+            rough = PROFILES[self.pid]["geometry"].get("roughness", 0.2)
+        tops = []
+        for i, s in enumerate(segs):
+            full, half = divmod(s["hh"], 2)
+            wy = self.y0 + full
+            top = wy + s["h"] - 1
+            if half:
+                top = max(top, wy + 3)  # standing on a half-step: three full blocks above the slab
+            tops.append(top)
+        smooth = list(tops)
+        for i in range(len(segs)):  # a slope's ceiling follows its higher side
+            for j in (i - 1, i + 1):
+                if 0 <= j < len(segs) and segs[j]["hh"] != segs[i]["hh"] and "core" not in segs[i] and \
+                        abs(segs[j]["c"][0] - segs[i]["c"][0]) + abs(segs[j]["c"][1] - segs[i]["c"][1]) <= 1:
+                    smooth[i] = max(smooth[i], tops[j])
         cells = []
-        for s in segs:
+        for s, top in zip(segs, smooth):
             full, half = divmod(s["hh"], 2)
             for c in s["cross"]:
-                cells.append((c, self.y0 + full, half, s))
+                cells.append((c, self.y0 + full, half, s, top))
         new_free = set()
-        for c, wy, half, s in cells:
-            top = wy + s["h"] - 1
-            if arch and len(s["cross"]) >= 3 and c != s["c"]:
+        for c, wy, half, s, top in cells:
+            walk = wy + (1 if half else 0)
+            if arch and len(s["cross"]) >= 3 and c != s["c"] and top - 1 >= walk + 2:
                 top -= 1
-            for y in range(wy + (1 if half else 0), top + 1):
+            if not s.get("knuckle") and "core" not in s and h01(self.seed, "pocket", *c) < rough * 0.25:
+                top += 1  # imperfect ceiling: a shallow pocket
+            for y in range(walk, top + 1):
                 new_free.add((c[0], y, c[1]))
+        # imperfect walls: head-height notches cut a block back into solid rock (never through to anything else)
+        for s in segs:
+            if s.get("knuckle") or "core" in s or len(s["cross"]) < 2:
+                continue
+            px, pz, lo, hi = self._side(s)
+            wy = self.y0 + s["hh"] // 2 + (1 if s["hh"] % 2 else 0)
+            for side in (lo, hi):
+                q = (s["c"][0] + px * side, wy + 1, s["c"][1] + pz * side)
+                if h01(self.seed, "notch", *q) >= rough * 0.3 or q in new_free or q in self.free:
+                    continue
+                sgn = 1 if side > 0 else -1
+                dx, dz = s["d"]
+                nbrs = [(q[0] + px * sgn, q[1], q[2] + pz * sgn), (q[0], q[1] + 1, q[2]), (q[0], q[1] - 1, q[2]),
+                        (q[0] + dx, q[1], q[2] + dz), (q[0] - dx, q[1], q[2] - dz)]
+                if self.is_rock(q) and all(n in new_free or (self.is_rock(n) and n not in self.free) for n in nbrs):
+                    new_free.add(q)
         self.free |= new_free
-        for c, wy, half, s in cells:
+        for c, wy, half, s, _top in cells:
             st = self.style(*c)
             fl = (c[0], wy - 1, c[1])
             if fl not in self.free:
@@ -197,7 +288,8 @@ class Carver:
                 st = self.style(q[0], q[2])
                 self.put(q, st.ceiling(q[0], q[2], q[1]) if dy == 1 else st.floor(q[0], q[2]) if dy == -1 else st.wall(*q))
         if stairs:
-            for a, b in zip(segs, segs[1:]):
+            pairs = [(a, b) for a, b in zip(segs, segs[1:])]
+            for a, b in pairs:
                 if abs(b["hh"] - a["hh"]) != 2:
                     continue
                 lo, hi = (a, b) if b["hh"] > a["hh"] else (b, a)
@@ -245,8 +337,9 @@ class Carver:
             wy = self.y0 + s["hh"] // 2
             top = (s["c"][0], wy + s["h"] - 1, s["c"][1])
             if lp.get("tone") == "cool" or (i // every) % 2:
-                if top in self.free and self.get(top) == air:
-                    self.put(top, st.light("hanging"))
+                if top in self.free and self.get(top) == air and full_solid(self.get((top[0], top[1] + 1, top[2]))):
+                    dangle(self.w.blocks, top, PALETTE[st.light("hanging")], self.seed, floor_gap=2,
+                           free=lambda q: q in self.free and self.get(q) == air)
                 continue
             px, pz, lo, hi = self._side(s)
             q = (s["c"][0] + px * hi, wy + 1, s["c"][1] + pz * hi)
@@ -262,12 +355,13 @@ class Carver:
             above, below = (x, y + 1, z) not in self.free, (x, y - 1, z) not in self.free
             if above and not below:
                 v = st.veg("hanging", x, y, z, agricultural=agricultural, scale=scale)
-                if v:
-                    self.put((x, y, z), v)
+                if v and full_solid(self.get((x, y + 1, z))):
+                    dangle(self.w.blocks, (x, y, z), PALETTE[v], self.seed, floor_gap=2,
+                           free=lambda q: q in self.free and self.get(q) == air)
             elif below and not above and (x, y + 2, z) in self.free:
                 edge = any((x + dx, y, z + dz) not in self.free for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)))
                 under = self.get((x, y - 1, z))
-                if edge and under is not None and "slab" not in under and "stairs" not in under:
+                if edge and full_solid(under):
                     v = st.veg("ground", x, y, z, agricultural=agricultural, scale=scale)
                     if v and _plantable(v, under):
                         self.put((x, y, z), v)
@@ -416,6 +510,14 @@ def build_hallway(world, pid, kind, start, facing, length=14, hh0=0, seed=0, env
         cv.lights(segs, max(4, tp["light_every"]))
         cv.growth(scale=0.8)
         return segs, cv
+    if kind == "spiral_stair":
+        blocks = max(1, abs(rise_half or 8) // 2)
+        segs = spiral_stair(start, facing, blocks, hh0=hh0, sign=sign)
+        cv.carve(segs, stairs=True)
+        cv.core(segs)
+        cv.lights(segs, max(5, tp["light_every"]))
+        cv.growth(scale=0.6)
+        return segs, cv
     if kind == "switchback":
         segs = switchback(start, facing, total=max(6, abs(rise_half or 10)), width=2, hh0=hh0, rise=sign)
         cv.carve(segs)
@@ -471,14 +573,17 @@ def hallway_templates(seed=0, profiles=PROFILE_IDS):
     for pid in profiles:
         for kind, note in CATALOGUE[pid].items():
             w = World(default=None)
-            rise = {"incline": 8, "stairway": 8, "spiral": 12, "switchback": 10}.get(kind, 0)
+            rise = {"incline": 8, "stairway": 8, "spiral": 12, "switchback": 10, "spiral_stair": 12}.get(kind, 0)
             start = (0, 0) if kind != "junction" else (4, 4)
             segs, cv = build_hallway(w, pid, kind, start, "east", length=14, seed=seed, rise_half=rise)
-            inv = {v: k for k, v in PALETTE.items()}
-            grid = {p: (inv.get(s) or key(s)) for p, s in w.blocks.items() if s is not None}
             first, last = segs[0], segs[-1]
             conns = [(first["c"][0], cv.y0 + first["hh"] // 2, first["c"][1], "west"),
                      (last["c"][0], cv.y0 + last["hh"] // 2, last["c"][1], FACE.get(last["d"], "east"))]
+            from finish import finish_states, style_fill
+            from rooms import mouths
+            finish_states(w.blocks, style_fill(Style(pid, seed)), exempt=mouths(conns))
+            inv = {v: k for k, v in PALETTE.items()}
+            grid = {p: (inv.get(s) or key(s)) for p, s in w.blocks.items() if s is not None}
             t = Template(f"hallway_{kind}_{pid}", "hallway", kind, grid, conns,
                          notes=f"{PROFILES[pid]['name']}: {note}", profile=pid)
             out.append(t.normalized())

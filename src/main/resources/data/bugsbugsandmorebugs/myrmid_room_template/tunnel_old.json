@@ -6,7 +6,7 @@
   7,
   7
  ],
- "notes": "Old works: cracked brick, decayed resin, sparse light.",
+ "notes": "Old works: cracked brick, decayed amber, sparse light.",
  "legend": {
   " ": "keep existing block (surrounding geology)",
   ".": "minecraft:air",
@@ -16,7 +16,7 @@
   "A": "bugsbugsandmorebugs:smoothed_nest_earth_stairs[facing=east,half=bottom]",
   "b": "bugsbugsandmorebugs:mossy_nest_bricks",
   "k": "bugsbugsandmorebugs:cracked_nest_bricks",
-  "r": "bugsbugsandmorebugs:decayed_resin_reinforced_nest_earth",
+  "r": "bugsbugsandmorebugs:decayed_amber_reinforced_nest_earth",
   "u": "bugsbugsandmorebugs:nest_fungus[fungi=3]",
   "v": "bugsbugsandmorebugs:cave_root_strands",
   "y": "bugsbugsandmorebugs:glowworm_threads"

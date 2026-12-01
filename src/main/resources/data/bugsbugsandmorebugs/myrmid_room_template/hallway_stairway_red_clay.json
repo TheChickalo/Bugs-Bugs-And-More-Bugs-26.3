@@ -9,72 +9,75 @@
  "notes": "Red Clay: Protected stairway: an enclosed stair with landings, one block per step.",
  "legend": {
   " ": "keep existing block (surrounding geology)",
-  "A": "bugsbugsandmorebugs:polished_rhyolite",
-  "B": "bugsbugsandmorebugs:rhyolite_brick_stairs[facing=east,half=bottom]",
-  "C": "bugsbugsandmorebugs:rhyolite_bricks",
-  "D": "bugsbugsandmorebugs:rhyolite",
-  "E": "bugsbugsandmorebugs:cobbled_rhyolite",
-  "F": "bugsbugsandmorebugs:cracked_rhyolite_bricks",
+  "A": "bugsbugsandmorebugs:rhyolite_bricks",
+  "B": "bugsbugsandmorebugs:red_clay",
+  "C": "bugsbugsandmorebugs:polished_rhyolite",
+  "D": "bugsbugsandmorebugs:red_clay_bricks",
+  "E": "bugsbugsandmorebugs:smooth_red_clay",
+  "F": "bugsbugsandmorebugs:cobbled_rhyolite",
+  "G": "bugsbugsandmorebugs:red_loam",
+  "H": "bugsbugsandmorebugs:cracked_rhyolite_bricks",
+  "I": "bugsbugsandmorebugs:red_clay_brick_stairs[facing=east,half=bottom]",
   ".": "minecraft:air",
   "L": "bugsbugsandmorebugs:lantern_bulb",
-  "O": "bugsbugsandmorebugs:glow_resin",
-  "Q": "bugsbugsandmorebugs:resin_bricks",
-  "R": "bugsbugsandmorebugs:resin_reinforced_nest_earth",
-  "r": "bugsbugsandmorebugs:decayed_resin_reinforced_nest_earth"
+  "O": "bugsbugsandmorebugs:glowing_amber",
+  "Q": "bugsbugsandmorebugs:amber_bricks",
+  "R": "bugsbugsandmorebugs:amber_reinforced_nest_earth",
+  "r": "bugsbugsandmorebugs:decayed_amber_reinforced_nest_earth"
  },
  "layers_bottom_up": [
   [
    "                ",
-   " AA             ",
-   " CR             ",
+   " CRA            ",
+   " EAE            ",
    "                "
   ],
   [
-   " AQ             ",
-   "A..B            ",
-   "A..B            ",
-   " Qr             "
+   " QEE            ",
+   "Q..IC           ",
+   "Q..IE           ",
+   " ErQ            "
   ],
   [
-   " RFA            ",
-   "C...B           ",
-   "R...B           ",
-   " ACA            "
+   " BHCB           ",
+   "D...IB          ",
+   "H...ID          ",
+   " HDCB           "
   ],
   [
-   " CFAC           ",
-   "R....B          ",
-   "C....B          ",
-   " CCAR           "
+   " DRCAB          ",
+   "B....IR         ",
+   "G....ID         ",
+   " DACDR          "
   ],
   [
-   "   ACA          ",
-   " RF...BCACACAAC ",
-   " CR...BAACAACAC ",
-   "   AOF          "
+   "  DCDRD         ",
+   " B....IEDECERCE ",
+   "G.....ICDERCERE ",
+   " DRCORD         "
   ],
   [
-   "    AECRAFCCCAF ",
-   "   C...........C",
-   "   R...........D",
-   "    FDRCACFRAAr "
+   "   RHFDBCrDDACR ",
+   "  A............D",
+   " DR............G",
+   "   BRGBGCDrBRCG "
   ],
   [
-   "     RRCAFRFCAR ",
-   "    F..........A",
-   "    C..........C",
-   "     CCCACRCFAr "
+   "    DDBDCRDHDCD ",
+   "   r...........R",
+   "   G...........A",
+   "    BADDCDDDRCG "
   ],
   [
-   "      FCAACrCAC ",
-   "     C.........F",
-   "     C....L....C",
-   "      CFACRCCAR "
+   "     GHDCRGrDCD ",
+   "    R..........R",
+   "    B.....L....G",
+   "     ADRCGBAACB "
   ],
   [
    "                ",
-   "      CCCCRRRAC ",
-   "      RRCARCCRA ",
+   "     BDAADBBBRA ",
+   "     BBBDRBDDBB ",
    "                "
   ]
  ],

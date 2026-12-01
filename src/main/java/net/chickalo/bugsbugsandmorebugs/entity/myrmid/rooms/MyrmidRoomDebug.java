@@ -34,10 +34,10 @@ public final class MyrmidRoomDebug {
     /** Sneak + empty hand on a functional block: evaluates its chamber now and shows the result. */
     public static void inspect(ServerLevel level, BlockPos pos, Player player) {
         MyrmidColonyData data = MyrmidColonyData.get(level);
-        MyrmidColonyData.Colony colony = data.owner(pos);
+        MyrmidColonyData.Colony colony = data.owner(level, pos);
         if (colony == null) {
-            player.sendOverlayMessage(Component.literal("No Myrmid colony within " + MyrmidColonyData.HOME_RADIUS
-                + " blocks owns this block (place a Scentstone nearby)."));
+            player.sendOverlayMessage(Component.literal("No Myrmid colony's network (Scentstone + connected Scentnodes)"
+                + " reaches this block."));
             return;
         }
         MyrmidChamberAnalyzer.Result result = new MyrmidChamberAnalyzer(level).analyze(pos);

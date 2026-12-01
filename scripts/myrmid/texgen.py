@@ -132,12 +132,16 @@ EARTH = ramp("#76563f", 7, 0.05)
 SMOOTH = ramp("#8a6e57", 6, 0.04, sat=0.04)
 CLAY = ramp("#9e6545", 5, 0.03, sat=0.03)
 MUDBRICK = ramp("#7a5a42", 7, 0.05)
-RESIN = ramp("#9a5a1c", 7, 0.045, hue=0.02, sat=0.08)
+AMBER = ramp("#9a5a1c", 7, 0.045, hue=0.02, sat=0.08)
 CARVED = ramp("#6c6266", 7, 0.05, hue=0.012, sat=0.03)
 MOSS = ramp("#5c7a34", 5, 0.06, hue=0.03)
 WOOD = ramp("#7a5a38", 6, 0.05)
 GLOW = ramp("#e48a24", 6, 0.05, hue=0.025, sat=0.05)
 HONEY = ramp("#cdb95a", 5, 0.045)
+SERP = ramp("#4f6457", 7, 0.05, hue=-0.02, sat=0.04)     # serpentinite: deep green-grey
+SERP_VEIN = ramp("#7d9381", 4, 0.035)
+REDCLAY = ramp("#a3573b", 7, 0.045, hue=0.02, sat=0.06)  # fired red clay / terracotta-like
+REDLOAM = ramp("#7a4a36", 7, 0.05, hue=0.015)
 TILE_A, TILE_B, TILE_C = ramp("#9a5a3c", 4, 0.035), ramp("#a8865c", 4, 0.035), ramp("#86604a", 4, 0.035)
 
 
@@ -146,16 +150,16 @@ def make():
     T["packed_nest_earth"] = surface(EARTH, 101, (1, 2, 4, 5, 4, 2, 1), 0.5, stretch=(2, 1))
     T["smoothed_nest_earth"] = surface(SMOOTH, 102, (1, 3, 6, 4, 1), 0.6)
     T["clay_lining"] = surface(CLAY, 103, (2, 6, 6, 2), 0.7, stretch=(3, 1))
-    for name, dec in (("resin_reinforced_nest_earth", False), ("decayed_resin_reinforced_nest_earth", True)):
+    for name, dec in (("amber_reinforced_nest_earth", False), ("decayed_amber_reinforced_nest_earth", True)):
         im = surface(EARTH, 104, (1, 2, 4, 5, 4, 2, 1), 0.5 if not dec else 0.8, stretch=(2, 1))
         rnd = random.Random(105 if not dec else 106)
-        for base, ph in ((3, 0.3), (11, 2.4)):  # resin ribs, two pixels, gently wavy
+        for base, ph in ((3, 0.3), (11, 2.4)):  # amber ribs, two pixels, gently wavy
             for x in range(16):
                 y = base + round(0.9 * math.sin(2 * math.pi * x / 16 + ph))
                 if dec and rnd.random() < 0.3:
                     continue
-                im.putpixel((x, y % 16), RESIN[4 if not dec else 2] if rnd.random() < 0.8 else RESIN[3])
-                im.putpixel((x, (y + 1) % 16), RESIN[2 if not dec else 1])
+                im.putpixel((x, y % 16), AMBER[4 if not dec else 2] if rnd.random() < 0.8 else AMBER[3])
+                im.putpixel((x, (y + 1) % 16), AMBER[2 if not dec else 1])
         if dec:
             crack(im, EARTH[0], [(9, 5), (9, 6), (10, 7), (10, 8), (2, 13), (3, 14)])
             overlay(im, MOSS, 107, 0.05, weights=(1, 1))
@@ -167,7 +171,7 @@ def make():
     im = bricks(MUDBRICK, 5, 111, mortar_light=True)
     overlay(im, MOSS, 112, 0.26, where=lambda x, y: y < 10 or (x + y) % 3 == 0)
     T["mossy_nest_bricks"] = im
-    T["resin_bricks"] = bricks(RESIN, 0, 113, face=(1, 3, 3, 1))
+    T["amber_bricks"] = bricks(AMBER, 0, 113, face=(1, 3, 3, 1))
     # chiseled: low-relief panel with a Myrmid head engraved one tone deep (chiseled tuff / carved sandstone feel)
     im = bricks(MUDBRICK, 5, 114, course=16, brick_w=16, offset=0, mortar_light=True)
     motif = ["..A......A..", "...A....A...", "....HHHH....", "...HHHHHH...", "...H.HH.H...", "...HHHHHH...",
@@ -234,24 +238,67 @@ def make():
                 t = max(0, t - 1)
             im.putpixel((x, y), WOOD[max(0, min(5, t))])
     for x, y in ((2, 1), (13, 1), (2, 9), (13, 9), (2, 5), (13, 13)):
-        im.putpixel((x, y), RESIN[2])
+        im.putpixel((x, y), AMBER[2])
     T["supply_crate_lid"] = im
-    T["glow_resin"] = surface(GLOW, 131, (1, 2, 4, 4, 3, 2), 0.55)
+    T["glowing_amber"] = surface(GLOW, 131, (1, 2, 4, 4, 3, 2), 0.55)
     im = bricks(CARVED, 1, 132, course=8, brick_w=16, offset=8, face=(1, 2, 4, 2, 1))
     for x in range(16):
-        im.putpixel((x, 9), RESIN[4])
+        im.putpixel((x, 9), AMBER[4])
     T["honeydew_trough_side"] = im
     im = surface(CARVED, 133, (1, 3, 4, 2), 0.5)
     for y in range(3, 13):
         for x in range(3, 13):
-            im.putpixel((x, y), RESIN[2] if (x + y) % 5 else RESIN[1])
+            im.putpixel((x, y), AMBER[2] if (x + y) % 5 else AMBER[1])
     T["honeydew_trough_top"] = im
-    T["honeydew_trough_inside"] = surface(RESIN[:6], 134, (1, 2, 4, 3, 1), 0.5)
+    T["honeydew_trough_inside"] = surface(AMBER[:6], 134, (1, 2, 4, 3, 1), 0.5)
     T["honeydew_fill"] = surface(HONEY, 135, (1, 3, 4, 2), 0.6)
+    # Serpentinite family (Ash culture): mottled green-grey stone with pale fibrous veins
+    im = surface(SERP, 141, (1, 2, 4, 5, 3, 2, 1), 0.55, stretch=(2, 1))
+    rnd = random.Random(142)
+    for start in ((0, 4), (3, 12)):
+        x, y = start
+        for _ in range(16):
+            im.putpixel((x % 16, y % 16), SERP_VEIN[rnd.choice((1, 2, 2, 3))])
+            x += 1
+            y += rnd.choice((0, 0, 1, -1))
+    T["serpentinite"] = im
+    im = surface(SERP, 143, (1, 3, 6, 4, 1), 0.65)
+    for i in range(16):
+        im.putpixel((i, 0), SERP[5]); im.putpixel((0, i), SERP[5])
+        im.putpixel((i, 15), SERP[1]); im.putpixel((15, i), SERP[1])
+    T["polished_serpentinite"] = im
+    T["serpentinite_bricks"] = bricks(SERP, 1, 144, course=8, brick_w=8, offset=4, face=(1, 2, 4, 2, 1))
+    im = bricks(SERP, 1, 144, course=8, brick_w=8, offset=4, face=(1, 2, 4, 2, 1))
+    crack(im, SERP[0], [(2, 1), (3, 2), (3, 3), (4, 5), (11, 9), (12, 10), (12, 11), (13, 13), (7, 12), (8, 13)])
+    T["cracked_serpentinite_bricks"] = im
+    im = bricks(SERP, 1, 145, course=16, brick_w=16, offset=0, face=(1, 2, 4, 2, 1))
+    for y in range(3, 13):  # vein lattice carving
+        for x in range(3, 13):
+            if (x + y) % 4 == 0 or (x - y) % 4 == 0:
+                im.putpixel((x, y), SERP[1] if (x + y) % 8 else SERP_VEIN[1])
+    for i in range(2, 14):
+        im.putpixel((i, 2), SERP[5]); im.putpixel((2, i), SERP[5]); im.putpixel((i, 13), SERP[1]); im.putpixel((13, i), SERP[1])
+    T["chiseled_serpentinite"] = im
+    # Red clay family (Red Clay culture)
+    T["red_clay"] = surface(REDCLAY, 151, (1, 2, 4, 5, 3, 2, 1), 0.6, stretch=(3, 1))
+    T["smooth_red_clay"] = surface(REDCLAY, 152, (1, 3, 6, 4, 1), 0.7)
+    T["red_clay_bricks"] = bricks(REDCLAY, 4, 153, course=4, brick_w=8, offset=4, mortar_light=True)
+    im = bricks(REDCLAY, 4, 154, course=16, brick_w=16, offset=0, mortar_light=True)
+    for y in range(4, 12):
+        for x in range(4, 12):
+            d = max(abs(x - 7.5), abs(y - 7.5))
+            if d in (3.5, 1.5):
+                im.putpixel((x, y), REDCLAY[1])
+            elif d == 2.5:
+                im.putpixel((x, y), REDCLAY[5])
+    T["chiseled_red_clay"] = im
+    im = surface(REDLOAM, 155, (1, 3, 6, 4, 2), 0.6, stretch=(2, 1))
+    overlay(im, REDCLAY, 156, 0.08, weights=(1, 1, 1))
+    T["red_loam"] = im
     return T
 
 
-SMOOTH_NAMES = {"smoothed_nest_earth", "clay_lining", "honeydew_fill"}
+SMOOTH_NAMES = {"smoothed_nest_earth", "clay_lining", "honeydew_fill", "smooth_red_clay"}
 
 
 def measure(im):

@@ -8,8 +8,8 @@
     "bugsbugsandmorebugs:smoothed_nest_earth_stairs",
     "bugsbugsandmorebugs:clay_lining",
     "bugsbugsandmorebugs:clay_lining_slab",
-    "bugsbugsandmorebugs:resin_reinforced_nest_earth",
-    "bugsbugsandmorebugs:decayed_resin_reinforced_nest_earth",
+    "bugsbugsandmorebugs:amber_reinforced_nest_earth",
+    "bugsbugsandmorebugs:decayed_amber_reinforced_nest_earth",
     "bugsbugsandmorebugs:fungal_bed",
     "bugsbugsandmorebugs:lapilli",
     "bugsbugsandmorebugs:loam",
@@ -17,6 +17,8 @@
     "bugsbugsandmorebugs:coarse_loam",
     "bugsbugsandmorebugs:rooted_loam",
     "bugsbugsandmorebugs:tilled_loam",
-    "bugsbugsandmorebugs:silt"
+    "bugsbugsandmorebugs:silt",
+    "bugsbugsandmorebugs:red_clay",
+    "bugsbugsandmorebugs:red_loam"
   ]
 }

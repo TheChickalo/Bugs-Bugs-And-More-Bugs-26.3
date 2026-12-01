@@ -2,7 +2,7 @@
   "values": [
     "bugsbugsandmorebugs:nest_brick_wall",
     "bugsbugsandmorebugs:mossy_nest_brick_wall",
-    "bugsbugsandmorebugs:resin_brick_wall",
+    "bugsbugsandmorebugs:amber_brick_wall",
     "bugsbugsandmorebugs:carved_nest_stone_wall",
     "bugsbugsandmorebugs:dacite_wall",
     "bugsbugsandmorebugs:polished_dacite_wall",
@@ -28,6 +28,9 @@
     "bugsbugsandmorebugs:limestone_wall",
     "bugsbugsandmorebugs:rubbled_limestone_wall",
     "bugsbugsandmorebugs:polished_limestone_wall",
-    "bugsbugsandmorebugs:limestone_brick_wall"
+    "bugsbugsandmorebugs:limestone_brick_wall",
+    "bugsbugsandmorebugs:serpentinite_brick_wall",
+    "bugsbugsandmorebugs:smooth_red_clay_wall",
+    "bugsbugsandmorebugs:red_clay_brick_wall"
   ]
 }

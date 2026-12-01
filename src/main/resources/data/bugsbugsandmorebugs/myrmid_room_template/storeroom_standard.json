@@ -6,13 +6,13 @@
   6,
   15
  ],
- "notes": "Supply crates in single-crate alcoves along resin-brick walls; 3-wide transport aisle kept clear; one hanging lantern. Specialisation (food / building / agricultural / trade) is a goods tag on the room, not a different shape.",
+ "notes": "Supply crates in single-crate alcoves along amber-brick walls; 3-wide transport aisle kept clear; one hanging lantern. Specialisation (food / building / agricultural / trade) is a goods tag on the room, not a different shape.",
  "legend": {
   " ": "keep existing block (surrounding geology)",
   ".": "minecraft:air",
   "L": "bugsbugsandmorebugs:lantern_bulb",
-  "Q": "bugsbugsandmorebugs:resin_bricks",
-  "R": "bugsbugsandmorebugs:resin_reinforced_nest_earth",
+  "Q": "bugsbugsandmorebugs:amber_bricks",
+  "R": "bugsbugsandmorebugs:amber_reinforced_nest_earth",
   "S": "bugsbugsandmorebugs:smoothed_nest_earth",
   "A": "bugsbugsandmorebugs:supply_crate[facing=east]",
   "B": "bugsbugsandmorebugs:supply_crate[facing=north]",
