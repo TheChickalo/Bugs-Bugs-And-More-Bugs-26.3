@@ -16,13 +16,13 @@ dec9892d0130a37d76ea77dc9fb77f8ed450e7cb data/minecraft/tags/block/leaves.json
 0d0246c72ec1812fcbc2f1cf8a9718be200c199e data/minecraft/tags/block/logs.json
 027c4d6c52cca197b8e0edcbfdff7c3179cbf059 data/minecraft/tags/block/mineable/axe.json
 081dacb2102179cfaa2f62d4702aee218f55a68f data/minecraft/tags/block/mineable/hoe.json
-0e25252f172d5d691cc0d942175882a796b39d73 data/minecraft/tags/block/mineable/pickaxe.json
-e2172768fe560da4ae25f0b7ab277e7f0ab2b754 data/minecraft/tags/block/mineable/shovel.json
+4f52149451d3c3857e17cb2799b12b6c9fdff871 data/minecraft/tags/block/mineable/pickaxe.json
+ac76efbd89498986933bdb554f608d0539f5131f data/minecraft/tags/block/mineable/shovel.json
 6217088ac76790b6db440b9cf1f2951325e4ea34 data/minecraft/tags/block/planks.json
 d2de79df3cb31f72563da8041bb1066f565dc98a data/minecraft/tags/block/prevents_nearby_leaf_decay.json
 186f7634ebf90cca77d80c360070631e83326991 data/minecraft/tags/block/saplings.json
 d98e7d10021d38b42837a9704b1854ac0faea39b data/minecraft/tags/block/stone_ore_replaceables.json
-4c05032713f17306a68f711e10e728b7112f7d17 data/minecraft/tags/block/walls.json
+049727196a39e2dbbc17760e809a3e507712593d data/minecraft/tags/block/walls.json
 bb34a2f6d8b192e4c4bbeb6eb7dcdb89f8727354 data/minecraft/tags/block/wooden_buttons.json
 226e4a667c0d81aed6a976cf59554699d4fff62e data/minecraft/tags/block/wooden_doors.json
 8350c8f9556afdb258bff82dfe1e43f8304ad324 data/minecraft/tags/block/wooden_fences.json

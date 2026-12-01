@@ -27,7 +27,7 @@ final class MyrmidHangingPlacement {
 
     static int place(ServerLevel level, Map<BlockPos, BlockState> pending) {
         List<BlockPos> order = new ArrayList<>(pending.keySet());
-        order.sort(Comparator.comparingInt(BlockPos::getY).reversed());
+        order.sort(Comparator.comparingInt((BlockPos pos) -> pos.getY()).reversed());
         int placed = 0;
         for (BlockPos p : order) {
             BlockState s = pending.get(p);
