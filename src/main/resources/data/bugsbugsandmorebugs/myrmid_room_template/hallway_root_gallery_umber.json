@@ -20,7 +20,6 @@
   "E": "bugsbugsandmorebugs:packed_nest_earth",
   "G": "bugsbugsandmorebugs:loam",
   "L": "bugsbugsandmorebugs:lantern_bulb",
-  "O": "bugsbugsandmorebugs:glowing_amber",
   "S": "bugsbugsandmorebugs:smoothed_nest_earth",
   "b": "bugsbugsandmorebugs:mossy_nest_bricks",
   "d": "bugsbugsandmorebugs:rooted_loam",
@@ -58,7 +57,7 @@
    "  mr...dd    Jd ",
    " E.......EArA..E",
    "E..............A",
-   "G...EOd........d",
+   "G...EEd........d",
    "G.Em   GJ..d.md ",
    " E       bE E   "
   ],
@@ -67,7 +66,7 @@
    "    EdE         ",
    "  EE...Jm    br ",
    " d.......EEEm.HE",
-   "E.....H........A",
+   "E.....H......H.A",
    "G.HmmJAE..H.H..b",
    "E.J     E..b.EE ",
    " E       EE d   "
@@ -77,9 +76,9 @@
    "    dEr         ",
    "  bEH..EE    bE ",
    " dF.FFFFFEdGEBId",
-   "m.F..FIBFHBFFLFm",
+   "m.F..FIBFHBFFIFm",
    "b.ImrEEd..IFIF.d",
-   "JBE     EFFAFdd ",
+   "JBE     EFLAFdd ",
    " E       EE E   "
   ],
   [

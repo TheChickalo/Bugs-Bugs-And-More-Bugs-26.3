@@ -19,6 +19,7 @@
   "H": "bugsbugsandmorebugs:cracked_rhyolite_bricks",
   "I": "bugsbugsandmorebugs:red_clay_brick_slab[type=bottom]",
   ".": "minecraft:air",
+  "L": "bugsbugsandmorebugs:lantern_bulb",
   "O": "bugsbugsandmorebugs:glowing_amber",
   "Q": "bugsbugsandmorebugs:amber_bricks",
   "R": "bugsbugsandmorebugs:amber_reinforced_nest_earth",
@@ -50,7 +51,7 @@
    "D..DDBH  ",
    "H.....IC ",
    " HDG..CE ",
-   "    OC   ",
+   "    ACG  ",
    "         ",
    "         ",
    "         "
@@ -60,7 +61,7 @@
    "B..DADRH ",
    "G.......R",
    " DAG...IA",
-   "    DCEE ",
+   "    DOEE ",
    "      EE ",
    "         ",
    "         "
@@ -71,14 +72,14 @@
    "G.BB....H",
    " D D....H",
    "    GC..A",
-   "      EID",
+   "     rEID",
    "      CR ",
    "         "
   ],
   [
    "         ",
    "      AD ",
-   " D  AH..A",
+   " D  AHL.A",
    "    BD..F",
    "     C..B",
    "    DE..D",
@@ -90,8 +91,8 @@
    "         ",
    "      BF ",
    "     A..D",
-   "     C..H",
-   "    D...H",
+   "    HC..H",
+   "   HD...H",
    "   EI...R",
    "    BGRA "
   ],

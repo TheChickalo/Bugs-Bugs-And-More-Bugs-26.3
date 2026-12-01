@@ -112,7 +112,7 @@ public class ModBlocks {
     public static final Block CAVE_FERN = registerBlock("cave_fern", p -> new CaveClusterBlock(p.noCollision().noOcclusion().instabreak().sound(SoundType.GRASS)));
     public static final Block CAVE_MOSS = registerBlock("cave_moss", p -> new Block(p.strength(0.1F).sound(SoundType.MOSS)));
     public static final Block CAVE_LILY = registerBlock("cave_lily", p -> new CaveClusterBlock(p.noCollision().noOcclusion().instabreak().sound(SoundType.GRASS)));
-    public static final Block CRYSTAL_CLUSTER = registerBlock("crystal_cluster", p -> new CaveClusterBlock(p.noCollision().noOcclusion().strength(1.0F).sound(SoundType.AMETHYST_CLUSTER).requiresCorrectToolForDrops()));
+    public static final Block CRYSTAL_CLUSTER = registerBlock("crystal_cluster", p -> new CrystalClusterBlock(p.noOcclusion().strength(1.0F).sound(SoundType.AMETHYST_CLUSTER).requiresCorrectToolForDrops()));
     public static final Block SUBTERRANEAN_WATERWEED = registerBlock("subterranean_waterweed", p -> new SubterraneanWaterweedBlock(p.noCollision().noOcclusion().instabreak().sound(SoundType.GRASS)));
 
     // Rhyolite family

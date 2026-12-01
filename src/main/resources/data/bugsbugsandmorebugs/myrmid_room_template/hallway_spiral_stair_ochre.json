@@ -19,10 +19,9 @@
   "H": "bugsbugsandmorebugs:limestone_brick_stairs[facing=east,half=bottom]",
   "I": "bugsbugsandmorebugs:limestone_brick_stairs[facing=north,half=bottom]",
   "J": "bugsbugsandmorebugs:limestone_brick_stairs[facing=west,half=bottom]",
-  "M": "bugsbugsandmorebugs:limestone_brick_stairs[facing=south,half=bottom]",
+  "L": "bugsbugsandmorebugs:limestone_brick_stairs[facing=south,half=bottom]",
   ".": "minecraft:air",
   "K": "bugsbugsandmorebugs:carved_nest_stone",
-  "L": "bugsbugsandmorebugs:lantern_bulb",
   "O": "bugsbugsandmorebugs:glowing_amber",
   "S": "bugsbugsandmorebugs:smoothed_nest_earth",
   "W": "bugsbugsandmorebugs:weathered_carved_nest_stone"
@@ -47,19 +46,19 @@
    " BBKCB   ",
    "B...FIB  ",
    " KD...A  ",
-   "   ODA   "
+   "   KDA   "
   ],
   [
    "    AD   ",
    " BKCJ.D  ",
    "B...F.B  ",
    " BB...A  ",
-   "   EDA   "
+   "   EOA   "
   ],
   [
    "   KBB   ",
    " AB...B  ",
-   "W.CMF.D  ",
+   "W.CLF.D  ",
    " A B.GK  ",
    "    BA   "
   ],
@@ -72,7 +71,7 @@
   ],
   [
    "   AB    ",
-   "  DL.D   ",
+   "  D..D   ",
    "  B.FIBC ",
    "  A...B  ",
    "   BKB   "
@@ -88,7 +87,7 @@
    "         ",
    "     ABA ",
    "   AF...D",
-   "   AG.OB ",
+   "   AG.BB ",
    "    AB   "
   ],
   [

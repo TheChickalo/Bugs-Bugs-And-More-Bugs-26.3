@@ -17,8 +17,6 @@
   "H": "bugsbugsandmorebugs:cave_root_strands[base=false,tip=true]",
   "I": "bugsbugsandmorebugs:packed_nest_earth_slab[type=bottom]",
   "J": "bugsbugsandmorebugs:cave_root_strands[base=true,tip=false]",
-  "K": "bugsbugsandmorebugs:glowworm_threads[base=false,tip=true]",
-  "M": "bugsbugsandmorebugs:glowworm_threads[base=true,tip=false]",
   ".": "minecraft:air",
   "E": "bugsbugsandmorebugs:packed_nest_earth",
   "G": "bugsbugsandmorebugs:loam",
@@ -27,7 +25,7 @@
   "S": "bugsbugsandmorebugs:smoothed_nest_earth",
   "b": "bugsbugsandmorebugs:mossy_nest_bricks",
   "d": "bugsbugsandmorebugs:rooted_loam",
-  "N": "bugsbugsandmorebugs:coarse_loam",
+  "K": "bugsbugsandmorebugs:coarse_loam",
   "m": "bugsbugsandmorebugs:cave_moss",
   "r": "bugsbugsandmorebugs:decayed_amber_reinforced_nest_earth"
  },
@@ -62,7 +60,7 @@
    "E....DIES       ",
    "E.....ISS       ",
    "G....CIES       ",
-   " dNGNbm         "
+   " dKGKbm         "
   ],
   [
    "                ",
@@ -70,7 +68,7 @@
    "d.......ISEddSS ",
    "m..H....IdSSSAd ",
    "b.......ISAESES ",
-   " mEbEOEEE       "
+   " mEbEEEEE       "
   ],
   [
    "       E        ",
@@ -78,7 +76,7 @@
    " d.............A",
    "mB.J...........d",
    "d..............d",
-   " GAEdEbEmEddAbE "
+   " GAEdEbOmEddAbE "
   ],
   [
    "              E ",
@@ -93,15 +91,15 @@
    "      mbEdEmmEE ",
    "    Ed..H....H.E",
    "    Ed.F......HE",
-   "    EE....K....r",
-   "      dEEAEdENd "
+   "    EE.........r",
+   "      dEEAEdEKd "
   ],
   [
    "                ",
    "        GrEbEEm ",
    "      EEJF...J.m",
-   "      ddF....LJE",
-   "      Ed..M..B.d",
+   "      ddF.....JE",
+   "      Ed..L..B.d",
    "        EEAdGbA "
   ],
   [

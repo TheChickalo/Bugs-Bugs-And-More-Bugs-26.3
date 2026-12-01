@@ -54,14 +54,14 @@
    "K.....FBC       ",
    "B.....FCC       ",
    "D.....FCC       ",
-   " BKGOAA         "
+   " BKGDAA         "
   ],
   [
    " ABGBBAGB       ",
    "B.......FCCSSCC ",
    "W.......FCCCBCB ",
    "K.......FCCBBCC ",
-   " AAGBAAGB       "
+   " AAGBOAGB       "
   ],
   [
    "  BGAADGADEGAAA ",
@@ -81,13 +81,13 @@
    "      AGAABGKBB ",
    "    EA.......I.B",
    "    AA........IB",
-   "    AA.........D",
+   "    AA.L.......D",
    "      KGABBGAAA "
   ],
   [
    "       XDDKGBBD ",
    "      AX.....J.B",
-   "      EX..L...JK",
+   "      EX......JK",
    "      AX.......A",
    "       XABKGEBB "
   ],

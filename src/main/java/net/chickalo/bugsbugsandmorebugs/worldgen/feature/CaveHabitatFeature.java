@@ -6,6 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.chickalo.bugsbugsandmorebugs.block.ModBlocks;
 import net.chickalo.bugsbugsandmorebugs.block.custom.CaveHangingBlock;
 import net.chickalo.bugsbugsandmorebugs.block.custom.CaveSpeleothemBlock;
+import net.chickalo.bugsbugsandmorebugs.block.custom.LanternPlantBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
@@ -158,7 +159,8 @@ public record CaveHabitatFeature(int kind) implements Feature {
         boolean changed=false;
         for(int i=0;i<length;i++){
             BlockPos p=at.below(i);
-            BlockState s=(i==length-1?ModBlocks.LANTERN_BULB:ModBlocks.LANTERN_VINE).defaultBlockState();
+            BlockState s=i==length-1?ModBlocks.LANTERN_BULB.defaultBlockState()
+                    :ModBlocks.LANTERN_VINE.defaultBlockState().setValue(LanternPlantBlock.BASE,i==0);
             if(!s.canSurvive(l,p))break;
             changed|=l.setBlock(p,s,2);
         }

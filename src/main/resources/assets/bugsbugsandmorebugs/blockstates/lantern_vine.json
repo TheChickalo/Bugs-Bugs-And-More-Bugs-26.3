@@ -1,6 +1,9 @@
 {
   "variants": {
-    "": {
+    "base=true": {
+      "model": "bugsbugsandmorebugs:block/lantern_vine_base"
+    },
+    "base=false": {
       "model": "bugsbugsandmorebugs:block/lantern_vine"
     }
   }

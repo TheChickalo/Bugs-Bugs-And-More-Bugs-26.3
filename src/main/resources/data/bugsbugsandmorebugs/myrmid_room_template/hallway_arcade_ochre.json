@@ -20,7 +20,6 @@
   "I": "bugsbugsandmorebugs:flowstone_curtain[base=true,tip=false]",
   ".": "minecraft:air",
   "K": "bugsbugsandmorebugs:carved_nest_stone",
-  "L": "bugsbugsandmorebugs:lantern_bulb",
   "M": "bugsbugsandmorebugs:nest_mosaic",
   "O": "bugsbugsandmorebugs:glowing_amber",
   "S": "bugsbugsandmorebugs:smoothed_nest_earth",
@@ -51,7 +50,7 @@
    "A..............B",
    "B..............A",
    "A..............B",
-   " DKFOAAFEKAFAAB "
+   " DKFDOAFEKAFAAB "
   ],
   [
    "                ",
@@ -65,7 +64,7 @@
    "                ",
    "                ",
    " ABWBBEAACCEBCW ",
-   "W.........L.GI.B",
+   "W...........GI.B",
    " AADCAKEBAEBEAA ",
    "                "
   ],

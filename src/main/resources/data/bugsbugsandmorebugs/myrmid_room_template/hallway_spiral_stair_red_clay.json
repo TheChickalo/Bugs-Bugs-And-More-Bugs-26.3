@@ -20,10 +20,9 @@
   "I": "bugsbugsandmorebugs:cracked_rhyolite_bricks",
   "J": "bugsbugsandmorebugs:red_clay_brick_stairs[facing=east,half=bottom]",
   "K": "bugsbugsandmorebugs:red_clay_brick_stairs[facing=north,half=bottom]",
-  "M": "bugsbugsandmorebugs:red_clay_brick_stairs[facing=west,half=bottom]",
-  "N": "bugsbugsandmorebugs:red_clay_brick_stairs[facing=south,half=bottom]",
+  "L": "bugsbugsandmorebugs:red_clay_brick_stairs[facing=west,half=bottom]",
+  "M": "bugsbugsandmorebugs:red_clay_brick_stairs[facing=south,half=bottom]",
   ".": "minecraft:air",
-  "L": "bugsbugsandmorebugs:lantern_bulb",
   "O": "bugsbugsandmorebugs:glowing_amber",
   "Q": "bugsbugsandmorebugs:amber_bricks",
   "R": "bugsbugsandmorebugs:amber_reinforced_nest_earth",
@@ -49,19 +48,19 @@
    " IADED   ",
    "I...CKD  ",
    " ID...D  ",
-   "   OAR   "
+   "   BAR   "
   ],
   [
    "    AB   ",
-   " ABAM.R  ",
+   " ABAL.R  ",
    "H...C.D  ",
    " DA...R  ",
-   "   DDD   "
+   "   DOD   "
   ],
   [
    "   HDR   ",
    " RR...R  ",
-   "H.BNC.I  ",
+   "H.BMC.I  ",
    " D E..D  ",
    "    HA   "
   ],
@@ -74,7 +73,7 @@
   ],
   [
    "   ID    ",
-   "  BL.R   ",
+   "  B..R   ",
    "  R.CKCC ",
    "  D...D  ",
    "   BID   "
@@ -90,7 +89,7 @@
    "         ",
    "     RDD ",
    "   RC...D",
-   "   A..OI ",
+   "   A..RI ",
    "    DH   "
   ],
   [

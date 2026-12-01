@@ -270,6 +270,7 @@ class Carver:
                 if self.is_rock(q) and all(n in new_free or (self.is_rock(n) and n not in self.free) for n in nbrs):
                     new_free.add(q)
         self.free |= new_free
+        slab_rows = set()
         for c, wy, half, s, _top in cells:
             st = self.style(*c)
             fl = (c[0], wy - 1, c[1])
@@ -277,16 +278,28 @@ class Carver:
                 self.put(fl, st.floor(*c))
             if half and (c[0], wy, c[1]) not in self.free:
                 self.put((c[0], wy, c[1]), st.slab("bottom"))
+                slab_rows.add((c[0], wy, c[1]))
         for p in new_free:
             if self.get(p) != air and not _fixture(self.get(p)):
                 self.put(p, ".")
-        for (x, y, z) in new_free:
-            for dx, dy, dz in ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (0, 1, 0), (0, -1, 0)):
-                q = (x + dx, y + dy, z + dz)
-                if q in self.free or not self.is_rock(q):
-                    continue
-                st = self.style(q[0], q[2])
-                self.put(q, st.ceiling(q[0], q[2], q[1]) if dy == 1 else st.floor(q[0], q[2]) if dy == -1 else st.wall(*q))
+
+        def wall_fill(cells):
+            for (x, y, z) in cells:
+                for dx, dy, dz in ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (0, 1, 0), (0, -1, 0)):
+                    q = (x + dx, y + dy, z + dz)
+                    if q in self.free or not self.is_rock(q):
+                        continue
+                    st = self.style(q[0], q[2])
+                    self.put(q, st.ceiling(q[0], q[2], q[1]) if dy == 1 else
+                             st.floor(q[0], q[2]) if dy == -1 else st.wall(*q))
+
+        wall_fill(new_free)
+        if slab_rows:
+            # Half-step slab rows sit one below new_free's own floor and are never full-solid, so - like the
+            # stair-transition row below - they need the same explicit neighbour fill; otherwise a slab at the
+            # edge of the passage can leave its flanking side wall unchecked and open.
+            self.free |= slab_rows
+            wall_fill(slab_rows)
         if stairs:
             pairs = [(a, b) for a, b in zip(segs, segs[1:])]
             for a, b in pairs:
@@ -296,10 +309,15 @@ class Carver:
                 d = (hi["c"][0] - lo["c"][0], hi["c"][1] - lo["c"][1])
                 if d not in FACE:
                     continue
-                for c in hi["cross"]:
-                    p = (c[0], self.y0 + lo["hh"] // 2, c[1])
+                # This step's row sits one block below `hi`'s own floor - a seam between the two segments'
+                # carved columns that `new_free` never covered, so without this it never got the same
+                # neighbour wall/ceiling/floor fill as everything else, leaving a hole beside the stairs.
+                row = [(c[0], self.y0 + lo["hh"] // 2, c[1]) for c in hi["cross"]]
+                for c, p in zip(hi["cross"], row):
                     if p not in self.free:
                         self.put(p, self.style(*c).stairs(FACE[d], "bottom"))
+                self.free |= set(row)
+                wall_fill(row)
         return new_free
 
     # -- decoration ---------------------------------------------------------------------------------------
@@ -329,14 +347,28 @@ class Carver:
 
     def lights(self, segs, every):
         air = PALETTE["."]
-        for i, s in enumerate(segs):
-            if not every or i % every != every // 2:
+        if not every:
+            return
+        for w in range(len(segs) // every + 1):
+            # A natural hanging light (lantern/glowworm/strands - these read as living plant growth, not
+            # fixtures) never lands on a perfectly periodic, dead-centre grid: each window gets a jittered
+            # offset along the corridor and sideways, and is sometimes skipped outright. The embedded wall
+            # sconce branch below is a built fixture, so it keeps its regular rhythm.
+            i = w * every + int(h01(self.seed, "lightjit", w) * every)
+            if i >= len(segs):
                 continue
+            s = segs[i]
             st = self.style(*s["c"])
             lp = st.p["lighting"]
             wy = self.y0 + s["hh"] // 2
-            top = (s["c"][0], wy + s["h"] - 1, s["c"][1])
-            if lp.get("tone") == "cool" or (i // every) % 2:
+            if lp.get("tone") == "cool" or w % 2:
+                if h01(self.seed, "lightskip", w) < 0.15:
+                    continue
+                px, pz, lo, hi = self._side(s)
+                lat = 0
+                if hi - lo > 2:
+                    lat = lo + 1 + int(h01(self.seed, "lightlat", w) * (hi - lo - 1))
+                top = (s["c"][0] + px * lat, wy + s["h"] - 1, s["c"][1] + pz * lat)
                 if top in self.free and self.get(top) == air and full_solid(self.get((top[0], top[1] + 1, top[2]))):
                     dangle(self.w.blocks, top, PALETTE[st.light("hanging")], self.seed, floor_gap=2,
                            free=lambda q: q in self.free and self.get(q) == air)

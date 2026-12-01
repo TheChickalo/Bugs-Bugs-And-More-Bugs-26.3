@@ -17,8 +17,6 @@
   ".": "minecraft:air",
   "E": "bugsbugsandmorebugs:packed_nest_earth",
   "G": "bugsbugsandmorebugs:loam",
-  "L": "bugsbugsandmorebugs:lantern_bulb",
-  "O": "bugsbugsandmorebugs:glowing_amber",
   "S": "bugsbugsandmorebugs:smoothed_nest_earth",
   "b": "bugsbugsandmorebugs:mossy_nest_bricks",
   "d": "bugsbugsandmorebugs:rooted_loam",
@@ -52,7 +50,7 @@
    "b..AEbA  ",
    "E.....FS ",
    " EmE..SE ",
-   "    dE   ",
+   "    dEG  ",
    "         ",
    "         ",
    "         "
@@ -62,7 +60,7 @@
    "E..EGEEr ",
    "E.......m",
    " mAm...FG",
-   "    HOdS ",
+   "    HEdS ",
    "      ES ",
    "         ",
    "         "
@@ -73,7 +71,7 @@
    "m.dE....E",
    " m m.B..G",
    "    EE..E",
-   "      EFG",
+   "     rEFG",
    "      Sd ",
    "         "
   ],
@@ -92,8 +90,8 @@
    "         ",
    "      dG ",
    "     m..A",
-   "     E..E",
-   "    SC..r",
+   "    dE..E",
+   "   ESC..r",
    "   SFC..E",
    "    AbEE "
   ],
@@ -114,7 +112,7 @@
    "         ",
    "    EEE  ",
    "   d...E ",
-   "  E..L.d ",
+   "  E....d ",
    "   EmEd  "
   ],
   [

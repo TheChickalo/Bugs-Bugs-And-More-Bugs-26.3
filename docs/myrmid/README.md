@@ -73,3 +73,19 @@ interrupted earlier pass had set to `0.6` was reverted to `1.0` after it was fou
 several ochre/ash rooms — the "taller, not wider" request is delivered at the individual nest's geometry instead,
 which doesn't carry that regression risk; and "resin" is renamed to "amber" throughout (old block/item ids kept as
 registry aliases for save compatibility).
+
+### Round 5.1: stair/slab wall gaps, hanging-light variety, crystal hitbox
+- `Carver.carve()`'s half-step slab row and stairway-transition row sat one block below `new_free`'s own floor, a
+  seam the standard neighbour wall/ceiling/floor fill never covered (it only runs against `new_free` cells). A stair
+  or slab placed at the edge of a passage could leave its flanking side wall unchecked and open. Both rows are now
+  folded into `self.free` and given the same neighbour fill as everything else.
+- `lights()` placed hanging lanterns/glowworms at an exactly periodic, dead-centre position down every corridor -
+  a visibly man-made, ruler-straight line for something meant to read as living growth. Hanging lights (not the
+  embedded wall sconce branch, which is a built fixture and keeps its rhythm) now get a seeded window jitter, an
+  occasional skip, and lateral offset within the passage.
+- `LanternPlantBlock`'s vine segment gained a `base` state (mirroring the `base`/`tip` pattern `CaveHangingBlock`
+  and `HangingAccentBlock` already used): the segment actually gripping the ceiling now gets a distinct root-tuft
+  texture instead of every vine segment in every chain reusing one identical strand texture.
+- `CRYSTAL_CLUSTER` had no collision at all; it now uses a small amethyst-cluster-style hitbox
+  (`Block.box(4,0,4,12,7,12)`) via a new `CrystalClusterBlock`, while the other `CaveClusterBlock` plants
+  (glowshroom, ferns, cave lily) stay walk-through.

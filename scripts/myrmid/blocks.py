@@ -99,6 +99,7 @@ COLLISION = {
     m("anemone_flowers"): 0.0, m("bellflowers"): 0.0, m("hanging_forest_moss"): 0.0,
     m("honeydew_trough"): 7 / 16,
     m("scentnode"): 11 / 16,
+    m("crystal_cluster"): 7 / 16,  # CrystalClusterBlock.SHAPE: Block.box(4,0,4,12,7,12), amethyst-style hitbox
 }
 
 FIXTURE_ROOM = {  # mirrors data/bugsbugsandmorebugs/tags/block/myrmid_room/*.json
@@ -122,7 +123,7 @@ FLUID = 3.0  # sentinel: fluids are never floor, never support (mirrors MyrmidCh
 # building material). Everything else must be registered by the mod.
 VANILLA_ALLOWED = {"minecraft:air", "minecraft:moss_block", "minecraft:moss_carpet", "minecraft:water"}
 COLLISION.update({"minecraft:moss_carpet": 1 / 16, "minecraft:moss_block": 1.0, "minecraft:water": FLUID})
-NO_COLLISION_WORDS = ("flowstone_curtain", "speleothem", "crystal_cluster", "glowshroom", "fern", "flowers",
+NO_COLLISION_WORDS = ("flowstone_curtain", "speleothem", "glowshroom", "fern", "flowers",
                       "clover", "liverwort", "strands", "threads", "bulb", "vine", "hanging_forest_moss")
 
 
