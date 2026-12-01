@@ -26,6 +26,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidNetwork;
 
 /** Physical blocks and persistent visual states for the first colony asset delivery.
  * Colony ownership, brood, inventories and job AI are deliberately independent of the models.
@@ -393,10 +394,10 @@ public final class MyrmidColonyBlocks {
         }
         @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
             if (level instanceof ServerLevel server) {
-                net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidNetwork net = net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidNetwork.get(server);
+                MyrmidNetwork net = MyrmidNetwork.get(server);
                 String cid = net.colonyOf(pos);
                 MyrmidColonyData.Colony colony = cid == null ? null : MyrmidColonyData.get(server).byId(cid);
-                String status = net.stateOf(pos);
+                String status = String.valueOf(net.stateOf(pos));
                 player.sendOverlayMessage(Component.literal(colony == null
                     ? "Unregistered Scentnode."
                     : "Colony " + colony.id().substring(0, 8) + " | node " + status));

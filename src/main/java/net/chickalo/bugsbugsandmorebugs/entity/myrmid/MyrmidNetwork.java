@@ -82,11 +82,11 @@ public final class MyrmidNetwork extends SavedData {
     /** Colony whose territory covers pos, nearest element wins overlaps (ties: lexicographically smallest id). */
     public MyrmidColonyData.Colony owner(MyrmidColonyData data, BlockPos pos) {
         MyrmidColonyData.Colony best = null;
-        long bestDist = Long.MAX_VALUE;
+        double bestDist = Double.MAX_VALUE;
         for (MyrmidColonyData.Colony c : data.all()) {
             for (BlockPos e : elements(c)) {
                 if (!covers(e, pos)) continue;
-                long d = e.distSqr(pos);
+                double d = e.distSqr(pos);
                 if (best == null || d < bestDist || (d == bestDist && c.id().compareTo(best.id()) < 0)) { best = c; bestDist = d; }
             }
         }
@@ -96,11 +96,11 @@ public final class MyrmidNetwork extends SavedData {
     /** Colony recruiting at pos: same union-of-elements idea, smaller radius. */
     public MyrmidColonyData.Colony recruiter(MyrmidColonyData data, BlockPos pos) {
         MyrmidColonyData.Colony best = null;
-        long bestDist = Long.MAX_VALUE;
+        double bestDist = Double.MAX_VALUE;
         for (MyrmidColonyData.Colony c : data.all()) {
             for (BlockPos e : elements(c)) {
                 if (!covers(e, pos, RECRUIT, V)) continue;
-                long d = e.distSqr(pos);
+                double d = e.distSqr(pos);
                 if (best == null || d < bestDist || (d == bestDist && c.id().compareTo(best.id()) < 0)) { best = c; bestDist = d; }
             }
         }
@@ -110,9 +110,9 @@ public final class MyrmidNetwork extends SavedData {
     /** Where a worker outside the territory heads home to: the nearest connected element, not always the anchor. */
     public BlockPos nearestSection(MyrmidColonyData.Colony colony, BlockPos from) {
         BlockPos best = colony.anchor();
-        long bestDist = best.distSqr(from);
+        double bestDist = best.distSqr(from);
         for (BlockPos e : elements(colony)) {
-            long d = e.distSqr(from);
+            double d = e.distSqr(from);
             if (d < bestDist) { best = e; bestDist = d; }
         }
         return best;
