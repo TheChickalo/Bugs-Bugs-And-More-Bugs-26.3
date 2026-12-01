@@ -26,8 +26,13 @@ public class LanternPlantBlock extends Block {
         this.vine=vine;
         if (vine) registerDefaultState(stateDefinition.any().setValue(BASE,true));
     }
-    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder) {
-        if (vine) builder.add(BASE);
+    // Block builds its state definition in its constructor, before the vine field is initialized.
+    // Use a distinct subclass so the property is registered without consulting instance fields.
+    public static final class Vine extends LanternPlantBlock {
+        public Vine(Properties properties) { super(true, properties); }
+        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder) {
+            builder.add(BASE);
+        }
     }
     @Override protected boolean canSurvive(BlockState state,LevelReader level,BlockPos pos) {
         BlockPos above=pos.above();
