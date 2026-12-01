@@ -16,8 +16,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
 
 /**
- * Small, contained volcanic seeps with lava only in fully enclosed rock cells.
- * Lapilli, basalt, and magma surround some vents. No lava river or loose pools.
+ * Small, contained volcanic seeps and pools with a natural magma, basalt and red clay rim.
+ * Every lava source has a solid floor and rock on every horizontal side before carving.
  */
 public record VolcanicVentFeature(boolean foothills) implements Feature {
     public static final MapCodec<VolcanicVentFeature> CODEC =
@@ -36,7 +36,7 @@ public record VolcanicVentFeature(boolean foothills) implements Feature {
         BlockPos center=new BlockPos(x,y,z);
         if (!belongs(level, center) || !bareRock(level, center)) return false;
 
-        int radius=foothills ? 2 + random.nextInt(2) : 2 + random.nextInt(3);
+        int radius=foothills ? 2 + random.nextInt(3) : 3 + random.nextInt(3);
         int changed=0;
         for (int dx=-radius; dx<=radius; dx++) {
             for (int dz=-radius; dz<=radius; dz++) {
@@ -48,32 +48,45 @@ public record VolcanicVentFeature(boolean foothills) implements Feature {
                 BlockPos at=new BlockPos(bx,by,bz);
                 if(!belongs(level,at) || !bareRock(level,at))continue;
                 float roll=random.nextFloat();
-                BlockState next=roll<0.13F
+                BlockState next=roll<0.26F
                         ? Blocks.MAGMA_BLOCK.defaultBlockState()
-                        : roll<0.39F ? ModBlocks.LAPILLI.defaultBlockState()
-                        : roll<0.56F ? Blocks.BASALT.defaultBlockState()
-                        : roll<0.72F ? ModBlocks.DACITE.defaultBlockState()
-                        : ModBlocks.RHYOLITE.defaultBlockState();
+                        : roll<0.50F ? ModBlocks.LAPILLI.defaultBlockState()
+                        : roll<0.68F ? Blocks.BASALT.defaultBlockState()
+                        : roll<0.84F ? ModBlocks.CLAY_LINING.defaultBlockState()
+                        : ModBlocks.DACITE.defaultBlockState();
                 if(!level.getBlockState(at).equals(next)
                         && level.setBlock(at,next,2))changed++;
             }
         }
 
-        // Occasional single lava source in rock below the air surface. The
-        // surrounding four cells must remain solid at lava's exact Y to prevent
-        // exposed flowing sheets, especially on steep mountain slopes.
-        if(random.nextFloat()<(foothills?0.22F:0.40F)) {
-            BlockPos pool=new BlockPos(x,y,z);
-            if (sealed(level,pool)) {
-                for(Direction dir:Direction.Plane.HORIZONTAL) {
-                    BlockPos edge=pool.relative(dir);
-                    if (bareRock(level,edge)) {
-                        level.setBlock(edge, random.nextBoolean()
-                                ? Blocks.MAGMA_BLOCK.defaultBlockState()
-                                : Blocks.BASALT.defaultBlockState(),2);
+        // Plan a compact connected basin before replacing any cells. Validate the entire
+        // floor and rim first; steep or broken terrain gets a smaller pool or no lava.
+        if (random.nextFloat() < (foothills ? 0.60F : 0.80F) && sealed(level, center)) {
+            java.util.Set<BlockPos> pool = new java.util.LinkedHashSet<>();
+            pool.add(center);
+            int target = 1 + random.nextInt(foothills ? 3 : 5);
+            java.util.List<BlockPos> frontier = new java.util.ArrayList<>();
+            for (Direction dir : Direction.Plane.HORIZONTAL) frontier.add(center.relative(dir));
+            while (pool.size() < target && !frontier.isEmpty()) {
+                BlockPos candidate = frontier.remove(random.nextInt(frontier.size()));
+                if (pool.contains(candidate) || candidate.distSqr(center) > 4 || !sealed(level, candidate)) continue;
+                pool.add(candidate);
+                for (Direction dir : Direction.Plane.HORIZONTAL) {
+                    BlockPos next = candidate.relative(dir);
+                    if (!pool.contains(next) && !frontier.contains(next)) frontier.add(next);
+                }
+            }
+            for (BlockPos cell : pool) {
+                for (Direction dir : Direction.Plane.HORIZONTAL) {
+                    BlockPos edge = cell.relative(dir);
+                    if (!pool.contains(edge) && belongs(level, edge) && bareRock(level, edge)) {
+                        level.setBlock(edge, random.nextBoolean() ? Blocks.MAGMA_BLOCK.defaultBlockState()
+                                : Blocks.BASALT.defaultBlockState(), 2);
                     }
                 }
-                if (level.setBlock(pool,Blocks.LAVA.defaultBlockState(),2))changed++;
+            }
+            for (BlockPos cell : pool) {
+                if (level.setBlock(cell, Blocks.LAVA.defaultBlockState(), 2)) changed++;
             }
         }
         return changed>0;
@@ -88,22 +101,23 @@ public record VolcanicVentFeature(boolean foothills) implements Feature {
         if(!level.getFluidState(at).isEmpty()
                 || !level.getFluidState(at.above()).isEmpty()
                 || !level.getBlockState(at.above()).isAir())return false;
-        BlockState old=level.getBlockState(at);
-        return old.is(ModBlocks.RHYOLITE)||old.is(ModBlocks.DACITE)
-                ||old.is(ModBlocks.LAPILLI)||old.is(Blocks.BASALT)
-                ||old.is(Blocks.MAGMA_BLOCK);
+        return naturalRock(level.getBlockState(at));
     }
 
-    private static boolean sealed(WorldGenLevel level,BlockPos at) {
-        if(!bareRock(level,at) || level.getBlockState(at.below()).isAir())return false;
-        for(Direction dir:Direction.Plane.HORIZONTAL) {
-            BlockPos neighbor=at.relative(dir);
-            BlockState rock=level.getBlockState(neighbor);
-            if(!level.getFluidState(neighbor).isEmpty()
-                    || rock.isAir() || rock.canBeReplaced()
-                    || !(rock.is(ModBlocks.RHYOLITE)||rock.is(ModBlocks.DACITE)
-                      ||rock.is(ModBlocks.LAPILLI)||rock.is(Blocks.BASALT)
-                      ||rock.is(Blocks.MAGMA_BLOCK)))return false;
+    private static boolean naturalRock(BlockState old) {
+        return old.is(ModBlocks.RHYOLITE) || old.is(ModBlocks.DACITE)
+                || old.is(ModBlocks.LAPILLI) || old.is(Blocks.BASALT)
+                || old.is(Blocks.MAGMA_BLOCK) || old.is(ModBlocks.CLAY_LINING);
+    }
+
+    private boolean sealed(WorldGenLevel level, BlockPos at) {
+        if (!belongs(level, at) || !bareRock(level, at)) return false;
+        BlockPos floor = at.below();
+        if (!naturalRock(level.getBlockState(floor)) || !level.getFluidState(floor).isEmpty()) return false;
+        for (Direction dir : Direction.Plane.HORIZONTAL) {
+            BlockPos neighbor = at.relative(dir);
+            if (!belongs(level, neighbor) || !level.getFluidState(neighbor).isEmpty()
+                    || !naturalRock(level.getBlockState(neighbor))) return false;
         }
         return true;
     }
