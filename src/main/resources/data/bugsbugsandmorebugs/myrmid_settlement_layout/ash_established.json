@@ -1,0 +1,216 @@
+{
+ "culture": "ash",
+ "size": "established",
+ "surface_entrance": [
+  -1,
+  8,
+  -81
+ ],
+ "rooms": [
+  {
+   "id": "market",
+   "room": "bartering_hall",
+   "variant": "standard",
+   "seed": 739640,
+   "origin": [
+    -7,
+    0,
+    -38
+   ],
+   "rotation": 180,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "scent",
+   "room": "scent_chamber",
+   "variant": "standard",
+   "seed": 682036,
+   "origin": [
+    -8,
+    -3,
+    -9
+   ],
+   "rotation": 180,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "dorm_a",
+   "room": "sleeping_quarters",
+   "variant": "standard",
+   "seed": 678524,
+   "origin": [
+    20,
+    -9,
+    -14
+   ],
+   "rotation": 90,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "dorm_b",
+   "room": "sleeping_quarters",
+   "variant": "large",
+   "seed": 938590,
+   "origin": [
+    16,
+    -15,
+    16
+   ],
+   "rotation": 180,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "store",
+   "room": "storeroom",
+   "variant": "large",
+   "seed": 387814,
+   "origin": [
+    -21,
+    -9,
+    18
+   ],
+   "rotation": 180,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "garden",
+   "room": "fungal_garden",
+   "variant": "standard",
+   "seed": 359458,
+   "origin": [
+    -37,
+    -9,
+    -14
+   ],
+   "rotation": 270,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "pasture",
+   "room": "aphid_pasture",
+   "variant": "standard",
+   "seed": 948550,
+   "origin": [
+    -5,
+    -12,
+    -65
+   ],
+   "rotation": 90,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "nursery_a",
+   "room": "nursery",
+   "variant": "standard",
+   "seed": 775158,
+   "origin": [
+    -31,
+    -12,
+    44
+   ],
+   "rotation": 270,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "nursery_b",
+   "room": "nursery",
+   "variant": "large",
+   "seed": 495815,
+   "origin": [
+    -63,
+    -18,
+    -8
+   ],
+   "rotation": 270,
+   "local_environment": null,
+   "adaptation": 0.0
+  }
+ ],
+ "tunnels": [
+  {
+   "route": "surface->market",
+   "type": "causeway",
+   "cells": 67
+  },
+  {
+   "route": "market->scent",
+   "type": "causeway",
+   "cells": 16
+  },
+  {
+   "route": "scent->dorm_a/in",
+   "type": "crawl",
+   "cells": 48
+  },
+  {
+   "route": "scent->dorm_a/out",
+   "type": "crawl",
+   "cells": 48
+  },
+  {
+   "route": "scent->dorm_a",
+   "type": "spiral",
+   "cells": 48
+  },
+  {
+   "route": "dorm_a->dorm_b/incline",
+   "type": "crawl",
+   "cells": 35
+  },
+  {
+   "route": "scent->store",
+   "type": "crawl",
+   "cells": 103
+  },
+  {
+   "route": "scent->garden",
+   "type": "causeway",
+   "cells": 187
+  },
+  {
+   "route": "garden->pasture",
+   "type": "causeway",
+   "cells": 33
+  },
+  {
+   "route": "dorm_a->nursery_a",
+   "type": "crawl",
+   "cells": 97
+  },
+  {
+   "route": "dorm_b->nursery_b",
+   "type": "crawl",
+   "cells": 204
+  },
+  {
+   "route": "store~garden",
+   "type": "crawl",
+   "cells": 37
+  },
+  {
+   "route": "nursery_b~nursery_a/incline",
+   "type": "crawl",
+   "cells": 92
+  },
+  {
+   "route": "pasture~store",
+   "type": "crawl",
+   "cells": 89
+  }
+ ],
+ "vertical_modules": [
+  {
+   "route": "scent->dorm_a",
+   "type": "spiral"
+  }
+ ],
+ "notes": "Organisation graph + culture placement + seeded rooms + district passages; see scripts/myrmid/settlement.py"
+}

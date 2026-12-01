@@ -1,0 +1,267 @@
+{
+ "culture": "ochre",
+ "size": "established",
+ "surface_entrance": [
+  0,
+  8,
+  -72
+ ],
+ "rooms": [
+  {
+   "id": "market",
+   "room": "bartering_hall",
+   "variant": "standard",
+   "seed": 541710,
+   "origin": [
+    -8,
+    0,
+    -56
+   ],
+   "rotation": 180,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "scent",
+   "room": "scent_chamber",
+   "variant": "standard",
+   "seed": 268410,
+   "origin": [
+    -10,
+    -4,
+    -10
+   ],
+   "rotation": 270,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "dorm_a",
+   "room": "sleeping_quarters",
+   "variant": "standard",
+   "seed": 537549,
+   "origin": [
+    24,
+    -8,
+    -15
+   ],
+   "rotation": 90,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "dorm_b",
+   "room": "sleeping_quarters",
+   "variant": "large",
+   "seed": 481778,
+   "origin": [
+    26,
+    -12,
+    10
+   ],
+   "rotation": 180,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "store",
+   "room": "storeroom",
+   "variant": "large",
+   "seed": 27264,
+   "origin": [
+    51,
+    -8,
+    -16
+   ],
+   "rotation": 90,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "garden",
+   "room": "fungal_garden",
+   "variant": "standard",
+   "seed": 401129,
+   "origin": [
+    -45,
+    -8,
+    -16
+   ],
+   "rotation": 270,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "pasture",
+   "room": "aphid_pasture",
+   "variant": "standard",
+   "seed": 137753,
+   "origin": [
+    -44,
+    -8,
+    11
+   ],
+   "rotation": 180,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "nursery_a",
+   "room": "nursery",
+   "variant": "standard",
+   "seed": 36586,
+   "origin": [
+    80,
+    -12,
+    -6
+   ],
+   "rotation": 180,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "nursery_b",
+   "room": "nursery",
+   "variant": "large",
+   "seed": 865284,
+   "origin": [
+    44,
+    -16,
+    42
+   ],
+   "rotation": 180,
+   "local_environment": null,
+   "adaptation": 0.0
+  }
+ ],
+ "tunnels": [
+  {
+   "route": "surface->market/in",
+   "type": "colonnade",
+   "cells": 5
+  },
+  {
+   "route": "surface->market/out",
+   "type": "colonnade",
+   "cells": 29
+  },
+  {
+   "route": "surface->market",
+   "type": "switchback",
+   "cells": 5
+  },
+  {
+   "route": "market->scent",
+   "type": "colonnade",
+   "cells": 27
+  },
+  {
+   "route": "scent->dorm_a/in",
+   "type": "arcade",
+   "cells": 17
+  },
+  {
+   "route": "scent->dorm_a/out",
+   "type": "arcade",
+   "cells": 21
+  },
+  {
+   "route": "scent->dorm_a",
+   "type": "switchback",
+   "cells": 17
+  },
+  {
+   "route": "dorm_a->dorm_b",
+   "type": "arcade",
+   "cells": 37
+  },
+  {
+   "route": "scent->store",
+   "type": "arcade",
+   "cells": 121
+  },
+  {
+   "route": "scent->garden/in",
+   "type": "arcade",
+   "cells": 7
+  },
+  {
+   "route": "scent->garden/out",
+   "type": "arcade",
+   "cells": 17
+  },
+  {
+   "route": "scent->garden",
+   "type": "switchback",
+   "cells": 7
+  },
+  {
+   "route": "garden->pasture",
+   "type": "arcade",
+   "cells": 87
+  },
+  {
+   "route": "dorm_a->nursery_a/in",
+   "type": "arcade",
+   "cells": 15
+  },
+  {
+   "route": "dorm_a->nursery_a/out",
+   "type": "arcade",
+   "cells": 81
+  },
+  {
+   "route": "dorm_a->nursery_a",
+   "type": "switchback",
+   "cells": 15
+  },
+  {
+   "route": "dorm_b->nursery_b/in",
+   "type": "arcade",
+   "cells": 110
+  },
+  {
+   "route": "dorm_b->nursery_b/out",
+   "type": "arcade",
+   "cells": 124
+  },
+  {
+   "route": "dorm_b->nursery_b",
+   "type": "switchback",
+   "cells": 110
+  },
+  {
+   "route": "store~garden",
+   "type": "arcade",
+   "cells": 328
+  },
+  {
+   "route": "dorm_b~store/incline",
+   "type": "arcade",
+   "cells": 40
+  }
+ ],
+ "vertical_modules": [
+  {
+   "route": "surface->market",
+   "type": "switchback"
+  },
+  {
+   "route": "scent->dorm_a",
+   "type": "switchback"
+  },
+  {
+   "route": "scent->garden",
+   "type": "switchback"
+  },
+  {
+   "route": "dorm_a->nursery_a",
+   "type": "switchback"
+  },
+  {
+   "route": "dorm_b->nursery_b",
+   "type": "switchback"
+  }
+ ],
+ "notes": "Organisation graph + culture placement + seeded rooms + district passages; see scripts/myrmid/settlement.py"
+}

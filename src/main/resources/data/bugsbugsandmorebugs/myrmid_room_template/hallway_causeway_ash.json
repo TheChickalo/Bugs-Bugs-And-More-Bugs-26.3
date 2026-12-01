@@ -1,0 +1,88 @@
+{
+ "room_type": "bugsbugsandmorebugs:hallway",
+ "variant": "causeway",
+ "size": [
+  16,
+  6,
+  5
+ ],
+ "notes": "Ash: Causeway: a raised walkway beside a still water channel.",
+ "legend": {
+  " ": "keep existing block (surrounding geology)",
+  "A": "bugsbugsandmorebugs:schist",
+  "B": "bugsbugsandmorebugs:schist_bricks",
+  "C": "bugsbugsandmorebugs:amphibolite",
+  "D": "bugsbugsandmorebugs:eclogite",
+  "E": "minecraft:water",
+  "F": "bugsbugsandmorebugs:polished_schist",
+  "G": "bugsbugsandmorebugs:eclogite_bricks",
+  "H": "bugsbugsandmorebugs:cracked_schist_bricks",
+  ".": "minecraft:air",
+  "W": "bugsbugsandmorebugs:weathered_carved_nest_stone",
+  "v": "bugsbugsandmorebugs:cave_root_strands",
+  "x": "bugsbugsandmorebugs:glowshroom_cluster",
+  "y": "bugsbugsandmorebugs:glowworm_threads"
+ },
+ "layers_bottom_up": [
+  [
+   "                ",
+   "                ",
+   "                ",
+   " BFFFBFFFFWWWBW ",
+   "                "
+  ],
+  [
+   "                ",
+   " WFWFFWBWFBFBWF ",
+   " FFFFFFFWWFFFBF ",
+   "GEEEEEEEEEEEEEEF",
+   " FGFFAFWGGFFGFF "
+  ],
+  [
+   " HFGGCGFCWAFHFF ",
+   "F..............D",
+   "H..............D",
+   "A............x.A",
+   " FGCGGHHFFAFCFA "
+  ],
+  [
+   " WHWABDACDDHCAD ",
+   "A..............A",
+   "B..............A",
+   "D..............H",
+   " DAAHDDAABBAHWW "
+  ],
+  [
+   " ABAHBDCHAWWAAH ",
+   "D..v...........A",
+   "A..y....y...vy.A",
+   "A...y......y...W",
+   " AADDAAAABWAAAA "
+  ],
+  [
+   "                ",
+   " ADADAAAADDCAAA ",
+   " AADAAADACAAAAD ",
+   " CAACAAAADAAAAC ",
+   "                "
+  ]
+ ],
+ "connectors": [
+  {
+   "pos": [
+    1,
+    2,
+    2
+   ],
+   "facing": "west"
+  },
+  {
+   "pos": [
+    14,
+    2,
+    2
+   ],
+   "facing": "east"
+  }
+ ]
+}

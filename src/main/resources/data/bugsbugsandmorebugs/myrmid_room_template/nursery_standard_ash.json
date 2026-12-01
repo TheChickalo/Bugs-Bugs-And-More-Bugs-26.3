@@ -1,0 +1,132 @@
+{
+ "room_type": "bugsbugsandmorebugs:nursery",
+ "variant": "standard",
+ "size": [
+  13,
+  5,
+  17
+ ],
+ "notes": "Ash: Sheltered low chamber: flat low ceiling, deep recesses, minimal cool light.",
+ "legend": {
+  " ": "keep existing block (surrounding geology)",
+  "A": "bugsbugsandmorebugs:schist",
+  "B": "bugsbugsandmorebugs:schist_bricks",
+  "C": "bugsbugsandmorebugs:amphibolite",
+  "D": "bugsbugsandmorebugs:eclogite",
+  "E": "bugsbugsandmorebugs:polished_schist",
+  "F": "bugsbugsandmorebugs:eclogite_bricks",
+  "G": "bugsbugsandmorebugs:cracked_schist_bricks",
+  "H": "bugsbugsandmorebugs:crystal_cluster",
+  ".": "minecraft:air",
+  "W": "bugsbugsandmorebugs:weathered_carved_nest_stone",
+  "I": "bugsbugsandmorebugs:supply_crate[facing=north]",
+  "o": "bugsbugsandmorebugs:brood_bedding"
+ },
+ "layers_bottom_up": [
+  [
+   "    DFAEEA   ",
+   "    FWECWE   ",
+   "   EEWADWE   ",
+   "  EDEEEEEWF  ",
+   "AEFBEEEBEEC  ",
+   "FBEWEEEEEBFFE",
+   "EEEBEEEEEEEEE",
+   "CECBWWBBEBEDE",
+   "EEEBEEEBEECFE",
+   "EFDWBWEEBBEWE",
+   "  FWBEBBEEEDE",
+   "  EEEEEWEEA  ",
+   "   EWAEBCF   ",
+   "     GEEA    ",
+   "     FEBF    ",
+   "     EEEE    ",
+   "     GEEW    "
+  ],
+  [
+   "    EEEEFF   ",
+   "    EoFCoE   ",
+   "   AF.ED.F   ",
+   "  GE.....AF  ",
+   "DDA.......E  ",
+   "Ao........EEA",
+   "AEF........oD",
+   "DDE.......EGC",
+   "Eo........FEF",
+   "FAA........oE",
+   "  E.I...I.EAA",
+   "  EF.....EE  ",
+   "   FEE..EA   ",
+   "     F..F    ",
+   "     A..D    ",
+   "     E..E    ",
+   "     EFGE    "
+  ],
+  [
+   "    DGGWCD   ",
+   "    G.AB.A   ",
+   "   WD.WA.G   ",
+   "  BA.....AA  ",
+   "AAD.......W  ",
+   "C.........ABB",
+   "WDD.........B",
+   "WDA.......WAA",
+   "D.........GAB",
+   "WBD.........A",
+   "  C.......BGB",
+   "  DA.....WA  ",
+   "   AAG..AB   ",
+   "     H..H    ",
+   "     A..A    ",
+   "     B..A    ",
+   "     WAAA    "
+  ],
+  [
+   "    WWBWBD   ",
+   "    B.GB.C   ",
+   "   DG.AA.G   ",
+   "  AA.....DB  ",
+   "AAA.......A  ",
+   "G.........ABW",
+   "GAA.........D",
+   "WAA.......AAW",
+   "W.........BGD",
+   "AWG.........B",
+   "  A.......AWG",
+   "  AG.....AA  ",
+   "   DBG..AW   ",
+   "     G..A    ",
+   "     D..W    ",
+   "     D..A    ",
+   "     BWGW    "
+  ],
+  [
+   "    AAAWWB   ",
+   "    GADAAW   ",
+   "   GDABWAA   ",
+   "  GBADAAAAA  ",
+   "WAACAACAAAD  ",
+   "DAAAAADDACBAA",
+   "ABWAADAACADAD",
+   "DABCAAADACGAD",
+   "GAAACDAAAAAWC",
+   "AADDDAAAADDAA",
+   "  GAAAAAACGGA",
+   "  GADACAADW  ",
+   "   AAGADAB   ",
+   "     BCAG    ",
+   "     AAAA    ",
+   "     AAAW    ",
+   "     GAAA    "
+  ]
+ ],
+ "connectors": [
+  {
+   "pos": [
+    6,
+    1,
+    15
+   ],
+   "facing": "south"
+  }
+ ]
+}

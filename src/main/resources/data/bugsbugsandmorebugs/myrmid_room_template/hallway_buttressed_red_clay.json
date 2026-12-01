@@ -1,0 +1,79 @@
+{
+ "room_type": "bugsbugsandmorebugs:hallway",
+ "variant": "buttressed",
+ "size": [
+  16,
+  5,
+  5
+ ],
+ "notes": "Red Clay: Buttressed corridor: pillar buttresses and chiseled lintels every few blocks, glow-resin niches.",
+ "legend": {
+  " ": "keep existing block (surrounding geology)",
+  "A": "bugsbugsandmorebugs:polished_rhyolite",
+  "B": "bugsbugsandmorebugs:rhyolite_bricks",
+  "C": "bugsbugsandmorebugs:rhyolite",
+  "D": "bugsbugsandmorebugs:cracked_rhyolite_bricks",
+  "E": "bugsbugsandmorebugs:chiseled_rhyolite",
+  ".": "minecraft:air",
+  "L": "bugsbugsandmorebugs:lantern_bulb",
+  "O": "bugsbugsandmorebugs:glow_resin",
+  "Q": "bugsbugsandmorebugs:resin_bricks",
+  "R": "bugsbugsandmorebugs:resin_reinforced_nest_earth",
+  "r": "bugsbugsandmorebugs:decayed_resin_reinforced_nest_earth"
+ },
+ "layers_bottom_up": [
+  [
+   "                ",
+   " AARRAABABABAAB ",
+   " BRBBAAAABAABAB ",
+   " RABABABABRBBAA ",
+   "                "
+  ],
+  [
+   " AQAQQQAQrQAQAQ ",
+   "A..............Q",
+   "A..............D",
+   "Q..............D",
+   " QQAQQrAQADACAQ "
+  ],
+  [
+   " RDARDRABDRABRr ",
+   "B..............B",
+   "R..............B",
+   "C..............R",
+   " DBAODCARBBAABD "
+  ],
+  [
+   "                ",
+   " BRBABDDBRBABRB ",
+   "B.........L....B",
+   " BBrRDDBBRBBABR ",
+   "                "
+  ],
+  [
+   "   E   E   E    ",
+   "   E   E   E    ",
+   " BREAAAERAREBRB ",
+   "   E   E   E    ",
+   "   E   E   E    "
+  ]
+ ],
+ "connectors": [
+  {
+   "pos": [
+    1,
+    1,
+    2
+   ],
+   "facing": "west"
+  },
+  {
+   "pos": [
+    14,
+    1,
+    2
+   ],
+   "facing": "east"
+  }
+ ]
+}

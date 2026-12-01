@@ -1,0 +1,162 @@
+{
+ "id": "ash",
+ "palette_index": 3,
+ "name": "Ash",
+ "identity": "Deep mineral architecture: schist and dark stone with exposed minerals and recessed crystals, cool bioluminescence, narrow passages opening into caverns, compact multilevel chambers, raised walkways over water.",
+ "habitats": [
+  "bugsbugsandmorebugs:mineral_galleries",
+  "bugsbugsandmorebugs:stillwater_caverns",
+  "bugsbugsandmorebugs:schist_chasms",
+  "bugsbugsandmorebugs:eclogite_depths"
+ ],
+ "materials": {
+  "floor": {
+   "bugsbugsandmorebugs:polished_schist": 4,
+   "bugsbugsandmorebugs:schist_bricks": 2,
+   "bugsbugsandmorebugs:weathered_carved_nest_stone": 1
+  },
+  "floor_accent": {
+   "bugsbugsandmorebugs:chiseled_schist": 1,
+   "bugsbugsandmorebugs:polished_eclogite": 1
+  },
+  "wall": {
+   "bugsbugsandmorebugs:schist": 4,
+   "bugsbugsandmorebugs:schist_bricks": 3,
+   "bugsbugsandmorebugs:weathered_carved_nest_stone": 2,
+   "bugsbugsandmorebugs:eclogite": 1,
+   "bugsbugsandmorebugs:cracked_schist_bricks": 1
+  },
+  "wall_base": {
+   "bugsbugsandmorebugs:polished_schist": 2,
+   "bugsbugsandmorebugs:eclogite_bricks": 1
+  },
+  "ceiling": {
+   "bugsbugsandmorebugs:schist": 4,
+   "bugsbugsandmorebugs:eclogite": 1,
+   "bugsbugsandmorebugs:amphibolite": 1
+  },
+  "reinforcement": {
+   "bugsbugsandmorebugs:resin_reinforced_nest_earth": 1
+  },
+  "ornament": {
+   "bugsbugsandmorebugs:chiseled_schist": 2,
+   "bugsbugsandmorebugs:polished_eclogite": 1
+  },
+  "trim": {
+   "bugsbugsandmorebugs:chiseled_schist": 1
+  },
+  "pillar": "bugsbugsandmorebugs:polished_schist",
+  "stairs": "bugsbugsandmorebugs:schist_bricks_stairs",
+  "slab": "bugsbugsandmorebugs:polished_schist_slab",
+  "geology": {
+   "bugsbugsandmorebugs:schist": 3,
+   "bugsbugsandmorebugs:eclogite": 2,
+   "bugsbugsandmorebugs:amphibolite": 1
+  },
+  "weathered": {
+   "bugsbugsandmorebugs:cracked_schist_bricks": 2,
+   "bugsbugsandmorebugs:weathered_carved_nest_stone": 1
+  }
+ },
+ "vegetation": {
+  "permitted": "agricultural_and_light",
+  "density": 0.1,
+  "hanging": {
+   "bugsbugsandmorebugs:glowworm_threads": 5,
+   "bugsbugsandmorebugs:cave_root_strands": 1
+  },
+  "ground": {
+   "bugsbugsandmorebugs:crystal_cluster": 2,
+   "bugsbugsandmorebugs:glowshroom_cluster": 1
+  },
+  "wall": {}
+ },
+ "lighting": {
+  "tone": "cool",
+  "embedded": "bugsbugsandmorebugs:glow_resin",
+  "hanging": "bugsbugsandmorebugs:glowworm_threads",
+  "niche": "bugsbugsandmorebugs:crystal_cluster",
+  "accent": "bugsbugsandmorebugs:glowshroom_cluster",
+  "spacing": 5,
+  "embedded_rarity": 0.25
+ },
+ "geometry": {
+  "roundness": 3.0,
+  "wobble": 0.06,
+  "size": 0.8,
+  "height": 3,
+  "dome": 1,
+  "ceiling": "low",
+  "shell": 1,
+  "terraces": 0,
+  "entrance": "slot",
+  "entrance_depth": 3,
+  "alcove_depth": 2,
+  "pillars": "none",
+  "water": true
+ },
+ "weathering": 0.12,
+ "geology_exposure": 0.25,
+ "tunnels": {
+  "style": "narrow",
+  "width": [
+   2,
+   2
+  ],
+  "height": [
+   3,
+   3
+  ],
+  "curvature": 0.6,
+  "rib_every": 0,
+  "light_every": 5,
+  "arch": false
+ },
+ "verticality": {
+  "level_drop": 3,
+  "ramp": "spiral"
+ },
+ "rooms": {
+  "scent_chamber": {
+   "arrangement": "crystal_hall"
+  },
+  "nursery": {
+   "arrangement": "low_sheltered"
+  },
+  "sleeping_quarters": {
+   "arrangement": "stacked"
+  },
+  "storeroom": {
+   "arrangement": "compact_niches"
+  },
+  "fungal_garden": {
+   "arrangement": "luminous_beds"
+  },
+  "bartering_hall": {
+   "arrangement": "recessed_stalls"
+  },
+  "aphid_pasture": {
+   "arrangement": "sheltered_garden"
+  }
+ },
+ "local_adaptation": {
+  "blend_distance": 12,
+  "environments": {
+   "limestone": {
+    "geology": {
+     "bugsbugsandmorebugs:limestone": 2
+    }
+   },
+   "volcanic": {
+    "geology": {
+     "bugsbugsandmorebugs:rhyolite": 2
+    }
+   },
+   "earthen": {
+    "wall": {
+     "bugsbugsandmorebugs:packed_nest_earth": 1
+    }
+   }
+  }
+ }
+}

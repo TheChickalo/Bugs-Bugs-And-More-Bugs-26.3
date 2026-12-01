@@ -1,0 +1,154 @@
+{
+ "room_type": "bugsbugsandmorebugs:hallway",
+ "variant": "spiral",
+ "size": [
+  9,
+  11,
+  8
+ ],
+ "notes": "Red Clay: Stair spiral: a tight helical ramp around a rhyolite column.",
+ "legend": {
+  " ": "keep existing block (surrounding geology)",
+  "A": "bugsbugsandmorebugs:polished_rhyolite",
+  "B": "bugsbugsandmorebugs:rhyolite_brick_slab[type=bottom]",
+  "C": "bugsbugsandmorebugs:rhyolite_bricks",
+  "D": "bugsbugsandmorebugs:rhyolite",
+  "E": "bugsbugsandmorebugs:cracked_rhyolite_bricks",
+  ".": "minecraft:air",
+  "L": "bugsbugsandmorebugs:lantern_bulb",
+  "O": "bugsbugsandmorebugs:glow_resin",
+  "Q": "bugsbugsandmorebugs:resin_bricks",
+  "R": "bugsbugsandmorebugs:resin_reinforced_nest_earth",
+  "r": "bugsbugsandmorebugs:decayed_resin_reinforced_nest_earth"
+ },
+ "layers_bottom_up": [
+  [
+   "         ",
+   " AA      ",
+   " CRCC    ",
+   "    A    ",
+   "     A   ",
+   "         ",
+   "         ",
+   "         "
+  ],
+  [
+   " AQ      ",
+   "A..Q     ",
+   "A...BAA  ",
+   " QrA.CA  ",
+   "    QA   ",
+   "         ",
+   "         ",
+   "         "
+  ],
+  [
+   " RE      ",
+   "C..RCR   ",
+   "R.....BA ",
+   " ACC..AC ",
+   "    OA   ",
+   "         ",
+   "         ",
+   "         "
+  ],
+  [
+   " CE      ",
+   "R..CCCEE ",
+   "C.......A",
+   " CCr...B ",
+   "    CACC ",
+   "      CC ",
+   "         ",
+   "         "
+  ],
+  [
+   "         ",
+   " RC  REC ",
+   " CRRC...A",
+   "    E...A",
+   "     A..C",
+   "      CB ",
+   "      AA ",
+   "         "
+  ],
+  [
+   "         ",
+   "       C ",
+   "     RR.C",
+   "     C..D",
+   "     A..R",
+   "    AC..C",
+   "    ACB.C",
+   "       C "
+  ],
+  [
+   "         ",
+   "         ",
+   "       A ",
+   "      CR ",
+   "     A..R",
+   "    A..LE",
+   "   CB...A",
+   "     CEC "
+  ],
+  [
+   "         ",
+   "         ",
+   "         ",
+   "         ",
+   "    CARC ",
+   "   C...E ",
+   "  D.....A",
+   "   RCACE "
+  ],
+  [
+   "         ",
+   "         ",
+   "         ",
+   "         ",
+   "    CA   ",
+   "   R..C  ",
+   "  C...RR ",
+   "   CRR   "
+  ],
+  [
+   "         ",
+   "         ",
+   "         ",
+   "         ",
+   "    CA   ",
+   "   C.C   ",
+   "  C.RA   ",
+   "   R     "
+  ],
+  [
+   "         ",
+   "         ",
+   "         ",
+   "         ",
+   "     A   ",
+   "    C    ",
+   "   A     ",
+   "         "
+  ]
+ ],
+ "connectors": [
+  {
+   "pos": [
+    1,
+    1,
+    2
+   ],
+   "facing": "west"
+  },
+  {
+   "pos": [
+    3,
+    7,
+    6
+   ],
+   "facing": "north"
+  }
+ ]
+}

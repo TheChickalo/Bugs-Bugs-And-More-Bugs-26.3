@@ -1,0 +1,97 @@
+{
+ "room_type": "bugsbugsandmorebugs:hallway",
+ "variant": "junction",
+ "size": [
+  7,
+  6,
+  7
+ ],
+ "notes": "Ochre: Rotunda: a widening around a central limestone pillar.",
+ "legend": {
+  " ": "keep existing block (surrounding geology)",
+  "A": "bugsbugsandmorebugs:limestone",
+  "B": "bugsbugsandmorebugs:limestone_bricks",
+  "C": "bugsbugsandmorebugs:polished_limestone",
+  "D": "bugsbugsandmorebugs:weathered_limestone",
+  "E": "bugsbugsandmorebugs:flowstone",
+  "F": "bugsbugsandmorebugs:limestone_pillar[axis=y]",
+  ".": "minecraft:air",
+  "K": "bugsbugsandmorebugs:carved_nest_stone",
+  "O": "bugsbugsandmorebugs:glow_resin",
+  "S": "bugsbugsandmorebugs:smoothed_nest_earth"
+ },
+ "layers_bottom_up": [
+  [
+   "       ",
+   "  CSB  ",
+   " BCCCC ",
+   " BCBSC ",
+   " CCBCC ",
+   "  SCC  ",
+   "       "
+  ],
+  [
+   "  KKD  ",
+   " A...D ",
+   "K.....K",
+   "C..F..C",
+   "K.....C",
+   " K...D ",
+   "  KKK  "
+  ],
+  [
+   "  DAA  ",
+   " K...E ",
+   "K.....D",
+   "B..F..D",
+   "A.....A",
+   " A...A ",
+   "  BKD  "
+  ],
+  [
+   "  BBA  ",
+   " E...A ",
+   "D.....A",
+   "A..F..D",
+   "D.....A",
+   " B...K ",
+   "  BAB  "
+  ],
+  [
+   "       ",
+   "  CEE  ",
+   " A...B ",
+   " B.F.A ",
+   " A...B ",
+   "  ADA  ",
+   "       "
+  ],
+  [
+   "       ",
+   "       ",
+   "  AEA  ",
+   "  EOE  ",
+   "  CEE  ",
+   "       ",
+   "       "
+  ]
+ ],
+ "connectors": [
+  {
+   "pos": [
+    1,
+    1,
+    2
+   ],
+   "facing": "west"
+  },
+  {
+   "pos": [
+    5,
+    1,
+    4
+   ],
+   "facing": "east"
+  }
+ ]
+}

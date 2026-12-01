@@ -82,12 +82,21 @@ public final class MyrmidColonyData extends SavedData {
         setDirty();
         return colony;
     }
-    static int paletteFor(String biome) {
+    static int paletteFor(String biome) { return paletteForBiome(biome); }
+    /**
+     * Coloration palette (and architectural culture) for a founding biome. The architecture profiles' habitat lists
+     * are authoritative; the switch is the fallback if the data could not be read.
+     */
+    public static int paletteForBiome(String biome) {
+        java.util.OptionalInt fromData = net.chickalo.bugsbugsandmorebugs.entity.myrmid.rooms.MyrmidArchitecture.paletteForBiome(biome);
+        if (fromData.isPresent()) return fromData.getAsInt();
         return switch (biome) {
             case "bugsbugsandmorebugs:limestone_terraces", "bugsbugsandmorebugs:limestone_scrubland",
                  "bugsbugsandmorebugs:highland_karst", "bugsbugsandmorebugs:stone_forest" -> 2;
-            case "bugsbugsandmorebugs:volcanic_peak", "bugsbugsandmorebugs:ashen_foothills" -> 1;
-            case "bugsbugsandmorebugs:mineral_galleries", "bugsbugsandmorebugs:stillwater_caverns" -> 3;
+            case "bugsbugsandmorebugs:volcanic_peak", "bugsbugsandmorebugs:ashen_foothills",
+                 "bugsbugsandmorebugs:rhyolite_caverns" -> 1;
+            case "bugsbugsandmorebugs:mineral_galleries", "bugsbugsandmorebugs:stillwater_caverns",
+                 "bugsbugsandmorebugs:schist_chasms", "bugsbugsandmorebugs:eclogite_depths" -> 3;
             default -> 0;
         };
     }

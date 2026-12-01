@@ -114,7 +114,97 @@ LEAVES = {m("cedar_leaves"), m("flowering_mimosa_leaves")}
 INFRASTRUCTURE = {m("honeydew_trough"): "aphid_pasture"}  # data/.../myrmid_room/aphid_pasture_infrastructure.json
 
 
+FLUID = 3.0  # sentinel: fluids are never floor, never support (mirrors MyrmidChamberAnalyzer)
+
+# Vanilla blocks allowed in Myrmid architecture: living moss (explicitly approved) and fluids (environment, not
+# building material). Everything else must be registered by the mod.
+VANILLA_ALLOWED = {"minecraft:air", "minecraft:moss_block", "minecraft:moss_carpet", "minecraft:water"}
+COLLISION.update({"minecraft:moss_carpet": 1 / 16, "minecraft:moss_block": 1.0, "minecraft:water": FLUID})
+NO_COLLISION_WORDS = ("flowstone_curtain", "speleothem", "crystal_cluster", "glowshroom", "fern", "flowers",
+                      "clover", "liverwort", "strands", "threads", "bulb", "vine", "hanging_forest_moss")
+
+
+def props(state):
+    if "[" not in state:
+        return {}
+    return dict(kv.split("=", 1) for kv in state[state.index("[") + 1:-1].split(","))
+
+
 def collision(state):
+    """Maximum collision height in blocks; FLUID for fluids. Rules mirror the blocks' real VoxelShapes."""
     if state is None:
         return 1.0
-    return COLLISION.get(base_id(state), 1.0)
+    b = base_id(state)
+    if b == "bugsbugsandmorebugs:supply_crate" and props(state).get("open") == "true":
+        return 14 / 16  # open crate: corner posts reach 14 px (MyrmidColonyBlocks.SupplyCrate.OPEN_SHAPE)
+    if b in COLLISION:
+        return COLLISION[b]
+    short = b.split(":")[1]
+    if short.endswith("_slab"):
+        return 0.5 if props(state).get("type", "bottom") == "bottom" else 1.0
+    if short.endswith("_wall") or short.endswith("_fence"):
+        return 1.5
+    if any(w in short for w in NO_COLLISION_WORDS):
+        return 0.0
+    return 1.0
+
+
+_auto = [0]
+
+
+def key(state):
+    """Palette key for any block state (registers new states on demand)."""
+    for k, v in PALETTE.items():
+        if v == state:
+            return k
+    _auto[0] += 1
+    k = f"#{_auto[0]}"
+    PALETTE[k] = state
+    return k
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Registry validation: every state used by templates/profiles must be a registered block with legal properties.
+import json as _json
+import os as _os
+
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(__file__), "..", ".."))
+_BS_DIRS = [_os.path.join(_ROOT, "src/main/resources/assets", NS, "blockstates"),
+            _os.path.join(_ROOT, "src/main/generated/assets", NS, "blockstates")]
+_EXTRA_PROPS = {  # properties a blockstate file may not enumerate (state is valid but rendered the same)
+    m("cedar_leaves"): {"persistent", "distance", "waterlogged", "forest_distance"},
+    m("flowering_mimosa_leaves"): {"persistent", "distance", "waterlogged", "forest_distance"},
+    m("limestone_pillar"): {"axis"},
+}
+
+
+def _blockstate(short):
+    for d in _BS_DIRS:
+        p = _os.path.join(d, short + ".json")
+        if _os.path.exists(p):
+            return _json.load(open(p))
+    return None
+
+
+def validate_state(state):
+    """Returns None if valid, else a reason string."""
+    b = base_id(state)
+    if b.startswith("minecraft:"):
+        return None if b in VANILLA_ALLOWED else f"vanilla block not allowed: {b}"
+    bs = _blockstate(b.split(":")[1])
+    if bs is None:
+        return f"unregistered or no blockstate: {b}"
+    pr = props(state)
+    if not pr:
+        return None
+    if "variants" in bs:
+        keys = [dict(kv.split("=", 1) for kv in v.split(",") if "=" in kv) for v in bs["variants"]]
+        names = set().union(*[set(k) for k in keys]) if keys else set()
+        for k, v in pr.items():
+            if k in _EXTRA_PROPS.get(b, ()):
+                continue
+            if k not in names:
+                return f"{b} has no property {k}"
+            if not any(kk.get(k) == v for kk in keys):
+                return f"{b}: illegal value {k}={v}"
+    return None

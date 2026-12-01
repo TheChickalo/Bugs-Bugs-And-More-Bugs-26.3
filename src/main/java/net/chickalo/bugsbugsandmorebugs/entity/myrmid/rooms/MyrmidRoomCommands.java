@@ -3,7 +3,9 @@ package net.chickalo.bugsbugsandmorebugs.entity.myrmid.rooms;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidColonyData;
 import net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidRooms;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -21,8 +23,19 @@ import net.minecraft.server.level.ServerPlayer;
  * <pre>
  * /myrmid rooms                  list the rooms of the colony owning your position (particles at centres/entrances)
  * /myrmid rescan                 force a fresh full recognition pass for that colony
+ * /myrmid show                   analyse the functional block nearest you and visualise the chamber: boundary
+ *                                (white sparks), entrances (end rods), standing places (green) and fixtures nobody
+ *                                can reach (angry villager clouds)
  * /myrmid template list          list architectural templates
- * /myrmid template place &lt;name&gt; [0|90|180|270]  carve a template centred on you (floor one block below your feet)
+ * /myrmid template place &lt;name&gt; [0|90|180|270] [auto|umber|red_clay|ochre|ash]
+ *                                carve a template centred on you (floor one block below your feet); the culture
+ *                                defaults to the one a colony founded here would have, e.g.
+ *                                /myrmid template place nursery_standard 0 umber
+ * /myrmid settlement list        list the baked example settlements
+ * /myrmid settlement place &lt;auto|culture&gt; &lt;small|established|large&gt;
+ *                                carve a whole settlement with its entrance at your feet; it extends south and down.
+ *                                Its Scentstone is activated, so the colony and its rooms are registered at once.
+ * /myrmid culture                show which architectural culture this position maps to
  * </pre>
  */
 public final class MyrmidRoomCommands {
@@ -41,11 +54,46 @@ public final class MyrmidRoomCommands {
                         return 1;
                     }))
                     .then(Commands.literal("place").then(Commands.argument("name", StringArgumentType.word())
-                        .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(MyrmidRoomTemplates.names(), builder))
-                        .executes(ctx -> place(ctx, 0))
+                        .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(templateSuggestions(), builder))
+                        .executes(ctx -> place(ctx, 0, "auto"))
                         .then(Commands.argument("rotation", IntegerArgumentType.integer(0, 270))
                             .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(List.of("0", "90", "180", "270"), builder))
-                            .executes(ctx -> place(ctx, IntegerArgumentType.getInteger(ctx, "rotation") / 90))))))));
+                            .executes(ctx -> place(ctx, IntegerArgumentType.getInteger(ctx, "rotation") / 90, "auto"))
+                            .then(Commands.argument("culture", StringArgumentType.word())
+                                .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(cultures(), builder))
+                                .executes(ctx -> place(ctx, IntegerArgumentType.getInteger(ctx, "rotation") / 90,
+                                    StringArgumentType.getString(ctx, "culture"))))))))
+                .then(Commands.literal("settlement")
+                    .then(Commands.literal("list").executes(ctx -> {
+                        ctx.getSource().sendSuccess(() -> Component.literal("Settlements: "
+                            + String.join(", ", MyrmidSettlements.names())), false);
+                        return 1;
+                    }))
+                    .then(Commands.literal("place").then(Commands.argument("culture", StringArgumentType.word())
+                        .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(cultures(), builder))
+                        .then(Commands.argument("size", StringArgumentType.word())
+                            .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(MyrmidSettlements.SIZES, builder))
+                            .executes(MyrmidRoomCommands::placeSettlement)))))
+                .then(Commands.literal("show").executes(MyrmidRoomCommands::show))
+                .then(Commands.literal("culture").executes(ctx -> {
+                    CommandSourceStack source = ctx.getSource();
+                    String culture = MyrmidArchitecture.forPosition(source.getLevel(), BlockPos.containing(source.getPosition()));
+                    source.sendSuccess(() -> Component.literal("A colony founded here would build in the "
+                        + MyrmidArchitecture.profiles().get(culture).name() + " style (" + culture + ")."), false);
+                    return 1;
+                }))));
+    }
+
+    private static List<String> cultures() {
+        List<String> out = new ArrayList<>(List.of("auto"));
+        out.addAll(MyrmidArchitecture.IDS);
+        return out;
+    }
+
+    private static List<String> templateSuggestions() {
+        List<String> out = new ArrayList<>(MyrmidRoomTemplates.baseNames());
+        out.addAll(MyrmidRoomTemplates.names());
+        return out;
     }
 
     private static boolean allowed(CommandSourceStack source) {
@@ -94,17 +142,73 @@ public final class MyrmidRoomCommands {
         return 1;
     }
 
-    private static int place(CommandContext<CommandSourceStack> ctx, int quarterTurns) {
+    private static int place(CommandContext<CommandSourceStack> ctx, int quarterTurns, String cultureArg) {
         CommandSourceStack source = ctx.getSource();
-        String name = StringArgumentType.getString(ctx, "name");
+        BlockPos feet = BlockPos.containing(source.getPosition());
+        Optional<String> culture = MyrmidArchitecture.resolve(cultureArg, source.getLevel(), feet);
+        if (culture.isEmpty()) {
+            source.sendFailure(Component.literal("Unknown culture " + cultureArg + " (auto, " + String.join(", ", MyrmidArchitecture.IDS) + ")"));
+            return 0;
+        }
+        String name = MyrmidRoomTemplates.withCulture(StringArgumentType.getString(ctx, "name"), culture.get());
         var template = MyrmidRoomTemplates.get(name);
         if (template.isEmpty()) {
             source.sendFailure(Component.literal("Unknown template " + name));
             return 0;
         }
-        int n = MyrmidRoomTemplates.place(source.getLevel(), template.get(), BlockPos.containing(source.getPosition()), quarterTurns);
+        int n = MyrmidRoomTemplates.place(source.getLevel(), template.get(), feet, quarterTurns);
         source.sendSuccess(() -> Component.literal("Placed " + name + " (" + n + " blocks). Rooms are recognised"
             + " within a few seconds if a colony owns this area."), true);
+        return 1;
+    }
+
+    private static int placeSettlement(CommandContext<CommandSourceStack> ctx) {
+        CommandSourceStack source = ctx.getSource();
+        BlockPos feet = BlockPos.containing(source.getPosition());
+        String cultureArg = StringArgumentType.getString(ctx, "culture"), size = StringArgumentType.getString(ctx, "size");
+        Optional<String> culture = MyrmidArchitecture.resolve(cultureArg, source.getLevel(), feet);
+        if (culture.isEmpty() || !MyrmidSettlements.SIZES.contains(size)) {
+            source.sendFailure(Component.literal("Usage: /myrmid settlement place <auto|" + String.join("|", MyrmidArchitecture.IDS)
+                + "> <" + String.join("|", MyrmidSettlements.SIZES) + ">"));
+            return 0;
+        }
+        var placed = MyrmidSettlements.place(source.getLevel(), culture.get(), size, feet);
+        if (placed.isEmpty()) {
+            source.sendFailure(Component.literal("No baked settlement " + culture.get() + "_" + size));
+            return 0;
+        }
+        source.sendSuccess(() -> Component.literal("Placed " + culture.get() + " " + size + " settlement ("
+            + placed.get().blocks() + " blocks, " + placed.get().scentstones() + " Scentstone activated). Rooms are"
+            + " recognised over the next seconds; use /myrmid rooms inside it."), true);
+        return 1;
+    }
+
+    /** Debug visualisation of the chamber around the nearest functional block. */
+    private static int show(CommandContext<CommandSourceStack> ctx) {
+        CommandSourceStack source = ctx.getSource();
+        ServerLevel level = source.getLevel();
+        BlockPos at = BlockPos.containing(source.getPosition());
+        BlockPos best = null;
+        double bd = Double.MAX_VALUE;
+        for (BlockPos p : BlockPos.betweenClosed(at.offset(-8, -4, -8), at.offset(8, 4, 8))) {
+            if (MyrmidRoomTypes.of(level.getBlockState(p)) == null) continue;
+            double d = p.distSqr(at);
+            if (d < bd) { bd = d; best = p.immutable(); }
+        }
+        if (best == null) {
+            source.sendFailure(Component.literal("No Myrmid functional block within 8 blocks."));
+            return 0;
+        }
+        MyrmidChamberAnalyzer.Result r = new MyrmidChamberAnalyzer(level).analyze(best);
+        MyrmidRoomDebug.visualize(level, r);
+        BlockPos fixture = best;
+        String rooms = r.rooms().isEmpty() ? "no room (" + MyrmidRoomDebug.explain(r.status()) + ")"
+            : String.join(", ", r.rooms().stream().map(f -> f.type().displayName() + " x" + f.fixtures().size()
+                + " cap " + f.capacity()).toList());
+        source.sendSuccess(() -> Component.literal("Chamber at " + fixture.toShortString() + ": " + r.status()
+            + " | cells " + r.cells() + " | boundary " + r.boundary().size() + " | entrances "
+            + (r.rooms().isEmpty() ? 0 : r.rooms().getFirst().entrances().size()) + " | inaccessible fixtures "
+            + r.inaccessible().size() + " | " + rooms), false);
         return 1;
     }
 }

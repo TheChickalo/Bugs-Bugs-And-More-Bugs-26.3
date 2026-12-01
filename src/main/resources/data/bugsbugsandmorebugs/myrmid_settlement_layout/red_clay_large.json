@@ -1,0 +1,433 @@
+{
+ "culture": "red_clay",
+ "size": "large",
+ "surface_entrance": [
+  -1,
+  8,
+  -101
+ ],
+ "rooms": [
+  {
+   "id": "market",
+   "room": "bartering_hall",
+   "variant": "large",
+   "seed": 834772,
+   "origin": [
+    -9,
+    0,
+    -45
+   ],
+   "rotation": 180,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "scent",
+   "room": "scent_chamber",
+   "variant": "grand",
+   "seed": 417324,
+   "origin": [
+    11,
+    -7,
+    -85
+   ],
+   "rotation": 180,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "dorm_a",
+   "room": "sleeping_quarters",
+   "variant": "large",
+   "seed": 795283,
+   "origin": [
+    29,
+    -14,
+    -22
+   ],
+   "rotation": 90,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "dorm_b",
+   "room": "sleeping_quarters",
+   "variant": "large",
+   "seed": 371804,
+   "origin": [
+    33,
+    -21,
+    5
+   ],
+   "rotation": 180,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "dorm_c",
+   "room": "sleeping_quarters",
+   "variant": "standard",
+   "seed": 326630,
+   "origin": [
+    36,
+    -21,
+    35
+   ],
+   "rotation": 180,
+   "local_environment": "deep",
+   "adaptation": 0.28
+  },
+  {
+   "id": "store_food",
+   "room": "storeroom",
+   "variant": "large",
+   "seed": 520744,
+   "origin": [
+    58,
+    -14,
+    -35
+   ],
+   "rotation": 90,
+   "local_environment": "deep",
+   "adaptation": 0.3
+  },
+  {
+   "id": "store_build",
+   "room": "storeroom",
+   "variant": "standard",
+   "seed": 547709,
+   "origin": [
+    30,
+    0,
+    -46
+   ],
+   "rotation": 90,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "garden_a",
+   "room": "fungal_garden",
+   "variant": "large",
+   "seed": 35315,
+   "origin": [
+    -56,
+    -14,
+    -23
+   ],
+   "rotation": 270,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "garden_b",
+   "room": "fungal_garden",
+   "variant": "standard",
+   "seed": 158859,
+   "origin": [
+    -58,
+    -21,
+    5
+   ],
+   "rotation": 180,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "pasture_a",
+   "room": "aphid_pasture",
+   "variant": "large",
+   "seed": 386348,
+   "origin": [
+    -57,
+    -14,
+    37
+   ],
+   "rotation": 180,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "pasture_b",
+   "room": "aphid_pasture",
+   "variant": "standard",
+   "seed": 563698,
+   "origin": [
+    -84,
+    -21,
+    -37
+   ],
+   "rotation": 0,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "nursery_a",
+   "room": "nursery",
+   "variant": "large",
+   "seed": 738924,
+   "origin": [
+    91,
+    -21,
+    -48
+   ],
+   "rotation": 0,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "nursery_b",
+   "room": "nursery",
+   "variant": "standard",
+   "seed": 634219,
+   "origin": [
+    59,
+    -21,
+    14
+   ],
+   "rotation": 180,
+   "local_environment": "deep",
+   "adaptation": 0.0
+  },
+  {
+   "id": "nursery_c",
+   "room": "nursery",
+   "variant": "standard",
+   "seed": 679414,
+   "origin": [
+    57,
+    -21,
+    56
+   ],
+   "rotation": 0,
+   "local_environment": "deep",
+   "adaptation": 0.28
+  }
+ ],
+ "tunnels": [
+  {
+   "route": "surface->market/in",
+   "type": "buttressed",
+   "cells": 21
+  },
+  {
+   "route": "surface->market/out",
+   "type": "buttressed",
+   "cells": 29
+  },
+  {
+   "route": "surface->market",
+   "type": "stairway",
+   "cells": 21
+  },
+  {
+   "route": "market->scent/in",
+   "type": "buttressed",
+   "cells": 40
+  },
+  {
+   "route": "market->scent/out",
+   "type": "buttressed",
+   "cells": 30
+  },
+  {
+   "route": "market->scent",
+   "type": "stairway",
+   "cells": 40
+  },
+  {
+   "route": "scent->dorm_a/in",
+   "type": "reinforced",
+   "cells": 18
+  },
+  {
+   "route": "scent->dorm_a/out",
+   "type": "reinforced",
+   "cells": 47
+  },
+  {
+   "route": "scent->dorm_a",
+   "type": "stairway",
+   "cells": 18
+  },
+  {
+   "route": "dorm_a->dorm_b/in",
+   "type": "reinforced",
+   "cells": 15
+  },
+  {
+   "route": "dorm_a->dorm_b/out",
+   "type": "reinforced",
+   "cells": 42
+  },
+  {
+   "route": "dorm_a->dorm_b",
+   "type": "stairway",
+   "cells": 15
+  },
+  {
+   "route": "scent->dorm_c/in",
+   "type": "reinforced",
+   "cells": 87
+  },
+  {
+   "route": "scent->dorm_c/out",
+   "type": "reinforced",
+   "cells": 28
+  },
+  {
+   "route": "scent->dorm_c",
+   "type": "stairway",
+   "cells": 87
+  },
+  {
+   "route": "scent->store_food/in",
+   "type": "reinforced",
+   "cells": 35
+  },
+  {
+   "route": "scent->store_food/out",
+   "type": "reinforced",
+   "cells": 55
+  },
+  {
+   "route": "scent->store_food",
+   "type": "stairway",
+   "cells": 35
+  },
+  {
+   "route": "market->store_build",
+   "type": "buttressed",
+   "cells": 48
+  },
+  {
+   "route": "scent->garden_a/in",
+   "type": "reinforced",
+   "cells": 36
+  },
+  {
+   "route": "scent->garden_a/out",
+   "type": "reinforced",
+   "cells": 55
+  },
+  {
+   "route": "scent->garden_a",
+   "type": "stairway",
+   "cells": 36
+  },
+  {
+   "route": "garden_a->garden_b/incline",
+   "type": "reinforced",
+   "cells": 39
+  },
+  {
+   "route": "garden_a->pasture_a",
+   "type": "reinforced",
+   "cells": 80
+  },
+  {
+   "route": "garden_b->pasture_b",
+   "type": "reinforced",
+   "cells": 133
+  },
+  {
+   "route": "dorm_a->nursery_a/in",
+   "type": "reinforced",
+   "cells": 86
+  },
+  {
+   "route": "dorm_a->nursery_a/out",
+   "type": "reinforced",
+   "cells": 16
+  },
+  {
+   "route": "dorm_a->nursery_a",
+   "type": "stairway",
+   "cells": 86
+  },
+  {
+   "route": "dorm_b->nursery_b",
+   "type": "reinforced",
+   "cells": 52
+  },
+  {
+   "route": "dorm_c->nursery_c",
+   "type": "reinforced",
+   "cells": 81
+  },
+  {
+   "route": "store_food~garden_a",
+   "type": "reinforced",
+   "cells": 114
+  },
+  {
+   "route": "nursery_b~nursery_a",
+   "type": "reinforced",
+   "cells": 77
+  },
+  {
+   "route": "nursery_c~store_food/in",
+   "type": "reinforced",
+   "cells": 104
+  },
+  {
+   "route": "nursery_c~store_food/out",
+   "type": "reinforced",
+   "cells": 30
+  },
+  {
+   "route": "nursery_c~store_food",
+   "type": "spiral",
+   "cells": 104
+  },
+  {
+   "route": "pasture_b~garden_b",
+   "type": "reinforced",
+   "cells": 133
+  },
+  {
+   "route": "dorm_c~garden_b",
+   "type": "reinforced",
+   "cells": 132
+  }
+ ],
+ "vertical_modules": [
+  {
+   "route": "surface->market",
+   "type": "stairway"
+  },
+  {
+   "route": "market->scent",
+   "type": "stairway"
+  },
+  {
+   "route": "scent->dorm_a",
+   "type": "stairway"
+  },
+  {
+   "route": "dorm_a->dorm_b",
+   "type": "stairway"
+  },
+  {
+   "route": "scent->dorm_c",
+   "type": "stairway"
+  },
+  {
+   "route": "scent->store_food",
+   "type": "stairway"
+  },
+  {
+   "route": "scent->garden_a",
+   "type": "stairway"
+  },
+  {
+   "route": "dorm_a->nursery_a",
+   "type": "stairway"
+  },
+  {
+   "route": "nursery_c~store_food",
+   "type": "spiral"
+  }
+ ],
+ "notes": "Organisation graph + culture placement + seeded rooms + district passages; see scripts/myrmid/settlement.py"
+}

@@ -1,0 +1,121 @@
+{
+ "room_type": "bugsbugsandmorebugs:hallway",
+ "variant": "incline",
+ "size": [
+  16,
+  10,
+  5
+ ],
+ "notes": "Umber: Earthen incline: a long slab-stepped slope that follows the rock.",
+ "legend": {
+  " ": "keep existing block (surrounding geology)",
+  "A": "minecraft:moss_block",
+  "B": "minecraft:moss_carpet",
+  "C": "bugsbugsandmorebugs:nest_fungus[fungi=2]",
+  "D": "bugsbugsandmorebugs:packed_nest_earth_slab[type=bottom]",
+  ".": "minecraft:air",
+  "E": "bugsbugsandmorebugs:packed_nest_earth",
+  "G": "bugsbugsandmorebugs:loam",
+  "L": "bugsbugsandmorebugs:lantern_bulb",
+  "O": "bugsbugsandmorebugs:glow_resin",
+  "S": "bugsbugsandmorebugs:smoothed_nest_earth",
+  "b": "bugsbugsandmorebugs:mossy_nest_bricks",
+  "d": "bugsbugsandmorebugs:rooted_loam",
+  "F": "bugsbugsandmorebugs:coarse_loam",
+  "m": "bugsbugsandmorebugs:cave_moss",
+  "r": "bugsbugsandmorebugs:decayed_resin_reinforced_nest_earth",
+  "s": "bugsbugsandmorebugs:hanging_forest_moss",
+  "v": "bugsbugsandmorebugs:cave_root_strands",
+  "y": "bugsbugsandmorebugs:glowworm_threads"
+ },
+ "layers_bottom_up": [
+  [
+   "                ",
+   " ES             ",
+   " SE             ",
+   " dS             ",
+   "                "
+  ],
+  [
+   " E              ",
+   "E.DES           ",
+   "E.DEE           ",
+   "G.DSA           ",
+   " d              "
+  ],
+  [
+   " Emr            ",
+   "b...DES         ",
+   "E...DSd         ",
+   "G...DES         ",
+   " mEm            "
+  ],
+  [
+   " EEEEE          ",
+   "E....CDES       ",
+   "E.....DSS       ",
+   "G....BDES       ",
+   " dFGFb          "
+  ],
+  [
+   " EbEGEEE        ",
+   "d.......DSEddSS ",
+   "m.......DdSSSAd ",
+   "b.......DSAESES ",
+   " mEbEOEE        "
+  ],
+  [
+   "   dEdEmdmGmEEE ",
+   " EE............A",
+   " EEv...........d",
+   " Eb............d",
+   "   EdEbEmEddAbE "
+  ],
+  [
+   "     bdEdGArdEA ",
+   "   db.v........b",
+   "   EE..........A",
+   "   EAy.........d",
+   "     EEEEEEEmEE "
+  ],
+  [
+   "       bEdEmmEE ",
+   "     dd.v......E",
+   "     AEv.......E",
+   "     Ed........r",
+   "       EEAEdEFd "
+  ],
+  [
+   "         rEbEEm ",
+   "       Ebv...v.m",
+   "       dA....LvE",
+   "       dG.s..s.d",
+   "         EAdGbA "
+  ],
+  [
+   "                ",
+   "         GdAEEE ",
+   "         EdAdEd ",
+   "         AEEdEE ",
+   "                "
+  ]
+ ],
+ "connectors": [
+  {
+   "pos": [
+    1,
+    1,
+    2
+   ],
+   "facing": "west"
+  },
+  {
+   "pos": [
+    14,
+    5,
+    2
+   ],
+   "facing": "east"
+  }
+ ]
+}

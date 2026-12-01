@@ -1,0 +1,98 @@
+{
+ "room_type": "bugsbugsandmorebugs:hallway",
+ "variant": "incline",
+ "size": [
+  16,
+  9,
+  4
+ ],
+ "notes": "Ash: Mineral incline: a narrow slab slope.",
+ "legend": {
+  " ": "keep existing block (surrounding geology)",
+  "A": "bugsbugsandmorebugs:schist",
+  "B": "bugsbugsandmorebugs:schist_bricks",
+  "C": "bugsbugsandmorebugs:amphibolite",
+  "D": "bugsbugsandmorebugs:eclogite",
+  "E": "bugsbugsandmorebugs:polished_schist",
+  "F": "bugsbugsandmorebugs:cracked_schist_bricks",
+  "G": "bugsbugsandmorebugs:crystal_cluster",
+  "H": "bugsbugsandmorebugs:polished_schist_slab[type=bottom]",
+  ".": "minecraft:air",
+  "W": "bugsbugsandmorebugs:weathered_carved_nest_stone",
+  "y": "bugsbugsandmorebugs:glowworm_threads"
+ },
+ "layers_bottom_up": [
+  [
+   "                ",
+   " WE             ",
+   " EE             ",
+   "                "
+  ],
+  [
+   " F              ",
+   "E.HWE           ",
+   "F.HEE           ",
+   " E              "
+  ],
+  [
+   " WFW            ",
+   "A...HEW         ",
+   "B...HEE         ",
+   " AFA            "
+  ],
+  [
+   " ABAFB          ",
+   "D....GHBW       ",
+   "A.....HEW       ",
+   " FAFWA          "
+  ],
+  [
+   "   WDABW        ",
+   " AD.....HEBEBWE ",
+   " AAy....HWEEEBE ",
+   "   WFBAB        "
+  ],
+  [
+   "     CBBAWAABAD ",
+   "   AC..........A",
+   "   AF..........D",
+   "     AABDAFAAAW "
+  ],
+  [
+   "       WWDWFABB ",
+   "     AD........A",
+   "     AC.y......W",
+   "       AFDAWDDF "
+  ],
+  [
+   "         WAFAFA ",
+   "       DC......B",
+   "       AA....y.F",
+   "         AAWDFB "
+  ],
+  [
+   "                ",
+   "         ACDAAD ",
+   "         AAADDA ",
+   "                "
+  ]
+ ],
+ "connectors": [
+  {
+   "pos": [
+    1,
+    1,
+    2
+   ],
+   "facing": "west"
+  },
+  {
+   "pos": [
+    14,
+    5,
+    2
+   ],
+   "facing": "east"
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+ "id": "umber",
+ "palette_index": 0,
+ "name": "Umber",
+ "identity": "Earthen architecture: grown and excavated rather than constructed; rounded asymmetric chambers, living roots, moss and fungus, warm diffuse light.",
+ "habitats": [
+  "bugsbugsandmorebugs:lantern_meadows",
+  "bugsbugsandmorebugs:fungal_grotto",
+  "bugsbugsandmorebugs:rooted_hollows",
+  "bugsbugsandmorebugs:glowshroom_grove"
+ ],
+ "materials": {
+  "floor": {
+   "bugsbugsandmorebugs:smoothed_nest_earth": 5,
+   "bugsbugsandmorebugs:packed_nest_earth": 3,
+   "bugsbugsandmorebugs:rooted_loam": 2,
+   "minecraft:moss_block": 1
+  },
+  "floor_accent": {
+   "minecraft:moss_block": 3,
+   "bugsbugsandmorebugs:cave_moss": 2,
+   "bugsbugsandmorebugs:rooted_loam": 1
+  },
+  "wall": {
+   "bugsbugsandmorebugs:packed_nest_earth": 6,
+   "bugsbugsandmorebugs:rooted_loam": 2,
+   "bugsbugsandmorebugs:mossy_nest_bricks": 1,
+   "bugsbugsandmorebugs:cave_moss": 1,
+   "minecraft:moss_block": 1
+  },
+  "wall_base": {
+   "bugsbugsandmorebugs:packed_nest_earth": 3,
+   "bugsbugsandmorebugs:rooted_loam": 1
+  },
+  "ceiling": {
+   "bugsbugsandmorebugs:packed_nest_earth": 4,
+   "bugsbugsandmorebugs:rooted_loam": 3,
+   "minecraft:moss_block": 1
+  },
+  "reinforcement": {
+   "bugsbugsandmorebugs:resin_reinforced_nest_earth": 1
+  },
+  "ornament": {
+   "bugsbugsandmorebugs:nest_bricks": 2,
+   "bugsbugsandmorebugs:mossy_nest_bricks": 2
+  },
+  "trim": {
+   "bugsbugsandmorebugs:mossy_nest_bricks": 1
+  },
+  "pillar": "bugsbugsandmorebugs:packed_nest_earth",
+  "stairs": "bugsbugsandmorebugs:packed_nest_earth_stairs",
+  "slab": "bugsbugsandmorebugs:packed_nest_earth_slab",
+  "geology": {
+   "bugsbugsandmorebugs:loam": 2,
+   "bugsbugsandmorebugs:coarse_loam": 1,
+   "bugsbugsandmorebugs:rooted_loam": 1
+  },
+  "weathered": {
+   "bugsbugsandmorebugs:decayed_resin_reinforced_nest_earth": 1,
+   "bugsbugsandmorebugs:cave_moss": 1
+  }
+ },
+ "vegetation": {
+  "permitted": "everywhere",
+  "density": 0.2,
+  "hanging": {
+   "bugsbugsandmorebugs:cave_root_strands": 5,
+   "bugsbugsandmorebugs:hanging_forest_moss": 2,
+   "bugsbugsandmorebugs:glowworm_threads": 1
+  },
+  "ground": {
+   "minecraft:moss_carpet": 4,
+   "bugsbugsandmorebugs:liverwort[segment_amount=4]": 2,
+   "bugsbugsandmorebugs:cave_fern": 2,
+   "bugsbugsandmorebugs:glowshroom_cluster": 1,
+   "bugsbugsandmorebugs:nest_fungus[fungi=2]": 1
+  },
+  "wall": {
+   "minecraft:moss_block": 2,
+   "bugsbugsandmorebugs:cave_moss": 1
+  }
+ },
+ "lighting": {
+  "tone": "warm",
+  "embedded": "bugsbugsandmorebugs:glow_resin",
+  "hanging": "bugsbugsandmorebugs:lantern_bulb",
+  "niche": "bugsbugsandmorebugs:glowshroom_cluster",
+  "spacing": 7
+ },
+ "geometry": {
+  "roundness": 2.0,
+  "wobble": 0.13,
+  "size": 1.0,
+  "height": 4,
+  "dome": 2,
+  "ceiling": "dome",
+  "shell": 1,
+  "terraces": 0,
+  "entrance": "root",
+  "entrance_depth": 2,
+  "alcove_depth": 1,
+  "pillars": "none"
+ },
+ "weathering": 0.1,
+ "geology_exposure": 0.18,
+ "tunnels": {
+  "style": "winding",
+  "width": [
+   2,
+   3
+  ],
+  "height": [
+   3,
+   4
+  ],
+  "curvature": 0.9,
+  "rib_every": 0,
+  "light_every": 8,
+  "arch": false
+ },
+ "verticality": {
+  "level_drop": 4,
+  "ramp": "incline"
+ },
+ "rooms": {
+  "scent_chamber": {
+   "arrangement": "root_hall"
+  },
+  "nursery": {
+   "arrangement": "mossy_alcoves"
+  },
+  "sleeping_quarters": {
+   "arrangement": "bedding_circles"
+  },
+  "storeroom": {
+   "arrangement": "earthen_recesses"
+  },
+  "fungal_garden": {
+   "arrangement": "organic_groves"
+  },
+  "bartering_hall": {
+   "arrangement": "informal_clusters"
+  },
+  "aphid_pasture": {
+   "arrangement": "root_meadow"
+  }
+ },
+ "local_adaptation": {
+  "blend_distance": 14,
+  "environments": {
+   "limestone": {
+    "wall": {
+     "bugsbugsandmorebugs:limestone": 2
+    },
+    "geology": {
+     "bugsbugsandmorebugs:limestone": 3
+    }
+   },
+   "volcanic": {
+    "wall": {
+     "bugsbugsandmorebugs:rhyolite": 2
+    },
+    "geology": {
+     "bugsbugsandmorebugs:rhyolite": 3
+    }
+   },
+   "deep": {
+    "wall": {
+     "bugsbugsandmorebugs:schist": 2
+    },
+    "geology": {
+     "bugsbugsandmorebugs:schist": 3
+    }
+   }
+  }
+ }
+}

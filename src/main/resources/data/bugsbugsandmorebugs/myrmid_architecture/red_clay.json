@@ -1,0 +1,158 @@
+{
+ "id": "red_clay",
+ "palette_index": 1,
+ "name": "Red Clay",
+ "identity": "Volcanic architecture: compact chambers behind thick reinforced walls, angular arches and stepped ceilings, deep recessed entrances, amber light against dark stone, vertical organisation.",
+ "habitats": [
+  "bugsbugsandmorebugs:volcanic_peak",
+  "bugsbugsandmorebugs:ashen_foothills",
+  "bugsbugsandmorebugs:rhyolite_caverns"
+ ],
+ "materials": {
+  "floor": {
+   "bugsbugsandmorebugs:polished_rhyolite": 4,
+   "bugsbugsandmorebugs:rhyolite_bricks": 2,
+   "bugsbugsandmorebugs:resin_reinforced_nest_earth": 1
+  },
+  "floor_accent": {
+   "bugsbugsandmorebugs:resin_bricks": 2,
+   "bugsbugsandmorebugs:polished_rhyolite": 1
+  },
+  "wall": {
+   "bugsbugsandmorebugs:rhyolite_bricks": 5,
+   "bugsbugsandmorebugs:resin_reinforced_nest_earth": 2,
+   "bugsbugsandmorebugs:polished_rhyolite": 1,
+   "bugsbugsandmorebugs:cracked_rhyolite_bricks": 1
+  },
+  "wall_base": {
+   "bugsbugsandmorebugs:resin_bricks": 3,
+   "bugsbugsandmorebugs:polished_rhyolite": 1
+  },
+  "lining": {
+   "bugsbugsandmorebugs:clay_lining": 1
+  },
+  "ceiling": {
+   "bugsbugsandmorebugs:rhyolite_bricks": 3,
+   "bugsbugsandmorebugs:resin_reinforced_nest_earth": 2,
+   "bugsbugsandmorebugs:polished_rhyolite": 1
+  },
+  "reinforcement": {
+   "bugsbugsandmorebugs:resin_bricks": 2,
+   "bugsbugsandmorebugs:resin_reinforced_nest_earth": 1
+  },
+  "ornament": {
+   "bugsbugsandmorebugs:chiseled_rhyolite": 2,
+   "bugsbugsandmorebugs:resin_bricks": 1
+  },
+  "trim": {
+   "bugsbugsandmorebugs:chiseled_rhyolite": 1
+  },
+  "pillar": "bugsbugsandmorebugs:polished_rhyolite",
+  "stairs": "bugsbugsandmorebugs:rhyolite_brick_stairs",
+  "slab": "bugsbugsandmorebugs:rhyolite_brick_slab",
+  "geology": {
+   "bugsbugsandmorebugs:rhyolite": 3,
+   "bugsbugsandmorebugs:cobbled_rhyolite": 1
+  },
+  "weathered": {
+   "bugsbugsandmorebugs:cracked_rhyolite_bricks": 2,
+   "bugsbugsandmorebugs:decayed_resin_reinforced_nest_earth": 1
+  }
+ },
+ "vegetation": {
+  "permitted": "agricultural",
+  "density": 0.05,
+  "hanging": {
+   "bugsbugsandmorebugs:glowworm_threads": 1
+  },
+  "ground": {
+   "bugsbugsandmorebugs:nest_fungus[fungi=2]": 1
+  },
+  "wall": {}
+ },
+ "lighting": {
+  "tone": "amber",
+  "embedded": "bugsbugsandmorebugs:glow_resin",
+  "hanging": "bugsbugsandmorebugs:lantern_bulb",
+  "niche": "bugsbugsandmorebugs:glow_resin",
+  "spacing": 6
+ },
+ "geometry": {
+  "roundness": 4.0,
+  "wobble": 0.02,
+  "size": 0.85,
+  "height": 4,
+  "dome": 0,
+  "ceiling": "stepped",
+  "shell": 2,
+  "terraces": 0,
+  "entrance": "recessed",
+  "entrance_depth": 4,
+  "alcove_depth": 2,
+  "pillars": "engaged"
+ },
+ "weathering": 0.06,
+ "geology_exposure": 0.05,
+ "tunnels": {
+  "style": "reinforced",
+  "width": [
+   2,
+   3
+  ],
+  "height": [
+   3,
+   3
+  ],
+  "curvature": 0.15,
+  "rib_every": 4,
+  "light_every": 6,
+  "arch": true
+ },
+ "verticality": {
+  "level_drop": 5,
+  "ramp": "stairway"
+ },
+ "rooms": {
+  "scent_chamber": {
+   "arrangement": "monumental"
+  },
+  "nursery": {
+   "arrangement": "insulated_compartments"
+  },
+  "sleeping_quarters": {
+   "arrangement": "compact_dorm"
+  },
+  "storeroom": {
+   "arrangement": "supply_vaults"
+  },
+  "fungal_garden": {
+   "arrangement": "protected_bays"
+  },
+  "bartering_hall": {
+   "arrangement": "trading_court"
+  },
+  "aphid_pasture": {
+   "arrangement": "enclosed_fields"
+  }
+ },
+ "local_adaptation": {
+  "blend_distance": 10,
+  "environments": {
+   "limestone": {
+    "geology": {
+     "bugsbugsandmorebugs:limestone": 2
+    }
+   },
+   "deep": {
+    "geology": {
+     "bugsbugsandmorebugs:schist": 2
+    }
+   },
+   "earthen": {
+    "geology": {
+     "bugsbugsandmorebugs:packed_nest_earth": 2
+    }
+   }
+  }
+ }
+}

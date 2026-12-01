@@ -1,25 +1,49 @@
 # Myrmid rooms and architecture
 
-Full design package (palette, seven room designs with plans and sections, tunnels, settlement layouts,
+Full design package (palette, regional profiles, room designs with plans and sections, hallways, settlements,
 recognition design and validation status): https://claude.ai/artifact/4beHVBbJoefWSvXWLQyaSq
 
 ## Where things live
-- `src/main/java/.../entity/myrmid/rooms/` — room types, chamber analyzer, persistent room data, templates, debug + `/myrmid` commands
-- `src/main/java/.../entity/myrmid/MyrmidRooms.java` — per-colony scheduler and public API for AI
-- `data/bugsbugsandmorebugs/tags/block/myrmid_room/*.json` — which blocks count as each room's fixtures (data-driven)
-- `data/bugsbugsandmorebugs/myrmid_room_template/*.json` — 16 architectural templates (generated)
-- `data/bugsbugsandmorebugs/myrmid_settlement_layout/*.json` — small / established / large example colonies (generated)
+- `src/main/java/.../entity/myrmid/rooms/` — room types, chamber analyzer, persistent room data, templates,
+  architecture profiles (`MyrmidArchitecture`), baked settlements (`MyrmidSettlements`), debug + `/myrmid` commands
+- `src/main/java/.../entity/myrmid/MyrmidRooms.java` — per-colony scheduler, room identity across rescans, AI API
+- `data/bugsbugsandmorebugs/myrmid_architecture/{umber,red_clay,ochre,ash}.json` — regional profiles (data-driven:
+  materials, geometry, vegetation, lighting, tunnels, verticality, weathering, room arrangements, local adaptation)
+- `data/bugsbugsandmorebugs/tags/block/myrmid_room/*.json` — which blocks count as each room's fixtures
+- `data/bugsbugsandmorebugs/myrmid_room_template/*.json` — 56 regional room templates + 20 hallways (generated)
+- `data/bugsbugsandmorebugs/myrmid_settlement/*.json` — 12 baked settlements, culture x size (generated)
+- `data/bugsbugsandmorebugs/myrmid_settlement_layout/*.json` — their layouts: rooms, rotations, hallway kinds
 - `docs/myrmid/plans/` — textured plans, cross-sections, settlement renders (generated)
-- `scripts/myrmid/` — template generator (`rooms.py`), reference recognizer (`recognize.py`), tests, exporters
+- `scripts/myrmid/` — profiles (`architecture.py`), rooms (`rooms.py`), hallways (`tunnels.py`), settlements
+  (`settlement.py`), reference recognizer (`recognize.py`), textures (`texgen.py`), tests and audits
+
+## Cultures
+| Palette | Culture | Founding biomes (from the profile's `habitats`) |
+|---|---|---|
+| 0 | Umber (earthen) | everything not listed below, incl. lantern meadows, fungal grotto, rooted hollows |
+| 1 | Red Clay (volcanic) | volcanic peak, ashen foothills, rhyolite caverns |
+| 2 | Ochre (limestone) | limestone terraces/scrubland, highland karst, stone forest |
+| 3 | Ash (deep mineral) | mineral galleries, stillwater caverns, schist chasms, eclogite depths |
+
+Cultures differ in materials, geometry, plants, light and layout only. Recognition, capacity and behaviour are the
+same for every culture.
 
 ## Workflow
 ```
-python3 scripts/myrmid/test_recognition.py   # headless recognition tests (also run in CI)
+python3 scripts/myrmid/test_recognition.py   # recognition, templates x rotations, hallways, settlements (CI)
+python3 scripts/myrmid/audit_collision.py    # Java VoxelShapes vs block models vs Python collision (CI)
 python3 scripts/myrmid/export.py             # templates JSON + plan/section PNGs (needs Pillow)
-python3 scripts/myrmid/settlement.py         # settlement layouts + renders + recognition check
+python3 scripts/myrmid/settlement.py         # settlements: bake, layout JSON, renders, validation
+python3 scripts/myrmid/texgen.py --check     # regenerate textures, check against vanilla-measured statistics
 ```
-Keep `recognize.py` and `MyrmidChamberAnalyzer.java` in sync when tuning thresholds.
+Keep `recognize.py` and `MyrmidChamberAnalyzer.java` in sync (constants, space/walkable rules, thin pillars,
+overlooks, pockets), and `assign_ids` in sync with `MyrmidRooms.toRoom`.
 
-## In game
+## In game (creative or console)
 - Sneak + empty hand on any Myrmid functional block: evaluates its room now (or explains why it is not one).
-- `/myrmid rooms`, `/myrmid rescan`, `/myrmid template list|place <name> [0|90|180|270]` (creative/console).
+- `/myrmid show` — chamber boundary (sparks), entrances (end rods), standing places (green), unreachable fixtures (angry clouds).
+- `/myrmid rooms`, `/myrmid rescan`, `/myrmid culture`
+- `/myrmid template list`, `/myrmid template place <name> [0|90|180|270] [auto|umber|red_clay|ochre|ash]`
+  e.g. `/myrmid template place nursery_standard 0 umber`, `/myrmid template place hallway_spiral 0 ash`
+- `/myrmid settlement list`, `/myrmid settlement place <auto|culture> <small|established|large>` — entrance at your
+  feet, extends south and down; its Scentstone is activated so the colony registers immediately.

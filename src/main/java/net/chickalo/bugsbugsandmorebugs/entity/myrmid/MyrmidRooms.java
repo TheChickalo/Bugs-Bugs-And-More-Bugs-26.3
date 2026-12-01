@@ -207,7 +207,7 @@ public final class MyrmidRooms {
         for (MyrmidChamberAnalyzer.Found f : result.rooms()) {
             if (pass.found.stream().anyMatch(r -> r.chamberKey() == f.key().asLong() && r.type().equals(f.type().id())))
                 continue;
-            pass.found.add(toRoom(colony.id(), f, previous, now));
+            pass.found.add(toRoom(colony.id(), f, previous, pass.found, now));
         }
         if (diagnostics.size() > 8192) diagnostics.clear();
     }
@@ -258,24 +258,49 @@ public final class MyrmidRooms {
             if (result.status() == Status.DEFERRED) { deferred = true; continue; }
             for (MyrmidChamberAnalyzer.Found f : result.rooms()) {
                 if (fresh.stream().anyMatch(r -> r.chamberKey() == f.key().asLong() && r.type().equals(f.type().id()))) continue;
-                fresh.add(toRoom(colony.id(), f, stale, now));
+                fresh.add(toRoom(colony.id(), f, stale, fresh, now));
             }
         }
         if (deferred) return; // keep the old rooms until the chunk is loaded again
         store.update(colony.id(), stale, fresh);
     }
 
-    /** Keeps an existing room id when the new room shares a fixture with an old room of the same type. */
-    private static MyrmidRoom toRoom(String colony, MyrmidChamberAnalyzer.Found f, Collection<MyrmidRoom> previous, long now) {
+    /**
+     * Room identity across rescans (mirrors recognize.py assign_ids): an old room of the same type keeps its id when
+     * the new room (1) shares fixtures with it (most shared wins), else (2) covers at least half of its footprint on
+     * roughly the same level, so rebuilding or moving every bed inside a chamber keeps the room. Each old id is
+     * reused at most once per pass ({@code taken}).
+     */
+    private static MyrmidRoom toRoom(String colony, MyrmidChamberAnalyzer.Found f, Collection<MyrmidRoom> previous,
+                                     Collection<MyrmidRoom> taken, long now) {
+        Set<String> used = new HashSet<>();
+        for (MyrmidRoom r : taken) used.add(r.id());
         String id = null;
+        int bestShared = 0;
+        double bestOverlap = 0.5 - 1e-9;
+        String byOverlap = null;
         for (MyrmidRoom old : previous) {
-            if (!old.type().equals(f.type().id())) continue;
-            for (BlockPos p : f.fixtures()) if (old.fixtures().contains(p)) { id = old.id(); break; }
-            if (id != null) break;
+            if (!old.type().equals(f.type().id()) || used.contains(old.id())) continue;
+            int shared = 0;
+            for (BlockPos p : f.fixtures()) if (old.fixtures().contains(p)) shared++;
+            if (shared > bestShared) { bestShared = shared; id = old.id(); }
+            double ov = overlap(old.min(), old.max(), f.min(), f.max());
+            if (ov > bestOverlap) { bestOverlap = ov; byOverlap = old.id(); }
         }
+        if (id == null) id = byOverlap;
         if (id == null) id = colony.substring(0, Math.min(8, colony.length())) + "-" + f.type().id() + "-"
             + Long.toHexString(f.key().asLong());
         return new MyrmidRoom(id, colony, f.type().id(), f.center(), f.fixtures(), f.interactions(), f.entrances(),
             f.auxiliary(), f.min(), f.max(), f.floor(), f.capacity(), f.key().asLong(), now);
+    }
+
+    /** Horizontal footprint overlap relative to the smaller footprint; 0 when the floors are more than 3 apart. */
+    static double overlap(BlockPos aMin, BlockPos aMax, BlockPos bMin, BlockPos bMax) {
+        if (Math.abs(aMin.getY() - bMin.getY()) > 3) return 0;
+        int ix = Math.max(0, Math.min(aMax.getX(), bMax.getX()) - Math.max(aMin.getX(), bMin.getX()) + 1);
+        int iz = Math.max(0, Math.min(aMax.getZ(), bMax.getZ()) - Math.max(aMin.getZ(), bMin.getZ()) + 1);
+        int area = Math.min((aMax.getX() - aMin.getX() + 1) * (aMax.getZ() - aMin.getZ() + 1),
+            (bMax.getX() - bMin.getX() + 1) * (bMax.getZ() - bMin.getZ() + 1));
+        return (double) (ix * iz) / Math.max(1, area);
     }
 }

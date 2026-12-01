@@ -52,6 +52,23 @@ public final class MyrmidRoomTemplates {
         }
     }
 
+    /** Room/hallway name without the culture suffix (e.g. nursery_standard) plus a culture id -> full template name. */
+    public static String withCulture(String name, String culture) {
+        for (String id : MyrmidArchitecture.IDS) if (name.endsWith("_" + id)) return name;
+        return name + "_" + culture;
+    }
+
+    /** Distinct names without the culture suffix, for command suggestions. */
+    public static List<String> baseNames() {
+        Set<String> out = new TreeSet<>();
+        for (String n : names()) {
+            String base = n;
+            for (String id : MyrmidArchitecture.IDS) if (n.endsWith("_" + id)) { base = n.substring(0, n.length() - id.length() - 1); break; }
+            out.add(base);
+        }
+        return new ArrayList<>(out);
+    }
+
     public static synchronized Optional<Template> get(String name) {
         if (cache == null) cache = new HashMap<>();
         if (!name.matches("[a-z0-9_]+")) return Optional.empty();
@@ -144,16 +161,23 @@ public final class MyrmidRoomTemplates {
         int sx = k % 2 == 0 ? t.sizeX() : t.sizeZ(), sz = k % 2 == 0 ? t.sizeZ() : t.sizeX();
         BlockPos origin = feet.offset(-sx / 2, -1, -sz / 2);
         int placed = 0;
+        List<BlockPos> scentstones = new ArrayList<>();
         // Structure first, then attachments (plants, lanterns, lichen) that need support.
         for (int pass = 0; pass < 2; pass++) {
             for (Map.Entry<BlockPos, BlockState> e : t.blocks().entrySet()) {
                 BlockState s = e.getValue().rotate(rotation);
                 boolean attachment = !s.isAir() && s.getCollisionShape(level, origin).isEmpty();
                 if ((pass == 0) == attachment) continue;
-                level.setBlock(origin.offset(rotate(e.getKey(), k, t)), s, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+                BlockPos at = origin.offset(rotate(e.getKey(), k, t));
+                level.setBlock(at, s, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+                if (s.getBlock() instanceof net.chickalo.bugsbugsandmorebugs.block.custom.MyrmidColonyBlocks.Scentstone) scentstones.add(at);
                 placed++;
             }
         }
+        // setBlock does not call setPlacedBy: found the colony here so recognition starts at once.
+        for (BlockPos p : scentstones)
+            if (level.getBlockState(p).getBlock() instanceof net.chickalo.bugsbugsandmorebugs.block.custom.MyrmidColonyBlocks.Scentstone stone)
+                stone.activate(level, p);
         return placed;
     }
 

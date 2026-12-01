@@ -1,0 +1,16 @@
+{
+ "settlements": [
+  "ash_established",
+  "ash_large",
+  "ash_small",
+  "ochre_established",
+  "ochre_large",
+  "ochre_small",
+  "red_clay_established",
+  "red_clay_large",
+  "red_clay_small",
+  "umber_established",
+  "umber_large",
+  "umber_small"
+ ]
+}

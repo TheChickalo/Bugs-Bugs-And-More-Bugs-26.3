@@ -14,7 +14,7 @@ Vocabulary
 """
 from collections import deque
 
-from blocks import base_id, collision, FIXTURE_ROOM, FEEDING, LEAVES, INFRASTRUCTURE
+from blocks import base_id, collision, FIXTURE_ROOM, FEEDING, LEAVES, INFRASTRUCTURE, FLUID
 
 OPEN_SPAN = 4          # min free span along x and z for an open cell => doorways <= 3 wide separate rooms
 OPEN_SPAN_DIAG = 3     # diagonal cells are sqrt(2) apart, so 3 diagonal cells ~ 4.2 blocks
@@ -24,6 +24,8 @@ SEED_REACH = 3         # how far a fixture's access cell may be from open space 
 OPEN_BUDGET = 1200     # open cells; exceeding it means the "room" is an unbounded cave
 COMPACT_BUDGET = 64    # fully enclosed tiny rooms without any open cell (closets with a door)
 CEILING_PROBE = 12
+POCKET = 6             # open components smaller than this are nooks of the surrounding chamber
+OVERLOOK = 8           # max vertical air between a terrace/mezzanine edge and the floor it overlooks
 GATHER = 5             # scent chamber capacity: floor within this many blocks of the Scentstone / 2
 
 FURNISHING = set(FIXTURE_ROOM) | LEAVES  # data/.../myrmid_room/furnishing.json (fixtures + #leaves)
@@ -103,8 +105,9 @@ class Analyzer:
             return self._space[p]
         x, y, z = p
         c = self.col(p)
+        below = self.col((x, y - 1, z))
         r = (self.col((x, y + 1, z)) == 0 and c <= 1.0 and not self.structural(p)
-             and (c > 0 or self.col((x, y - 1, z)) > 0.5))
+             and (c > 0 or 0.5 < below <= 1.5))
         self._space[p] = r
         return r
 
@@ -127,6 +130,25 @@ class Analyzer:
                 return q
         return None
 
+    def thin(self, q, dx, dz):
+        """q blocks the span but is a single free-standing column (pillar): space on both sides across the line."""
+        x, y, z = q
+        px, pz = -dz, dx
+        return self.space((x + px, y, z + pz)) and self.space((x - px, y, z - pz))
+
+    def span_step(self, q, sx, sz):
+        """Next cell along a span; a single-width pillar is stepped over (counts as two cells)."""
+        n = self.step(q, sx, sz, self.space)
+        if n is not None:
+            return n, 1
+        x, y, z = q
+        block = (x + sx, y, z + sz)
+        if not self.space(block) and self.thin(block, sx, sz):
+            beyond = self.step(block, sx, sz, self.space)
+            if beyond is not None:
+                return beyond, 2
+        return None, 0
+
     def is_open(self, p):
         if p in self._open:
             return self._open[p]
@@ -136,16 +158,45 @@ class Analyzer:
                 span = 1
                 for sx, sz in ((dx, dz), (-dx, -dz)):
                     q = p
-                    for _ in range(SPAN_PROBE):
-                        q = self.step(q, sx, sz, self.space)
+                    steps = 0
+                    while steps < SPAN_PROBE:
+                        q, n = self.span_step(q, sx, sz)
                         if q is None:
                             break
-                        span += 1
+                        span += n
+                        steps += n
                 if span < (OPEN_SPAN if dx == 0 or dz == 0 else OPEN_SPAN_DIAG):
                     r = False
                     break
         self._open[p] = r
         return r
+
+    def overlooks(self, p, pred=None):
+        """Cells (open by default, or matching pred) that share airspace with p across a terrace/mezzanine edge,
+        in both directions: down over an edge next to p, and up to a deck edge above p."""
+        pred = pred or self.is_open
+        x, y, z = p
+        out = []
+        for dx, dz in H_DIRS:  # drop over an edge next to p
+            n = (x + dx, y, z + dz)
+            if self.col(n) != 0 or self.col((n[0], y - 1, n[2])) != 0:
+                continue
+            for k in range(1, OVERLOOK + 1):
+                c = (n[0], y - k, n[2])
+                if self.col(c) != 0:
+                    break
+                if pred(c):
+                    out.append(c)
+                    break
+        for k in range(2, OVERLOOK + 1):  # look up the air column above p for a deck edge
+            u = (x, y + k, z)
+            if self.col(u) != 0:
+                break
+            for dx, dz in H_DIRS:
+                m = (x + dx, y + k, z + dz)
+                if pred(m):
+                    out.append(m)
+        return out
 
     def neighbours(self, p, pred):
         for dx, dz in H_DIRS:
@@ -181,7 +232,7 @@ class Analyzer:
                 break
             if d >= SEED_REACH:
                 continue
-            for n in self.neighbours(p, self.space):
+            for n in list(self.neighbours(p, self.space)) + self.overlooks(p, self.space):
                 if n not in seen:
                     seen.add(n)
                     q.append((n, d + 1))
@@ -191,7 +242,7 @@ class Analyzer:
         opened, q = {root}, deque([root])
         while q:
             p = q.popleft()
-            for n in self.neighbours(p, self.is_open):
+            for n in list(self.neighbours(p, self.is_open)) + self.overlooks(p):
                 if n not in opened:
                     opened.add(n)
                     if len(opened) > OPEN_BUDGET:
@@ -203,11 +254,24 @@ class Analyzer:
             p, d = q.popleft()
             if d >= FRINGE:
                 continue
-            for n in self.neighbours(p, self.space):
-                if n not in cells and not self.is_open(n):
+            for n in list(self.neighbours(p, self.space)) + self.overlooks(p, self.space):
+                if n not in cells and (not self.is_open(n) or self.pocket(n)):
                     cells.add(n)
                     q.append((n, d + 1))
         return "ok", cells, opened
+
+    def pocket(self, p):
+        """An open cell whose open component is tiny (a nook between furniture) is fringe, not another room."""
+        seen, q = {p}, deque([p])
+        while q:
+            c = q.popleft()
+            for n in self.neighbours(c, self.is_open):
+                if n not in seen:
+                    seen.add(n)
+                    if len(seen) >= POCKET:
+                        return False
+                    q.append(n)
+        return True
 
     def compact(self, starts):
         cells, q = set(starts), deque(starts)
@@ -261,20 +325,24 @@ class Analyzer:
         return any(self.col((x, y + k, z)) > 0 for k in range(2, CEILING_PROBE))
 
 
-def recognize(world, seed, colony="c0"):
-    """Analyse the chamber around fixture `seed`. Returns (status, rooms, chamber_cells, fixtures_seen)."""
+class Result:
+    def __init__(self, status, rooms=(), cells=(), seen=(), boundary=(), inaccessible=()):
+        self.status, self.rooms, self.cells, self.seen = status, list(rooms), set(cells), set(seen)
+        self.boundary, self.inaccessible = list(boundary), list(inaccessible)
+
+
+def analyze(world, seed):
+    """Mirror of MyrmidChamberAnalyzer.analyze: status, rooms, covered fixtures and debug data."""
     a = Analyzer(world)
     try:
         st = world.get(seed)
         rtype = fixture_type(st)
         if rtype is None:
-            return "not_a_fixture", [], set(), set()
+            return Result("not_a_fixture", seen={seed})
         starts = a.access(seed, TYPES[rtype].access)
         if a.space(seed):
             starts = [seed] + starts
         status, cells, opened = a.chamber(starts)
-        if status not in ("ok", "compact"):
-            return status, [], cells, {seed}
         fixtures, infra_seen = {}, {}
         for p in cells:  # fixtures in the chamber or set into its walls (alcove backs)
             for q in [p] + [(p[0] + dx, p[1], p[2] + dz) for dx, dz in H_DIRS]:
@@ -284,8 +352,14 @@ def recognize(world, seed, colony="c0"):
                 t = fixture_type(world.get(q))
                 if t and q not in fixtures.get(t, []):
                     fixtures.setdefault(t, []).append(q)
+        all_fx = {p for fx in fixtures.values() for p in fx} | {seed}
+        if status not in ("ok", "compact"):
+            return Result(status, cells=cells, seen=all_fx)
+        boundary = sorted(p for p in cells if any((p[0] + dx, p[1], p[2] + dz) not in cells
+                                                  and (p[0] + dx, p[1] + 1, p[2] + dz) not in cells
+                                                  and (p[0] + dx, p[1] - 1, p[2] + dz) not in cells for dx, dz in H_DIRS))
         floor = [p for p in cells if a.walkable(p)]
-        valid_by_type = {}
+        valid_by_type, inaccessible = {}, []
         for t, fx in sorted(fixtures.items()):
             rt = TYPES[t]
             valid, inter = [], set()
@@ -294,11 +368,14 @@ def recognize(world, seed, colony="c0"):
                 if acc:
                     valid.append(f)
                     inter.update(acc)
+                elif t != "aphid_pasture":
+                    inaccessible.append(f)
             if valid:
                 valid_by_type[t] = (sorted(valid), inter)
         # Dominant function = most fixtures (scent chamber always dominates its chamber).
         order = sorted(valid_by_type, key=lambda t: (t != "scent_chamber", -len(valid_by_type[t][0]), t))
         rooms = []
+        entrances = None
         for t in order:
             rt = TYPES[t]
             valid, inter = valid_by_type[t]
@@ -316,13 +393,53 @@ def recognize(world, seed, colony="c0"):
                 cap = sum(1 for p in floor if any(abs(p[0] - f[0]) <= GATHER and abs(p[2] - f[2]) <= GATHER for f in valid)) // 2
             else:
                 cap = len(valid) * max(1, rt.slots)
+            if entrances is None:
+                entrances = a.entrances(cells)
+            xs, ys, zs = zip(*cells)
             rooms.append(dict(type=t, fixtures=valid, capacity=cap, interactions=sorted(inter), floor=len(floor),
-                              entrances=a.entrances(cells), status=status, auxiliary={},
-                              key=min(opened) if opened else min(cells)))
-        all_fx = {p for fx in fixtures.values() for p in fx}
-        return status, rooms, cells, all_fx | {seed}
+                              entrances=entrances, status=status, auxiliary={"infrastructure": infra} if infra else {},
+                              key=min(opened) if opened else min(cells),
+                              min=(min(xs), min(ys), min(zs)), max=(max(xs), max(ys), max(zs))))
+        return Result(status, rooms, cells, all_fx, boundary, inaccessible)
     except Unloaded:
-        return "deferred", [], set(), {seed}
+        return Result("deferred", seen={seed})
+
+
+def recognize(world, seed, colony="c0"):
+    """Tuple form used by the older tests: (status, rooms, chamber_cells, fixtures_seen)."""
+    r = analyze(world, seed)
+    return r.status, r.rooms, r.cells, r.seen
+
+
+def _overlap(a, b):
+    ax0, ay0, az0 = a["min"]; ax1, ay1, az1 = a["max"]
+    bx0, by0, bz0 = b["min"]; bx1, by1, bz1 = b["max"]
+    ix = max(0, min(ax1, bx1) - max(ax0, bx0) + 1)
+    iz = max(0, min(az1, bz1) - max(az0, bz0) + 1)
+    area = min((ax1 - ax0 + 1) * (az1 - az0 + 1), (bx1 - bx0 + 1) * (bz1 - bz0 + 1))
+    return ix * iz / max(1, area) if abs(ay0 - by0) <= 3 else 0.0
+
+
+def assign_ids(previous, fresh):
+    """Room identity across rescans (mirrors MyrmidRooms.toRoom): same type and (1) a shared fixture, else (2) chamber
+    footprints overlapping >= 50 % on roughly the same level. Each previous id is reused at most once."""
+    used = set()
+    for r in fresh:
+        best = None
+        cands = [p for p in previous if p["type"] == r["type"] and p.get("id") not in used]
+        shared = [p for p in cands if set(map(tuple, p["fixtures"])) & set(map(tuple, r["fixtures"]))]
+        if shared:
+            best = max(shared, key=lambda p: len(set(map(tuple, p["fixtures"])) & set(map(tuple, r["fixtures"]))))
+        else:
+            ov = [p for p in cands if _overlap(p, r) >= 0.5]
+            if ov:
+                best = max(ov, key=lambda p: _overlap(p, r))
+        if best:
+            r["id"] = best["id"]
+            used.add(best["id"])
+        else:
+            r["id"] = f'{r["type"]}-{r["key"][0]}_{r["key"][1]}_{r["key"][2]}'
+    return fresh
 
 
 def recognize_all(world, colony_fixtures):

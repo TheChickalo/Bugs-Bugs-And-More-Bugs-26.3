@@ -1,0 +1,118 @@
+{
+ "room_type": "bugsbugsandmorebugs:hallway",
+ "variant": "incline",
+ "size": [
+  16,
+  10,
+  5
+ ],
+ "notes": "Ochre: Grand incline: a wide ceremonial slope with lintels.",
+ "legend": {
+  " ": "keep existing block (surrounding geology)",
+  "A": "bugsbugsandmorebugs:limestone",
+  "B": "bugsbugsandmorebugs:limestone_bricks",
+  "C": "bugsbugsandmorebugs:polished_limestone",
+  "D": "bugsbugsandmorebugs:weathered_limestone",
+  "E": "bugsbugsandmorebugs:flowstone",
+  "F": "bugsbugsandmorebugs:polished_limestone_slab[type=bottom]",
+  "G": "bugsbugsandmorebugs:limestone_pillar[axis=y]",
+  "H": "bugsbugsandmorebugs:flowstone_curtain",
+  ".": "minecraft:air",
+  "K": "bugsbugsandmorebugs:carved_nest_stone",
+  "L": "bugsbugsandmorebugs:lantern_bulb",
+  "O": "bugsbugsandmorebugs:glow_resin",
+  "S": "bugsbugsandmorebugs:smoothed_nest_earth",
+  "W": "bugsbugsandmorebugs:weathered_carved_nest_stone",
+  "X": "bugsbugsandmorebugs:chiseled_nest_bricks"
+ },
+ "layers_bottom_up": [
+  [
+   "                ",
+   " SC             ",
+   " BC             ",
+   " CC             ",
+   "                "
+  ],
+  [
+   " C              ",
+   "K.FCC           ",
+   "K.FCC           ",
+   "A.FBC           ",
+   " K              "
+  ],
+  [
+   " AWG            ",
+   "A...FBC         ",
+   "B...FSB         ",
+   "A...FCC         ",
+   " DKG            "
+  ],
+  [
+   " BAGAD          ",
+   "K.....FBC       ",
+   "B.....FCC       ",
+   "D.....FCC       ",
+   " BKGOA          "
+  ],
+  [
+   " ABGBBAG        ",
+   "B.......FCCSSCC ",
+   "W.......FCCCBCB ",
+   "K.......FCCBBCC ",
+   " AAGBAAG        "
+  ],
+  [
+   "   GAADGADEGAAA ",
+   " AA............A",
+   " EA............A",
+   " AK............B",
+   "   GKKBGBABGDBK "
+  ],
+  [
+   "   X BBGBAKGBDA ",
+   "   XA..........D",
+   "   XA..........K",
+   "   XA..........A",
+   "   X BAGABBGDDK "
+  ],
+  [
+   "       GAABGKBB ",
+   "     AA........B",
+   "     EC........B",
+   "     AA........D",
+   "       GABBGAAA "
+  ],
+  [
+   "       X DKGBBD ",
+   "       XB....H.B",
+   "       XD.L...HK",
+   "       XE......A",
+   "       X BKGEBB "
+  ],
+  [
+   "           X    ",
+   "         EAXAAA ",
+   "         AAXECA ",
+   "         AAXACA ",
+   "           X    "
+  ]
+ ],
+ "connectors": [
+  {
+   "pos": [
+    1,
+    1,
+    2
+   ],
+   "facing": "west"
+  },
+  {
+   "pos": [
+    14,
+    5,
+    2
+   ],
+   "facing": "east"
+  }
+ ]
+}

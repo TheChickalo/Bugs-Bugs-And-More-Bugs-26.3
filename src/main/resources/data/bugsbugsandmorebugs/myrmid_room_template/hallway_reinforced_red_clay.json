@@ -1,0 +1,94 @@
+{
+ "room_type": "bugsbugsandmorebugs:hallway",
+ "variant": "reinforced",
+ "size": [
+  16,
+  5,
+  8
+ ],
+ "notes": "Red Clay: Reinforced corridor: straight runs with a right-angle jog, resin-banded thick walls.",
+ "legend": {
+  " ": "keep existing block (surrounding geology)",
+  "A": "bugsbugsandmorebugs:polished_rhyolite",
+  "B": "bugsbugsandmorebugs:rhyolite_bricks",
+  "C": "bugsbugsandmorebugs:rhyolite",
+  "D": "bugsbugsandmorebugs:cobbled_rhyolite",
+  "E": "bugsbugsandmorebugs:cracked_rhyolite_bricks",
+  ".": "minecraft:air",
+  "L": "bugsbugsandmorebugs:lantern_bulb",
+  "O": "bugsbugsandmorebugs:glow_resin",
+  "Q": "bugsbugsandmorebugs:resin_bricks",
+  "R": "bugsbugsandmorebugs:resin_reinforced_nest_earth",
+  "r": "bugsbugsandmorebugs:decayed_resin_reinforced_nest_earth"
+ },
+ "layers_bottom_up": [
+  [
+   "                ",
+   " AARRAABA       ",
+   " BRBBAAAA       ",
+   " RABABABAB      ",
+   "       BARBARAR ",
+   "       BABABAAA ",
+   "         AAAAAA ",
+   "                "
+  ],
+  [
+   " AQQQQQQQ       ",
+   "A........Q      ",
+   "A........Q      ",
+   "Q.........AQQAA ",
+   " QQQQQr........Q",
+   "      C........Q",
+   "       QA......Q",
+   "         AQQQDQ "
+  ],
+  [
+   " REERERBB       ",
+   "B........E      ",
+   "R........B      ",
+   "C.........RCRBE ",
+   " EBROEC........R",
+   "      R........E",
+   "       BE......E",
+   "         BRREOB "
+  ],
+  [
+   "                ",
+   " BRBABEEB       ",
+   "B........B      ",
+   " BBrREEB.R      ",
+   "       ALRRRBBB ",
+   "       B.......B",
+   "        BBRBRRB ",
+   "                "
+  ],
+  [
+   "                ",
+   "                ",
+   " BRRAAABR       ",
+   "        B       ",
+   "        B       ",
+   "        ABRBBBR ",
+   "                ",
+   "                "
+  ]
+ ],
+ "connectors": [
+  {
+   "pos": [
+    1,
+    1,
+    2
+   ],
+   "facing": "west"
+  },
+  {
+   "pos": [
+    14,
+    1,
+    5
+   ],
+   "facing": "east"
+  }
+ ]
+}

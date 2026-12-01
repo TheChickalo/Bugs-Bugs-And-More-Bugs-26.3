@@ -1,0 +1,154 @@
+{
+ "room_type": "bugsbugsandmorebugs:hallway",
+ "variant": "spiral",
+ "size": [
+  9,
+  11,
+  8
+ ],
+ "notes": "Ash: Mineral spiral: a helical ramp around a schist column, glowworm lit.",
+ "legend": {
+  " ": "keep existing block (surrounding geology)",
+  "A": "bugsbugsandmorebugs:schist",
+  "B": "bugsbugsandmorebugs:schist_bricks",
+  "C": "bugsbugsandmorebugs:amphibolite",
+  "D": "bugsbugsandmorebugs:eclogite",
+  "E": "bugsbugsandmorebugs:polished_schist",
+  "F": "bugsbugsandmorebugs:eclogite_bricks",
+  "G": "bugsbugsandmorebugs:cracked_schist_bricks",
+  "H": "bugsbugsandmorebugs:polished_schist_slab[type=bottom]",
+  ".": "minecraft:air",
+  "W": "bugsbugsandmorebugs:weathered_carved_nest_stone",
+  "y": "bugsbugsandmorebugs:glowworm_threads"
+ },
+ "layers_bottom_up": [
+  [
+   "         ",
+   " WE      ",
+   " EEEE    ",
+   "    E    ",
+   "     E   ",
+   "         ",
+   "         ",
+   "         "
+  ],
+  [
+   " GE      ",
+   "E..E     ",
+   "G...HEE  ",
+   " EGD.BE  ",
+   "    FE   ",
+   "         ",
+   "         ",
+   "         "
+  ],
+  [
+   " WG      ",
+   "A..WWA   ",
+   "B.....HE ",
+   " AGA..EE ",
+   "    GE   ",
+   "         ",
+   "         ",
+   "         "
+  ],
+  [
+   " AB      ",
+   "D..BAAWG ",
+   "A..y....B",
+   " GAGy..H ",
+   "    DEEB ",
+   "      EE ",
+   "         ",
+   "         "
+  ],
+  [
+   "         ",
+   " AD  WAA ",
+   " AADG...A",
+   "    Gy..D",
+   "     E..B",
+   "      EH ",
+   "      EB ",
+   "         "
+  ],
+  [
+   "         ",
+   "       A ",
+   "     AC.B",
+   "     A.yD",
+   "     E..W",
+   "    EE..B",
+   "    BBH.D",
+   "       G "
+  ],
+  [
+   "         ",
+   "         ",
+   "       D ",
+   "      DA ",
+   "     E..B",
+   "    E...G",
+   "   WH...A",
+   "     BWA "
+  ],
+  [
+   "         ",
+   "         ",
+   "         ",
+   "         ",
+   "    DEAC ",
+   "   A...A ",
+   "  C.....D",
+   "   AAAAG "
+  ],
+  [
+   "         ",
+   "         ",
+   "         ",
+   "         ",
+   "    GE   ",
+   "   B..A  ",
+   "  A..yDD ",
+   "   GAW   "
+  ],
+  [
+   "         ",
+   "         ",
+   "         ",
+   "         ",
+   "    DE   ",
+   "   B.B   ",
+   "  A.BA   ",
+   "   A     "
+  ],
+  [
+   "         ",
+   "         ",
+   "         ",
+   "         ",
+   "     E   ",
+   "    A    ",
+   "   D     ",
+   "         "
+  ]
+ ],
+ "connectors": [
+  {
+   "pos": [
+    1,
+    1,
+    2
+   ],
+   "facing": "west"
+  },
+  {
+   "pos": [
+    3,
+    7,
+    6
+   ],
+   "facing": "north"
+  }
+ ]
+}

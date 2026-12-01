@@ -20,11 +20,20 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * {@link #FRINGE} steps (alcoves, corners, tunnel mouths). More than {@link #OPEN_BUDGET} open cells means the
  * "room" is really an unbounded cave and recognition is refused without scanning further.
  *
+ * <p>Irregular and multilevel chambers: a single free-standing column (a 1x1 pillar) does not cut a span; terraces,
+ * mezzanines and galleries that share airspace with the floor across an edge (up to {@link #OVERLOOK} blocks of drop)
+ * belong to the same chamber; and a tiny open pocket (fewer than {@link #POCKET} open cells, e.g. a nook between
+ * furniture) is fringe of the surrounding chamber rather than a separate room. Space rests on support taller than half
+ * a block (slabs count as floor only when they are top slabs or under a carpet) up to a wall (1.5), never on fluid.
+ *
  * <p>Never loads chunks: touching an unloaded position aborts with {@link Status#DEFERRED}.
  */
 public final class MyrmidChamberAnalyzer {
     public static final int OPEN_SPAN = 4, OPEN_SPAN_DIAG = 3, SPAN_PROBE = 3, FRINGE = 2, SEED_REACH = 3,
-        OPEN_BUDGET = 1200, COMPACT_BUDGET = 64, CEILING_PROBE = 12, GATHER_RADIUS = 5, EXIT_PROBE = 6;
+        OPEN_BUDGET = 1200, COMPACT_BUDGET = 64, CEILING_PROBE = 12, GATHER_RADIUS = 5, EXIT_PROBE = 6,
+        POCKET = 6, OVERLOOK = 8;
+    /** Collision height used for fluids: above every support range, so water is never floor. */
+    public static final double FLUID = 3.0;
 
     public enum Status {
         /** A chamber bounded by narrow entrances. */
@@ -49,8 +58,17 @@ public final class MyrmidChamberAnalyzer {
                         List<BlockPos> interactions, List<BlockPos> entrances, List<BlockPos> auxiliary,
                         BlockPos min, BlockPos max, int floor, int capacity) {}
 
-    /** Result of one analysis. {@code seen} = every fixture covered, so a pass never analyses a chamber twice. */
-    public record Result(Status status, List<Found> rooms, Set<BlockPos> seen, int cells) {}
+    /**
+     * Result of one analysis. {@code seen} = every fixture covered, so a pass never analyses a chamber twice.
+     * {@code boundary} (chamber edge cells) and {@code inaccessible} (fixtures inside the chamber with no standing
+     * place) are debug data for {@code /myrmid show}.
+     */
+    public record Result(Status status, List<Found> rooms, Set<BlockPos> seen, int cells,
+                         List<BlockPos> boundary, List<BlockPos> inaccessible) {
+        Result(Status status, List<Found> rooms, Set<BlockPos> seen, int cells) {
+            this(status, rooms, seen, cells, List.of(), List.of());
+        }
+    }
 
     private static final int[][] H_DIRS = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
     private static final int[][] SPAN_DIRS = {{1, 0}, {0, 1}, {1, 1}, {1, -1}};
@@ -81,7 +99,7 @@ public final class MyrmidChamberAnalyzer {
         BlockPos pos = BlockPos.of(p);
         BlockState s = state(p);
         double h;
-        if (!level.getFluidState(pos).isEmpty()) h = 2.0; // fluids are never walkable chamber floor
+        if (!level.getFluidState(pos).isEmpty()) h = FLUID; // fluids are never chamber floor
         else {
             VoxelShape shape = s.getCollisionShape(level, pos);
             h = shape.isEmpty() ? 0.0 : shape.max(Direction.Axis.Y);
@@ -92,13 +110,17 @@ public final class MyrmidChamberAnalyzer {
 
     private static long off(long p, int dx, int dy, int dz) { return BlockPos.offset(p, dx, dy, dz); }
 
+    private static boolean inRange(double v, double lowExclusive, double highInclusive) {
+        return v > lowExclusive && v <= highInclusive;
+    }
+
     boolean space(long p) {
         Boolean c = spaceCache.get(p);
         if (c != null) return c;
         double h = col(p);
         boolean r = col(off(p, 0, 1, 0)) == 0 && h <= 1.0
             && !(h >= 1.0 && !state(p).is(MyrmidRoomTypes.FURNISHING))
-            && (h > 0 || col(off(p, 0, -1, 0)) > 0.5);
+            && (h > 0 || inRange(col(off(p, 0, -1, 0)), 0.5, 1.5));
         spaceCache.put(p, r);
         return r;
     }
@@ -123,6 +145,24 @@ public final class MyrmidChamberAnalyzer {
         return Long.MIN_VALUE;
     }
 
+    /** q blocks a span but is a single free-standing column: space on both sides across the line. */
+    private boolean thin(long q, int dx, int dz) {
+        int px = -dz, pz = dx;
+        return space(off(q, px, 0, pz)) && space(off(q, -px, 0, -pz));
+    }
+
+    /** Next cell along a span; a single-width pillar is stepped over and counts as two cells. Returns {cell, count}. */
+    private long[] spanStep(long q, int sx, int sz) {
+        long n = step(q, sx, sz, this::space);
+        if (n != Long.MIN_VALUE) return new long[]{n, 1};
+        long block = off(q, sx, 0, sz);
+        if (!space(block) && thin(block, sx, sz)) {
+            long beyond = step(block, sx, sz, this::space);
+            if (beyond != Long.MIN_VALUE) return new long[]{beyond, 2};
+        }
+        return null;
+    }
+
     boolean open(long p) {
         Boolean c = openCache.get(p);
         if (c != null) return c;
@@ -132,10 +172,13 @@ public final class MyrmidChamberAnalyzer {
                 int span = 1;
                 for (int sign = -1; sign <= 1; sign += 2) {
                     long q = p;
-                    for (int i = 0; i < SPAN_PROBE; i++) {
-                        q = step(q, d[0] * sign, d[1] * sign, this::space);
-                        if (q == Long.MIN_VALUE) break;
-                        span++;
+                    int steps = 0;
+                    while (steps < SPAN_PROBE) {
+                        long[] st = spanStep(q, d[0] * sign, d[1] * sign);
+                        if (st == null) break;
+                        q = st[0];
+                        span += (int) st[1];
+                        steps += (int) st[1];
                     }
                 }
                 if (span < (d[0] == 0 || d[1] == 0 ? OPEN_SPAN : OPEN_SPAN_DIAG)) { r = false; break; }
@@ -152,6 +195,54 @@ public final class MyrmidChamberAnalyzer {
             if (q != Long.MIN_VALUE) out.add(q);
         }
         return out;
+    }
+
+    /**
+     * Cells matching pred that share airspace with p across a terrace or mezzanine edge, in both directions: down over
+     * an edge next to p, and up the air column above p to a deck edge.
+     */
+    private List<Long> overlooks(long p, Pred pred) {
+        List<Long> out = new ArrayList<>();
+        for (int[] d : H_DIRS) {
+            long n = off(p, d[0], 0, d[1]);
+            if (col(n) != 0 || col(off(n, 0, -1, 0)) != 0) continue;
+            for (int k = 1; k <= OVERLOOK; k++) {
+                long c = off(n, 0, -k, 0);
+                if (col(c) != 0) break;
+                if (pred.test(c)) { out.add(c); break; }
+            }
+        }
+        for (int k = 2; k <= OVERLOOK; k++) {
+            if (col(off(p, 0, k, 0)) != 0) break;
+            for (int[] d : H_DIRS) {
+                long m = off(p, d[0], k, d[1]);
+                if (pred.test(m)) out.add(m);
+            }
+        }
+        return out;
+    }
+
+    private List<Long> linked(long p, Pred pred) {
+        List<Long> out = neighbours(p, pred);
+        out.addAll(overlooks(p, pred));
+        return out;
+    }
+
+    /** An open cell whose open component is tiny (a nook between furniture) is fringe, not another room. */
+    private boolean pocket(long p) {
+        Set<Long> seen = new HashSet<>();
+        seen.add(p);
+        ArrayDeque<Long> q = new ArrayDeque<>();
+        q.add(p);
+        while (!q.isEmpty()) {
+            for (long n : neighbours(q.poll(), this::open)) {
+                if (seen.add(n)) {
+                    if (seen.size() >= POCKET) return false;
+                    q.add(n);
+                }
+            }
+        }
+        return true;
     }
 
     /** Walkable cells from which a Myrmid can use the fixture at p. */
@@ -185,7 +276,7 @@ public final class MyrmidChamberAnalyzer {
             long[] e = q.poll();
             if (open(e[0])) { root = e[0]; break; }
             if (e[1] >= SEED_REACH) continue;
-            for (long n : neighbours(e[0], this::space)) if (seen.add(n)) q.add(new long[]{n, e[1] + 1});
+            for (long n : linked(e[0], this::space)) if (seen.add(n)) q.add(new long[]{n, e[1] + 1});
         }
         if (root == Long.MIN_VALUE) return compact(s);
         // 2. open component (bounded)
@@ -195,7 +286,7 @@ public final class MyrmidChamberAnalyzer {
         oq.add(root);
         while (!oq.isEmpty()) {
             long p = oq.poll();
-            for (long n : neighbours(p, this::open)) {
+            for (long n : linked(p, this::open)) {
                 if (opened.add(n)) {
                     if (opened.size() > OPEN_BUDGET) return new Chamber(Status.UNBOUNDED, opened, opened);
                     oq.add(n);
@@ -209,8 +300,8 @@ public final class MyrmidChamberAnalyzer {
         while (!fq.isEmpty()) {
             long[] e = fq.poll();
             if (e[1] >= FRINGE) continue;
-            for (long n : neighbours(e[0], this::space))
-                if (!cells.contains(n) && !open(n)) { cells.add(n); fq.add(new long[]{n, e[1] + 1}); }
+            for (long n : linked(e[0], this::space))
+                if (!cells.contains(n) && (!open(n) || pocket(n))) { cells.add(n); fq.add(new long[]{n, e[1] + 1}); }
         }
         return new Chamber(Status.OK, cells, opened);
     }
@@ -330,6 +421,7 @@ public final class MyrmidChamberAnalyzer {
             for (long p : ch.cells()) if (walkable(p)) floor.add(p);
             record Valid(List<Long> fixtures, Set<Long> interactions) {}
             Map<MyrmidRoomType, Valid> valid = new LinkedHashMap<>();
+            List<BlockPos> inaccessible = new ArrayList<>();
             for (var e : fixtures.entrySet()) {
                 List<Long> ok = new ArrayList<>();
                 Set<Long> inter = new LinkedHashSet<>();
@@ -337,6 +429,7 @@ public final class MyrmidChamberAnalyzer {
                     boolean any = false;
                     for (long a : access(f, e.getKey().access())) if (ch.cells().contains(a)) { inter.add(a); any = true; }
                     if (any) ok.add(f);
+                    else if (e.getKey() != MyrmidRoomTypes.APHID_PASTURE) inaccessible.add(BlockPos.of(f));
                 }
                 if (!ok.isEmpty()) valid.put(e.getKey(), new Valid(ok, inter));
             }
@@ -404,7 +497,17 @@ public final class MyrmidChamberAnalyzer {
                 aux.addAll(infra); // infrastructure is recorded with the room so changes to it re-evaluate the room
                 rooms.add(new Found(t, BlockPos.of(key), center, fx, inter, entrances, aux, min, max, floor.size(), capacity));
             }
-            return new Result(ch.status(), rooms, seenFixtures, ch.cells().size());
+            List<BlockPos> boundary = new ArrayList<>();
+            for (long p : ch.cells()) {
+                for (int[] d : H_DIRS) {
+                    long n = off(p, d[0], 0, d[1]);
+                    if (!ch.cells().contains(n) && !ch.cells().contains(off(n, 0, 1, 0)) && !ch.cells().contains(off(n, 0, -1, 0))) {
+                        boundary.add(BlockPos.of(p));
+                        break;
+                    }
+                }
+            }
+            return new Result(ch.status(), rooms, seenFixtures, ch.cells().size(), boundary, inaccessible);
         } catch (Unloaded e) {
             return new Result(Status.DEFERRED, List.of(), seenFixtures, 0);
         }

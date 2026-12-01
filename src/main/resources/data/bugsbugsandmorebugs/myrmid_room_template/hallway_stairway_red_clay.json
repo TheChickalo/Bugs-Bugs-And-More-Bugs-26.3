@@ -1,0 +1,99 @@
+{
+ "room_type": "bugsbugsandmorebugs:hallway",
+ "variant": "stairway",
+ "size": [
+  16,
+  9,
+  4
+ ],
+ "notes": "Red Clay: Protected stairway: an enclosed stair with landings, one block per step.",
+ "legend": {
+  " ": "keep existing block (surrounding geology)",
+  "A": "bugsbugsandmorebugs:polished_rhyolite",
+  "B": "bugsbugsandmorebugs:rhyolite_brick_stairs[facing=east,half=bottom]",
+  "C": "bugsbugsandmorebugs:rhyolite_bricks",
+  "D": "bugsbugsandmorebugs:rhyolite",
+  "E": "bugsbugsandmorebugs:cobbled_rhyolite",
+  "F": "bugsbugsandmorebugs:cracked_rhyolite_bricks",
+  ".": "minecraft:air",
+  "L": "bugsbugsandmorebugs:lantern_bulb",
+  "O": "bugsbugsandmorebugs:glow_resin",
+  "Q": "bugsbugsandmorebugs:resin_bricks",
+  "R": "bugsbugsandmorebugs:resin_reinforced_nest_earth",
+  "r": "bugsbugsandmorebugs:decayed_resin_reinforced_nest_earth"
+ },
+ "layers_bottom_up": [
+  [
+   "                ",
+   " AA             ",
+   " CR             ",
+   "                "
+  ],
+  [
+   " AQ             ",
+   "A..B            ",
+   "A..B            ",
+   " Qr             "
+  ],
+  [
+   " RFA            ",
+   "C...B           ",
+   "R...B           ",
+   " ACA            "
+  ],
+  [
+   " CFAC           ",
+   "R....B          ",
+   "C....B          ",
+   " CCAR           "
+  ],
+  [
+   "   ACA          ",
+   " RF...BCACACAAC ",
+   " CR...BAACAACAC ",
+   "   AOF          "
+  ],
+  [
+   "    AECRAFCCCAF ",
+   "   C...........C",
+   "   R...........D",
+   "    FDRCACFRAAr "
+  ],
+  [
+   "     RRCAFRFCAR ",
+   "    F..........A",
+   "    C..........C",
+   "     CCCACRCFAr "
+  ],
+  [
+   "      FCAACrCAC ",
+   "     C.........F",
+   "     C....L....C",
+   "      CFACRCCAR "
+  ],
+  [
+   "                ",
+   "      CCCCRRRAC ",
+   "      RRCARCCRA ",
+   "                "
+  ]
+ ],
+ "connectors": [
+  {
+   "pos": [
+    1,
+    1,
+    2
+   ],
+   "facing": "west"
+  },
+  {
+   "pos": [
+    14,
+    5,
+    2
+   ],
+   "facing": "east"
+  }
+ ]
+}

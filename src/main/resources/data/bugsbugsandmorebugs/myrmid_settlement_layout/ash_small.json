@@ -1,0 +1,110 @@
+{
+ "culture": "ash",
+ "size": "small",
+ "surface_entrance": [
+  4,
+  5,
+  -30
+ ],
+ "rooms": [
+  {
+   "id": "scent",
+   "room": "scent_chamber",
+   "variant": "standard",
+   "seed": 6400,
+   "origin": [
+    -8,
+    -3,
+    -10
+   ],
+   "rotation": 180,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "dorm",
+   "room": "sleeping_quarters",
+   "variant": "standard",
+   "seed": 355394,
+   "origin": [
+    20,
+    -9,
+    -13
+   ],
+   "rotation": 90,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "store",
+   "room": "storeroom",
+   "variant": "standard",
+   "seed": 932808,
+   "origin": [
+    12,
+    -12,
+    21
+   ],
+   "rotation": 180,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "garden",
+   "room": "fungal_garden",
+   "variant": "standard",
+   "seed": 544695,
+   "origin": [
+    -36,
+    -9,
+    -14
+   ],
+   "rotation": 270,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "nursery",
+   "room": "nursery",
+   "variant": "standard",
+   "seed": 456343,
+   "origin": [
+    -29,
+    -12,
+    19
+   ],
+   "rotation": 270,
+   "local_environment": null,
+   "adaptation": 0.0
+  }
+ ],
+ "tunnels": [
+  {
+   "route": "surface->scent",
+   "type": "causeway",
+   "cells": 22
+  },
+  {
+   "route": "scent->dorm",
+   "type": "crawl",
+   "cells": 27
+  },
+  {
+   "route": "scent->store",
+   "type": "crawl",
+   "cells": 28
+  },
+  {
+   "route": "scent->garden",
+   "type": "causeway",
+   "cells": 28
+  },
+  {
+   "route": "dorm->nursery",
+   "type": "crawl",
+   "cells": 116
+  }
+ ],
+ "vertical_modules": [],
+ "notes": "Organisation graph + culture placement + seeded rooms + district passages; see scripts/myrmid/settlement.py"
+}

@@ -1,0 +1,84 @@
+{
+ "room_type": "bugsbugsandmorebugs:hallway",
+ "variant": "crawl",
+ "size": [
+  16,
+  6,
+  4
+ ],
+ "notes": "Ash: Narrow crawl: two wide, frequent single steps up and down, crystal niches.",
+ "legend": {
+  " ": "keep existing block (surrounding geology)",
+  "A": "bugsbugsandmorebugs:schist",
+  "B": "bugsbugsandmorebugs:schist_bricks",
+  "C": "bugsbugsandmorebugs:amphibolite",
+  "D": "bugsbugsandmorebugs:eclogite",
+  "E": "bugsbugsandmorebugs:polished_schist",
+  "F": "bugsbugsandmorebugs:eclogite_bricks",
+  "G": "bugsbugsandmorebugs:cracked_schist_bricks",
+  "H": "bugsbugsandmorebugs:crystal_cluster",
+  "I": "bugsbugsandmorebugs:schist_bricks_stairs[facing=east,half=bottom]",
+  "J": "bugsbugsandmorebugs:schist_bricks_stairs[facing=west,half=bottom]",
+  ".": "minecraft:air",
+  "W": "bugsbugsandmorebugs:weathered_carved_nest_stone",
+  "v": "bugsbugsandmorebugs:cave_root_strands",
+  "x": "bugsbugsandmorebugs:glowshroom_cluster",
+  "y": "bugsbugsandmorebugs:glowworm_threads"
+ },
+ "layers_bottom_up": [
+  [
+   "                ",
+   " WEW   BWE   WE ",
+   " EEE   EWW   BE ",
+   "                "
+  ],
+  [
+   " GEF   ECW   EE ",
+   "E...IEJ...IEJ..D",
+   "G...IEJ...IEJx.D",
+   " EGD   EEE   FF "
+  ],
+  [
+   " WGWABDACDDGCAD ",
+   "A..............A",
+   "B..............A",
+   " AHAWABGHWCAADH "
+  ],
+  [
+   " ABAGHDCGAWHAAG ",
+   "D..v...........A",
+   "A..y....y....y.A",
+   " GAGWADAAABAAWD "
+  ],
+  [
+   "    DAB   BBG   ",
+   " ADA...AAD...AA ",
+   " AAB...AAC..yWD ",
+   "    GBA   ABB   "
+  ],
+  [
+   "                ",
+   "    CCD   AAA   ",
+   "    AAC   AAA   ",
+   "                "
+  ]
+ ],
+ "connectors": [
+  {
+   "pos": [
+    1,
+    1,
+    2
+   ],
+   "facing": "west"
+  },
+  {
+   "pos": [
+    14,
+    1,
+    2
+   ],
+   "facing": "east"
+  }
+ ]
+}

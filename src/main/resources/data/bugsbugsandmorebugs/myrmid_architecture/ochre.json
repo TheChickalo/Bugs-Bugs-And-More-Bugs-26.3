@@ -1,0 +1,159 @@
+{
+ "id": "ochre",
+ "palette_index": 2,
+ "name": "Ochre",
+ "identity": "Limestone architecture: spacious vaulted chambers carved into limestone, decorated pillars and mosaics, terraced floors, flowstone left in place, grand public spaces.",
+ "habitats": [
+  "bugsbugsandmorebugs:limestone_terraces",
+  "bugsbugsandmorebugs:limestone_scrubland",
+  "bugsbugsandmorebugs:highland_karst",
+  "bugsbugsandmorebugs:stone_forest"
+ ],
+ "materials": {
+  "floor": {
+   "bugsbugsandmorebugs:polished_limestone": 4,
+   "bugsbugsandmorebugs:limestone_bricks": 2,
+   "bugsbugsandmorebugs:smoothed_nest_earth": 1
+  },
+  "floor_accent": {
+   "bugsbugsandmorebugs:nest_mosaic": 3,
+   "bugsbugsandmorebugs:chiseled_nest_bricks": 1
+  },
+  "wall": {
+   "bugsbugsandmorebugs:limestone_bricks": 4,
+   "bugsbugsandmorebugs:limestone": 3,
+   "bugsbugsandmorebugs:carved_nest_stone": 2,
+   "bugsbugsandmorebugs:weathered_limestone": 1
+  },
+  "wall_base": {
+   "bugsbugsandmorebugs:carved_nest_stone": 3,
+   "bugsbugsandmorebugs:polished_limestone": 1
+  },
+  "ceiling": {
+   "bugsbugsandmorebugs:limestone": 4,
+   "bugsbugsandmorebugs:flowstone": 2,
+   "bugsbugsandmorebugs:polished_limestone": 1
+  },
+  "reinforcement": {
+   "bugsbugsandmorebugs:carved_nest_stone": 1
+  },
+  "ornament": {
+   "bugsbugsandmorebugs:nest_mosaic": 2,
+   "bugsbugsandmorebugs:chiseled_nest_bricks": 2
+  },
+  "trim": {
+   "bugsbugsandmorebugs:chiseled_nest_bricks": 1
+  },
+  "pillar": "bugsbugsandmorebugs:limestone_pillar[axis=y]",
+  "stairs": "bugsbugsandmorebugs:limestone_brick_stairs",
+  "slab": "bugsbugsandmorebugs:polished_limestone_slab",
+  "geology": {
+   "bugsbugsandmorebugs:limestone": 3,
+   "bugsbugsandmorebugs:flowstone": 2,
+   "bugsbugsandmorebugs:weathered_limestone": 1
+  },
+  "weathered": {
+   "bugsbugsandmorebugs:weathered_limestone": 2,
+   "bugsbugsandmorebugs:weathered_carved_nest_stone": 1
+  }
+ },
+ "vegetation": {
+  "permitted": "agricultural_and_light",
+  "density": 0.06,
+  "hanging": {
+   "bugsbugsandmorebugs:flowstone_curtain": 3,
+   "bugsbugsandmorebugs:limestone_speleothem[segment=0,up=false]": 2,
+   "bugsbugsandmorebugs:glowworm_threads": 1
+  },
+  "ground": {
+   "bugsbugsandmorebugs:liverwort[segment_amount=4]": 1,
+   "bugsbugsandmorebugs:cave_fern": 1
+  },
+  "wall": {}
+ },
+ "lighting": {
+  "tone": "warm",
+  "embedded": "bugsbugsandmorebugs:glow_resin",
+  "hanging": "bugsbugsandmorebugs:lantern_bulb",
+  "niche": "bugsbugsandmorebugs:glowshroom_cluster",
+  "spacing": 6
+ },
+ "geometry": {
+  "roundness": 2.6,
+  "wobble": 0.04,
+  "size": 1.2,
+  "height": 6,
+  "dome": 3,
+  "ceiling": "vault",
+  "shell": 1,
+  "terraces": 1,
+  "entrance": "arched",
+  "entrance_depth": 2,
+  "alcove_depth": 1,
+  "pillars": "colonnade"
+ },
+ "weathering": 0.05,
+ "geology_exposure": 0.12,
+ "tunnels": {
+  "style": "arcade",
+  "width": [
+   3,
+   3
+  ],
+  "height": [
+   4,
+   4
+  ],
+  "curvature": 0.3,
+  "rib_every": 4,
+  "light_every": 6,
+  "arch": true
+ },
+ "verticality": {
+  "level_drop": 4,
+  "ramp": "switchback"
+ },
+ "rooms": {
+  "scent_chamber": {
+   "arrangement": "vaulted_sanctuary"
+  },
+  "nursery": {
+   "arrangement": "stone_niches"
+  },
+  "sleeping_quarters": {
+   "arrangement": "terraced_alcoves"
+  },
+  "storeroom": {
+   "arrangement": "pillared_gallery"
+  },
+  "fungal_garden": {
+   "arrangement": "terraced_beds"
+  },
+  "bartering_hall": {
+   "arrangement": "grand_bazaar"
+  },
+  "aphid_pasture": {
+   "arrangement": "stepped_garden"
+  }
+ },
+ "local_adaptation": {
+  "blend_distance": 12,
+  "environments": {
+   "earthen": {
+    "wall": {
+     "bugsbugsandmorebugs:packed_nest_earth": 2
+    }
+   },
+   "volcanic": {
+    "geology": {
+     "bugsbugsandmorebugs:rhyolite": 2
+    }
+   },
+   "deep": {
+    "geology": {
+     "bugsbugsandmorebugs:schist": 2
+    }
+   }
+  }
+ }
+}

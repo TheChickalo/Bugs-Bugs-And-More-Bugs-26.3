@@ -1,0 +1,92 @@
+{
+ "room_type": "bugsbugsandmorebugs:hallway",
+ "variant": "arcade",
+ "size": [
+  16,
+  6,
+  5
+ ],
+ "notes": "Ochre: Ornamented arcade: arched passage with pillars in the wall line and a mosaic strip.",
+ "legend": {
+  " ": "keep existing block (surrounding geology)",
+  "A": "bugsbugsandmorebugs:limestone",
+  "B": "bugsbugsandmorebugs:limestone_bricks",
+  "C": "bugsbugsandmorebugs:polished_limestone",
+  "D": "bugsbugsandmorebugs:weathered_limestone",
+  "E": "bugsbugsandmorebugs:flowstone",
+  "F": "bugsbugsandmorebugs:limestone_pillar[axis=y]",
+  "G": "bugsbugsandmorebugs:flowstone_curtain",
+  "H": "bugsbugsandmorebugs:limestone_speleothem[segment=0,up=false]",
+  ".": "minecraft:air",
+  "K": "bugsbugsandmorebugs:carved_nest_stone",
+  "L": "bugsbugsandmorebugs:lantern_bulb",
+  "M": "bugsbugsandmorebugs:nest_mosaic",
+  "O": "bugsbugsandmorebugs:glow_resin",
+  "S": "bugsbugsandmorebugs:smoothed_nest_earth",
+  "W": "bugsbugsandmorebugs:weathered_carved_nest_stone",
+  "X": "bugsbugsandmorebugs:chiseled_nest_bricks",
+  "~": "bugsbugsandmorebugs:liverwort[segment_amount=4]"
+ },
+ "layers_bottom_up": [
+  [
+   "                ",
+   " SCCCBCBCCCSSCC ",
+   " MXXMMMMMMXMMMM ",
+   " CCBCCCCCCCBBCC ",
+   "                "
+  ],
+  [
+   " CCFKAKFCKCFKKK ",
+   "K..............A",
+   "K..............C",
+   "A............~.K",
+   " KKFCKKFCCWFECC "
+  ],
+  [
+   " AWFAAKFBBBFDEA ",
+   "A..............B",
+   "B..............A",
+   "A..............B",
+   " DKFOAAFEKAFAAB "
+  ],
+  [
+   " BAFADAFBAKFKKD ",
+   "K..............A",
+   "B..............K",
+   "D...H..........A",
+   " BKFDAAFAABFBBD "
+  ],
+  [
+   "                ",
+   " ABWBBEAACCEBCW ",
+   "W.........L.HG.B",
+   " AADCAKEBAEBEAA ",
+   "                "
+  ],
+  [
+   "   X   X   X    ",
+   "   X   X   X    ",
+   " EAXAEEXAEAXAAA ",
+   "   X   X   X    ",
+   "   X   X   X    "
+  ]
+ ],
+ "connectors": [
+  {
+   "pos": [
+    1,
+    1,
+    2
+   ],
+   "facing": "west"
+  },
+  {
+   "pos": [
+    14,
+    1,
+    2
+   ],
+   "facing": "east"
+  }
+ ]
+}

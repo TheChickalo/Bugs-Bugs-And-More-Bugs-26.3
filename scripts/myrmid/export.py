@@ -23,10 +23,21 @@ SIDE_KEYS = ("side", "all", "texture", "cross", "plant", "particle", "top")
 _cache = {}
 
 
+GEN_ASSETS = os.path.join(ROOT, "src/main/generated/assets/bugsbugsandmorebugs")
+
+
+def _find(sub, name):
+    for base in (ASSETS, GEN_ASSETS):
+        p = os.path.join(base, sub, name)
+        if os.path.exists(p):
+            return p
+    return None
+
+
 def _model_textures(short):
     """Texture map of the first model the block's blockstate points at (follows parents inside the mod)."""
-    bs = os.path.join(ASSETS, "blockstates", short + ".json")
-    if not os.path.exists(bs):
+    bs = _find("blockstates", short + ".json")
+    if not bs:
         return {}
     d = json.load(open(bs))
     if "variants" in d:
@@ -36,8 +47,8 @@ def _model_textures(short):
     model = (v[0] if isinstance(v, list) else v)["model"]
     out = {}
     while model and model.startswith("bugsbugsandmorebugs:"):
-        mp = os.path.join(ASSETS, "models", model.split(":")[1] + ".json")
-        if not os.path.exists(mp):
+        mp = _find("models", model.split(":")[1] + ".json")
+        if not mp:
             break
         md = json.load(open(mp))
         for k, t in md.get("textures", {}).items():
@@ -196,14 +207,19 @@ def export_json(t):
     }
 
 
+def save_png(img, path):
+    """Palette-quantised so the docs stay small in the repository."""
+    img.convert("RGB").quantize(256, method=Image.Quantize.MEDIANCUT).save(path, optimize=True)
+
+
 def main():
     os.makedirs(OUT_JSON, exist_ok=True)
     os.makedirs(OUT_PNG, exist_ok=True)
     for t in all_templates():
         with open(os.path.join(OUT_JSON, f"{t.name}.json"), "w") as f:
             json.dump(export_json(t), f, indent=1)
-        plan(t).save(os.path.join(OUT_PNG, f"{t.name}_plan.png"))
-        section(t).save(os.path.join(OUT_PNG, f"{t.name}_section.png"))
+        save_png(plan(t), os.path.join(OUT_PNG, f"{t.name}_plan.png"))
+        save_png(section(t), os.path.join(OUT_PNG, f"{t.name}_section.png"))
         print("exported", t.name, t.bounds()[1])
     with open(os.path.join(OUT_JSON, "index.json"), "w") as f:
         json.dump({"templates": sorted(t.name for t in all_templates())}, f, indent=1)

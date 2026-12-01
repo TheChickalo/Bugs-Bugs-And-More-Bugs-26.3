@@ -1,0 +1,157 @@
+{
+ "room_type": "bugsbugsandmorebugs:hallway",
+ "variant": "switchback",
+ "size": [
+  9,
+  10,
+  9
+ ],
+ "notes": "Ochre: Switchback ramp: two slab inclines joined by a landing, climbing in a small footprint.",
+ "legend": {
+  " ": "keep existing block (surrounding geology)",
+  "A": "bugsbugsandmorebugs:limestone",
+  "B": "bugsbugsandmorebugs:limestone_bricks",
+  "C": "bugsbugsandmorebugs:polished_limestone",
+  "D": "bugsbugsandmorebugs:weathered_limestone",
+  "E": "bugsbugsandmorebugs:flowstone",
+  "F": "bugsbugsandmorebugs:polished_limestone_slab[type=bottom]",
+  "G": "bugsbugsandmorebugs:limestone_pillar[axis=y]",
+  ".": "minecraft:air",
+  "K": "bugsbugsandmorebugs:carved_nest_stone",
+  "L": "bugsbugsandmorebugs:lantern_bulb",
+  "O": "bugsbugsandmorebugs:glow_resin",
+  "S": "bugsbugsandmorebugs:smoothed_nest_earth",
+  "W": "bugsbugsandmorebugs:weathered_carved_nest_stone",
+  "X": "bugsbugsandmorebugs:chiseled_nest_bricks"
+ },
+ "layers_bottom_up": [
+  [
+   "         ",
+   " SC      ",
+   " BC      ",
+   "         ",
+   "         ",
+   "         ",
+   "         ",
+   "         ",
+   "         "
+  ],
+  [
+   " C       ",
+   "K.FCC    ",
+   "K.FCC    ",
+   " K       ",
+   "         ",
+   "         ",
+   "         ",
+   "         ",
+   "         "
+  ],
+  [
+   " AWG     ",
+   "A...FBC  ",
+   "B...FSBC ",
+   " KDG  CC ",
+   "      BB ",
+   "      CC ",
+   "         ",
+   "         ",
+   "         "
+  ],
+  [
+   " BAGAD   ",
+   "K.....F  ",
+   "B.....FF ",
+   " BBOBBFF ",
+   "      FF ",
+   "      FF ",
+   "     BS  ",
+   "     BC  ",
+   "         "
+  ],
+  [
+   "   GBBA  ",
+   " AB....B ",
+   " AC.....G",
+   "   GDK..B",
+   "     A..B",
+   "     A..E",
+   "   BCF.A ",
+   "   CCF.B ",
+   "      G  "
+  ],
+  [
+   "   X AD  ",
+   "   XE..A ",
+   "   XD...G",
+   "   X E.LD",
+   "     K..B",
+   "    EA..A",
+   "  BF...K ",
+   "  BF...A ",
+   "    KAG  "
+  ],
+  [
+   "         ",
+   "     AA  ",
+   "     XXXX",
+   "      CA ",
+   "      EA ",
+   "  GDOAGA ",
+   " A.....E ",
+   " A.....D ",
+   "  GKBAG  "
+  ],
+  [
+   "         ",
+   "         ",
+   "         ",
+   "         ",
+   "         ",
+   "  GKD X  ",
+   " B...EX  ",
+   " W...AX  ",
+   "  GBB X  "
+  ],
+  [
+   "         ",
+   "         ",
+   "         ",
+   "         ",
+   "         ",
+   "  G      ",
+   " A.EA    ",
+   " K.KA    ",
+   "  G      "
+  ],
+  [
+   "         ",
+   "         ",
+   "         ",
+   "         ",
+   "         ",
+   "  X      ",
+   "  X      ",
+   "  X      ",
+   "  X      "
+  ]
+ ],
+ "connectors": [
+  {
+   "pos": [
+    1,
+    1,
+    2
+   ],
+   "facing": "west"
+  },
+  {
+   "pos": [
+    2,
+    6,
+    6
+   ],
+   "facing": "west"
+  }
+ ]
+}

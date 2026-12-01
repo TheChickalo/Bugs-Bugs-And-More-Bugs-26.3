@@ -1,0 +1,97 @@
+{
+ "room_type": "bugsbugsandmorebugs:hallway",
+ "variant": "colonnade",
+ "size": [
+  16,
+  7,
+  5
+ ],
+ "notes": "Ochre: Colonnade gallery: tall ribbed passage with chiseled lintels and flowstone curtains.",
+ "legend": {
+  " ": "keep existing block (surrounding geology)",
+  "A": "bugsbugsandmorebugs:limestone",
+  "B": "bugsbugsandmorebugs:limestone_bricks",
+  "C": "bugsbugsandmorebugs:polished_limestone",
+  "D": "bugsbugsandmorebugs:weathered_limestone",
+  "E": "bugsbugsandmorebugs:flowstone",
+  "F": "bugsbugsandmorebugs:limestone_pillar[axis=y]",
+  "G": "bugsbugsandmorebugs:flowstone_curtain",
+  "H": "bugsbugsandmorebugs:limestone_speleothem[segment=0,up=false]",
+  ".": "minecraft:air",
+  "K": "bugsbugsandmorebugs:carved_nest_stone",
+  "O": "bugsbugsandmorebugs:glow_resin",
+  "S": "bugsbugsandmorebugs:smoothed_nest_earth",
+  "W": "bugsbugsandmorebugs:weathered_carved_nest_stone",
+  "X": "bugsbugsandmorebugs:chiseled_nest_bricks",
+  "~": "bugsbugsandmorebugs:liverwort[segment_amount=4]"
+ },
+ "layers_bottom_up": [
+  [
+   "                ",
+   " SCCCBCBCCCSSCC ",
+   " BCCCSBCCCCCBCB ",
+   " CCBCCCCCCCBBCC ",
+   "                "
+  ],
+  [
+   " CCFKAFCCFCKFKK ",
+   "K..............A",
+   "K..............C",
+   "A............~.K",
+   " KKFCKFDCFWKFCC "
+  ],
+  [
+   " AWFAAFBBFBAFEA ",
+   "A..............B",
+   "B..............A",
+   "A..............B",
+   " DKFOAFEEFADFAB "
+  ],
+  [
+   " BAFADFABFKBFKD ",
+   "K..............A",
+   "B..............K",
+   "D..............A",
+   " BKFDAFAAFBBFBD "
+  ],
+  [
+   " ABFBBFBBFKDFBK ",
+   "B..............D",
+   "W..............B",
+   "K....H.........K",
+   " AAFBAFABFKKFAB "
+  ],
+  [
+   "                ",
+   " EAABCKAKEAADBE ",
+   "BHG...G...G...GA",
+   " AKBBCBADAAACKA ",
+   "                "
+  ],
+  [
+   "   X  X  X  X   ",
+   "   X  X  X  X   ",
+   " EAXACXEAXAAXAA ",
+   "   X  X  X  X   ",
+   "   X  X  X  X   "
+  ]
+ ],
+ "connectors": [
+  {
+   "pos": [
+    1,
+    1,
+    2
+   ],
+   "facing": "west"
+  },
+  {
+   "pos": [
+    14,
+    1,
+    2
+   ],
+   "facing": "east"
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "room_type": "bugsbugsandmorebugs:hallway",
+ "variant": "junction",
+ "size": [
+  7,
+  6,
+  7
+ ],
+ "notes": "Umber: Mossy knuckle: a rounded widening with a lit moss bed where passages meet.",
+ "legend": {
+  " ": "keep existing block (surrounding geology)",
+  "A": "minecraft:moss_block",
+  "B": "minecraft:moss_carpet",
+  "C": "bugsbugsandmorebugs:nest_fungus[fungi=2]",
+  ".": "minecraft:air",
+  "E": "bugsbugsandmorebugs:packed_nest_earth",
+  "G": "bugsbugsandmorebugs:loam",
+  "O": "bugsbugsandmorebugs:glow_resin",
+  "S": "bugsbugsandmorebugs:smoothed_nest_earth",
+  "b": "bugsbugsandmorebugs:mossy_nest_bricks",
+  "d": "bugsbugsandmorebugs:rooted_loam",
+  "D": "bugsbugsandmorebugs:coarse_loam",
+  "m": "bugsbugsandmorebugs:cave_moss",
+  "q": "bugsbugsandmorebugs:cave_fern",
+  "r": "bugsbugsandmorebugs:decayed_resin_reinforced_nest_earth",
+  "s": "bugsbugsandmorebugs:hanging_forest_moss",
+  "v": "bugsbugsandmorebugs:cave_root_strands",
+  "~": "bugsbugsandmorebugs:liverwort[segment_amount=4]"
+ },
+ "layers_bottom_up": [
+  [
+   "       ",
+   "  ddd  ",
+   " dSdES ",
+   " SddSd ",
+   " SSdSS ",
+   "  ASS  ",
+   "       "
+  ],
+  [
+   "  EED  ",
+   " Gq.Cr ",
+   "E.B..~d",
+   "D..B..E",
+   "E...B.E",
+   " EB..D ",
+   "  EEE  "
+  ],
+  [
+   "  EEd  ",
+   " m...G ",
+   "E.....r",
+   "E.....r",
+   "D.....m",
+   " D...G ",
+   "  EEG  "
+  ],
+  [
+   "  mDA  ",
+   " G...E ",
+   "m.....r",
+   "d.....E",
+   "D.....E",
+   " b...E ",
+   "  dDE  "
+  ],
+  [
+   "       ",
+   "  AdE  ",
+   " A..vE ",
+   " b...E ",
+   " Av.sd ",
+   "  dmd  ",
+   "       "
+  ],
+  [
+   "       ",
+   "       ",
+   "  Add  ",
+   "  DOD  ",
+   "  EEG  ",
+   "       ",
+   "       "
+  ]
+ ],
+ "connectors": [
+  {
+   "pos": [
+    1,
+    1,
+    2
+   ],
+   "facing": "west"
+  },
+  {
+   "pos": [
+    5,
+    1,
+    4
+   ],
+   "facing": "east"
+  }
+ ]
+}

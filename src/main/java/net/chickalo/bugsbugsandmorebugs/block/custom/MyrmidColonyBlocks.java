@@ -53,7 +53,8 @@ public final class MyrmidColonyBlocks {
             registerDefaultState(stateDefinition.any().setValue(STATE, ScentState.INACTIVE));
         }
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(STATE); }
-        private MyrmidColonyData.Colony activate(ServerLevel level, BlockPos pos) {
+        /** Founds (or wakes) the colony anchored here. Also used by the creative placement commands. */
+        public MyrmidColonyData.Colony activate(ServerLevel level, BlockPos pos) {
             MyrmidColonyData data = MyrmidColonyData.get(level);
             boolean fresh = data.at(pos) == null;
             MyrmidColonyData.Colony colony = data.establish(level, pos);
@@ -199,8 +200,16 @@ public final class MyrmidColonyBlocks {
         @Override public BlockState getStateForPlacement(BlockPlaceContext ctx) {
             return defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
         }
+        private static final VoxelShape CLOSED = Block.box(1,0,1,15,16,15);
+        // Model-derived (supply_crate_open.json): feet, body to 11 px, a rim to 13 px and corner posts to 14 px.
+        // The crate is open at the top between the rims, as drawn; the handle plate is too thin to matter.
+        private static final VoxelShape OPEN_SHAPE = net.minecraft.world.phys.shapes.Shapes.or(
+            Block.box(3,0,1,13,2,15), Block.box(1,0,3,3,2,13), Block.box(13,0,3,15,2,13),
+            Block.box(2,2,2,14,11,14),
+            Block.box(3,11,2,13,13,3), Block.box(3,11,13,13,13,14), Block.box(2,11,3,3,13,13), Block.box(13,11,3,14,13,13),
+            Block.box(1,0,1,3,14,3), Block.box(13,0,1,15,14,3), Block.box(1,0,13,3,14,15), Block.box(13,0,13,15,14,15));
         @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-            return Block.box(1,0,1,15,state.getValue(OPEN) ? 14 : 16,15);
+            return state.getValue(OPEN) ? OPEN_SHAPE : CLOSED;
         }
     }
 
@@ -225,8 +234,11 @@ public final class MyrmidColonyBlocks {
             registerDefaultState(stateDefinition.any().setValue(GOODS, Goods.NONE));
         }
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(GOODS); }
+        // Model-derived: a 1 px mat with 2 px corner weights.
+        private static final VoxelShape SHAPE = net.minecraft.world.phys.shapes.Shapes.or(Block.box(0,0,0,16,1,16),
+            Block.box(0,1,0,2,2,2), Block.box(14,1,0,16,2,2), Block.box(0,1,14,2,2,16), Block.box(14,1,14,16,2,16));
         @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-            return Block.box(0,0,0,16,2,16);
+            return SHAPE;
         }
     }
 

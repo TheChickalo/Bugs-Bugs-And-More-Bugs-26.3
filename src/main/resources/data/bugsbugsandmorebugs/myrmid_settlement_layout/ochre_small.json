@@ -1,0 +1,158 @@
+{
+ "culture": "ochre",
+ "size": "small",
+ "surface_entrance": [
+  -1,
+  4,
+  -32
+ ],
+ "rooms": [
+  {
+   "id": "scent",
+   "room": "scent_chamber",
+   "variant": "standard",
+   "seed": 655615,
+   "origin": [
+    -10,
+    -4,
+    -10
+   ],
+   "rotation": 270,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "dorm",
+   "room": "sleeping_quarters",
+   "variant": "standard",
+   "seed": 782627,
+   "origin": [
+    25,
+    -8,
+    -15
+   ],
+   "rotation": 90,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "store",
+   "room": "storeroom",
+   "variant": "standard",
+   "seed": 274413,
+   "origin": [
+    25,
+    -8,
+    16
+   ],
+   "rotation": 90,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "garden",
+   "room": "fungal_garden",
+   "variant": "standard",
+   "seed": 254087,
+   "origin": [
+    -45,
+    -8,
+    -16
+   ],
+   "rotation": 270,
+   "local_environment": null,
+   "adaptation": 0.0
+  },
+  {
+   "id": "nursery",
+   "room": "nursery",
+   "variant": "standard",
+   "seed": 21457,
+   "origin": [
+    53,
+    -12,
+    -6
+   ],
+   "rotation": 180,
+   "local_environment": null,
+   "adaptation": 0.0
+  }
+ ],
+ "tunnels": [
+  {
+   "route": "surface->scent/in",
+   "type": "colonnade",
+   "cells": 9
+  },
+  {
+   "route": "surface->scent/out",
+   "type": "colonnade",
+   "cells": 29
+  },
+  {
+   "route": "surface->scent",
+   "type": "switchback",
+   "cells": 9
+  },
+  {
+   "route": "scent->dorm/in",
+   "type": "arcade",
+   "cells": 14
+  },
+  {
+   "route": "scent->dorm/out",
+   "type": "arcade",
+   "cells": 26
+  },
+  {
+   "route": "scent->dorm",
+   "type": "switchback",
+   "cells": 14
+  },
+  {
+   "route": "scent->store",
+   "type": "arcade",
+   "cells": 39
+  },
+  {
+   "route": "scent->garden",
+   "type": "arcade",
+   "cells": 33
+  },
+  {
+   "route": "dorm->nursery/in",
+   "type": "arcade",
+   "cells": 43
+  },
+  {
+   "route": "dorm->nursery/out",
+   "type": "arcade",
+   "cells": 22
+  },
+  {
+   "route": "dorm->nursery",
+   "type": "switchback",
+   "cells": 43
+  },
+  {
+   "route": "store~garden",
+   "type": "arcade",
+   "cells": 89
+  }
+ ],
+ "vertical_modules": [
+  {
+   "route": "surface->scent",
+   "type": "switchback"
+  },
+  {
+   "route": "scent->dorm",
+   "type": "switchback"
+  },
+  {
+   "route": "dorm->nursery",
+   "type": "switchback"
+  }
+ ],
+ "notes": "Organisation graph + culture placement + seeded rooms + district passages; see scripts/myrmid/settlement.py"
+}

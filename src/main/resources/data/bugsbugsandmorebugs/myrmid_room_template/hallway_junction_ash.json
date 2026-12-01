@@ -1,0 +1,98 @@
+{
+ "room_type": "bugsbugsandmorebugs:hallway",
+ "variant": "junction",
+ "size": [
+  7,
+  6,
+  7
+ ],
+ "notes": "Ash: Crystal grotto: a small cavern where passages meet, crystals in the walls.",
+ "legend": {
+  " ": "keep existing block (surrounding geology)",
+  "A": "bugsbugsandmorebugs:schist",
+  "B": "bugsbugsandmorebugs:schist_bricks",
+  "C": "bugsbugsandmorebugs:amphibolite",
+  "D": "bugsbugsandmorebugs:eclogite",
+  "E": "bugsbugsandmorebugs:polished_schist",
+  "F": "bugsbugsandmorebugs:eclogite_bricks",
+  "G": "bugsbugsandmorebugs:cracked_schist_bricks",
+  "H": "bugsbugsandmorebugs:crystal_cluster",
+  ".": "minecraft:air",
+  "W": "bugsbugsandmorebugs:weathered_carved_nest_stone",
+  "y": "bugsbugsandmorebugs:glowworm_threads"
+ },
+ "layers_bottom_up": [
+  [
+   "       ",
+   "  EEE  ",
+   " EEEEE ",
+   " WBBEB ",
+   " EEBEE ",
+   "  EEB  ",
+   "       "
+  ],
+  [
+   "  EED  ",
+   " C...G ",
+   "G.....E",
+   "C.....E",
+   "E.....F",
+   " A...A ",
+   "  EGE  "
+  ],
+  [
+   "  WAB  ",
+   " A...A ",
+   "G.....G",
+   "AH...HW",
+   "C.....G",
+   " D...D ",
+   "  AWD  "
+  ],
+  [
+   "  WAD  ",
+   " D...A ",
+   "A.....G",
+   "W.....A",
+   "D.....B",
+   " B...A ",
+   "  BDD  "
+  ],
+  [
+   "       ",
+   "  DDA  ",
+   " D...W ",
+   " W.y.W ",
+   " D..yA ",
+   "  AWC  ",
+   "       "
+  ],
+  [
+   "       ",
+   "       ",
+   "  CAC  ",
+   "  AAA  ",
+   "  ADC  ",
+   "       ",
+   "       "
+  ]
+ ],
+ "connectors": [
+  {
+   "pos": [
+    1,
+    1,
+    2
+   ],
+   "facing": "west"
+  },
+  {
+   "pos": [
+    5,
+    1,
+    4
+   ],
+   "facing": "east"
+  }
+ ]
+}
