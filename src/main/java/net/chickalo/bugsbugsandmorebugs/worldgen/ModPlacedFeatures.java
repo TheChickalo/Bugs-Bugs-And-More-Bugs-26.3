@@ -235,7 +235,7 @@ public class ModPlacedFeatures {
                         PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
         register(context, VOLCANIC_MAGMA_PATCH_PLACED_KEY,
                 configuredFeatures.getOrThrow(ModFeatures.VOLCANIC_MAGMA_PATCH_KEY),
-                List.of(RarityFilter.onAverageOnceEvery(8), InSquarePlacement.spread(),
+                List.of(RarityFilter.onAverageOnceEvery(2), InSquarePlacement.spread(),
                         PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
         register(context, HINOKI_BOULDER_PLACED_KEY,
                 configuredFeatures.getOrThrow(ModFeatures.HINOKI_BOULDER_KEY),
@@ -247,11 +247,11 @@ public class ModPlacedFeatures {
                         PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
         register(context, VOLCANIC_VENT_PEAK_PLACED_KEY,
                 configuredFeatures.getOrThrow(ModFeatures.VOLCANIC_VENT_PEAK_KEY),
-                List.of(RarityFilter.onAverageOnceEvery(6), InSquarePlacement.spread(),
+                List.of(RarityFilter.onAverageOnceEvery(2), InSquarePlacement.spread(),
                         PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
         register(context, VOLCANIC_VENT_FOOTHILLS_PLACED_KEY,
                 configuredFeatures.getOrThrow(ModFeatures.VOLCANIC_VENT_FOOTHILLS_KEY),
-                List.of(RarityFilter.onAverageOnceEvery(4), InSquarePlacement.spread(),
+                List.of(RarityFilter.onAverageOnceEvery(2), InSquarePlacement.spread(),
                         PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
         register(context, ALPINE_SNOW_PLACED_KEY,
                 configuredFeatures.getOrThrow(ModFeatures.ALPINE_SNOW_KEY),
