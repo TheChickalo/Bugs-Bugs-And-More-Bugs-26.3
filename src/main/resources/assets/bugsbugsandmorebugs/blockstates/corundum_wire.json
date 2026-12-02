@@ -3,7 +3,11 @@
     {
       "when": {
         "facing": "north",
-        "power": "0"
+        "power": "0",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_0"
@@ -12,7 +16,11 @@
     {
       "when": {
         "facing": "east",
-        "power": "0"
+        "power": "0",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_0",
@@ -22,7 +30,11 @@
     {
       "when": {
         "facing": "south",
-        "power": "0"
+        "power": "0",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_0",
@@ -32,7 +44,11 @@
     {
       "when": {
         "facing": "west",
-        "power": "0"
+        "power": "0",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_0",
@@ -41,9 +57,128 @@
     },
     {
       "when": {
+        "AND": [
+          {
+            "facing": "north",
+            "power": "0"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_0"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east",
+            "power": "0"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south",
+            "power": "0"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west",
+            "power": "0"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
         "facing": "north",
         "power": "0",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_0"
@@ -53,7 +188,7 @@
       "when": {
         "facing": "east",
         "power": "0",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_0",
@@ -64,7 +199,7 @@
       "when": {
         "facing": "south",
         "power": "0",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_0",
@@ -75,7 +210,7 @@
       "when": {
         "facing": "west",
         "power": "0",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_0",
@@ -86,7 +221,7 @@
       "when": {
         "facing": "north",
         "power": "0",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_0"
@@ -96,7 +231,7 @@
       "when": {
         "facing": "east",
         "power": "0",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_0",
@@ -107,7 +242,7 @@
       "when": {
         "facing": "south",
         "power": "0",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_0",
@@ -118,7 +253,7 @@
       "when": {
         "facing": "west",
         "power": "0",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_0",
@@ -129,7 +264,7 @@
       "when": {
         "facing": "north",
         "power": "0",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_0"
@@ -139,7 +274,7 @@
       "when": {
         "facing": "east",
         "power": "0",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_0",
@@ -150,7 +285,7 @@
       "when": {
         "facing": "south",
         "power": "0",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_0",
@@ -161,7 +296,7 @@
       "when": {
         "facing": "west",
         "power": "0",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_0",
@@ -172,7 +307,7 @@
       "when": {
         "facing": "north",
         "power": "0",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_0"
@@ -182,7 +317,7 @@
       "when": {
         "facing": "east",
         "power": "0",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_0",
@@ -193,7 +328,7 @@
       "when": {
         "facing": "south",
         "power": "0",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_0",
@@ -204,7 +339,7 @@
       "when": {
         "facing": "west",
         "power": "0",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_0",
@@ -214,7 +349,183 @@
     {
       "when": {
         "facing": "north",
-        "power": "1"
+        "power": "0",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_0"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "0",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "0",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "0",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "0",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_0"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "0",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "0",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "0",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "0",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_0"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "0",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "0",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "0",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "0",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_0"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "0",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "0",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "0",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "1",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_1"
@@ -223,7 +534,11 @@
     {
       "when": {
         "facing": "east",
-        "power": "1"
+        "power": "1",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_1",
@@ -233,7 +548,11 @@
     {
       "when": {
         "facing": "south",
-        "power": "1"
+        "power": "1",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_1",
@@ -243,7 +562,11 @@
     {
       "when": {
         "facing": "west",
-        "power": "1"
+        "power": "1",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_1",
@@ -252,9 +575,128 @@
     },
     {
       "when": {
+        "AND": [
+          {
+            "facing": "north",
+            "power": "1"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_1"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east",
+            "power": "1"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south",
+            "power": "1"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west",
+            "power": "1"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
         "facing": "north",
         "power": "1",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_1"
@@ -264,7 +706,7 @@
       "when": {
         "facing": "east",
         "power": "1",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_1",
@@ -275,7 +717,7 @@
       "when": {
         "facing": "south",
         "power": "1",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_1",
@@ -286,7 +728,7 @@
       "when": {
         "facing": "west",
         "power": "1",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_1",
@@ -297,7 +739,7 @@
       "when": {
         "facing": "north",
         "power": "1",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_1"
@@ -307,7 +749,7 @@
       "when": {
         "facing": "east",
         "power": "1",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_1",
@@ -318,7 +760,7 @@
       "when": {
         "facing": "south",
         "power": "1",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_1",
@@ -329,7 +771,7 @@
       "when": {
         "facing": "west",
         "power": "1",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_1",
@@ -340,7 +782,7 @@
       "when": {
         "facing": "north",
         "power": "1",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_1"
@@ -350,7 +792,7 @@
       "when": {
         "facing": "east",
         "power": "1",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_1",
@@ -361,7 +803,7 @@
       "when": {
         "facing": "south",
         "power": "1",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_1",
@@ -372,7 +814,7 @@
       "when": {
         "facing": "west",
         "power": "1",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_1",
@@ -383,7 +825,7 @@
       "when": {
         "facing": "north",
         "power": "1",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_1"
@@ -393,7 +835,7 @@
       "when": {
         "facing": "east",
         "power": "1",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_1",
@@ -404,7 +846,7 @@
       "when": {
         "facing": "south",
         "power": "1",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_1",
@@ -415,7 +857,7 @@
       "when": {
         "facing": "west",
         "power": "1",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_1",
@@ -425,7 +867,183 @@
     {
       "when": {
         "facing": "north",
-        "power": "2"
+        "power": "1",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_1"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "1",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "1",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "1",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "1",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_1"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "1",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "1",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "1",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "1",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_1"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "1",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "1",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "1",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "1",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_1"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "1",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "1",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "1",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "2",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_2"
@@ -434,7 +1052,11 @@
     {
       "when": {
         "facing": "east",
-        "power": "2"
+        "power": "2",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_2",
@@ -444,7 +1066,11 @@
     {
       "when": {
         "facing": "south",
-        "power": "2"
+        "power": "2",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_2",
@@ -454,7 +1080,11 @@
     {
       "when": {
         "facing": "west",
-        "power": "2"
+        "power": "2",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_2",
@@ -463,9 +1093,128 @@
     },
     {
       "when": {
+        "AND": [
+          {
+            "facing": "north",
+            "power": "2"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_2"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east",
+            "power": "2"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south",
+            "power": "2"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west",
+            "power": "2"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
         "facing": "north",
         "power": "2",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_2"
@@ -475,7 +1224,7 @@
       "when": {
         "facing": "east",
         "power": "2",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_2",
@@ -486,7 +1235,7 @@
       "when": {
         "facing": "south",
         "power": "2",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_2",
@@ -497,7 +1246,7 @@
       "when": {
         "facing": "west",
         "power": "2",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_2",
@@ -508,7 +1257,7 @@
       "when": {
         "facing": "north",
         "power": "2",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_2"
@@ -518,7 +1267,7 @@
       "when": {
         "facing": "east",
         "power": "2",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_2",
@@ -529,7 +1278,7 @@
       "when": {
         "facing": "south",
         "power": "2",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_2",
@@ -540,7 +1289,7 @@
       "when": {
         "facing": "west",
         "power": "2",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_2",
@@ -551,7 +1300,7 @@
       "when": {
         "facing": "north",
         "power": "2",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_2"
@@ -561,7 +1310,7 @@
       "when": {
         "facing": "east",
         "power": "2",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_2",
@@ -572,7 +1321,7 @@
       "when": {
         "facing": "south",
         "power": "2",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_2",
@@ -583,7 +1332,7 @@
       "when": {
         "facing": "west",
         "power": "2",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_2",
@@ -594,7 +1343,7 @@
       "when": {
         "facing": "north",
         "power": "2",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_2"
@@ -604,7 +1353,7 @@
       "when": {
         "facing": "east",
         "power": "2",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_2",
@@ -615,7 +1364,7 @@
       "when": {
         "facing": "south",
         "power": "2",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_2",
@@ -626,7 +1375,7 @@
       "when": {
         "facing": "west",
         "power": "2",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_2",
@@ -636,7 +1385,183 @@
     {
       "when": {
         "facing": "north",
-        "power": "3"
+        "power": "2",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_2"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "2",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "2",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "2",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "2",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_2"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "2",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "2",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "2",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "2",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_2"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "2",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "2",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "2",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "2",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_2"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "2",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "2",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "2",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "3",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_3"
@@ -645,7 +1570,11 @@
     {
       "when": {
         "facing": "east",
-        "power": "3"
+        "power": "3",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_3",
@@ -655,7 +1584,11 @@
     {
       "when": {
         "facing": "south",
-        "power": "3"
+        "power": "3",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_3",
@@ -665,7 +1598,11 @@
     {
       "when": {
         "facing": "west",
-        "power": "3"
+        "power": "3",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_3",
@@ -674,9 +1611,128 @@
     },
     {
       "when": {
+        "AND": [
+          {
+            "facing": "north",
+            "power": "3"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_3"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east",
+            "power": "3"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south",
+            "power": "3"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west",
+            "power": "3"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
         "facing": "north",
         "power": "3",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_3"
@@ -686,7 +1742,7 @@
       "when": {
         "facing": "east",
         "power": "3",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_3",
@@ -697,7 +1753,7 @@
       "when": {
         "facing": "south",
         "power": "3",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_3",
@@ -708,7 +1764,7 @@
       "when": {
         "facing": "west",
         "power": "3",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_3",
@@ -719,7 +1775,7 @@
       "when": {
         "facing": "north",
         "power": "3",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_3"
@@ -729,7 +1785,7 @@
       "when": {
         "facing": "east",
         "power": "3",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_3",
@@ -740,7 +1796,7 @@
       "when": {
         "facing": "south",
         "power": "3",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_3",
@@ -751,7 +1807,7 @@
       "when": {
         "facing": "west",
         "power": "3",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_3",
@@ -762,7 +1818,7 @@
       "when": {
         "facing": "north",
         "power": "3",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_3"
@@ -772,7 +1828,7 @@
       "when": {
         "facing": "east",
         "power": "3",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_3",
@@ -783,7 +1839,7 @@
       "when": {
         "facing": "south",
         "power": "3",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_3",
@@ -794,7 +1850,7 @@
       "when": {
         "facing": "west",
         "power": "3",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_3",
@@ -805,7 +1861,7 @@
       "when": {
         "facing": "north",
         "power": "3",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_3"
@@ -815,7 +1871,7 @@
       "when": {
         "facing": "east",
         "power": "3",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_3",
@@ -826,7 +1882,7 @@
       "when": {
         "facing": "south",
         "power": "3",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_3",
@@ -837,7 +1893,7 @@
       "when": {
         "facing": "west",
         "power": "3",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_3",
@@ -847,7 +1903,183 @@
     {
       "when": {
         "facing": "north",
-        "power": "4"
+        "power": "3",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_3"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "3",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "3",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "3",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "3",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_3"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "3",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "3",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "3",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "3",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_3"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "3",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "3",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "3",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "3",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_3"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "3",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "3",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "3",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "4",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_4"
@@ -856,7 +2088,11 @@
     {
       "when": {
         "facing": "east",
-        "power": "4"
+        "power": "4",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_4",
@@ -866,7 +2102,11 @@
     {
       "when": {
         "facing": "south",
-        "power": "4"
+        "power": "4",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_4",
@@ -876,7 +2116,11 @@
     {
       "when": {
         "facing": "west",
-        "power": "4"
+        "power": "4",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_4",
@@ -885,9 +2129,128 @@
     },
     {
       "when": {
+        "AND": [
+          {
+            "facing": "north",
+            "power": "4"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_4"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east",
+            "power": "4"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south",
+            "power": "4"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west",
+            "power": "4"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
         "facing": "north",
         "power": "4",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_4"
@@ -897,7 +2260,7 @@
       "when": {
         "facing": "east",
         "power": "4",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_4",
@@ -908,7 +2271,7 @@
       "when": {
         "facing": "south",
         "power": "4",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_4",
@@ -919,7 +2282,7 @@
       "when": {
         "facing": "west",
         "power": "4",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_4",
@@ -930,7 +2293,7 @@
       "when": {
         "facing": "north",
         "power": "4",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_4"
@@ -940,7 +2303,7 @@
       "when": {
         "facing": "east",
         "power": "4",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_4",
@@ -951,7 +2314,7 @@
       "when": {
         "facing": "south",
         "power": "4",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_4",
@@ -962,7 +2325,7 @@
       "when": {
         "facing": "west",
         "power": "4",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_4",
@@ -973,7 +2336,7 @@
       "when": {
         "facing": "north",
         "power": "4",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_4"
@@ -983,7 +2346,7 @@
       "when": {
         "facing": "east",
         "power": "4",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_4",
@@ -994,7 +2357,7 @@
       "when": {
         "facing": "south",
         "power": "4",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_4",
@@ -1005,7 +2368,7 @@
       "when": {
         "facing": "west",
         "power": "4",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_4",
@@ -1016,7 +2379,7 @@
       "when": {
         "facing": "north",
         "power": "4",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_4"
@@ -1026,7 +2389,7 @@
       "when": {
         "facing": "east",
         "power": "4",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_4",
@@ -1037,7 +2400,7 @@
       "when": {
         "facing": "south",
         "power": "4",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_4",
@@ -1048,7 +2411,7 @@
       "when": {
         "facing": "west",
         "power": "4",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_4",
@@ -1058,7 +2421,183 @@
     {
       "when": {
         "facing": "north",
-        "power": "5"
+        "power": "4",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_4"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "4",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "4",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "4",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "4",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_4"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "4",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "4",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "4",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "4",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_4"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "4",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "4",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "4",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "4",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_4"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "4",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "4",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "4",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "5",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_5"
@@ -1067,7 +2606,11 @@
     {
       "when": {
         "facing": "east",
-        "power": "5"
+        "power": "5",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_5",
@@ -1077,7 +2620,11 @@
     {
       "when": {
         "facing": "south",
-        "power": "5"
+        "power": "5",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_5",
@@ -1087,7 +2634,11 @@
     {
       "when": {
         "facing": "west",
-        "power": "5"
+        "power": "5",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_5",
@@ -1096,9 +2647,128 @@
     },
     {
       "when": {
+        "AND": [
+          {
+            "facing": "north",
+            "power": "5"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_5"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east",
+            "power": "5"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south",
+            "power": "5"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west",
+            "power": "5"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
         "facing": "north",
         "power": "5",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_5"
@@ -1108,7 +2778,7 @@
       "when": {
         "facing": "east",
         "power": "5",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_5",
@@ -1119,7 +2789,7 @@
       "when": {
         "facing": "south",
         "power": "5",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_5",
@@ -1130,7 +2800,7 @@
       "when": {
         "facing": "west",
         "power": "5",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_5",
@@ -1141,7 +2811,7 @@
       "when": {
         "facing": "north",
         "power": "5",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_5"
@@ -1151,7 +2821,7 @@
       "when": {
         "facing": "east",
         "power": "5",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_5",
@@ -1162,7 +2832,7 @@
       "when": {
         "facing": "south",
         "power": "5",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_5",
@@ -1173,7 +2843,7 @@
       "when": {
         "facing": "west",
         "power": "5",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_5",
@@ -1184,7 +2854,7 @@
       "when": {
         "facing": "north",
         "power": "5",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_5"
@@ -1194,7 +2864,7 @@
       "when": {
         "facing": "east",
         "power": "5",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_5",
@@ -1205,7 +2875,7 @@
       "when": {
         "facing": "south",
         "power": "5",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_5",
@@ -1216,7 +2886,7 @@
       "when": {
         "facing": "west",
         "power": "5",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_5",
@@ -1227,7 +2897,7 @@
       "when": {
         "facing": "north",
         "power": "5",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_5"
@@ -1237,7 +2907,7 @@
       "when": {
         "facing": "east",
         "power": "5",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_5",
@@ -1248,7 +2918,7 @@
       "when": {
         "facing": "south",
         "power": "5",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_5",
@@ -1259,7 +2929,7 @@
       "when": {
         "facing": "west",
         "power": "5",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_5",
@@ -1269,7 +2939,183 @@
     {
       "when": {
         "facing": "north",
-        "power": "6"
+        "power": "5",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_5"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "5",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "5",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "5",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "5",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_5"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "5",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "5",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "5",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "5",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_5"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "5",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "5",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "5",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "5",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_5"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "5",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "5",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "5",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "6",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_6"
@@ -1278,7 +3124,11 @@
     {
       "when": {
         "facing": "east",
-        "power": "6"
+        "power": "6",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_6",
@@ -1288,7 +3138,11 @@
     {
       "when": {
         "facing": "south",
-        "power": "6"
+        "power": "6",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_6",
@@ -1298,7 +3152,11 @@
     {
       "when": {
         "facing": "west",
-        "power": "6"
+        "power": "6",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_6",
@@ -1307,9 +3165,128 @@
     },
     {
       "when": {
+        "AND": [
+          {
+            "facing": "north",
+            "power": "6"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_6"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east",
+            "power": "6"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_6",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south",
+            "power": "6"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_6",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west",
+            "power": "6"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_6",
+        "y": 270
+      }
+    },
+    {
+      "when": {
         "facing": "north",
         "power": "6",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_6"
@@ -1319,7 +3296,7 @@
       "when": {
         "facing": "east",
         "power": "6",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_6",
@@ -1330,7 +3307,7 @@
       "when": {
         "facing": "south",
         "power": "6",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_6",
@@ -1341,7 +3318,7 @@
       "when": {
         "facing": "west",
         "power": "6",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_6",
@@ -1352,7 +3329,7 @@
       "when": {
         "facing": "north",
         "power": "6",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_6"
@@ -1362,7 +3339,7 @@
       "when": {
         "facing": "east",
         "power": "6",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_6",
@@ -1373,7 +3350,7 @@
       "when": {
         "facing": "south",
         "power": "6",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_6",
@@ -1384,7 +3361,7 @@
       "when": {
         "facing": "west",
         "power": "6",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_6",
@@ -1395,7 +3372,7 @@
       "when": {
         "facing": "north",
         "power": "6",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_6"
@@ -1405,7 +3382,7 @@
       "when": {
         "facing": "east",
         "power": "6",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_6",
@@ -1416,7 +3393,7 @@
       "when": {
         "facing": "south",
         "power": "6",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_6",
@@ -1427,7 +3404,7 @@
       "when": {
         "facing": "west",
         "power": "6",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_6",
@@ -1438,7 +3415,7 @@
       "when": {
         "facing": "north",
         "power": "6",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_6"
@@ -1448,7 +3425,7 @@
       "when": {
         "facing": "east",
         "power": "6",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_6",
@@ -1459,7 +3436,7 @@
       "when": {
         "facing": "south",
         "power": "6",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_6",
@@ -1470,7 +3447,7 @@
       "when": {
         "facing": "west",
         "power": "6",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_6",
@@ -1480,7 +3457,183 @@
     {
       "when": {
         "facing": "north",
-        "power": "7"
+        "power": "6",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_6"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "6",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_6",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "6",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_6",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "6",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_6",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "6",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_6"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "6",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_6",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "6",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_6",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "6",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_6",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "6",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_6"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "6",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_6",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "6",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_6",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "6",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_6",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "6",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_6"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "6",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_6",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "6",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_6",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "6",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_6",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "7",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_7"
@@ -1489,7 +3642,11 @@
     {
       "when": {
         "facing": "east",
-        "power": "7"
+        "power": "7",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_7",
@@ -1499,7 +3656,11 @@
     {
       "when": {
         "facing": "south",
-        "power": "7"
+        "power": "7",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_7",
@@ -1509,7 +3670,11 @@
     {
       "when": {
         "facing": "west",
-        "power": "7"
+        "power": "7",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_7",
@@ -1518,9 +3683,128 @@
     },
     {
       "when": {
+        "AND": [
+          {
+            "facing": "north",
+            "power": "7"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_7"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east",
+            "power": "7"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_7",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south",
+            "power": "7"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_7",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west",
+            "power": "7"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_7",
+        "y": 270
+      }
+    },
+    {
+      "when": {
         "facing": "north",
         "power": "7",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_7"
@@ -1530,7 +3814,7 @@
       "when": {
         "facing": "east",
         "power": "7",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_7",
@@ -1541,7 +3825,7 @@
       "when": {
         "facing": "south",
         "power": "7",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_7",
@@ -1552,7 +3836,7 @@
       "when": {
         "facing": "west",
         "power": "7",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_7",
@@ -1563,7 +3847,7 @@
       "when": {
         "facing": "north",
         "power": "7",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_7"
@@ -1573,7 +3857,7 @@
       "when": {
         "facing": "east",
         "power": "7",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_7",
@@ -1584,7 +3868,7 @@
       "when": {
         "facing": "south",
         "power": "7",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_7",
@@ -1595,7 +3879,7 @@
       "when": {
         "facing": "west",
         "power": "7",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_7",
@@ -1606,7 +3890,7 @@
       "when": {
         "facing": "north",
         "power": "7",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_7"
@@ -1616,7 +3900,7 @@
       "when": {
         "facing": "east",
         "power": "7",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_7",
@@ -1627,7 +3911,7 @@
       "when": {
         "facing": "south",
         "power": "7",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_7",
@@ -1638,7 +3922,7 @@
       "when": {
         "facing": "west",
         "power": "7",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_7",
@@ -1649,7 +3933,7 @@
       "when": {
         "facing": "north",
         "power": "7",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_7"
@@ -1659,7 +3943,7 @@
       "when": {
         "facing": "east",
         "power": "7",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_7",
@@ -1670,7 +3954,7 @@
       "when": {
         "facing": "south",
         "power": "7",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_7",
@@ -1681,7 +3965,7 @@
       "when": {
         "facing": "west",
         "power": "7",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_7",
@@ -1691,7 +3975,183 @@
     {
       "when": {
         "facing": "north",
-        "power": "8"
+        "power": "7",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_7"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "7",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_7",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "7",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_7",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "7",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_7",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "7",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_7"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "7",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_7",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "7",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_7",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "7",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_7",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "7",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_7"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "7",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_7",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "7",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_7",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "7",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_7",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "7",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_7"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "7",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_7",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "7",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_7",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "7",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_7",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "8",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_8"
@@ -1700,7 +4160,11 @@
     {
       "when": {
         "facing": "east",
-        "power": "8"
+        "power": "8",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_8",
@@ -1710,7 +4174,11 @@
     {
       "when": {
         "facing": "south",
-        "power": "8"
+        "power": "8",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_8",
@@ -1720,7 +4188,11 @@
     {
       "when": {
         "facing": "west",
-        "power": "8"
+        "power": "8",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_8",
@@ -1729,9 +4201,128 @@
     },
     {
       "when": {
+        "AND": [
+          {
+            "facing": "north",
+            "power": "8"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_8"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east",
+            "power": "8"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_8",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south",
+            "power": "8"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_8",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west",
+            "power": "8"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_8",
+        "y": 270
+      }
+    },
+    {
+      "when": {
         "facing": "north",
         "power": "8",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_8"
@@ -1741,7 +4332,7 @@
       "when": {
         "facing": "east",
         "power": "8",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_8",
@@ -1752,7 +4343,7 @@
       "when": {
         "facing": "south",
         "power": "8",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_8",
@@ -1763,7 +4354,7 @@
       "when": {
         "facing": "west",
         "power": "8",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_8",
@@ -1774,7 +4365,7 @@
       "when": {
         "facing": "north",
         "power": "8",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_8"
@@ -1784,7 +4375,7 @@
       "when": {
         "facing": "east",
         "power": "8",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_8",
@@ -1795,7 +4386,7 @@
       "when": {
         "facing": "south",
         "power": "8",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_8",
@@ -1806,7 +4397,7 @@
       "when": {
         "facing": "west",
         "power": "8",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_8",
@@ -1817,7 +4408,7 @@
       "when": {
         "facing": "north",
         "power": "8",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_8"
@@ -1827,7 +4418,7 @@
       "when": {
         "facing": "east",
         "power": "8",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_8",
@@ -1838,7 +4429,7 @@
       "when": {
         "facing": "south",
         "power": "8",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_8",
@@ -1849,7 +4440,7 @@
       "when": {
         "facing": "west",
         "power": "8",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_8",
@@ -1860,7 +4451,7 @@
       "when": {
         "facing": "north",
         "power": "8",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_8"
@@ -1870,7 +4461,7 @@
       "when": {
         "facing": "east",
         "power": "8",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_8",
@@ -1881,7 +4472,7 @@
       "when": {
         "facing": "south",
         "power": "8",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_8",
@@ -1892,7 +4483,7 @@
       "when": {
         "facing": "west",
         "power": "8",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_8",
@@ -1902,7 +4493,183 @@
     {
       "when": {
         "facing": "north",
-        "power": "9"
+        "power": "8",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_8"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "8",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_8",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "8",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_8",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "8",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_8",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "8",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_8"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "8",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_8",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "8",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_8",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "8",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_8",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "8",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_8"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "8",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_8",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "8",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_8",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "8",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_8",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "8",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_8"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "8",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_8",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "8",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_8",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "8",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_8",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "9",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_9"
@@ -1911,7 +4678,11 @@
     {
       "when": {
         "facing": "east",
-        "power": "9"
+        "power": "9",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_9",
@@ -1921,7 +4692,11 @@
     {
       "when": {
         "facing": "south",
-        "power": "9"
+        "power": "9",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_9",
@@ -1931,7 +4706,11 @@
     {
       "when": {
         "facing": "west",
-        "power": "9"
+        "power": "9",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_9",
@@ -1940,9 +4719,128 @@
     },
     {
       "when": {
+        "AND": [
+          {
+            "facing": "north",
+            "power": "9"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_9"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east",
+            "power": "9"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_9",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south",
+            "power": "9"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_9",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west",
+            "power": "9"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_9",
+        "y": 270
+      }
+    },
+    {
+      "when": {
         "facing": "north",
         "power": "9",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_9"
@@ -1952,7 +4850,7 @@
       "when": {
         "facing": "east",
         "power": "9",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_9",
@@ -1963,7 +4861,7 @@
       "when": {
         "facing": "south",
         "power": "9",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_9",
@@ -1974,7 +4872,7 @@
       "when": {
         "facing": "west",
         "power": "9",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_9",
@@ -1985,7 +4883,7 @@
       "when": {
         "facing": "north",
         "power": "9",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_9"
@@ -1995,7 +4893,7 @@
       "when": {
         "facing": "east",
         "power": "9",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_9",
@@ -2006,7 +4904,7 @@
       "when": {
         "facing": "south",
         "power": "9",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_9",
@@ -2017,7 +4915,7 @@
       "when": {
         "facing": "west",
         "power": "9",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_9",
@@ -2028,7 +4926,7 @@
       "when": {
         "facing": "north",
         "power": "9",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_9"
@@ -2038,7 +4936,7 @@
       "when": {
         "facing": "east",
         "power": "9",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_9",
@@ -2049,7 +4947,7 @@
       "when": {
         "facing": "south",
         "power": "9",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_9",
@@ -2060,7 +4958,7 @@
       "when": {
         "facing": "west",
         "power": "9",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_9",
@@ -2071,7 +4969,7 @@
       "when": {
         "facing": "north",
         "power": "9",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_9"
@@ -2081,7 +4979,7 @@
       "when": {
         "facing": "east",
         "power": "9",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_9",
@@ -2092,7 +4990,7 @@
       "when": {
         "facing": "south",
         "power": "9",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_9",
@@ -2103,7 +5001,7 @@
       "when": {
         "facing": "west",
         "power": "9",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_9",
@@ -2113,7 +5011,183 @@
     {
       "when": {
         "facing": "north",
-        "power": "10"
+        "power": "9",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_9"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "9",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_9",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "9",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_9",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "9",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_9",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "9",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_9"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "9",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_9",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "9",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_9",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "9",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_9",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "9",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_9"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "9",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_9",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "9",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_9",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "9",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_9",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "9",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_9"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "9",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_9",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "9",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_9",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "9",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_9",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "10",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_10"
@@ -2122,7 +5196,11 @@
     {
       "when": {
         "facing": "east",
-        "power": "10"
+        "power": "10",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_10",
@@ -2132,7 +5210,11 @@
     {
       "when": {
         "facing": "south",
-        "power": "10"
+        "power": "10",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_10",
@@ -2142,7 +5224,11 @@
     {
       "when": {
         "facing": "west",
-        "power": "10"
+        "power": "10",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_10",
@@ -2151,9 +5237,128 @@
     },
     {
       "when": {
+        "AND": [
+          {
+            "facing": "north",
+            "power": "10"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_10"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east",
+            "power": "10"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_10",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south",
+            "power": "10"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_10",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west",
+            "power": "10"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_10",
+        "y": 270
+      }
+    },
+    {
+      "when": {
         "facing": "north",
         "power": "10",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_10"
@@ -2163,7 +5368,7 @@
       "when": {
         "facing": "east",
         "power": "10",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_10",
@@ -2174,7 +5379,7 @@
       "when": {
         "facing": "south",
         "power": "10",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_10",
@@ -2185,7 +5390,7 @@
       "when": {
         "facing": "west",
         "power": "10",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_10",
@@ -2196,7 +5401,7 @@
       "when": {
         "facing": "north",
         "power": "10",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_10"
@@ -2206,7 +5411,7 @@
       "when": {
         "facing": "east",
         "power": "10",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_10",
@@ -2217,7 +5422,7 @@
       "when": {
         "facing": "south",
         "power": "10",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_10",
@@ -2228,7 +5433,7 @@
       "when": {
         "facing": "west",
         "power": "10",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_10",
@@ -2239,7 +5444,7 @@
       "when": {
         "facing": "north",
         "power": "10",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_10"
@@ -2249,7 +5454,7 @@
       "when": {
         "facing": "east",
         "power": "10",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_10",
@@ -2260,7 +5465,7 @@
       "when": {
         "facing": "south",
         "power": "10",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_10",
@@ -2271,7 +5476,7 @@
       "when": {
         "facing": "west",
         "power": "10",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_10",
@@ -2282,7 +5487,7 @@
       "when": {
         "facing": "north",
         "power": "10",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_10"
@@ -2292,7 +5497,7 @@
       "when": {
         "facing": "east",
         "power": "10",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_10",
@@ -2303,7 +5508,7 @@
       "when": {
         "facing": "south",
         "power": "10",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_10",
@@ -2314,7 +5519,7 @@
       "when": {
         "facing": "west",
         "power": "10",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_10",
@@ -2324,7 +5529,183 @@
     {
       "when": {
         "facing": "north",
-        "power": "11"
+        "power": "10",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_10"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "10",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_10",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "10",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_10",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "10",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_10",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "10",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_10"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "10",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_10",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "10",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_10",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "10",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_10",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "10",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_10"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "10",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_10",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "10",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_10",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "10",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_10",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "10",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_10"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "10",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_10",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "10",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_10",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "10",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_10",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "11",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_11"
@@ -2333,7 +5714,11 @@
     {
       "when": {
         "facing": "east",
-        "power": "11"
+        "power": "11",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_11",
@@ -2343,7 +5728,11 @@
     {
       "when": {
         "facing": "south",
-        "power": "11"
+        "power": "11",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_11",
@@ -2353,7 +5742,11 @@
     {
       "when": {
         "facing": "west",
-        "power": "11"
+        "power": "11",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_11",
@@ -2362,9 +5755,128 @@
     },
     {
       "when": {
+        "AND": [
+          {
+            "facing": "north",
+            "power": "11"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_11"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east",
+            "power": "11"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_11",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south",
+            "power": "11"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_11",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west",
+            "power": "11"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_11",
+        "y": 270
+      }
+    },
+    {
+      "when": {
         "facing": "north",
         "power": "11",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_11"
@@ -2374,7 +5886,7 @@
       "when": {
         "facing": "east",
         "power": "11",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_11",
@@ -2385,7 +5897,7 @@
       "when": {
         "facing": "south",
         "power": "11",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_11",
@@ -2396,7 +5908,7 @@
       "when": {
         "facing": "west",
         "power": "11",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_11",
@@ -2407,7 +5919,7 @@
       "when": {
         "facing": "north",
         "power": "11",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_11"
@@ -2417,7 +5929,7 @@
       "when": {
         "facing": "east",
         "power": "11",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_11",
@@ -2428,7 +5940,7 @@
       "when": {
         "facing": "south",
         "power": "11",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_11",
@@ -2439,7 +5951,7 @@
       "when": {
         "facing": "west",
         "power": "11",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_11",
@@ -2450,7 +5962,7 @@
       "when": {
         "facing": "north",
         "power": "11",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_11"
@@ -2460,7 +5972,7 @@
       "when": {
         "facing": "east",
         "power": "11",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_11",
@@ -2471,7 +5983,7 @@
       "when": {
         "facing": "south",
         "power": "11",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_11",
@@ -2482,7 +5994,7 @@
       "when": {
         "facing": "west",
         "power": "11",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_11",
@@ -2493,7 +6005,7 @@
       "when": {
         "facing": "north",
         "power": "11",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_11"
@@ -2503,7 +6015,7 @@
       "when": {
         "facing": "east",
         "power": "11",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_11",
@@ -2514,7 +6026,7 @@
       "when": {
         "facing": "south",
         "power": "11",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_11",
@@ -2525,7 +6037,7 @@
       "when": {
         "facing": "west",
         "power": "11",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_11",
@@ -2535,7 +6047,183 @@
     {
       "when": {
         "facing": "north",
-        "power": "12"
+        "power": "11",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_11"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "11",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_11",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "11",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_11",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "11",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_11",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "11",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_11"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "11",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_11",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "11",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_11",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "11",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_11",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "11",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_11"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "11",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_11",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "11",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_11",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "11",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_11",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "11",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_11"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "11",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_11",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "11",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_11",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "11",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_11",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "12",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_12"
@@ -2544,7 +6232,11 @@
     {
       "when": {
         "facing": "east",
-        "power": "12"
+        "power": "12",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_12",
@@ -2554,7 +6246,11 @@
     {
       "when": {
         "facing": "south",
-        "power": "12"
+        "power": "12",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_12",
@@ -2564,7 +6260,11 @@
     {
       "when": {
         "facing": "west",
-        "power": "12"
+        "power": "12",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_12",
@@ -2573,9 +6273,128 @@
     },
     {
       "when": {
+        "AND": [
+          {
+            "facing": "north",
+            "power": "12"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_12"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east",
+            "power": "12"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_12",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south",
+            "power": "12"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_12",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west",
+            "power": "12"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_12",
+        "y": 270
+      }
+    },
+    {
+      "when": {
         "facing": "north",
         "power": "12",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_12"
@@ -2585,7 +6404,7 @@
       "when": {
         "facing": "east",
         "power": "12",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_12",
@@ -2596,7 +6415,7 @@
       "when": {
         "facing": "south",
         "power": "12",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_12",
@@ -2607,7 +6426,7 @@
       "when": {
         "facing": "west",
         "power": "12",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_12",
@@ -2618,7 +6437,7 @@
       "when": {
         "facing": "north",
         "power": "12",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_12"
@@ -2628,7 +6447,7 @@
       "when": {
         "facing": "east",
         "power": "12",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_12",
@@ -2639,7 +6458,7 @@
       "when": {
         "facing": "south",
         "power": "12",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_12",
@@ -2650,7 +6469,7 @@
       "when": {
         "facing": "west",
         "power": "12",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_12",
@@ -2661,7 +6480,7 @@
       "when": {
         "facing": "north",
         "power": "12",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_12"
@@ -2671,7 +6490,7 @@
       "when": {
         "facing": "east",
         "power": "12",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_12",
@@ -2682,7 +6501,7 @@
       "when": {
         "facing": "south",
         "power": "12",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_12",
@@ -2693,7 +6512,7 @@
       "when": {
         "facing": "west",
         "power": "12",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_12",
@@ -2704,7 +6523,7 @@
       "when": {
         "facing": "north",
         "power": "12",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_12"
@@ -2714,7 +6533,7 @@
       "when": {
         "facing": "east",
         "power": "12",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_12",
@@ -2725,7 +6544,7 @@
       "when": {
         "facing": "south",
         "power": "12",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_12",
@@ -2736,7 +6555,7 @@
       "when": {
         "facing": "west",
         "power": "12",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_12",
@@ -2746,7 +6565,183 @@
     {
       "when": {
         "facing": "north",
-        "power": "13"
+        "power": "12",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_12"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "12",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_12",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "12",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_12",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "12",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_12",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "12",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_12"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "12",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_12",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "12",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_12",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "12",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_12",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "12",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_12"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "12",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_12",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "12",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_12",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "12",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_12",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "12",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_12"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "12",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_12",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "12",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_12",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "12",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_12",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "13",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_13"
@@ -2755,7 +6750,11 @@
     {
       "when": {
         "facing": "east",
-        "power": "13"
+        "power": "13",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_13",
@@ -2765,7 +6764,11 @@
     {
       "when": {
         "facing": "south",
-        "power": "13"
+        "power": "13",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_13",
@@ -2775,7 +6778,11 @@
     {
       "when": {
         "facing": "west",
-        "power": "13"
+        "power": "13",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_13",
@@ -2784,9 +6791,128 @@
     },
     {
       "when": {
+        "AND": [
+          {
+            "facing": "north",
+            "power": "13"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_13"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east",
+            "power": "13"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_13",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south",
+            "power": "13"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_13",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west",
+            "power": "13"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_13",
+        "y": 270
+      }
+    },
+    {
+      "when": {
         "facing": "north",
         "power": "13",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_13"
@@ -2796,7 +6922,7 @@
       "when": {
         "facing": "east",
         "power": "13",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_13",
@@ -2807,7 +6933,7 @@
       "when": {
         "facing": "south",
         "power": "13",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_13",
@@ -2818,7 +6944,7 @@
       "when": {
         "facing": "west",
         "power": "13",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_13",
@@ -2829,7 +6955,7 @@
       "when": {
         "facing": "north",
         "power": "13",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_13"
@@ -2839,7 +6965,7 @@
       "when": {
         "facing": "east",
         "power": "13",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_13",
@@ -2850,7 +6976,7 @@
       "when": {
         "facing": "south",
         "power": "13",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_13",
@@ -2861,7 +6987,7 @@
       "when": {
         "facing": "west",
         "power": "13",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_13",
@@ -2872,7 +6998,7 @@
       "when": {
         "facing": "north",
         "power": "13",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_13"
@@ -2882,7 +7008,7 @@
       "when": {
         "facing": "east",
         "power": "13",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_13",
@@ -2893,7 +7019,7 @@
       "when": {
         "facing": "south",
         "power": "13",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_13",
@@ -2904,7 +7030,7 @@
       "when": {
         "facing": "west",
         "power": "13",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_13",
@@ -2915,7 +7041,7 @@
       "when": {
         "facing": "north",
         "power": "13",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_13"
@@ -2925,7 +7051,7 @@
       "when": {
         "facing": "east",
         "power": "13",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_13",
@@ -2936,7 +7062,7 @@
       "when": {
         "facing": "south",
         "power": "13",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_13",
@@ -2947,7 +7073,7 @@
       "when": {
         "facing": "west",
         "power": "13",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_13",
@@ -2957,7 +7083,183 @@
     {
       "when": {
         "facing": "north",
-        "power": "14"
+        "power": "13",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_13"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "13",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_13",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "13",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_13",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "13",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_13",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "13",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_13"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "13",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_13",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "13",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_13",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "13",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_13",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "13",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_13"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "13",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_13",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "13",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_13",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "13",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_13",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "13",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_13"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "13",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_13",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "13",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_13",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "13",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_13",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "14",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_14"
@@ -2966,7 +7268,11 @@
     {
       "when": {
         "facing": "east",
-        "power": "14"
+        "power": "14",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_14",
@@ -2976,7 +7282,11 @@
     {
       "when": {
         "facing": "south",
-        "power": "14"
+        "power": "14",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_14",
@@ -2986,7 +7296,11 @@
     {
       "when": {
         "facing": "west",
-        "power": "14"
+        "power": "14",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_14",
@@ -2995,9 +7309,128 @@
     },
     {
       "when": {
+        "AND": [
+          {
+            "facing": "north",
+            "power": "14"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_14"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east",
+            "power": "14"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_14",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south",
+            "power": "14"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_14",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west",
+            "power": "14"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_14",
+        "y": 270
+      }
+    },
+    {
+      "when": {
         "facing": "north",
         "power": "14",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_14"
@@ -3007,7 +7440,7 @@
       "when": {
         "facing": "east",
         "power": "14",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_14",
@@ -3018,7 +7451,7 @@
       "when": {
         "facing": "south",
         "power": "14",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_14",
@@ -3029,7 +7462,7 @@
       "when": {
         "facing": "west",
         "power": "14",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_14",
@@ -3040,7 +7473,7 @@
       "when": {
         "facing": "north",
         "power": "14",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_14"
@@ -3050,7 +7483,7 @@
       "when": {
         "facing": "east",
         "power": "14",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_14",
@@ -3061,7 +7494,7 @@
       "when": {
         "facing": "south",
         "power": "14",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_14",
@@ -3072,7 +7505,7 @@
       "when": {
         "facing": "west",
         "power": "14",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_14",
@@ -3083,7 +7516,7 @@
       "when": {
         "facing": "north",
         "power": "14",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_14"
@@ -3093,7 +7526,7 @@
       "when": {
         "facing": "east",
         "power": "14",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_14",
@@ -3104,7 +7537,7 @@
       "when": {
         "facing": "south",
         "power": "14",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_14",
@@ -3115,7 +7548,7 @@
       "when": {
         "facing": "west",
         "power": "14",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_14",
@@ -3126,7 +7559,7 @@
       "when": {
         "facing": "north",
         "power": "14",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_14"
@@ -3136,7 +7569,7 @@
       "when": {
         "facing": "east",
         "power": "14",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_14",
@@ -3147,7 +7580,7 @@
       "when": {
         "facing": "south",
         "power": "14",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_14",
@@ -3158,7 +7591,7 @@
       "when": {
         "facing": "west",
         "power": "14",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_14",
@@ -3168,7 +7601,183 @@
     {
       "when": {
         "facing": "north",
-        "power": "15"
+        "power": "14",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_14"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "14",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_14",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "14",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_14",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "14",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_14",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "14",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_14"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "14",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_14",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "14",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_14",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "14",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_14",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "14",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_14"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "14",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_14",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "14",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_14",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "14",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_14",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "14",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_14"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "14",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_14",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "14",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_14",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "14",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_14",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "15",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_15"
@@ -3177,7 +7786,11 @@
     {
       "when": {
         "facing": "east",
-        "power": "15"
+        "power": "15",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_15",
@@ -3187,7 +7800,11 @@
     {
       "when": {
         "facing": "south",
-        "power": "15"
+        "power": "15",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_15",
@@ -3197,7 +7814,11 @@
     {
       "when": {
         "facing": "west",
-        "power": "15"
+        "power": "15",
+        "top": "none",
+        "bottom": "none",
+        "left": "none",
+        "right": "none"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_dot_15",
@@ -3206,9 +7827,128 @@
     },
     {
       "when": {
+        "AND": [
+          {
+            "facing": "north",
+            "power": "15"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_15"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east",
+            "power": "15"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_15",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south",
+            "power": "15"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_15",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west",
+            "power": "15"
+          },
+          {
+            "OR": [
+              {
+                "top": "side|up"
+              },
+              {
+                "bottom": "side|up"
+              },
+              {
+                "left": "side|up"
+              },
+              {
+                "right": "side|up"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_center_15",
+        "y": 270
+      }
+    },
+    {
+      "when": {
         "facing": "north",
         "power": "15",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_15"
@@ -3218,7 +7958,7 @@
       "when": {
         "facing": "east",
         "power": "15",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_15",
@@ -3229,7 +7969,7 @@
       "when": {
         "facing": "south",
         "power": "15",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_15",
@@ -3240,7 +7980,7 @@
       "when": {
         "facing": "west",
         "power": "15",
-        "top": "true"
+        "top": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_top_15",
@@ -3251,7 +7991,7 @@
       "when": {
         "facing": "north",
         "power": "15",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_15"
@@ -3261,7 +8001,7 @@
       "when": {
         "facing": "east",
         "power": "15",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_15",
@@ -3272,7 +8012,7 @@
       "when": {
         "facing": "south",
         "power": "15",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_15",
@@ -3283,7 +8023,7 @@
       "when": {
         "facing": "west",
         "power": "15",
-        "bottom": "true"
+        "bottom": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_15",
@@ -3294,7 +8034,7 @@
       "when": {
         "facing": "north",
         "power": "15",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_15"
@@ -3304,7 +8044,7 @@
       "when": {
         "facing": "east",
         "power": "15",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_15",
@@ -3315,7 +8055,7 @@
       "when": {
         "facing": "south",
         "power": "15",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_15",
@@ -3326,7 +8066,7 @@
       "when": {
         "facing": "west",
         "power": "15",
-        "left": "true"
+        "left": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_left_15",
@@ -3337,7 +8077,7 @@
       "when": {
         "facing": "north",
         "power": "15",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_15"
@@ -3347,7 +8087,7 @@
       "when": {
         "facing": "east",
         "power": "15",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_15",
@@ -3358,7 +8098,7 @@
       "when": {
         "facing": "south",
         "power": "15",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_15",
@@ -3369,10 +8109,182 @@
       "when": {
         "facing": "west",
         "power": "15",
-        "right": "true"
+        "right": "side|up"
       },
       "apply": {
         "model": "bugsbugsandmorebugs:block/corundum_wall_right_15",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "15",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_15"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "15",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_15",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "15",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_15",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "15",
+        "top": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_top_step_15",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "15",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_15"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "15",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_15",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "15",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_15",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "15",
+        "bottom": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_bottom_step_15",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "15",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_15"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "15",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_15",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "15",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_15",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "15",
+        "left": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_left_step_15",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "power": "15",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_15"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "power": "15",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_15",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "power": "15",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_15",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "power": "15",
+        "right": "up"
+      },
+      "apply": {
+        "model": "bugsbugsandmorebugs:block/corundum_wall_right_step_15",
         "y": 270
       }
     }
