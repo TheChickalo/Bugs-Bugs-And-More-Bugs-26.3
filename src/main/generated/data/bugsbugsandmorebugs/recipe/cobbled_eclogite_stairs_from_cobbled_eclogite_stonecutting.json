@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bugsbugsandmorebugs:cobbled_eclogite",
+  "result": {
+    "id": "bugsbugsandmorebugs:cobbled_eclogite_stairs"
+  }
+}

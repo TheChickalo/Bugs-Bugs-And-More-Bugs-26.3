@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "bugsbugsandmorebugs:amber_bricks"
+  },
+  "pattern": [
+    "B B",
+    "BBB"
+  ],
+  "result": {
+    "id": "bugsbugsandmorebugs:honeydew_trough"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bugsbugsandmorebugs:limestone_bricks",
+  "result": {
+    "id": "bugsbugsandmorebugs:limestone_brick_stairs"
+  }
+}

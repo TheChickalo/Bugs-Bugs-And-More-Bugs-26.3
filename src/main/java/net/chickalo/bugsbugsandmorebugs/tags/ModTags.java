@@ -30,6 +30,7 @@ public class ModTags {
         public static final TagKey<Item> CEDAR_LOGS = createTag("cedar_logs");
         public static final TagKey<Item> PERSIMMON_LOGS = createTag("persimmon_logs");
         public static final TagKey<Item> MIMOSA_LOGS = createTag("mimosa_logs");
+        public static final TagKey<Item> HINOKI_LOGS = createTag("hinoki_logs");
 
         private static TagKey<Item> createTag(String name) {
             return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(BugsBugsAndMoreBugs.MOD_ID, name));

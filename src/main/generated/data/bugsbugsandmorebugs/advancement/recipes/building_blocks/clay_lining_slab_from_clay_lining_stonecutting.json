@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_clay_lining": {
+      "conditions": {
+        "items": [
+          {
+            "items": "bugsbugsandmorebugs:clay_lining"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "bugsbugsandmorebugs:clay_lining_slab_from_clay_lining_stonecutting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_clay_lining"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "bugsbugsandmorebugs:clay_lining_slab_from_clay_lining_stonecutting"
+    ]
+  }
+}

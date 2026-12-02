@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "bugsbugsandmorebugs:packed_nest_earth",
+    "bugsbugsandmorebugs:packed_nest_earth",
+    "bugsbugsandmorebugs:packed_nest_earth",
+    "bugsbugsandmorebugs:packed_nest_earth",
+    "bugsbugsandmorebugs:glowing_amber"
+  ],
+  "result": {
+    "count": 4,
+    "id": "bugsbugsandmorebugs:amber_reinforced_nest_earth"
+  }
+}

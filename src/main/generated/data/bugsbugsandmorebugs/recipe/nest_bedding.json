@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "M": "minecraft:moss_carpet",
+    "S": "#minecraft:wooden_slabs"
+  },
+  "pattern": [
+    "MMM",
+    "SSS"
+  ],
+  "result": {
+    "id": "bugsbugsandmorebugs:nest_bedding"
+  }
+}

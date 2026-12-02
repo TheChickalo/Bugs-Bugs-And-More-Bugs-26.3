@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bugsbugsandmorebugs:smooth_red_clay",
+  "result": {
+    "count": 2,
+    "id": "bugsbugsandmorebugs:smooth_red_clay_slab"
+  }
+}

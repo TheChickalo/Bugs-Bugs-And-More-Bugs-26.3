@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bugsbugsandmorebugs:serpentinite_bricks",
+  "result": {
+    "count": 2,
+    "id": "bugsbugsandmorebugs:serpentinite_brick_slab"
+  }
+}

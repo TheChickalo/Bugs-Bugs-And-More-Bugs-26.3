@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bugsbugsandmorebugs:rhyolite",
+  "result": {
+    "id": "bugsbugsandmorebugs:chiseled_rhyolite"
+  }
+}

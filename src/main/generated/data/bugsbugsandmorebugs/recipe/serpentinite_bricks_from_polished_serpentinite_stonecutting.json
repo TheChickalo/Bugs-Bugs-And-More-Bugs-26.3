@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bugsbugsandmorebugs:polished_serpentinite",
+  "result": {
+    "id": "bugsbugsandmorebugs:serpentinite_bricks"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "hinoki",
+  "ingredients": [
+    "bugsbugsandmorebugs:hinoki_planks"
+  ],
+  "result": {
+    "id": "bugsbugsandmorebugs:hinoki_button"
+  }
+}

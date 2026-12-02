@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": "bugsbugsandmorebugs:cannel",
+    "H": "bugsbugsandmorebugs:honeydew"
+  },
+  "pattern": [
+    "HHH",
+    "HCH",
+    "HHH"
+  ],
+  "result": {
+    "id": "bugsbugsandmorebugs:glowing_amber"
+  }
+}

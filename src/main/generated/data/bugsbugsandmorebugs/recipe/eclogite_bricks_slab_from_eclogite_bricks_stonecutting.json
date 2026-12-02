@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bugsbugsandmorebugs:eclogite_bricks",
+  "result": {
+    "count": 2,
+    "id": "bugsbugsandmorebugs:eclogite_bricks_slab"
+  }
+}

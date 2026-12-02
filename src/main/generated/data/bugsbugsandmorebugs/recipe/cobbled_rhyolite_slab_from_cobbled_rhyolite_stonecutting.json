@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bugsbugsandmorebugs:cobbled_rhyolite",
+  "result": {
+    "count": 2,
+    "id": "bugsbugsandmorebugs:cobbled_rhyolite_slab"
+  }
+}

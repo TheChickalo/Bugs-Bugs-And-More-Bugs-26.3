@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bugsbugsandmorebugs:polished_dacite",
+  "result": {
+    "id": "bugsbugsandmorebugs:polished_dacite_stairs"
+  }
+}

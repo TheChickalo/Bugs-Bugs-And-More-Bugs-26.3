@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "bugsbugsandmorebugs:red_clay",
+    "bugsbugsandmorebugs:loam"
+  ],
+  "result": {
+    "count": 2,
+    "id": "bugsbugsandmorebugs:red_loam"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bugsbugsandmorebugs:amber_bricks",
+  "result": {
+    "id": "bugsbugsandmorebugs:amber_brick_wall"
+  }
+}

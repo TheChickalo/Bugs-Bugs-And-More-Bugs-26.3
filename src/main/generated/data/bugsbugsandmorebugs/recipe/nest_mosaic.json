@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": "bugsbugsandmorebugs:clay_lining",
+    "N": "bugsbugsandmorebugs:nest_bricks"
+  },
+  "pattern": [
+    "NC",
+    "CN"
+  ],
+  "result": {
+    "count": 4,
+    "id": "bugsbugsandmorebugs:nest_mosaic"
+  }
+}

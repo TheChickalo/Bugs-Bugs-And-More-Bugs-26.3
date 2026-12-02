@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bugsbugsandmorebugs:carved_nest_stone",
+  "result": {
+    "id": "bugsbugsandmorebugs:carved_nest_stone_wall"
+  }
+}

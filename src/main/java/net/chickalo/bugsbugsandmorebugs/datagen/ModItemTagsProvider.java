@@ -92,5 +92,13 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
         tag(ItemTags.PLANKS).add(ModItems.getRK(ModBlocks.MIMOSA_PLANKS.asItem()));
         tag(ItemTags.LEAVES).add(ModItems.getRK(ModBlocks.MIMOSA_LEAVES.asItem()));
 
+        tag(ModTags.Items.HINOKI_LOGS)
+                .add(ModItems.getRK(ModBlocks.HINOKI_LOG.asItem()))
+                .add(ModItems.getRK(ModBlocks.HINOKI_WOOD.asItem()))
+                .add(ModItems.getRK(ModBlocks.STRIPPED_HINOKI_WOOD.asItem()))
+                .add(ModItems.getRK(ModBlocks.STRIPPED_HINOKI_LOG.asItem()));
+        tag(ItemTags.LOGS_THAT_BURN).addTag(ModTags.Items.HINOKI_LOGS);
+        tag(ItemTags.PLANKS).add(ModItems.getRK(ModBlocks.HINOKI_PLANKS.asItem()));
+
     }
 }

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bugsbugsandmorebugs:packed_nest_earth",
+  "result": {
+    "id": "bugsbugsandmorebugs:packed_nest_earth_stairs"
+  }
+}

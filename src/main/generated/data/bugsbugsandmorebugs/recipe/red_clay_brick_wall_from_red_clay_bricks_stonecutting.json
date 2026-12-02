@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bugsbugsandmorebugs:red_clay_bricks",
+  "result": {
+    "id": "bugsbugsandmorebugs:red_clay_brick_wall"
+  }
+}

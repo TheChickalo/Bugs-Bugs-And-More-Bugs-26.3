@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bugsbugsandmorebugs:schist",
+  "result": {
+    "id": "bugsbugsandmorebugs:polished_schist"
+  }
+}

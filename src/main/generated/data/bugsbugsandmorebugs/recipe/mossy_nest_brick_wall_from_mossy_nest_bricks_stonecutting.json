@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bugsbugsandmorebugs:mossy_nest_bricks",
+  "result": {
+    "id": "bugsbugsandmorebugs:mossy_nest_brick_wall"
+  }
+}

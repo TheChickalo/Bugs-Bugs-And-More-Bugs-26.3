@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bugsbugsandmorebugs:polished_amphibolite",
+  "result": {
+    "id": "bugsbugsandmorebugs:polished_amphibolite_stairs"
+  }
+}

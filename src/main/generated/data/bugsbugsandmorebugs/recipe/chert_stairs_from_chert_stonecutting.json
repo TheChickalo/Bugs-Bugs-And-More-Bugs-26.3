@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bugsbugsandmorebugs:chert",
+  "result": {
+    "id": "bugsbugsandmorebugs:chert_stairs"
+  }
+}

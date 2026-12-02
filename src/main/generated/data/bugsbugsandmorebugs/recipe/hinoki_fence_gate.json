@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "hinoki",
+  "key": {
+    "#": "minecraft:stick",
+    "W": "bugsbugsandmorebugs:hinoki_planks"
+  },
+  "pattern": [
+    "#W#",
+    "#W#"
+  ],
+  "result": {
+    "id": "bugsbugsandmorebugs:hinoki_fence_gate"
+  }
+}

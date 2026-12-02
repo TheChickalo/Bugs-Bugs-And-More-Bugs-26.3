@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bugsbugsandmorebugs:eclogite_bricks",
+  "result": {
+    "id": "bugsbugsandmorebugs:eclogite_bricks_wall"
+  }
+}

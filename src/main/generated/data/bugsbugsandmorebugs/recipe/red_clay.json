@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": "minecraft:clay",
+    "F": "bugsbugsandmorebugs:raw_ferrum"
+  },
+  "pattern": [
+    " C ",
+    "CFC",
+    " C "
+  ],
+  "result": {
+    "count": 4,
+    "id": "bugsbugsandmorebugs:red_clay"
+  }
+}

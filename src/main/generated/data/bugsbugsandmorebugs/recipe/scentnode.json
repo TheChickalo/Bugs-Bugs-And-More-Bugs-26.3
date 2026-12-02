@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "bugsbugsandmorebugs:glowing_amber",
+    "C": "bugsbugsandmorebugs:carved_nest_stone"
+  },
+  "pattern": [
+    "CAC",
+    "CCC"
+  ],
+  "result": {
+    "id": "bugsbugsandmorebugs:scentnode"
+  }
+}

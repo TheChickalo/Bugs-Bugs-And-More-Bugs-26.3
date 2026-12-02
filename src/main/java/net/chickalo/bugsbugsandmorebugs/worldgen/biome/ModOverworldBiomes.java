@@ -279,7 +279,7 @@ public class ModOverworldBiomes {
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION,
                 ModPlacedFeatures.ELSEWHERE_FLORA_PLACED_KEY);
         return new Biome.BiomeBuilder()
-                .hasPrecipitation(true).temperature(-0.4F).downfall(0.08F)
+                .hasPrecipitation(true).temperature(0.5F).downfall(0.08F)
                 .specialEffects(new BiomeSpecialEffects.Builder()
                         .waterColor(0x596E7F).grassColorOverride(0x70746D).build())
                 .mobSpawnSettings(new MobSpawnSettings.Builder().build())
@@ -495,7 +495,8 @@ public class ModOverworldBiomes {
         generation.addFeature(GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
                 ModPlacedFeatures.ALPINE_SNOW_PLACED_KEY);
         addVegetation(generation, ModPlacedFeatures.ELSEWHERE_FLORA_PLACED_KEY);
-        return minorBiome(generation, 0.05F, 0.24F,
+        // Volcanic lowlands must not freeze; altitude snow comes from AlpineSnowFeature, not temperature.
+        return minorBiome(generation, 0.6F, 0.24F,
                 0x627B7F, 0x84857D, 0x81847F, 0xA6C4D0, 0xB9C1C4, 0);
     }
 

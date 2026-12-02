@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": "bugsbugsandmorebugs:hinoki_planks"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "bugsbugsandmorebugs:hinoki_pressure_plate"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bugsbugsandmorebugs:cobbled_rhyolite",
+  "result": {
+    "id": "bugsbugsandmorebugs:cobbled_rhyolite_stairs"
+  }
+}

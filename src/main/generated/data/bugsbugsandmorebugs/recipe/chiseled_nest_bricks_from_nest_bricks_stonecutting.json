@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bugsbugsandmorebugs:nest_bricks",
+  "result": {
+    "id": "bugsbugsandmorebugs:chiseled_nest_bricks"
+  }
+}

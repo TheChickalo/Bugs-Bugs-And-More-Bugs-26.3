@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bugsbugsandmorebugs:amphibolite_bricks",
+  "result": {
+    "id": "bugsbugsandmorebugs:chiseled_amphibolite_bricks"
+  }
+}

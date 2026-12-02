@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bugsbugsandmorebugs:polished_rhyolite",
+  "result": {
+    "id": "bugsbugsandmorebugs:polished_rhyolite_wall"
+  }
+}

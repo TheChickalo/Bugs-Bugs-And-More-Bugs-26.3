@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "M": "minecraft:moss_block",
+    "N": "bugsbugsandmorebugs:packed_nest_earth"
+  },
+  "pattern": [
+    "N N",
+    "NMN"
+  ],
+  "result": {
+    "id": "bugsbugsandmorebugs:brood_bedding"
+  }
+}

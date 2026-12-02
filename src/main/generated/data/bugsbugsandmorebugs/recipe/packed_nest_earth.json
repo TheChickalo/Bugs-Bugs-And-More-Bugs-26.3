@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": "minecraft:clay_ball",
+    "L": "bugsbugsandmorebugs:loam"
+  },
+  "pattern": [
+    "LC",
+    "CL"
+  ],
+  "result": {
+    "count": 4,
+    "id": "bugsbugsandmorebugs:packed_nest_earth"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "bugsbugsandmorebugs:nest_bricks",
+    "minecraft:vine"
+  ],
+  "result": {
+    "id": "bugsbugsandmorebugs:mossy_nest_bricks"
+  }
+}
