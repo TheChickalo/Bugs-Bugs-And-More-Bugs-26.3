@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:iron_ingot",
+    "minecraft:gold_ingot",
+    "minecraft:raw_gold",
+    "minecraft:amethyst_shard",
+    "minecraft:ender_pearl",
+    "minecraft:golden_apple",
+    "minecraft:quartz",
+    "minecraft:blaze_rod",
+    "bugsbugsandmorebugs:ferrum_ingot",
+    "bugsbugsandmorebugs:raw_electrum",
+    "bugsbugsandmorebugs:electrum_ingot",
+    "bugsbugsandmorebugs:raw_indium",
+    "bugsbugsandmorebugs:corundum_dust",
+    "bugsbugsandmorebugs:reinforced_shield",
+    {
+      "id": "#c:ingots",
+      "required": false
+    }
+  ]
+}

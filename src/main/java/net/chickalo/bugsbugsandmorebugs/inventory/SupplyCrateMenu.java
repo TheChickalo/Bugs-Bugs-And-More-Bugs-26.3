@@ -26,6 +26,8 @@ public class SupplyCrateMenu extends AbstractContainerMenu {
     private final int heldInventorySlot;                  // its player-inventory index (hotbar 0-8 or offhand), else -1
     private final Player player;
     private Slot lockedSlot;
+    // Contents when an untrusted player opened a living colony's crate; compared on close to find what left it.
+    private java.util.List<ItemStack> colonySnapshot;
 
     /** Client-side constructor (the client never needs to know the backing object). */
     public SupplyCrateMenu(int id, Inventory inventory) {
@@ -59,7 +61,16 @@ public class SupplyCrateMenu extends AbstractContainerMenu {
             for (int col = 0; col < 9; col++)
                 addPlayerSlot(inventory, col + row * 9 + 9, 8 + col * 18, 51 + row * 18);
         for (int col = 0; col < 9; col++) addPlayerSlot(inventory, col, 8 + col * 18, 109);
-        if (blockEntity != null) blockEntity.viewerOpened(player);
+        if (blockEntity != null) {
+            blockEntity.viewerOpened(player);
+            if (player.level() instanceof ServerLevel server) {
+                var colony = blockEntity.owningColony(server);
+                if (colony != null && !net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidColonyStorage.trusted(colony, player)) {
+                    colonySnapshot = new java.util.ArrayList<>();
+                    for (int i = 0; i < crate.getContainerSize(); i++) colonySnapshot.add(crate.getItem(i).copy());
+                }
+            }
+        }
     }
 
     private void addPlayerSlot(Inventory inventory, int index, int x, int y) {
@@ -118,11 +129,42 @@ public class SupplyCrateMenu extends AbstractContainerMenu {
         super.removed(player);
         if (blockEntity != null) {
             blockEntity.viewerClosed(player);
+            if (colonySnapshot != null && player.level() instanceof ServerLevel server) reportTaken(server, player);
         } else if (crate instanceof HeldCrateContainer held && player.level() instanceof ServerLevel server) {
             held.writeBack();
             server.playSound(null, player.blockPosition(), SoundEvents.BARREL_CLOSE, SoundSource.PLAYERS, 0.5F,
                     server.getRandom().nextFloat() * 0.1F + 0.95F);
         }
+    }
+
+    /**
+     * Inspecting colony stores is fine; taking is not. Counts only net removals per item type (putting junk in
+     * does not offset taking something valuable) and reports them once, when the interface closes.
+     */
+    private void reportTaken(ServerLevel server, Player player) {
+        var colony = blockEntity.owningColony(server);
+        if (colony == null || net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidColonyStorage.trusted(colony, player)) return;
+        java.util.List<ItemStack> before = merged(colonySnapshot), after = new java.util.ArrayList<>();
+        for (int i = 0; i < crate.getContainerSize(); i++) after.add(crate.getItem(i));
+        after = merged(after);
+        double value = 0;
+        for (ItemStack type : before) {
+            int now = 0;
+            for (ItemStack s : after) if (ItemStack.isSameItemSameComponents(s, type)) now += s.getCount();
+            if (type.getCount() > now)
+                value += net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidItemValues.unitValue(type) * (type.getCount() - now);
+        }
+        net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidColonyStorage.reportTheft(server, colony, player, blockEntity.getBlockPos(), value);
+    }
+    private static java.util.List<ItemStack> merged(java.util.List<ItemStack> stacks) {
+        java.util.List<ItemStack> out = new java.util.ArrayList<>();
+        outer:
+        for (ItemStack s : stacks) {
+            if (s.isEmpty()) continue;
+            for (ItemStack o : out) if (ItemStack.isSameItemSameComponents(o, s)) { o.grow(s.getCount()); continue outer; }
+            out.add(s.copy());
+        }
+        return out;
     }
 
     /** Edits one exact crate stack; every change is written straight back into that stack's components. */

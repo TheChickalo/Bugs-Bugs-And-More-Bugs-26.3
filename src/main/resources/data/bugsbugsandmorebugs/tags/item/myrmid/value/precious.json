@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:diamond",
+    "minecraft:emerald",
+    "minecraft:netherite_ingot",
+    "minecraft:netherite_scrap",
+    "minecraft:ancient_debris",
+    "minecraft:enchanted_golden_apple",
+    "minecraft:totem_of_undying",
+    "minecraft:nether_star",
+    "minecraft:heart_of_the_sea",
+    "minecraft:echo_shard",
+    "bugsbugsandmorebugs:indium_ingot",
+    "bugsbugsandmorebugs:electrum_block",
+    "bugsbugsandmorebugs:indium_block",
+    "bugsbugsandmorebugs:corundum_block",
+    "bugsbugsandmorebugs:ameisenhaufen_music_disc",
+    {
+      "id": "#c:gems",
+      "required": false
+    }
+  ]
+}

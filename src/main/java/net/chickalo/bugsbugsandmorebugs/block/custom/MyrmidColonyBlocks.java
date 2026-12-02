@@ -219,6 +219,7 @@ public final class MyrmidColonyBlocks {
             if (!level.getBlockState(pos).is(this)) {
                 MyrmidRoomDebug.changed(level, pos);
                 net.minecraft.world.Containers.updateNeighboursAfterDestroy(state, level, pos);
+                net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidColonyStorage.get(level).unregister(pos);
             }
         }
         @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
@@ -228,7 +229,11 @@ public final class MyrmidColonyBlocks {
             }
             if (level instanceof ServerLevel server
                     && server.getBlockEntity(pos) instanceof net.chickalo.bugsbugsandmorebugs.block.entity.SupplyCrateBlockEntity crate) {
+                // Looking is always allowed; only what leaves the crate counts (see SupplyCrateMenu).
+                MyrmidColonyData.Colony colony = crate.owningColony(server);
                 player.openMenu(crate);
+                if (colony != null && !net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidColonyStorage.trusted(colony, player))
+                    player.sendOverlayMessage(Component.translatable("message.bugsbugsandmorebugs.colony_store.notice"));
             }
             return InteractionResult.SUCCESS;
         }
@@ -253,8 +258,31 @@ public final class MyrmidColonyBlocks {
         @Override protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
             return net.minecraft.world.inventory.AbstractContainerMenu.getRedstoneSignalFromBlockEntity(level.getBlockEntity(pos));
         }
+        /** A player-placed crate is personal, even inside Myrmid territory. */
+        @Override public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity by, ItemStack stack) {
+            super.setPlacedBy(level, pos, state, by, stack);
+            if (level instanceof ServerLevel server
+                    && server.getBlockEntity(pos) instanceof net.chickalo.bugsbugsandmorebugs.block.entity.SupplyCrateBlockEntity crate)
+                crate.markPersonal();
+        }
+        /** Blowing up a colony store is theft by whoever lit the fuse. */
+        @Override protected void onExplosionHit(BlockState state, ServerLevel level, BlockPos pos, net.minecraft.world.level.Explosion explosion,
+                                                java.util.function.BiConsumer<ItemStack, BlockPos> drops) {
+            if (explosion.getIndirectSourceEntity() instanceof Player player) reportBreak(level, pos, player);
+            super.onExplosionHit(state, level, pos, explosion, drops);
+        }
+        private static void reportBreak(ServerLevel level, BlockPos pos, Player player) {
+            if (!(level.getBlockEntity(pos) instanceof net.chickalo.bugsbugsandmorebugs.block.entity.SupplyCrateBlockEntity crate)) return;
+            MyrmidColonyData.Colony colony = crate.owningColony(level);
+            if (colony == null || net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidColonyStorage.trusted(colony, player)) return;
+            double value = net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidItemValues.DEFAULT * 2;
+            for (int i = 0; i < crate.getContainerSize(); i++)
+                value += net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidItemValues.stackValue(crate.getItem(i));
+            net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidColonyStorage.reportTheft(level, colony, player, pos, value);
+        }
         /** Creative players breaking a filled crate still get it back with its contents, like a Shulker Box. */
         @Override public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+            if (level instanceof ServerLevel server && !player.isCreative()) reportBreak(server, pos, player);
             if (level instanceof ServerLevel server && player.isCreative()
                     && server.getBlockEntity(pos) instanceof net.chickalo.bugsbugsandmorebugs.block.entity.SupplyCrateBlockEntity crate
                     && !crate.isEmpty()) {

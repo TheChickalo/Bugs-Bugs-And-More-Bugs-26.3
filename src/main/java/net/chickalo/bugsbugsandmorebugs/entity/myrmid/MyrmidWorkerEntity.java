@@ -117,6 +117,15 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
         return palette < 0 ? Math.floorMod(getUUID().hashCode(), 4) : palette;
     }
     public String colonyId() { return colonyId; }
+    /** The colony this worker currently belongs to and can reach (null when homeless or away from its dimension). */
+    public MyrmidColonyData.Colony home() { return home; }
+    /** Saw a player take from colony stores: a personal grudge and a visible warning, but no attack. */
+    public void witnessTheft(ServerLevel server, Player thief, int severity) {
+        playerTrust.change(thief.getUUID(), -2 * severity);
+        getLookControl().setLookAt(thief, 30F, 30F);
+        server.broadcastEntityEvent(this, WARNING);
+        socialParticles(server, this, false);
+    }
     public boolean isNestmate(MyrmidWorkerEntity other) {
         return !colonyId.isEmpty() && colonyId.equals(other.colonyId) && colonyDimension.equals(other.colonyDimension);
     }

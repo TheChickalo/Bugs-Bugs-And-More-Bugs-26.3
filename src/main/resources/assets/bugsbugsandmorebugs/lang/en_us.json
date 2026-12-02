@@ -484,5 +484,7 @@
   "container.bugsbugsandmorebugs.supply_crate": "Supply Crate",
   "message.bugsbugsandmorebugs.supply_crate.separate": "Take a single crate from the stack to open it.",
   "tooltip.bugsbugsandmorebugs.supply_crate.slots": "%s/%s slots used",
-  "tooltip.bugsbugsandmorebugs.supply_crate.hint": "Sneak + use to open it in your hand"
+  "tooltip.bugsbugsandmorebugs.supply_crate.hint": "Sneak + use to open it in your hand",
+  "message.bugsbugsandmorebugs.colony_store.notice": "These are colony stores. The Myrmids will notice anything you take.",
+  "message.bugsbugsandmorebugs.colony_store.theft": "The colony noticed what you took."
 }

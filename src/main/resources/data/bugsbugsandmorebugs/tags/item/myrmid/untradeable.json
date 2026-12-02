@@ -1,0 +1,26 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:bedrock",
+    "minecraft:barrier",
+    "minecraft:command_block",
+    "minecraft:chain_command_block",
+    "minecraft:repeating_command_block",
+    "minecraft:command_block_minecart",
+    "minecraft:structure_block",
+    "minecraft:structure_void",
+    "minecraft:jigsaw",
+    "minecraft:light",
+    "minecraft:debug_stick",
+    "minecraft:knowledge_book",
+    "#minecraft:shulker_boxes",
+    "bugsbugsandmorebugs:portal",
+    "bugsbugsandmorebugs:myrmid_worker_spawn_egg",
+    "bugsbugsandmorebugs:antworker_spawn_egg",
+    "bugsbugsandmorebugs:snail_spawn_egg",
+    "bugsbugsandmorebugs:cave_beetle_spawn_egg",
+    "bugsbugsandmorebugs:aphid_spawn_egg",
+    "bugsbugsandmorebugs:titan_rhino_beetle_spawn_egg",
+    "bugsbugsandmorebugs:scentstone"
+  ]
+}

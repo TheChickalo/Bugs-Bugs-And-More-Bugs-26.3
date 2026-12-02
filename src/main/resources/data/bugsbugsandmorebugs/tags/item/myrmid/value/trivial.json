@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:dirt",
+    "#minecraft:sand",
+    "minecraft:gravel",
+    "minecraft:cobblestone",
+    "minecraft:cobbled_deepslate",
+    "minecraft:stick",
+    "minecraft:rotten_flesh",
+    "minecraft:poisonous_potato",
+    "minecraft:wheat_seeds",
+    "minecraft:dead_bush",
+    "minecraft:short_grass",
+    "bugsbugsandmorebugs:loam",
+    "bugsbugsandmorebugs:coarse_loam",
+    "bugsbugsandmorebugs:rooted_loam",
+    "bugsbugsandmorebugs:cobbled_rhyolite",
+    "bugsbugsandmorebugs:cobbled_schist",
+    "bugsbugsandmorebugs:cobbled_eclogite",
+    "bugsbugsandmorebugs:lapilli",
+    "bugsbugsandmorebugs:silt",
+    "bugsbugsandmorebugs:packed_nest_earth"
+  ]
+}

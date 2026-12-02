@@ -1,0 +1,48 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:logs",
+    "#minecraft:planks",
+    "#minecraft:saplings",
+    "#minecraft:small_flowers",
+    "#minecraft:wool",
+    "#minecraft:mushrooms",
+    "minecraft:string",
+    "minecraft:bone",
+    "minecraft:feather",
+    "minecraft:wheat",
+    "minecraft:carrot",
+    "minecraft:potato",
+    "minecraft:beetroot",
+    "minecraft:apple",
+    "minecraft:sweet_berries",
+    "minecraft:glow_berries",
+    "minecraft:flint",
+    "minecraft:coal",
+    "minecraft:charcoal",
+    "minecraft:clay_ball",
+    "minecraft:sugar_cane",
+    "minecraft:egg",
+    "minecraft:moss_block",
+    "bugsbugsandmorebugs:rice",
+    "bugsbugsandmorebugs:rice_seeds",
+    "bugsbugsandmorebugs:daikon",
+    "bugsbugsandmorebugs:daikon_seeds",
+    "bugsbugsandmorebugs:haskap_berries",
+    "bugsbugsandmorebugs:barberries",
+    "bugsbugsandmorebugs:persimmon_fruit",
+    "bugsbugsandmorebugs:mimosa_seedpods",
+    "bugsbugsandmorebugs:cannel",
+    "bugsbugsandmorebugs:raw_tin",
+    "bugsbugsandmorebugs:red_clay",
+    "bugsbugsandmorebugs:clay_lining",
+    {
+      "id": "#c:crops",
+      "required": false
+    },
+    {
+      "id": "#c:seeds",
+      "required": false
+    }
+  ]
+}
