@@ -23,6 +23,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.block.state.properties.RedstoneSide;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -32,18 +33,18 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class CorundumWireBlock extends Block {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final IntegerProperty POWER = BlockStateProperties.POWER;
-    public static final BooleanProperty TOP = BooleanProperty.create("top");
-    public static final BooleanProperty BOTTOM = BooleanProperty.create("bottom");
-    public static final BooleanProperty LEFT = BooleanProperty.create("left");
-    public static final BooleanProperty RIGHT = BooleanProperty.create("right");
+    public static final EnumProperty<RedstoneSide> TOP = EnumProperty.create("top", RedstoneSide.class);
+    public static final EnumProperty<RedstoneSide> BOTTOM = EnumProperty.create("bottom", RedstoneSide.class);
+    public static final EnumProperty<RedstoneSide> LEFT = EnumProperty.create("left", RedstoneSide.class);
+    public static final EnumProperty<RedstoneSide> RIGHT = EnumProperty.create("right", RedstoneSide.class);
     public static final BooleanProperty DOT = BooleanProperty.create("dot");
-    private static final BooleanProperty[] ARMS = {TOP, BOTTOM, LEFT, RIGHT};
+    private static final java.util.List<EnumProperty<RedstoneSide>> ARMS = java.util.List.of(TOP, BOTTOM, LEFT, RIGHT);
 
     public CorundumWireBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH)
                 .setValue(POWER, 0).setValue(DOT, false)
-                .setValue(TOP, true).setValue(BOTTOM, true).setValue(LEFT, true).setValue(RIGHT, true));
+                .setValue(TOP, RedstoneSide.SIDE).setValue(BOTTOM, RedstoneSide.SIDE).setValue(LEFT, RedstoneSide.SIDE).setValue(RIGHT, RedstoneSide.SIDE));
     }
 
     @Override
@@ -88,15 +89,50 @@ public class CorundumWireBlock extends Block {
         return other.is(this) && other.getValue(FACING) == facing;
     }
 
-    /** Connect along the same wall or around an exposed outside corner of its supporting block. */
-    private BlockPos wireNeighbor(BlockGetter level, BlockPos pos, Direction face, Direction tangent) {
+    private record Link(BlockPos pos, RedstoneSide side) {}
+
+    private boolean clear(BlockGetter level, BlockPos pos) {
+        if (level instanceof Level l && !l.hasChunkAt(pos)) return false;
+        return level.getBlockState(pos).isAir();
+    }
+
+    /** Recessed wall wire owns the bridge across the exposed step face. */
+    private Link candidate(BlockGetter level, BlockPos pos, Direction face, Direction tangent) {
         BlockPos straight = pos.relative(tangent);
-        if (matches(level, straight, face)) return straight;
-        if (tangent.getAxis().isHorizontal() && level.getBlockState(straight).isAir()) {
-            BlockPos corner = straight.relative(face.getOpposite());
-            if (matches(level, corner, tangent)) return corner;
+        if (matches(level, straight, face)) return new Link(straight, RedstoneSide.SIDE);
+        BlockPos outward = straight.relative(face);
+        if (clear(level, pos.relative(face)) && matches(level, outward, face)
+                && level.getBlockState(straight).isFaceSturdy(level, straight, tangent.getOpposite())) {
+            return new Link(outward, RedstoneSide.UP);
+        }
+        if (clear(level, straight)) {
+            BlockPos inward = straight.relative(face.getOpposite());
+            if (matches(level, inward, face)
+                    && level.getBlockState(pos.relative(face.getOpposite()))
+                        .isFaceSturdy(level, pos.relative(face.getOpposite()), tangent)) {
+                return new Link(inward, RedstoneSide.SIDE);
+            }
+            if (tangent.getAxis().isHorizontal() && matches(level, inward, tangent)) {
+                return new Link(inward, RedstoneSide.SIDE);
+            }
         }
         return null;
+    }
+
+    private Link link(BlockGetter level, BlockPos pos, Direction face, Direction tangent) {
+        Link candidate = candidate(level, pos, face, tangent);
+        if (candidate == null) return null;
+        Direction otherFace = level.getBlockState(candidate.pos()).getValue(FACING);
+        for (Direction reverse : tangents(otherFace)) {
+            Link back = candidate(level, candidate.pos(), otherFace, reverse);
+            if (back != null && back.pos().equals(pos)) return candidate;
+        }
+        return null;
+    }
+
+    private BlockPos wireNeighbor(BlockGetter level, BlockPos pos, Direction face, Direction tangent) {
+        Link link = link(level, pos, face, tangent);
+        return link == null ? null : link.pos();
     }
 
     private boolean source(BlockGetter level, BlockPos pos) {
@@ -118,21 +154,23 @@ public class CorundumWireBlock extends Block {
     private BlockState updateConnections(BlockState state, BlockGetter level, BlockPos pos) {
         Direction face = state.getValue(FACING);
         Direction[] dirs = tangents(face);
-        boolean[] arms = new boolean[4];
+        RedstoneSide[] arms = new RedstoneSide[4];
         int count = 0;
         for (int i = 0; i < 4; i++) {
-            arms[i] = connected(level, pos, face, dirs[i]);
-            if (arms[i]) count++;
+            Link link = link(level, pos, face, dirs[i]);
+            arms[i] = link != null ? link.side()
+                    : source(level, pos.relative(dirs[i])) ? RedstoneSide.SIDE : RedstoneSide.NONE;
+            if (arms[i] != RedstoneSide.NONE) count++;
         }
         if (count == 0 && !state.getValue(DOT)) {
-            for (int i = 0; i < 4; i++) arms[i] = true;
+            java.util.Arrays.fill(arms, RedstoneSide.SIDE);
         } else if (count == 1) {
-            for (int i = 0; i < 4; i++) if (arms[i]) {
-                arms[i ^ 1] = true;
+            for (int i = 0; i < 4; i++) if (arms[i] != RedstoneSide.NONE) {
+                arms[i ^ 1] = RedstoneSide.SIDE;
                 break;
             }
         }
-        for (int i = 0; i < 4; i++) state = state.setValue(ARMS[i], arms[i]);
+        for (int i = 0; i < 4; i++) state = state.setValue(ARMS.get(i), arms[i]);
         return state;
     }
 
