@@ -34,15 +34,26 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
     private static final EntityDataAccessor<Integer> SOCIAL_POSE = SynchedEntityData.defineId(MyrmidWorkerEntity.class, EntityDataSerializers.INT);
     private static final int NEUTRAL = 0, TALK = 1, LISTEN = 2, REST = 3, CONSIDER = 4, DEFENSIVE = 5, RELUCTANT = 6;
     private static final byte EXAMINE_QUICK = 115, EXAMINE_CAREFUL = 116;
+    // Bartering reactions (existing myrmid.trade.* clips).
+    private static final byte TRADE_ACCEPT = 118, TRADE_ACCEPT_EAGER = 119, TRADE_HESITATE = 120, TRADE_REJECT_FIRM = 121,
+        TRADE_COMPLETE = 122, TRADE_COUNTEROFFER = 123, TRADE_DISINTEREST = 124;
+    private static final int FEEDBACK_NONE = 0, FEEDBACK_HAPPY = 1, FEEDBACK_DELIGHTED = 2, FEEDBACK_SMOKE = 3, FEEDBACK_ANGRY = 4;
     private static final EntityDataAccessor<ItemStack> DISPLAY_ITEM = SynchedEntityData.defineId(MyrmidWorkerEntity.class, EntityDataSerializers.ITEM_STACK);
     private int displayTicks, reactionAt;
     private byte pendingReaction;
+    private int pendingFeedback;
+    // One negotiation at a time, so the same goods can never be offered to two players. Transient.
+    private net.chickalo.bugsbugsandmorebugs.inventory.MyrmidBarterMenu negotiation;
+    /** Per-player haggling patience; bounded, transient, regenerates over time. */
+    private static final class Haggle { int patience; long updated; long exhaustedUntil; int insults; }
+    private final java.util.LinkedHashMap<UUID, Haggle> haggles = new java.util.LinkedHashMap<>();
     public ItemStack displayedItem() { return entityData.get(DISPLAY_ITEM); }
     private void showItem(ItemStack item, int ticks) {
         if (item.isEmpty()) return;
         entityData.set(DISPLAY_ITEM, item.copyWithCount(1));
         displayTicks = ticks;
         pendingReaction = 0;
+        pendingFeedback = FEEDBACK_NONE;
     }
     private void inspectItem(ServerLevel server, ItemStack item, byte reaction) {
         boolean careful = traits().curiosity() >= 55;
@@ -56,6 +67,7 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
     private void clearDisplayedItem() {
         displayTicks = 0;
         pendingReaction = 0;
+        pendingFeedback = FEEDBACK_NONE;
         entityData.set(DISPLAY_ITEM, ItemStack.EMPTY);
     }
     private static final EntityDataAccessor<Integer> COLONY_PALETTE = SynchedEntityData.defineId(MyrmidWorkerEntity.class, EntityDataSerializers.INT);
@@ -103,6 +115,7 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, new PanicGoal(this, 1.5));
+        goalSelector.addGoal(1, new NegotiateGoal());
         goalSelector.addGoal(2, new ReturnHomeGoal());
         goalSelector.addGoal(3, new InspectItemGoal());
         goalSelector.addGoal(4, new SocialGoal());
@@ -200,9 +213,12 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
             if (pendingReaction != 0 && displayTicks == reactionAt) {
                 server.broadcastEntityEvent(this, pendingReaction);
                 pendingReaction = 0;
+                feedbackParticles(server, pendingFeedback);
+                pendingFeedback = FEEDBACK_NONE;
             }
             if (displayTicks == 0) clearDisplayedItem();
         }
+        tickNegotiation(server);
         if (greetingCooldown > 0) --greetingCooldown;
         if (investigateCooldown > 0) --investigateCooldown;
         if (socialCooldown > 0) --socialCooldown;
@@ -251,6 +267,11 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
     }
     @Override public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
+        // Empty hand opens bartering; sneaking keeps the old "show me something" behaviour; gift foods stay gifts.
+        if (held.isEmpty() && hand == InteractionHand.MAIN_HAND && !player.isSecondaryUseActive() && !player.isSpectator()) {
+            if (level() instanceof ServerLevel server) tryOpenBarter(server, player);
+            return InteractionResult.SUCCESS;
+        }
         if (!held.isEmpty() && !traits().acceptsGiftType(held)) return super.mobInteract(player, hand);
         if (player.isSpectator()) return super.mobInteract(player, hand);
         if (level() instanceof ServerLevel server && investigateCooldown == 0 && displayTicks == 0 && partner == null && hurtTime == 0) {
@@ -308,13 +329,20 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
             case GIFT_ORDINARY -> myrmidAnimator().play("myrmid.friend.gift_indifferent");
             case GIFT_DISLIKE -> myrmidAnimator().play("myrmid.friend.gift_dislike");
             case REST_END -> myrmidAnimator().play("myrmid.rest.reluctant_start");
+            case TRADE_ACCEPT -> myrmidAnimator().play("myrmid.trade.accept");
+            case TRADE_ACCEPT_EAGER -> myrmidAnimator().play("myrmid.trade.accept_eager");
+            case TRADE_HESITATE -> myrmidAnimator().play("myrmid.trade.hesitate");
+            case TRADE_REJECT_FIRM -> myrmidAnimator().play("myrmid.trade.reject_firm");
+            case TRADE_COMPLETE -> myrmidAnimator().play("myrmid.trade.complete");
+            case TRADE_COUNTEROFFER -> myrmidAnimator().play("myrmid.trade.counteroffer");
+            case TRADE_DISINTEREST -> myrmidAnimator().play("myrmid.trade.disinterest");
             case WARNING -> myrmidAnimator().play("myrmid.colony.warning");
             case RELAX -> myrmidAnimator().play("myrmid.colony.relax");
             default -> super.handleEntityEvent(id);
         }
     }
     private boolean available() {
-        return isAlive() && !isRemoved() && partner == null && !resting && !defensive && !outsideHome() && socialCooldown == 0
+        return isAlive() && !isRemoved() && partner == null && negotiation == null && !resting && !defensive && !outsideHome() && socialCooldown == 0
             && displayTicks == 0 && hurtTime == 0 && onGround() && !isInWater() && investigateCooldown == 0;
     }
     private boolean feudingWith(MyrmidWorkerEntity other) {
@@ -542,10 +570,10 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
         private int remaining;
         RestGoal() { setFlags(EnumSet.of(Flag.MOVE)); }
         @Override public boolean canUse() {
-            return partner == null && !defensive && restCooldown == 0 && onGround() && !isInWater() && hurtTime == 0;
+            return partner == null && negotiation == null && !defensive && restCooldown == 0 && onGround() && !isInWater() && hurtTime == 0;
         }
         @Override public boolean canContinueToUse() {
-            return remaining > 0 && partner == null && !defensive && !outsideHome() && onGround() && !isInWater() && hurtTime == 0;
+            return remaining > 0 && partner == null && negotiation == null && !defensive && !outsideHome() && onGround() && !isInWater() && hurtTime == 0;
         }
         @Override public boolean requiresUpdateEveryTick() { return true; }
         @Override public void start() {
@@ -564,6 +592,162 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
             }
             restCooldown = traits().breakIntervalTicks() + random.nextInt(80);
         }
+    }
+    // -- bartering ------------------------------------------------------------------------------------------------
+    private static final int HAGGLE_MEMORY = 8, PATIENCE_REGEN_TICKS = 30, EXHAUSTED_TICKS = 1200;
+    private int maxHagglePatience() { return 30 + traits().patience(); }
+    private Haggle haggle(UUID player) {
+        long now = level().getGameTime();
+        Haggle h = haggles.remove(player);
+        if (h == null) { h = new Haggle(); h.patience = maxHagglePatience(); h.updated = now; }
+        if (h.exhaustedUntil > 0 && now >= h.exhaustedUntil) {
+            h.exhaustedUntil = 0;
+            h.patience = Math.max(h.patience, maxHagglePatience() / 2);
+        }
+        if (h.exhaustedUntil == 0 && negotiation == null) {
+            h.patience = (int) Math.min(maxHagglePatience(), h.patience + (now - h.updated) / PATIENCE_REGEN_TICKS);
+        }
+        h.updated = now;
+        haggles.put(player, h);
+        while (haggles.size() > HAGGLE_MEMORY) haggles.remove(haggles.keySet().iterator().next());
+        return h;
+    }
+    public boolean negotiationExhausted(Player player) { return haggle(player.getUUID()).exhaustedUntil > 0; }
+    public int negotiationPatiencePercent(Player player) {
+        Haggle h = haggle(player.getUUID());
+        return h.exhaustedUntil > 0 ? 0 : Math.clamp(h.patience * 100 / maxHagglePatience(), 0, 100);
+    }
+    /** Poor offers and endless "show me another" wear patience down; at zero the worker stops haggling for a while. */
+    public void spendNegotiationPatience(ServerLevel server, Player player, int cost) {
+        Haggle h = haggle(player.getUUID());
+        h.patience -= cost;
+        if (h.patience <= 0) { h.patience = 0; h.exhaustedUntil = server.getGameTime() + EXHAUSTED_TICKS; }
+    }
+    /** One insult changes nothing lasting; every third one is remembered personally and by the colony. */
+    public void noteInsult(ServerLevel server, Player player) {
+        Haggle h = haggle(player.getUUID());
+        if (++h.insults % 3 == 0) {
+            playerTrust.change(player.getUUID(), -4);
+            MyrmidColonyData.get(server).changeReputation(home, player.getUUID(), -1);
+        }
+    }
+    public void completeBarter(ServerLevel server, Player player, boolean eager) {
+        Haggle h = haggle(player.getUUID());
+        h.patience = Math.min(maxHagglePatience(), h.patience + 8);
+        playerTrust.change(player.getUUID(), eager ? 3 : 2);
+    }
+    public boolean isNegotiatingWith(net.chickalo.bugsbugsandmorebugs.inventory.MyrmidBarterMenu menu) { return negotiation == menu; }
+    public boolean canKeepNegotiating() { return !defensive && hurtTime == 0 && partner == null && !isInWater(); }
+    public void endNegotiation(net.chickalo.bugsbugsandmorebugs.inventory.MyrmidBarterMenu menu) {
+        if (negotiation != menu) return;
+        negotiation = null;
+        clearDisplayedItem();
+        investigateCooldown = 40;
+    }
+    private void tryOpenBarter(ServerLevel server, Player player) {
+        getLookControl().setLookAt(player, 30F, 30F);
+        UUID id = player.getUUID();
+        if (negotiation != null) {
+            if (negotiation.player() != player)
+                player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("message.bugsbugsandmorebugs.barter.busy"));
+            return;
+        }
+        if (defensive || trustOf(id) <= -20 || colonyReputation(id) <= -20) {
+            server.broadcastEntityEvent(this, REJECT);
+            player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("message.bugsbugsandmorebugs.barter.refuses"));
+            return;
+        }
+        if (partner != null || hurtTime > 0 || isInWater()) return;
+        if (negotiationExhausted(player)) {
+            server.broadcastEntityEvent(this, FEUD_REFUSE);
+            player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("message.bugsbugsandmorebugs.barter.tired"));
+            return;
+        }
+        clearDisplayedItem();
+        getNavigation().stop();
+        player.openMenu(new net.minecraft.world.SimpleMenuProvider((containerId, inventory, p) -> {
+            negotiation = null;
+            var menu = new net.chickalo.bugsbugsandmorebugs.inventory.MyrmidBarterMenu(containerId, inventory, this);
+            negotiation = menu;
+            return menu;
+        }, getDisplayName()));
+    }
+    /** Frees a lock whose player closed the interface without the menu noticing (crash, odd disconnect). */
+    private void tickNegotiation(ServerLevel server) {
+        if (negotiation == null) return;
+        Player p = negotiation.player();
+        if (p.isRemoved() || p.containerMenu != negotiation) {
+            negotiation = null;
+            clearDisplayedItem();
+            return;
+        }
+        getNavigation().stop();
+        getLookControl().setLookAt(p, 30F, 30F);
+        // Hold the offered goods up while waiting (only between examinations, never over a pending reaction).
+        if (displayTicks == 0) showItem(negotiation.offeredGoods(), 100);
+    }
+    /** Animation, particles and (once) a sound for a negotiation state change; never repeated per tick. */
+    public void barterFeedback(ServerLevel server, int state, ItemStack examined) {
+        byte reaction;
+        int feedback = FEEDBACK_NONE;
+        switch (state) {
+            case net.chickalo.bugsbugsandmorebugs.inventory.MyrmidBarterMenu.STATE_OFFERING -> {
+                clearDisplayedItem();
+                showItem(examined, 60);
+                server.broadcastEntityEvent(this, OFFER);
+                return;
+            }
+            case net.chickalo.bugsbugsandmorebugs.inventory.MyrmidBarterMenu.STATE_ENTHUSIASTIC -> { reaction = TRADE_ACCEPT_EAGER; feedback = FEEDBACK_DELIGHTED; }
+            case net.chickalo.bugsbugsandmorebugs.inventory.MyrmidBarterMenu.STATE_ACCEPTED -> { reaction = TRADE_ACCEPT; feedback = FEEDBACK_HAPPY; }
+            case net.chickalo.bugsbugsandmorebugs.inventory.MyrmidBarterMenu.STATE_FAVORITE -> { reaction = GIFT_FAVORITE; feedback = FEEDBACK_DELIGHTED; }
+            case net.chickalo.bugsbugsandmorebugs.inventory.MyrmidBarterMenu.STATE_HESITANT -> reaction = TRADE_HESITATE;
+            case net.chickalo.bugsbugsandmorebugs.inventory.MyrmidBarterMenu.STATE_UNFAVORABLE -> { reaction = REJECT; feedback = FEEDBACK_SMOKE; }
+            case net.chickalo.bugsbugsandmorebugs.inventory.MyrmidBarterMenu.STATE_INSULTED -> { reaction = TRADE_REJECT_FIRM; feedback = FEEDBACK_ANGRY; }
+            case net.chickalo.bugsbugsandmorebugs.inventory.MyrmidBarterMenu.STATE_DISLIKED -> { reaction = GIFT_DISLIKE; feedback = FEEDBACK_SMOKE; }
+            case net.chickalo.bugsbugsandmorebugs.inventory.MyrmidBarterMenu.STATE_PROPOSED -> reaction = TRADE_COUNTEROFFER;
+            case net.chickalo.bugsbugsandmorebugs.inventory.MyrmidBarterMenu.STATE_EXHAUSTED -> {
+                clearDisplayedItem();
+                server.broadcastEntityEvent(this, FEUD_REFUSE);
+                feedbackParticles(server, FEEDBACK_ANGRY);
+                return;
+            }
+            case net.chickalo.bugsbugsandmorebugs.inventory.MyrmidBarterMenu.STATE_COMPLETED -> {
+                clearDisplayedItem();
+                showItem(examined, 50);
+                server.broadcastEntityEvent(this, TRADE_COMPLETE);
+                feedbackParticles(server, FEEDBACK_HAPPY);
+                server.playSound(null, blockPosition(), net.minecraft.sounds.SoundEvents.ITEM_PICKUP,
+                    net.minecraft.sounds.SoundSource.NEUTRAL, 0.4F, 0.9F + random.nextFloat() * 0.2F);
+                return;
+            }
+            default -> reaction = TRADE_DISINTEREST;
+        }
+        clearDisplayedItem();
+        if (examined.isEmpty()) {
+            server.broadcastEntityEvent(this, reaction);
+            feedbackParticles(server, feedback);
+        } else {
+            // Examine the goods first (existing examination clips), then react once.
+            inspectItem(server, examined.copyWithCount(1), reaction);
+            pendingFeedback = feedback;
+        }
+    }
+    private void feedbackParticles(ServerLevel server, int feedback) {
+        double y = getY() + 1.65;
+        switch (feedback) {
+            case FEEDBACK_HAPPY -> server.sendParticles(ParticleTypes.HAPPY_VILLAGER, getX(), y, getZ(), 2, 0.15, 0.1, 0.15, 0.01);
+            case FEEDBACK_DELIGHTED -> server.sendParticles(ParticleTypes.HAPPY_VILLAGER, getX(), y, getZ(), 6, 0.25, 0.15, 0.25, 0.02);
+            case FEEDBACK_SMOKE -> server.sendParticles(ParticleTypes.SMOKE, getX(), y, getZ(), 3, 0.1, 0.05, 0.1, 0.0);
+            case FEEDBACK_ANGRY -> server.sendParticles(ParticleTypes.ANGRY_VILLAGER, getX(), y, getZ(), 1, 0.12, 0.1, 0.12, 0.0);
+            default -> { }
+        }
+    }
+    private final class NegotiateGoal extends Goal {
+        NegotiateGoal() { setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK)); }
+        @Override public boolean canUse() { return negotiation != null; }
+        @Override public boolean canContinueToUse() { return negotiation != null; }
+        @Override public void start() { getNavigation().stop(); }
+        @Override public void tick() { getNavigation().stop(); }
     }
     @Override protected void addAdditionalSaveData(ValueOutput out) {
         super.addAdditionalSaveData(out);

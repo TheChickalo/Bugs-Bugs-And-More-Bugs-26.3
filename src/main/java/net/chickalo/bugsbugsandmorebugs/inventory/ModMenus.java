@@ -14,6 +14,10 @@ public final class ModMenus {
             Identifier.fromNamespaceAndPath(BugsBugsAndMoreBugs.MOD_ID, "supply_crate"),
             new MenuType<>(SupplyCrateMenu::new, FeatureFlags.VANILLA_SET));
 
+    public static final MenuType<MyrmidBarterMenu> MYRMID_BARTER = Registry.register(BuiltInRegistries.MENU,
+            Identifier.fromNamespaceAndPath(BugsBugsAndMoreBugs.MOD_ID, "myrmid_barter"),
+            new MenuType<>(MyrmidBarterMenu::new, FeatureFlags.VANILLA_SET));
+
     public static void register() {
         BugsBugsAndMoreBugs.LOGGER.info("Registering menus for " + BugsBugsAndMoreBugs.MOD_ID);
     }

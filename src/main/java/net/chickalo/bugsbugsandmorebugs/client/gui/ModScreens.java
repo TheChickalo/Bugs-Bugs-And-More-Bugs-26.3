@@ -16,6 +16,7 @@ public final class ModScreens {
 
     public static void register() {
         MenuScreens.register(ModMenus.SUPPLY_CRATE, SupplyCrateScreen::new);
+        MenuScreens.register(ModMenus.MYRMID_BARTER, MyrmidBarterScreen::new);
         ClientTooltipComponentCallback.EVENT.register(data ->
                 data instanceof SupplyCrateTooltip crate ? new ClientSupplyCrateTooltip(crate) : null);
         ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> {
