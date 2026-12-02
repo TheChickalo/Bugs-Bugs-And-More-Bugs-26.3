@@ -62,10 +62,10 @@ public class ModBlocks {
     public static final Block SCHIST_ELECTRUM_ORE = registerOreBlock("schist_electrum_ore", 4.5F, SoundType.STONE, 2, 3);
     public static final Block ELECTRUM_BLOCK = registerMineralBlock("electrum_block", 5.0F, SoundType.METAL);
     public static final Block RAW_ELECTRUM_BLOCK = registerMineralBlock("raw_electrum_block", 5.0F, SoundType.STONE);
-    public static final Block RHYOLITE_CORUNDUM_ORE = registerOreBlock("rhyolite_corundum_ore", 3.0F, SoundType.STONE, 3, 7);
-    public static final Block SCHIST_CORUNDUM_ORE = registerOreBlock("schist_corundum_ore", 4.5F, SoundType.STONE, 3, 7);
+    public static final Block RHYOLITE_CORUNDUM_ORE = registerBlock("rhyolite_corundum_ore", p -> new CorundumOreBlock(p.strength(3.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE).randomTicks().lightLevel(s -> s.getValue(CorundumOreBlock.LIT) ? 9 : 0)));
+    public static final Block SCHIST_CORUNDUM_ORE = registerBlock("schist_corundum_ore", p -> new CorundumOreBlock(p.strength(4.5F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE).randomTicks().lightLevel(s -> s.getValue(CorundumOreBlock.LIT) ? 9 : 0)));
     public static final Block CORUNDUM_WIRE = registerBlockWithoutBlockItem("corundum_wire",
-            p -> new CorundumWireBlock(p.noCollision().noOcclusion().instabreak().sound(SoundType.STONE).pushReaction(PushReaction.POPPED)));
+            p -> new CorundumWireBlock(p.noCollision().noOcclusion().instabreak().sound(SoundType.STONE).isRedstoneConductor(Blocks::never).pushReaction(PushReaction.POPPED)));
     public static final Block CORUNDUM_BLOCK = registerMineralBlock("corundum_block", 5.0F, SoundType.STONE);
     public static final Block RHYOLITE_INDIUM_ORE = registerOreBlock("rhyolite_indium_ore", 3.0F, SoundType.STONE, 3, 5);
     public static final Block SCHIST_INDIUM_ORE = registerOreBlock("schist_indium_ore", 4.5F, SoundType.STONE, 3, 5);
