@@ -3,12 +3,37 @@
   "left": {
     "type": "minecraft:max",
     "left": {
-      "type": "minecraft:gradient",
-      "axis": "y",
-      "from_coordinate": -59,
-      "from_value": 1.2,
-      "to_coordinate": -55,
-      "to_value": -1.2
+      "type": "minecraft:add",
+      "left": {
+        "type": "minecraft:gradient",
+        "axis": "y",
+        "from_coordinate": -59,
+        "from_value": 1.2,
+        "to_coordinate": -55,
+        "to_value": -1.2
+      },
+      "right": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:gradient",
+          "axis": "y",
+          "from_coordinate": -55,
+          "from_value": 0.85,
+          "to_coordinate": -52,
+          "to_value": 0
+        },
+        "right": {
+          "type": "minecraft:clamp",
+          "input": {
+            "type": "minecraft:noise",
+            "noise": "bugsbugsandmorebugs:cave_region_shape",
+            "xz_scale": 1.15,
+            "y_scale": 0
+          },
+          "min": -1,
+          "max": 1
+        }
+      }
     },
     "right": {
       "type": "minecraft:gradient",
