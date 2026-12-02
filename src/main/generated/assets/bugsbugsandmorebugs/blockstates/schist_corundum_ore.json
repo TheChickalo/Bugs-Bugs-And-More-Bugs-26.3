@@ -1,6 +1,9 @@
 {
   "variants": {
-    "": {
+    "lit=false": {
+      "model": "bugsbugsandmorebugs:block/schist_corundum_ore"
+    },
+    "lit=true": {
       "model": "bugsbugsandmorebugs:block/schist_corundum_ore"
     }
   }

@@ -1,0 +1,37 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "bugsbugsandmorebugs:block/corundum_signal_line_5",
+    "dust": {
+      "sprite": "bugsbugsandmorebugs:block/corundum_signal_line_5",
+      "force_translucent": true
+    }
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0.25,
+        0
+      ],
+      "to": [
+        11,
+        0.25,
+        15.75
+      ],
+      "shade": false,
+      "light_emission": 1,
+      "faces": {
+        "up": {
+          "texture": "#dust",
+          "uv": [
+            5,
+            0,
+            11,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}
