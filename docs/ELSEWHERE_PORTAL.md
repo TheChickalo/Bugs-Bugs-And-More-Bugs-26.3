@@ -9,7 +9,7 @@ with an Amethyst Shard, bidirectional, with persistent portal pairs.
 |---|---|
 | Frame material | **Veilstone**, `QAQ / ACA / QAQ` (Q = Nether Quartz, A = Amethyst Shard, C = Crying Obsidian) → 4. Minimum frame (16 blocks) costs 16 quartz, 16 shards, 4 crying obsidian. No End materials. |
 | Frame shape | Square, vertical, all four corners required. Interior 3×3, 5×5, 7×7 … 21×21 (odd only). Either horizontal orientation. |
-| Activation | Right-click the **bottom-centre** frame block with an Amethyst Shard. One shard is consumed in Survival, none in Creative, none if the frame is invalid. |
+| Activation | Right-click **any frame block** (corners included) or anything replaceable inside the opening with an Amethyst Shard, like lighting a Nether portal. One shard is consumed in Survival, none in Creative, none if the frame is invalid. |
 | Lit portal | Frame turns to animated charged Veilstone (light 9); interior fills with `bugsbugsandmorebugs:elsewhere_portal` (light 8, no collision, no drops, no item). |
 | Travel | Stand in the portal: 4 s for Survival players, ~instant for Creative players, immediate for mobs/items. Nausea wobble like the Nether portal. Overworld → Elsewhere, Elsewhere → Overworld, horizontal coordinates 1:1. |
 | Breaking | Removing any frame block (or a portal block, by command or creative) collapses the portal; remaining frame reverts to dormant Veilstone. No extra drops. |
@@ -35,6 +35,12 @@ no-item/no-drop handling and gains nothing in 26.3. This mirrors the repo's exis
 active/inactive pattern.
 
 ### Activation
+
+`ElsewherePortalShape.findDormantAround` turns any click into the portal's bottom-centre block:
+candidate interior cells around the click (the clicked block if replaceable, the cell the clicked
+face looks into, and a frame block's in-plane and diagonal neighbours for corners) each walk down,
+up and sideways to the frame, which gives the opening's size and centre; the unchanged `findDormant`
+validator then checks the whole frame. All walks are capped at 21 blocks.
 
 Fabric `UseBlockCallback` (the same hook `ModPaddyTilling` uses) rather than overriding
 `useItemOn`. Both sides validate; only the server writes. Writes use
@@ -107,28 +113,33 @@ place to look if the build fails.
 
 ## Textures
 
-The models reference:
+All portal art is produced by `scripts/generate_elsewhere_portal_textures.py` (Pillow) from
+hand-authored pixel maps and fixed palettes. It is deterministic: re-running it rewrites identical
+bytes. Edit the maps or palettes in the script and re-run it rather than editing the PNGs.
 
 ```
-textures/block/veilstone.png                    dormant, 16×16
-textures/block/veilstone_charged.png + .mcmeta  animated vertical strip
-textures/block/elsewhere_portal.png + .mcmeta   animated vertical strip
-textures/particle/<rift star>.png               optional, kept for the future VFX pass
+python scripts/generate_elsewhere_portal_textures.py                       # writes the assets below
+python scripts/generate_elsewhere_portal_textures.py --preview build/prev  # + comparison PNG and GIF
 ```
 
-Install the "Elsewhere Portal Textures 16×16 v2" pack with:
+| File | Size | Notes |
+|---|---|---|
+| `textures/block/veilstone.png` | 16×16 | static, matte forest-green/charcoal, grey-green streaks, two muted lavender inclusions |
+| `textures/block/veilstone_charged.png` (+ `.mcmeta`) | 16×256, 16 frames, 4 ticks each, interpolated | the **same pixel map**: only fracture pixels, their crack edges and the lavender inclusions change; a pulse travels down the cracks over a 3.2 s cycle, with four single-pixel glints |
+| `textures/block/elsewhere_portal.png` (+ `.mcmeta`) | 16×512, 32 frames, 3 ticks each | navy/indigo depth with thin teal and violet streaks drifting in opposite diagonals, sparse four-pointed stars; integer frequencies make it tile seamlessly and loop exactly (4.8 s); ~75 % near-black |
+| `textures/particle/rift_star_0..3.png` | 16×16 | four-pointed star grow/fade set, for a future sprite-set particle |
+| `textures/particle/rift_fragment_0..2.png` | 16×16 | irregular cyan-violet shards |
+| `textures/particle/dimensional_spark_0..1.png` | 16×16 | tiny spark |
 
-```
-python scripts/install_elsewhere_portal_textures.py path/to/pack.zip --dry-run
-python scripts/install_elsewhere_portal_textures.py path/to/pack.zip
-python scripts/install_elsewhere_portal_textures.py --check
-```
+The particle sprites are not registered as particle types yet; they sit in the particle atlas
+directory for the later effects pass. The joke portal's `textures/block/portal.png` is a different
+file and is never touched.
 
-It matches files by name (override with `--map "zip/path.png=veilstone_charged"`), refuses anything
-that isn't 16 px wide frames, re-stacks horizontal strips into vertical ones, writes a minimal
-`.mcmeta` for animated strips that lack one, and rejects `.mcmeta` frame indices beyond the strip.
-It never resamples or recolours pixels. Until the pack is installed the blocks render with the
-missing-texture checkerboard.
+Rendering: every texture is fully opaque, so both blocks use the solid layer and no client render
+layer code is needed. The portal surface is a 4 px-thick plane (`elsewhere_portal_ns` for axis X,
+`elsewhere_portal_ew` for axis Z) with faces only on its two broad sides. Each portal tile repeats the
+same animation; the streaks run across tile edges to hide seams, but true continuity across a large
+opening needs the planned custom renderer.
 
 ## In-game test checklist
 
@@ -136,7 +147,7 @@ Nothing below has been run in-game yet.
 
 1. Craft Veilstone (4) from quartz/amethyst/crying obsidian; recipe appears in the book after picking up crying obsidian or an amethyst shard.
 2. Joke portal: present in Creative, no recipe.
-3. 5×5 Veilstone frame + shard on bottom centre → lights; shard consumed (Survival only).
+3. 5×5 Veilstone frame + shard on the bottom centre, a corner, a side, the top, and on grass inside → lights each time; shard consumed (Survival only).
 4. 5×7 / 7×5 frame → no activation, no shard used.
 5. Frame missing a corner → no activation.
 6. Build along X and along Z; both light and render the surface in the right plane.

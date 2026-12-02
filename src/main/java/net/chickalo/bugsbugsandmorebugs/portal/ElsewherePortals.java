@@ -43,12 +43,11 @@ public final class ElsewherePortals {
             ItemStack stack = player.getItemInHand(hand);
             if (!stack.is(Items.AMETHYST_SHARD)) return InteractionResult.PASS;
 
-            BlockPos pos = hit.getBlockPos();
-            if (!VeilstoneBlock.isDormant(level.getBlockState(pos))) return InteractionResult.PASS;
-
+            // Like a Nether portal: any frame block, or anything inside the opening, will do.
             // Both sides validate. The client needs a SUCCESS to send the use packet and swing the
             // arm; the server re-validates against its own world and is the only side that writes.
-            Optional<ElsewherePortalShape> shape = ElsewherePortalShape.findDormant(level, pos);
+            Optional<ElsewherePortalShape> shape =
+                    ElsewherePortalShape.findDormantAround(level, hit.getBlockPos(), hit.getDirection());
             if (shape.isEmpty()) return InteractionResult.PASS;   // nothing consumed
 
             if (level instanceof ServerLevel server) {

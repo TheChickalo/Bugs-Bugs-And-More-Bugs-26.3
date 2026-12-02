@@ -9,15 +9,18 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Predicate;
 
 /**
  * Pure geometry of one square, vertical Elsewhere portal. Holds no level reference and performs no
  * writes, so it can be shared by activation, teardown, travel and (later) a staged charging animation.
  *
- * <p>{@code base} is the bottom-centre frame block, the one a player right-clicks to activate.
+ * <p>{@code base} is the bottom-centre frame block (activation accepts a click anywhere on the frame;
+ * see {@link #findDormantAround}).
  * {@code size} is the interior edge length: odd, from {@link #MIN_SIZE} to {@link #MAX_SIZE}. Odd sizes
  * give every portal a single bottom-centre block and a single centre column; an even interior would
  * have no centre to click.
@@ -159,6 +162,73 @@ public record ElsewherePortalShape(BlockPos base, Direction.Axis axis, int size)
             }
         }
         return Optional.empty();
+    }
+
+    /**
+     * Nether-portal-style lookup: finds the dormant frame that {@code clicked} belongs to, whether the
+     * player clicked any frame block (corners included), a replaceable block inside the opening, or a
+     * face that looks into the opening.
+     *
+     * <p>Each candidate interior cell is used as a seed: walk down, up and both ways along the axis
+     * until a dormant Veilstone block is hit, which gives the opening's extent and therefore its
+     * bottom-centre block; {@link #findDormant} then validates the whole frame exactly as before.
+     * Every walk is capped at {@link #MAX_SIZE}, so a click reads a bounded number of blocks.
+     */
+    public static Optional<ElsewherePortalShape> findDormantAround(BlockGetter level, BlockPos clicked, Direction face) {
+        Set<BlockPos> seeds = new LinkedHashSet<>();
+        BlockState clickedState = level.getBlockState(clicked);
+        if (isClearForActivation(clickedState)) seeds.add(clicked);
+        if (VeilstoneBlock.isDormant(clickedState)) {
+            seeds.add(clicked.relative(face));
+            for (Direction.Axis axis : new Direction.Axis[]{Direction.Axis.X, Direction.Axis.Z}) {
+                Direction a = axis == Direction.Axis.X ? Direction.EAST : Direction.SOUTH;
+                // Edge blocks: the opening is directly above, below or beside them.
+                seeds.add(clicked.above());
+                seeds.add(clicked.below());
+                seeds.add(clicked.relative(a));
+                seeds.add(clicked.relative(a.getOpposite()));
+                // Corner blocks: the opening is diagonal to them, within the portal plane.
+                for (int dy : new int[]{1, -1}) {
+                    seeds.add(clicked.relative(a).above(dy));
+                    seeds.add(clicked.relative(a.getOpposite()).above(dy));
+                }
+            }
+        } else {
+            seeds.add(clicked.relative(face));
+        }
+
+        for (BlockPos seed : seeds) {
+            if (!isClearForActivation(level.getBlockState(seed))) continue;
+            for (Direction.Axis axis : new Direction.Axis[]{Direction.Axis.X, Direction.Axis.Z}) {
+                Direction a = axis == Direction.Axis.X ? Direction.EAST : Direction.SOUTH;
+                int down = walkToFrame(level, seed, Direction.DOWN);
+                int up = walkToFrame(level, seed, Direction.UP);
+                int neg = walkToFrame(level, seed, a.getOpposite());
+                int pos = walkToFrame(level, seed, a);
+                if (down < 0 || up < 0 || neg < 0 || pos < 0) continue;
+                int height = down + up + 1;
+                int width = neg + pos + 1;
+                if (height != width || (width & 1) == 0) continue;
+                BlockPos base = seed.below(down + 1).relative(a, (width - 1) / 2 - neg);
+                // The click must belong to this portal: a frame/interior block, or a face into it.
+                Optional<ElsewherePortalShape> shape = findDormant(level, base)
+                        .filter(s -> s.axis() == axis && (s.contains(clicked) || s.contains(clicked.relative(face))));
+                if (shape.isPresent()) return shape;
+            }
+        }
+        return Optional.empty();
+    }
+
+    /** Clear cells between {@code from} (exclusive) and the next dormant frame block, or -1. */
+    private static int walkToFrame(BlockGetter level, BlockPos from, Direction dir) {
+        BlockPos.MutableBlockPos p = from.mutable();
+        for (int n = 0; n <= MAX_SIZE; n++) {
+            p.move(dir);
+            BlockState s = level.getBlockState(p);
+            if (VeilstoneBlock.isDormant(s)) return n;
+            if (!isClearForActivation(s)) return -1;
+        }
+        return -1;
     }
 
     /** Height of the clear column above {@code base} up to the next frame block, or -1. */
