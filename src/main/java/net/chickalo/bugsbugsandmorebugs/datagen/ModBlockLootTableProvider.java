@@ -89,7 +89,14 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         dropSelf(ModBlocks.SCENTSTONE);
         dropSelf(ModBlocks.NEST_BEDDING);
         dropSelf(ModBlocks.BROOD_BEDDING);
-        dropSelf(ModBlocks.SUPPLY_CRATE);
+        // Shulker-style: the crate keeps its contents and name; a filled crate's drop is marked unstackable.
+        add(ModBlocks.SUPPLY_CRATE, b -> LootTable.lootTable().withPool(applyExplosionCondition(b, LootPool.lootPool()
+                .setRolls(ContextIntProviders.exactly(1))
+                .add(LootItem.lootTableItem(b).apply(net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction
+                        .copyComponentsFromBlockEntity(net.minecraft.world.level.storage.loot.parameters.LootContextParams.BLOCK_ENTITY)
+                        .include(net.minecraft.core.component.DataComponents.CUSTOM_NAME)
+                        .include(net.minecraft.core.component.DataComponents.CONTAINER)
+                        .include(net.minecraft.core.component.DataComponents.MAX_STACK_SIZE))))));
         dropSelf(ModBlocks.BARTERING_MAT);
         dropSelf(ModBlocks.FUNGAL_BED);
         dropSelf(ModBlocks.GLOWING_AMBER);

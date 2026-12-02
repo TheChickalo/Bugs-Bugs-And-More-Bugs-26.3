@@ -902,6 +902,12 @@ public class ModBlocks {
         BlockItem item = switch (name) {
             case "duckweed", "lotus" -> new PlaceOnWaterBlockItem(block, properties);
             case "lotus_flower" -> new LotusFlowerItem(block, properties);
+            // Empty crates stack to 16; filled ones carry max_stack_size 1 (see SupplyCrateStorage). The vanilla
+            // container-contents list is hidden because the item shows a graphical preview instead.
+            case "supply_crate" -> new net.chickalo.bugsbugsandmorebugs.item.SupplyCrateItem(block, properties
+                    .stacksTo(net.chickalo.bugsbugsandmorebugs.inventory.SupplyCrateStorage.EMPTY_STACK_SIZE)
+                    .component(DataComponents.TOOLTIP_DISPLAY,
+                            net.minecraft.world.item.component.TooltipDisplay.DEFAULT.withHidden(DataComponents.CONTAINER, true)));
             default -> new BlockItem(block, properties);
         };
         Registry.register(BuiltInRegistries.ITEM,

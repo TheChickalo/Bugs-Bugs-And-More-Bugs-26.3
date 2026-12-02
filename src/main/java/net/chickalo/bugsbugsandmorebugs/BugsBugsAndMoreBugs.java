@@ -37,6 +37,8 @@ public class BugsBugsAndMoreBugs implements ModInitializer, TerraBlenderApi {
     public void onInitialize() {
         ModItems.registerModItems();
         ModBlocks.registerModBlocks();
+        net.chickalo.bugsbugsandmorebugs.block.entity.ModBlockEntities.register();
+        net.chickalo.bugsbugsandmorebugs.inventory.ModMenus.register();
         net.chickalo.bugsbugsandmorebugs.block.custom.SunderingHorizonBlock.registerMiningGuard();
         registerTinAliases();
         ModPaddyTilling.register();

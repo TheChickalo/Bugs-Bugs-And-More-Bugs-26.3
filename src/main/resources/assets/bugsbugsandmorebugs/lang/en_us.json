@@ -480,5 +480,9 @@
   "block.bugsbugsandmorebugs.red_clay": "Red Clay",
   "block.bugsbugsandmorebugs.red_loam": "Red Loam",
   "block.bugsbugsandmorebugs.chiseled_red_clay": "Chiseled Red Clay",
-  "block.bugsbugsandmorebugs.scentnode": "Scentnode"
+  "block.bugsbugsandmorebugs.scentnode": "Scentnode",
+  "container.bugsbugsandmorebugs.supply_crate": "Supply Crate",
+  "message.bugsbugsandmorebugs.supply_crate.separate": "Take a single crate from the stack to open it.",
+  "tooltip.bugsbugsandmorebugs.supply_crate.slots": "%s/%s slots used",
+  "tooltip.bugsbugsandmorebugs.supply_crate.hint": "Sneak + use to open it in your hand"
 }

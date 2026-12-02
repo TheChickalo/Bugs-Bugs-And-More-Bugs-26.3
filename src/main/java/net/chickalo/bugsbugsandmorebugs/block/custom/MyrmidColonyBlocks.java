@@ -204,7 +204,11 @@ public final class MyrmidColonyBlocks {
         }
     }
 
-    public static class SupplyCrate extends HorizontalDirectionalBlock {
+    /**
+     * Functional nine-slot storage (see {@link net.chickalo.bugsbugsandmorebugs.block.entity.SupplyCrateBlockEntity}).
+     * Right-click opens it; sneak + empty hand keeps the room-inspection behaviour. Contents survive breaking.
+     */
+    public static class SupplyCrate extends HorizontalDirectionalBlock implements net.minecraft.world.level.block.EntityBlock {
         // Room recognition: report changes and allow sneak + empty-hand inspection.
         @Override protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moved) {
             super.onPlace(state, level, pos, oldState, moved);
@@ -212,11 +216,20 @@ public final class MyrmidColonyBlocks {
         }
         @Override protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean moved) {
             super.affectNeighborsAfterRemoval(state, level, pos, moved);
-            if (!level.getBlockState(pos).is(this)) MyrmidRoomDebug.changed(level, pos);
+            if (!level.getBlockState(pos).is(this)) {
+                MyrmidRoomDebug.changed(level, pos);
+                net.minecraft.world.Containers.updateNeighboursAfterDestroy(state, level, pos);
+            }
         }
         @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-            if (!player.isShiftKeyDown()) return super.useWithoutItem(state, level, pos, player, hit);
-            if (level instanceof ServerLevel server) MyrmidRoomDebug.inspect(server, pos, player);
+            if (player.isShiftKeyDown()) {
+                if (level instanceof ServerLevel server) MyrmidRoomDebug.inspect(server, pos, player);
+                return InteractionResult.SUCCESS;
+            }
+            if (level instanceof ServerLevel server
+                    && server.getBlockEntity(pos) instanceof net.chickalo.bugsbugsandmorebugs.block.entity.SupplyCrateBlockEntity crate) {
+                player.openMenu(crate);
+            }
             return InteractionResult.SUCCESS;
         }
         public static final BooleanProperty OPEN = BooleanProperty.create("open");
@@ -227,6 +240,32 @@ public final class MyrmidColonyBlocks {
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING, OPEN); }
         @Override public BlockState getStateForPlacement(BlockPlaceContext ctx) {
             return defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
+        }
+        @Override public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+            return new net.chickalo.bugsbugsandmorebugs.block.entity.SupplyCrateBlockEntity(pos, state);
+        }
+        /** Re-checks who still has the crate open, closing the lid once nobody does. */
+        @Override protected void tick(BlockState state, ServerLevel level, BlockPos pos, net.minecraft.util.RandomSource random) {
+            if (level.getBlockEntity(pos) instanceof net.chickalo.bugsbugsandmorebugs.block.entity.SupplyCrateBlockEntity crate)
+                crate.recheckViewers(level);
+        }
+        @Override protected boolean hasAnalogOutputSignal(BlockState state) { return true; }
+        @Override protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
+            return net.minecraft.world.inventory.AbstractContainerMenu.getRedstoneSignalFromBlockEntity(level.getBlockEntity(pos));
+        }
+        /** Creative players breaking a filled crate still get it back with its contents, like a Shulker Box. */
+        @Override public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+            if (level instanceof ServerLevel server && player.isCreative()
+                    && server.getBlockEntity(pos) instanceof net.chickalo.bugsbugsandmorebugs.block.entity.SupplyCrateBlockEntity crate
+                    && !crate.isEmpty()) {
+                ItemStack drop = new ItemStack(this);
+                drop.applyComponents(crate.collectComponents());
+                net.minecraft.world.entity.item.ItemEntity entity = new net.minecraft.world.entity.item.ItemEntity(
+                        server, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, drop);
+                entity.setDefaultPickUpDelay();
+                server.addFreshEntity(entity);
+            }
+            return super.playerWillDestroy(level, pos, state, player);
         }
         private static final VoxelShape CLOSED = Block.box(1,0,1,15,16,15);
         // Model-derived (supply_crate_open.json): feet, body to 11 px, a rim to 13 px and corner posts to 14 px.
