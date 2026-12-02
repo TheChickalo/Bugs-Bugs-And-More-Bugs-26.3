@@ -42,7 +42,7 @@ public record CaveHabitatFeature(int kind) implements Feature {
         return l.getBlockState(p).isAir()&&l.getFluidState(p).isEmpty();
     }
     private static boolean valid(WorldGenLevel l,BlockPos p,BlockPos origin){
-        return p.getY()>=5&&p.getY()<40&&buried(l,p)&&l.getBiome(p).equals(l.getBiome(origin));
+        return p.getY()>=0&&p.getY()<40&&buried(l,p)&&l.getBiome(p).equals(l.getBiome(origin));
     }
     @Override public boolean place(WorldGenLevel l,ChunkGenerator g,RandomSource rng,BlockPos origin){
         if(kind==6)return LargeRimstoneTerraces.place(l,origin,rng);
@@ -152,7 +152,7 @@ public record CaveHabitatFeature(int kind) implements Feature {
     private static boolean lantern(WorldGenLevel l,BlockPos at,RandomSource rng){
         int wanted=1+rng.nextInt(3),length=0;
         // Leave at least two clear blocks under the bulb for walking.
-        while(length<wanted&&at.getY()-length>=-54&&air(l,at.below(length))
+        while(length<wanted&&at.getY()-length>=-57&&air(l,at.below(length))
                 &&air(l,at.below(length+1))&&air(l,at.below(length+2))
                 &&l.getBiome(at.below(length)).equals(l.getBiome(at)))length++;
         if(length==0)return false;
@@ -187,11 +187,11 @@ public record CaveHabitatFeature(int kind) implements Feature {
     }
 
     private static boolean livingValid(WorldGenLevel l,BlockPos p,BlockPos origin){
-        return p.getY()>=-54&&p.getY()<40&&buried(l,p)&&l.getBiome(p).equals(l.getBiome(origin));
+        return p.getY()>=-57&&p.getY()<40&&buried(l,p)&&l.getBiome(p).equals(l.getBiome(origin));
     }
     private static boolean deepThreads(WorldGenLevel l,BlockPos at,int wanted){
         int len=0;
-        while(len<wanted&&at.getY()-len>=-54&&air(l,at.below(len))
+        while(len<wanted&&at.getY()-len>=-57&&air(l,at.below(len))
                 &&l.getBiome(at.below(len)).equals(l.getBiome(at)))len++;
         boolean changed=false;
         for(int i=0;i<len;i++){
@@ -206,7 +206,7 @@ public record CaveHabitatFeature(int kind) implements Feature {
 
     private static boolean hang(WorldGenLevel l,BlockPos at,Block block,int wanted){
         int length=0;
-        while(length<wanted&&at.getY()-length>=5&&air(l,at.below(length)))length++;
+        while(length<wanted&&valid(l,at.below(length),at)&&air(l,at.below(length)))length++;
         boolean placed=false;
         for(int i=0;i<length;i++){
             BlockPos p=at.below(i);
@@ -219,8 +219,8 @@ public record CaveHabitatFeature(int kind) implements Feature {
     }
     private static boolean speleothem(WorldGenLevel l,BlockPos at,boolean up,int wanted){
         int length=0;
-        while(length<wanted&&at.getY()+(up?length:-length)>=5
-                &&at.getY()+(up?length:-length)<40&&air(l,at.above(up?length:-length)))length++;
+        while(length<wanted&&valid(l,at.above(up?length:-length),at)
+                &&air(l,at.above(up?length:-length)))length++;
         boolean placed=false;
         for(int i=0;i<length;i++){
             BlockPos p=at.above(up?i:-i);
