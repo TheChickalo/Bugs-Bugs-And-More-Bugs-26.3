@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "charged=false": {
+      "model": "bugsbugsandmorebugs:block/veilstone"
+    },
+    "charged=true": {
+      "model": "bugsbugsandmorebugs:block/veilstone_charged"
+    }
+  }
+}

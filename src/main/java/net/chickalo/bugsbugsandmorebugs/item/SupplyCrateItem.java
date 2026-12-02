@@ -43,7 +43,6 @@ public class SupplyCrateItem extends BlockItem {
         ItemStack stack = player.getItemInHand(hand);
         if (!(level instanceof ServerLevel server)) return InteractionResult.SUCCESS;
         if (stack.getCount() != 1) {
-            player.sendOverlayMessage(Component.translatable("message.bugsbugsandmorebugs.supply_crate.separate"));
             return InteractionResult.FAIL;
         }
         int slot = hand == InteractionHand.MAIN_HAND ? player.getInventory().getSelectedSlot() : Inventory.SLOT_OFFHAND;

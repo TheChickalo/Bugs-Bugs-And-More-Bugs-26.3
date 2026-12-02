@@ -42,6 +42,8 @@ public class BugsBugsAndMoreBugs implements ModInitializer, TerraBlenderApi {
         net.chickalo.bugsbugsandmorebugs.block.custom.SunderingHorizonBlock.registerMiningGuard();
         registerTinAliases();
         ModPaddyTilling.register();
+        // Amethyst-shard activation of Veilstone portal frames.
+        net.chickalo.bugsbugsandmorebugs.portal.ElsewherePortals.register();
         ModSounds.registerSound();
         ModEntities.registerModEntities();
         // Register the snail's entity type, spawn egg, attributes, and natural spawns.

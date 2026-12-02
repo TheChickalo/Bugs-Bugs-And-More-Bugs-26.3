@@ -59,6 +59,7 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(ModBlocks.getRK(ModBlocks.NEST_MOSAIC_SLAB))
                 .add(ModBlocks.getRK(ModBlocks.SCENTSTONE))
                 .add(ModBlocks.getRK(ModBlocks.SCENTNODE));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.getRK(ModBlocks.VEILSTONE));
         tag(BlockTags.MINEABLE_WITH_SHOVEL)
                 .add(ModBlocks.getRK(ModBlocks.PACKED_NEST_EARTH))
                 .add(ModBlocks.getRK(ModBlocks.PACKED_NEST_EARTH_SLAB))

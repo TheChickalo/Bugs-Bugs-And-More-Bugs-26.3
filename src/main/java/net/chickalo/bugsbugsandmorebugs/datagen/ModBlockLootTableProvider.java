@@ -218,6 +218,10 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         dropSelf(ModBlocks.LAPILLI);
 
         dropSelf(ModBlocks.TEMP_PORTAL);
+        // Always drops dormant Veilstone; the charged look is a block state, never an item.
+        dropSelf(ModBlocks.VEILSTONE);
+        // The portal surface has no drops and no loot table.
+        excludeFromStrictValidation(ModBlocks.ELSEWHERE_PORTAL);
         dropSelf(ModBlocks.LOAM);
         dropSelf(ModBlocks.COARSE_LOAM);
         dropSelf(ModBlocks.ROOTED_LOAM);

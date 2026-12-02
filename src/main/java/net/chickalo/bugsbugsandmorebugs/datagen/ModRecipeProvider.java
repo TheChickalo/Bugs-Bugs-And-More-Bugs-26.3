@@ -340,6 +340,19 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ModBlocks.SCHIST_BRICKS), has(ModBlocks.SCHIST_BRICKS))
                         .group("schist").save(output);
 
+                // Elsewhere portal frame: Overworld (amethyst) + Nether (quartz, crying obsidian).
+                // Nothing from the End, so Elsewhere is reachable before the dragon.
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.VEILSTONE, 4)
+                        .pattern("QAQ")
+                        .pattern("ACA")
+                        .pattern("QAQ")
+                        .define('Q', Items.QUARTZ)
+                        .define('A', Items.AMETHYST_SHARD)
+                        .define('C', Items.CRYING_OBSIDIAN)
+                        .unlockedBy(getHasName(Items.CRYING_OBSIDIAN), has(Items.CRYING_OBSIDIAN))
+                        .unlockedBy(getHasName(Items.AMETHYST_SHARD), has(Items.AMETHYST_SHARD))
+                        .save(output);
+
                 // Eclogite family
                 // 4 blocks in a square create the polished and brick variants.
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.POLISHED_ECLOGITE, 4)

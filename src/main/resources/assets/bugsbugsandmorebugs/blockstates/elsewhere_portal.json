@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "bugsbugsandmorebugs:block/elsewhere_portal_ns"
+    },
+    "axis=z": {
+      "model": "bugsbugsandmorebugs:block/elsewhere_portal_ew"
+    }
+  }
+}

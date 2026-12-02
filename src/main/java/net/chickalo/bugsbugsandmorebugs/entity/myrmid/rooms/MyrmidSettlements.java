@@ -62,6 +62,7 @@ public final class MyrmidSettlements {
             JsonArray runs = root.getAsJsonArray("runs");
             int placed = 0;
             List<BlockPos> scentstones = new ArrayList<>();
+            List<BlockPos> newCrates = new ArrayList<>();
             Map<BlockPos, BlockState> hanging = new HashMap<>();
             BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
             for (int pass = 0; pass < 2; pass++) {
@@ -77,7 +78,11 @@ public final class MyrmidSettlements {
                             hanging.put(cursor.immutable(), s);
                             continue;
                         }
+                        boolean newCrate = s.getBlock() instanceof MyrmidColonyBlocks.SupplyCrate
+                                && !level.getBlockState(cursor).is(s.getBlock());
                         level.setBlock(cursor, s, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+                        if (newCrate && level.getBlockState(cursor).is(s.getBlock()))
+                            newCrates.add(cursor.immutable());
                         placed++;
                         if (s.getBlock() instanceof MyrmidColonyBlocks.Scentstone) scentstones.add(cursor.immutable());
                     }
@@ -87,9 +92,32 @@ public final class MyrmidSettlements {
             for (BlockPos p : scentstones) {
                 if (level.getBlockState(p).getBlock() instanceof MyrmidColonyBlocks.Scentstone stone) stone.activate(level, p);
             }
+            for (BlockPos pos : newCrates) seedNewCrate(level, pos, culture);
             return Optional.of(new Placed(placed, scentstones.size(), scentstones));
         } catch (Exception e) {
             throw new IllegalStateException("Failed to place Myrmid settlement " + name, e);
         }
+    }
+
+    // Initial supplies for freshly placed creative test settlements, not an automatic restock.
+    private static void seedNewCrate(ServerLevel level, BlockPos pos, String culture) {
+        if (!(level.getBlockEntity(pos) instanceof net.chickalo.bugsbugsandmorebugs.block.entity.SupplyCrateBlockEntity crate)
+                || !crate.isEmpty()) return;
+        var random = level.getRandom();
+        var goods = new ArrayList<net.minecraft.world.item.Item>(List.of(
+                net.minecraft.world.item.Items.BROWN_MUSHROOM,
+                net.minecraft.world.item.Items.RED_MUSHROOM,
+                net.minecraft.world.item.Items.STICK,
+                net.chickalo.bugsbugsandmorebugs.entity.aphid.AphidContent.HONEYDEW));
+        if (culture.equals("red_clay")) goods.add(net.minecraft.world.item.Items.CLAY_BALL);
+        var slots = new ArrayList<Integer>();
+        for (int i = 0; i < crate.getContainerSize(); i++) slots.add(i);
+        int stacks = 2 + random.nextInt(3);
+        for (int i = 0; i < stacks && !goods.isEmpty() && !slots.isEmpty(); i++) {
+            var item = goods.remove(random.nextInt(goods.size()));
+            int slot = slots.remove(random.nextInt(slots.size()));
+            crate.setItem(slot, new net.minecraft.world.item.ItemStack(item, 2 + random.nextInt(5)));
+        }
+        crate.setChanged();
     }
 }

@@ -24,8 +24,6 @@ public final class ModScreens {
             int used = SupplyCrateStorage.occupied(SupplyCrateStorage.read(stack));
             lines.add(Component.translatable("tooltip.bugsbugsandmorebugs.supply_crate.slots", used, SupplyCrateStorage.SIZE)
                     .withStyle(ChatFormatting.GRAY));
-            if (used == 0) lines.add(Component.translatable("tooltip.bugsbugsandmorebugs.supply_crate.hint")
-                    .withStyle(ChatFormatting.DARK_GRAY));
         });
     }
 }

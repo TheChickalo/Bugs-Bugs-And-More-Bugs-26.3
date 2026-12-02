@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "C": "minecraft:crying_obsidian",
+    "Q": "minecraft:quartz"
+  },
+  "pattern": [
+    "QAQ",
+    "ACA",
+    "QAQ"
+  ],
+  "result": {
+    "count": 4,
+    "id": "bugsbugsandmorebugs:veilstone"
+  }
+}

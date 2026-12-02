@@ -76,6 +76,8 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
     private boolean defensive;
     private int nextColonyCheck;
     private final MyrmidInventory inventory = new MyrmidInventory();
+    // Existing saved workers are not restocked; new workers receive their belongings once.
+    private boolean starterGoodsInitialized;
     private final MyrmidMemory playerTrust = new MyrmidMemory();
     private final MyrmidMemory acquaintances = new MyrmidMemory();
     private MyrmidTraits traits;
@@ -203,6 +205,7 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
             return;
         }
         if (!(level() instanceof ServerLevel server) || !isAlive()) return;
+        initializeStarterGoods();
         refreshColony(server);
         if (home != null) {
             MyrmidColonyData data = MyrmidColonyData.get(server);
@@ -749,8 +752,29 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
         @Override public void start() { getNavigation().stop(); }
         @Override public void tick() { getNavigation().stop(); }
     }
+    /** Small, ordinary personal possessions, not a restocking or loot-on-open mechanism. */
+    private void initializeStarterGoods() {
+        if (starterGoodsInitialized) return;
+        starterGoodsInitialized = true;
+        if (!inventory.firstItem().isEmpty()) return;
+        var goods = new java.util.ArrayList<net.minecraft.world.item.Item>(java.util.List.of(
+                net.minecraft.world.item.Items.BROWN_MUSHROOM,
+                net.minecraft.world.item.Items.RED_MUSHROOM,
+                net.minecraft.world.item.Items.WHEAT_SEEDS,
+                net.minecraft.world.item.Items.STICK,
+                net.chickalo.bugsbugsandmorebugs.entity.aphid.AphidContent.HONEYDEW));
+        int stacks = 1 + random.nextInt(3);
+        for (int i = 0; i < stacks; i++) {
+            ItemStack item = new ItemStack(goods.remove(random.nextInt(goods.size())));
+            int count = 1 + random.nextInt(4);
+            for (int j = 0; j < count; j++) {
+                if (!inventory.insertOne(item)) break;
+            }
+        }
+    }
     @Override protected void addAdditionalSaveData(ValueOutput out) {
         super.addAdditionalSaveData(out);
+        out.putBoolean("MyrmidStarterGoodsInitialized", starterGoodsInitialized);
         out.putString("MyrmidColonyId", colonyId);
         out.putString("MyrmidColonyDimension", colonyDimension);
         out.putInt("MyrmidColonyPalette", entityData.get(COLONY_PALETTE));
@@ -766,6 +790,8 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
         home = null;
         nextColonyCheck = 0;
         inventory.load(in);
+        // Legacy saves default to initialized, even when their inventories are empty.
+        starterGoodsInitialized = in.getBooleanOr("MyrmidStarterGoodsInitialized", true);
         playerTrust.load(in, "MyrmidTrust");
         acquaintances.load(in, "MyrmidFamiliar");
     }

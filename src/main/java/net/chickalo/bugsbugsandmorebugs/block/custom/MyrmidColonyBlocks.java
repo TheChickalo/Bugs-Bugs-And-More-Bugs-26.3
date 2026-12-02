@@ -306,6 +306,10 @@ public final class MyrmidColonyBlocks {
         @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
             return state.getValue(OPEN) ? OPEN_SHAPE : CLOSED;
         }
+        // The visual lid may open, but the standing surface must not drop under a player.
+        @Override protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+            return CLOSED;
+        }
     }
 
     public static class BarteringMat extends Block {

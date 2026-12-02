@@ -42,9 +42,24 @@ public class ModBlocks {
             properties -> new Block(properties.strength(0.25F)
                     .sound(SoundType.GRAVEL)));
 
-    // TEMPORARY PORTAL BLOCK, DELETE LATER
+    // Joke portal, kept permanently as a Creative-only easter egg. No survival recipe.
     public static final Block TEMP_PORTAL = registerBlock("portal",
             properties -> new TempPortal(properties.strength(3f)));
+
+    // Elsewhere portal: Veilstone frame (dormant / charged via block state) and the portal surface.
+    public static final Block VEILSTONE = registerBlock("veilstone",
+            p -> new VeilstoneBlock(p.mapColor(MapColor.COLOR_GREEN)
+                    .strength(5.0F, 1200.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.AMETHYST)
+                    .lightLevel(state -> state.getValue(VeilstoneBlock.CHARGED) ? 9 : 0)));
+    public static final Block ELSEWHERE_PORTAL = registerBlockWithoutBlockItem("elsewhere_portal",
+            p -> new ElsewherePortalBlock(p.noCollision()
+                    .noOcclusion()
+                    .strength(-1.0F)
+                    .sound(SoundType.GLASS)
+                    .lightLevel(state -> 8)
+                    .pushReaction(PushReaction.IMMOVEABLE)));
 
 
     public static final Block RHYOLITE_CANNEL_ORE = registerOreBlock("rhyolite_cannel_ore", 3.0F, SoundType.STONE, 1, 2);
@@ -914,7 +929,7 @@ public class ModBlocks {
                 Identifier.fromNamespaceAndPath(BugsBugsAndMoreBugs.MOD_ID, name), item);
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(output -> {
-            if (!name.equals("fungal_mat")) output.accept(block);
+            if (!name.equals("fungal_mat") && !name.equals("veilstone")) output.accept(block);
         });
 
     }
@@ -951,5 +966,7 @@ public class ModBlocks {
         BlockTransformerHelper.registerTilling(GRASSY_LOAM, TILLED_LOAM);
         BlockTransformerHelper.registerTilling(COARSE_LOAM, TILLED_LOAM);
         BlockTransformerHelper.registerTilling(ROOTED_LOAM, TILLED_LOAM);
+        // Veilstone is a building block, not a natural one.
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(output -> output.accept(VEILSTONE));
     }
 }
