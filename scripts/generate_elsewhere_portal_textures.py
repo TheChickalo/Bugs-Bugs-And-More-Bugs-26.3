@@ -8,12 +8,11 @@ Everything is drawn from small hand-authored pixel maps and fixed palettes; noth
 re-running produces byte-identical PNGs.
 
   block/veilstone.png                16x16, static, dull
-  block/veilstone_charged.png        16x256, 16 frames: the SAME pixel map with its fracture
-                                     pixels lit; stone pixels never change
+  block/veilstone_charged_veins.png  16x384, 24 frames: transparent overlay holding only the
+                                     fracture pixels; the charged model draws it over veilstone.png
   block/elsewhere_portal.png         16x512, 32 frames: tileable, loop-exact drifting rift
-  particle/rift_star_0..3.png        four-pointed star, small -> large -> fading
-  particle/rift_fragment_0..2.png    irregular cyan-violet shards
-  particle/dimensional_spark_0..1.png  tiny bright spark
+  particle/rift_star_0..3.png        white four-pointed star, growing (tinted in code)
+  particle/rift_sparkle_0..1.png     one- and two-pixel sparkles
 """
 import argparse
 import json
@@ -32,105 +31,95 @@ def hexrgb(h, a=255):
 
 # --------------------------------------------------------------------------- Veilstone
 
-# Stone palette: desaturated forest green over charcoal. Values are deliberately close together so
-# the block reads as one matte mineral; only 'h' and 'q' step out, and only by a little.
+# Chosen from three candidates (faceted cells, strata, conchoidal; see docs/ELSEWHERE_PORTAL.md):
+# irregular faceted cells with large coherent dark masses, a lit top edge on a few facets, sparse
+# mineral grains, one glassy glint and two faint purple-grey inclusions. Brightness sits around
+# vanilla blackstone so the block does not read as a void under in-game lighting.
 STONE = {
-    "k": "#121714",  # fracture / deepest charcoal
-    "d": "#1b231e",  # shadowed facet edge
-    "b": "#252f29",  # base mineral
-    "m": "#2e3a32",  # mid facet
-    "g": "#3a483c",  # lit facet edge (top-left light, like vanilla stone)
-    "s": "#475548",  # muted grey-green streak
-    "h": "#546253",  # glassy streak highlight (sparse)
-    "p": "#3c3648",  # lavender inclusion, muted
-    "q": "#4e4560",  # lavender inclusion, lighter core
+    "K": "#1d211e",  # near-black charcoal
+    "D": "#262b26",
+    "B": "#30362f",  # base dark green-grey
+    "M": "#393f37",
+    "O": "#434636",  # muted olive
+    "L": "#4e5649",
+    "H": "#626b5c",  # the single glassy glint
+    "P": "#342e3a",  # purple-grey inclusion
+    "Q": "#453c4d",  # inclusion core
 }
-# Fracture pixels. Dormant, they are just dark cracks; charged, they carry the light.
-# Digit = vein group (phase offset). Letters below are the dormant colour of each group.
-VEIN_DORMANT = {"1": "#18211d", "2": "#18211d", "3": "#18211d", "4": "#18211d"}
-
-VEILSTONE_MAP = [
-    "mmgbbd1kbmgskbdm",
-    "mgbbdk1dbgsmbdkb",
-    "gbbmd1kbmmbbbd2d",
-    "bbmmd1dbmgbbd2kb",
-    "dbmgk1bbmbbmk2bb",
-    "kdbbd1mgbbbd2dbm",
-    "pkdbbk1gbbmk2bmg",
-    "qpdbmbk1bbd2dbgs",
-    "pdbmgbd1kd2kbmsh",
-    "dbmgsbbk3kdbbmgs",
-    "bbgshbbd3dbbbbmg",
-    "4kbsgbmd3bmgbbbk",
-    "d44kbbmbk3dbbdpb",
-    "bbd44kbmbk3kdpqp",
-    "mbbdk44bbbd3kdpb",
-    "gmbbbd4kbbmk3dbm",
+STONE_MAP = [
+    "BMMMDDDDDKKKKKMB",
+    "BBBDKDKKKKMKKKDB",
+    "BBBDMKBBBDKKKKKB",
+    "DDDKKKDBBDKKKKMO",
+    "MKKKKKKDDDDKKKMM",
+    "BMKKKKKOOOOOMPQB",
+    "BDKKKKKMMMHBBBPB",
+    "DDKMKKOMMMMBDDBB",
+    "DDDDDKDBBBBBMKDD",
+    "DDDDDKMMMMDDODDK",
+    "KDDDKMBBBDKDDDDK",
+    "KKKKMBBBBBMKDDDD",
+    "KMBBDDPBBDKKKKKK",
+    "BBBBBPDDDKKKKKKK",
+    "DBBBBDDKKKKKKKKK",
+    "MDDDDDDDKMKKKKKM",
 ]
+# Fractures, hand-drawn as ordered paths (the order is the direction energy travels when charged).
+# The two cyan cracks wrap across the tile edges, so neighbouring frame blocks form one network.
+CRACKS = {
+    "a": ("cyan", [(7, 0), (6, 1), (6, 2), (5, 3), (5, 4), (4, 5), (4, 6), (5, 7), (6, 8), (6, 9),
+                   (7, 10), (8, 11), (9, 12), (8, 13), (8, 14), (7, 15)]),
+    "b": ("cyan", [(3, 6), (2, 7), (1, 7), (0, 8), (15, 8), (14, 8), (13, 9), (12, 10), (11, 11), (10, 12)]),
+    "l1": ("lavender", [(12, 4), (11, 3)]),
+    "l2": ("lavender", [(4, 14), (3, 15)]),
+    "l3": ("lavender", [(3, 1), (2, 2)]),
+}
+JUNCTIONS = {(4, 6), (9, 12)}
+CRACK_PHASE = {"a": 0.0, "b": 0.41, "l1": 0.15, "l2": 0.62, "l3": 0.83}
 
-# Charged ramps, dark -> bright. Five steps each, hand-picked rather than interpolated, so every
-# frame stays on a small fixed palette (no smooth gradients).
-RAMP_CYAN = ["#1d3a37", "#245a54", "#2f8a80", "#4fc4b6", "#8eeadb"]
-RAMP_MINT = ["#1f3a2c", "#2b5c43", "#3f8f64", "#69c98f", "#a6efbf"]
-RAMP_LAV = ["#2e2a40", "#463d63", "#6b5a96", "#9a84cc", "#c9b6ef"]
-GLOW_EDGE = "#1b2d29"   # a crack pixel touching a vein at high brightness
-GROUP_RAMP = {"1": RAMP_CYAN, "2": RAMP_MINT, "3": RAMP_CYAN, "4": RAMP_CYAN}
-# Phase of each group within the cycle (fraction of a turn): energy visibly circulates.
-GROUP_PHASE = {"1": 0.00, "2": 0.18, "3": 0.08, "4": 0.30}
-# Crystal glints: a few single pixels that briefly reach the top step. (x, y, ramp, frame of peak)
-GLINTS = [(6, 1, RAMP_CYAN, 6), (13, 4, RAMP_MINT, 10), (14, 13, RAMP_LAV, 3), (8, 10, RAMP_CYAN, 13)]
-CHARGED_FRAMES = 16
+# Vein ramps, dim -> bright. Fixed hand-picked steps (no smooth gradients).
+RAMP_CYAN = ["#1e3836", "#25534f", "#2e7c76", "#47aea4", "#86dccf"]
+RAMP_LAV = ["#2f2a3c", "#41385a", "#5d4f84", "#8a77b8"]
+JUNCTION_PEAK = "#c9f3ea"
+CHARGED_FRAMES = 24
+
+
+def crack_pixels():
+    return {pt for _, (_, path) in CRACKS.items() for pt in path}
 
 
 def veilstone_dormant():
+    """Static stone. A fracture is one step darker than the stone it crosses, so it reads as a
+    faint crack on lit facets and disappears into the dark masses."""
     img = Image.new("RGBA", (16, 16))
-    for y, row in enumerate(VEILSTONE_MAP):
+    cracks = crack_pixels()
+    for y, row in enumerate(STONE_MAP):
         for x, c in enumerate(row):
-            img.putpixel((x, y), hexrgb(STONE.get(c) or VEIN_DORMANT[c]))
+            if (x, y) in cracks:
+                c = "D" if c in "BMOLH" else "K"
+            img.putpixel((x, y), hexrgb(STONE[c]))
     return img
 
 
-def veilstone_charged_frame(t):
-    """One charged frame. Only fracture pixels (digits), crack neighbours and inclusions change."""
-    img = veilstone_dormant()
-    lit = {}
-    for y, row in enumerate(VEILSTONE_MAP):
-        for x, c in enumerate(row):
-            if c not in GROUP_RAMP:
-                continue
-            # Global swell: dim at frame 0, peak at frame 8, back to dim at 16 (cosine, loop-exact).
-            swell = 0.5 - 0.5 * math.cos(2 * math.pi * (t / CHARGED_FRAMES - GROUP_PHASE[c]))
-            # A pulse travels down each crack (loop-exact: one wavelength per cycle), and a fixed
-            # per-pixel offset keeps the vein uneven, like light caught in a real fracture.
-            travel = 0.55 * math.sin(2 * math.pi * (t / CHARGED_FRAMES) - y * 0.7 - x * 0.25)
-            grain = ((x * 7 + y * 13) % 5 - 2) * 0.18
-            level = 0.9 + swell * 1.5 + travel + grain   # ~0.3 .. ~3.4
-            step = max(0, min(3, int(round(level))))     # step 4 is reserved for glints
-            img.putpixel((x, y), hexrgb(GROUP_RAMP[c][step]))
-            lit[(x, y)] = step
-    # Crack pixels beside a bright vein pick up a faint teal edge; the stone itself never changes.
-    for (x, y), step in list(lit.items()):
-        if step < 3:
-            continue
-        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-            nx, ny = (x + dx) % 16, (y + dy) % 16
-            if VEILSTONE_MAP[ny][nx] == "k":
-                img.putpixel((nx, ny), hexrgb(GLOW_EDGE))
-    # Lavender inclusions breathe on the opposite phase to the cyan veins.
-    lav = 0.5 - 0.5 * math.cos(2 * math.pi * (t / CHARGED_FRAMES - 0.5))
-    for y, row in enumerate(VEILSTONE_MAP):
-        for x, c in enumerate(row):
-            if c == "q":
-                img.putpixel((x, y), hexrgb(RAMP_LAV[1 + int(round(lav * 2))]))
-            elif c == "p" and lav > 0.6:
-                img.putpixel((x, y), hexrgb(RAMP_LAV[1]))
-    # Glints: one pixel each, two frames at the top step, a frame either side one step lower.
-    for gx, gy, ramp, peak in GLINTS:
-        d = min((t - peak) % CHARGED_FRAMES, (peak - t) % CHARGED_FRAMES)
-        if d == 0:
-            img.putpixel((gx, gy), hexrgb(ramp[4]))
-        elif d == 1:
-            img.putpixel((gx, gy), hexrgb(ramp[3]))
+def vein_frame(t):
+    """Charged overlay frame: transparent except on fracture pixels. Drawn over the dormant stone
+    by the charged model with a high light_emission, so only the veins glow."""
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    tau = 2 * math.pi
+    for name, (kind, path) in CRACKS.items():
+        n = len(path)
+        for i, (x, y) in enumerate(path):
+            # One pulse per loop travels along the crack; each crack has its own timing.
+            phase = tau * (t / CHARGED_FRAMES - CRACK_PHASE[name]) - tau * i / max(n, 6)
+            wave = (0.5 + 0.5 * math.cos(phase)) ** 2
+            if kind == "cyan":
+                step = min(4, int(round(0.6 + wave * 3.0)))     # 1..4 (rarely 0 at the dimmest)
+                col = RAMP_CYAN[step]
+                if (x, y) in JUNCTIONS and wave > 0.8:
+                    col = JUNCTION_PEAK                          # brief brighter junction
+            else:
+                col = RAMP_LAV[min(3, int(round(0.5 + wave * 2.6)))]
+            img.putpixel((x, y), hexrgb(col))
     return img
 
 
@@ -214,21 +203,21 @@ def portal_frame(t):
 
 # --------------------------------------------------------------------------- Particles
 
+# Star and sparkle sprites are drawn in white/grey and tinted in code (white, pale cyan, lavender,
+# dim), so one sprite set serves every colour. Arms taper to dim tips around a small diamond core:
+# a four-pointed star rather than a thick plus. Frames 0..3 grow; the particle plays them forward
+# and back as it brightens and fades.
 PARTICLES = {
-    # Four-pointed rift star, growing then fading (for a sprite-set particle later).
-    "rift_star_0": ["..........", "....a.....", "...aCa....", "....a....."],
-    "rift_star_1": ["....d.....", "....a.....", "..daCad...", "....a.....", "....d....."],
-    "rift_star_2": ["....d.....", "....a.....", "....a.....", ".daaCaad..", "....a.....", "....a.....", "....d....."],
-    "rift_star_3": ["....d.....", "...dad....", "....d....."],
-    # Rift fragments: small irregular shards, cyan with a violet edge.
-    "rift_fragment_0": [".cc.", "cCv.", ".vv."],
-    "rift_fragment_1": ["..c.", ".cCv", "cvv.", ".v.."],
-    "rift_fragment_2": ["cc..", ".Cv.", "..vv"],
-    # Dimensional spark: 1-3 bright pixels.
-    "dimensional_spark_0": [".a.", "aCa", ".a."],
-    "dimensional_spark_1": ["C"],
+    "rift_star_0": [".a.", "aWa", ".a."],
+    "rift_star_1": ["..d..", "..a..", "daWad", "..a..", "..d.."],
+    "rift_star_2": ["...d...", "...a...", "..cbc..", "dabWbad", "..cbc..", "...a...", "...d..."],
+    "rift_star_3": ["....d....", "....a....", "....b....", "...cbc...", "dabbWbbad",
+                    "...cbc...", "....b....", "....a....", "....d...."],
+    "rift_sparkle_0": ["W"],
+    "rift_sparkle_1": ["W.", ".a"],
 }
-PARTICLE_COLOURS = {"C": "#f2fbff", "a": "#a9e6ef", "d": "#6f8fc0", "c": "#62d3d6", "v": "#8b6fd1"}
+PARTICLE_COLOURS = {"W": ("#ffffff", 255), "b": ("#e6e6e6", 255), "a": ("#b8b8b8", 230),
+                    "d": ("#8a8a8a", 150), "c": ("#7a7a7a", 90)}
 
 
 def particle(rows):
@@ -238,7 +227,8 @@ def particle(rows):
     for y, row in enumerate(rows):
         for x, c in enumerate(row):
             if c in PARTICLE_COLOURS:
-                img.putpixel((ox + x, oy + y), hexrgb(PARTICLE_COLOURS[c]))
+                colour, alpha = PARTICLE_COLOURS[c]
+                img.putpixel((ox + x, oy + y), hexrgb(colour, alpha))
     return img
 
 
@@ -262,18 +252,25 @@ def save_meta(path, frametime, interpolate):
 
 
 def build():
-    charged = [veilstone_charged_frame(t) for t in range(CHARGED_FRAMES)]
+    """Returns (dormant, vein overlay frames, charged composites for previews, portal frames)."""
+    dormant = veilstone_dormant()
+    veins = [vein_frame(t) for t in range(CHARGED_FRAMES)]
+    charged = [Image.alpha_composite(dormant, v) for v in veins]
     portal = [portal_frame(t) for t in range(PORTAL_FRAMES)]
-    return veilstone_dormant(), charged, portal
+    return dormant, veins, charged, portal
 
 
 def write_assets(root):
-    dormant, charged, portal = build()
+    dormant, veins, _, portal = build()
     save_png(dormant, root / "block/veilstone.png")
-    save_png(strip(charged), root / "block/veilstone_charged.png")
-    # 16 frames x 4 ticks = 3.2 s pulse; interpolation smooths the brightness steps over time
-    # without adding spatial blur (the stone pixels are identical in every frame).
-    save_meta(root / "block/veilstone_charged.png.mcmeta", 4, True)
+    # Charged Veilstone = this overlay drawn over veilstone.png (see models/block/veilstone_charged.json).
+    # 24 frames x 4 ticks = 4.8 s; interpolation smooths brightness between frames. The overlay is
+    # transparent everywhere except the fracture pixels, so the stone geometry cannot change.
+    save_png(strip(veins), root / "block/veilstone_charged_veins.png")
+    save_meta(root / "block/veilstone_charged_veins.png.mcmeta", 4, True)
+    for old in ("block/veilstone_charged.png", "block/veilstone_charged.png.mcmeta"):
+        if (root / old).exists():
+            (root / old).unlink()
     save_png(strip(portal), root / "block/elsewhere_portal.png")
     # 32 frames x 3 ticks = 4.8 s loop; no interpolation so stars appear and vanish crisply.
     save_meta(root / "block/elsewhere_portal.png.mcmeta", 3, False)
@@ -284,13 +281,13 @@ def write_assets(root):
 def write_previews(out):
     """Comparison sheet and animated GIF of a lit 5x5 frame (3x3 interior)."""
     out.mkdir(parents=True, exist_ok=True)
-    dormant, charged, portal = build()
+    dormant, _, charged, portal = build()
     S = 12
     up = lambda im, s=S: im.resize((im.width * s, im.height * s), Image.NEAREST)
     bg = (24, 24, 28, 255)
 
     # Comparison sheet: dormant | charged frames 0, 4, 8, 12 | portal frames 0, 8, 16, 24 | 3x3 tiling.
-    tiles = [dormant] + [charged[i] for i in (0, 4, 8, 12)]
+    tiles = [dormant] + [charged[i] for i in (0, 6, 12, 18)]
     ptiles = [portal[i] for i in (0, 8, 16, 24)]
     tiled = Image.new("RGBA", (48, 48))
     for i in range(3):
