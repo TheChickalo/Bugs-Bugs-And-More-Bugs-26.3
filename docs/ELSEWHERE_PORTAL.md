@@ -186,3 +186,30 @@ Kept out of this pass on purpose; nothing above depends on them.
   and teardown are unaffected because they only check block identity and axis.
 * **Charging animation.** Walk `ElsewherePortalShape.frameInChargeOrder()` a few blocks per tick on
   the server, then fill the interior; validation stays as-is.
+
+## Visual overhaul (renderer, particles, screen effects)
+
+All client-only (`client/portal/`), reached only from the client entrypoint. Gameplay is unchanged
+except two visual-only integration points in `ElsewherePortalBlock`: it now provides a data-less
+block entity (render hook) and uses `Portal.Transition.NONE` (vanilla's CONFUSION drew the Nether
+portal's purple swirl over the screen). Teleport timing comes from `getPortalTransitionTime` and is
+untouched. Portals lit before this update have no block entity: they show the fallback texture
+until re-lit.
+
+| Piece | How |
+|---|---|
+| Parallax surface | `ElsewherePortalRenderer` (block entity renderer) submits two quads per interior block, 1/32 block outside the model faces, via `submitCustomGeometry` with `RiftPipelines.RIFT` (optional pipeline, vanilla end-portal bind groups, no samplers). Vertices carry portal-local UVs + packed per-portal colour, so the whole opening is one continuous surface. `shaders/core/elsewhere_rift.*` + `include/elsewhere_rift.glsl` cast the camera-relative view ray through six layers 0.3–40 blocks deep: genuine camera-dependent parallax. |
+| Fallback | Model always renders underneath; nothing is submitted when `customRendering` is off or the pipeline failed to compile (optional pipelines warn instead of aborting the reload; availability is cached per reload because vanilla recompiles failed pipelines on every lookup). |
+| Stars | `rift_star` / `rift_sparkle` particle types; `RiftStarEmitter` spawns from recently drawn portals within 16 blocks, more and nearer as you approach, toward the camera while entering; capped per tick. |
+| Screen pass | `ElsewhereRiftScreenMixin` (tail of `GameRenderer.applyPostEffects`: after world + vanilla post effects, before the HUD) → `RiftScreenEffect`: copy main target, one full-screen triangle with a per-frame UBO. Chromatic aberration radial from the portal, localised glitch strips/fragments in short irregular bursts, iridescent edge leaks, entry tint. Skipped entirely when inactive. |
+| Proximity | `RiftEffects`: 20 Hz targets from the true camera→surface distance and facing, eased and interpolated per frame; curves follow the 12/8/4/2/0 table. |
+| Settings | `config/bugsbugsandmorebugs-elsewhere-portal.properties` or `/elsewherefx [option value \| reload]`: customRendering, chromaticAberration, glitches, edgeShimmer, particleDensity (0–2), intensity (0–1.5), reducedMotion. |
+| Cleanup | GPU resources recreated on resize, released on shader reload and client stop; all effect state reset on disconnect and faded on dimension change. |
+
+Known limits: `GameTime` wraps every 20 minutes, so rift layers jump once per cycle (vanilla's end
+portal does too). Pressed against the surface, the nearest layer's pixel grid becomes large cells.
+Not tested with Iris/Sodium.
+
+Verification so far: all new/changed Java type-checks against the mapped 26.3 jar and Fabric API
+26.3 sources (third-party libraries stubbed); shaders compile and link on Mesa llvmpipe (GL 4.5
+core) after include expansion; previews were rendered with the real shaders. Not yet run in game.

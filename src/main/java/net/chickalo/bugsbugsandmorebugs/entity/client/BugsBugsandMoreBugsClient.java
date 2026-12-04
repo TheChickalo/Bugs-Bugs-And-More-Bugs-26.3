@@ -16,6 +16,7 @@ public class BugsBugsandMoreBugsClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        net.chickalo.bugsbugsandmorebugs.client.portal.ElsewhereRiftClient.init();
         net.chickalo.bugsbugsandmorebugs.item.WeaponGripTooltips.register();
         net.chickalo.bugsbugsandmorebugs.client.gui.ModScreens.register();
         if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("player_animation_library")) {

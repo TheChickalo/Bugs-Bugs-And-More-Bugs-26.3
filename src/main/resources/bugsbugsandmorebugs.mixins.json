@@ -14,7 +14,8 @@
   "client": [
     "SplashManagerMixin",
     "CedarWeatherRendererMixin",
-    "FirstPersonWeaponRendererMixin"
+    "FirstPersonWeaponRendererMixin",
+    "ElsewhereRiftScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1

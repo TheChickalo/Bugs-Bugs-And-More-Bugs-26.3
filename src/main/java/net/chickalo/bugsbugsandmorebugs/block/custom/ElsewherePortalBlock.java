@@ -1,11 +1,11 @@
 package net.chickalo.bugsbugsandmorebugs.block.custom;
 
 import net.chickalo.bugsbugsandmorebugs.block.ModBlocks;
+import net.chickalo.bugsbugsandmorebugs.block.entity.ElsewherePortalBlockEntity;
 import net.chickalo.bugsbugsandmorebugs.portal.ElsewherePortalTravel;
 import net.chickalo.bugsbugsandmorebugs.portal.ElsewherePortals;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
@@ -18,7 +18,9 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.Portal;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -36,7 +38,7 @@ import org.jspecify.annotations.Nullable;
  * replace the model without touching this class: the axis property already tells a renderer which
  * plane to draw, and nothing here depends on how the surface looks.
  */
-public class ElsewherePortalBlock extends Block implements Portal {
+public class ElsewherePortalBlock extends Block implements Portal, EntityBlock {
     public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.HORIZONTAL_AXIS;
 
     private static final VoxelShape X_PLANE = Block.box(0.0, 0.0, 6.0, 16.0, 16.0, 10.0);
@@ -115,24 +117,22 @@ public class ElsewherePortalBlock extends Block implements Portal {
         return ElsewherePortalTravel.destinationFor(level, entity, pos);
     }
 
+    /**
+     * No vanilla screen transition: CONFUSION would draw the Nether portal's purple swirl over the
+     * screen. The client draws its own entry transition instead (client.portal.RiftEffects). Travel
+     * timing comes from getPortalTransitionTime and is unaffected.
+     */
     @Override
     public Portal.Transition getLocalTransition() {
-        return Portal.Transition.CONFUSION;
+        return Portal.Transition.NONE;
     }
 
     // ------------------------------------------------------------------ presentation
 
+    /** Client-only parallax surface hook; carries no data and no gameplay. */
     @Override
-    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (random.nextInt(4) != 0) return;
-        boolean alongX = state.getValue(AXIS) == Direction.Axis.X;
-        double side = random.nextBoolean() ? 0.62 : 0.38;
-        double x = pos.getX() + (alongX ? random.nextDouble() : side);
-        double y = pos.getY() + random.nextDouble();
-        double z = pos.getZ() + (alongX ? side : random.nextDouble());
-        double drift = (random.nextDouble() - 0.5) * 0.05;
-        level.addParticle(ParticleTypes.REVERSE_PORTAL, x, y, z,
-                alongX ? drift : (side - 0.5) * 0.04, 0.01, alongX ? (side - 0.5) * 0.04 : drift);
+    public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new ElsewherePortalBlockEntity(pos, state);
     }
 
     @Override
