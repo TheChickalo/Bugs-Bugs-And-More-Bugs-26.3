@@ -42,6 +42,10 @@ public final class UpperEnvironment {
         ((FabricBlockEntityType) BlockEntityTypes.BRUSHABLE_BLOCK).addValidBlock(block(name));
     }
 
+    private static BlockBehaviour.Properties crystalProperties(BlockBehaviour.Properties properties) {
+        return properties.noOcclusion().strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE);
+    }
+
     public static void register() {
         add("schist_spire",p -> new UpperDecor.Spire(p.noOcclusion().strength(1.5F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
         add("schist_fragments",p -> new UpperDecor.Floor(p.noCollision().noOcclusion().strength(0.2F).sound(SoundType.STONE),2));
@@ -58,14 +62,17 @@ public final class UpperEnvironment {
         }
         add("amber_nodule",p -> new UpperDecor.Nodule(p.noCollision().noOcclusion().strength(0.8F).sound(SoundType.STONE)));
         add("amber_bearing_rhyolite",p -> new Block(p.strength(3F,6F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
-        add("submerged_roots",p -> new UpperDecor.Roots(p.noCollision().noOcclusion().strength(0.2F).sound(SoundType.VINE)));
-        add("exposed_submerged_roots",p -> new UpperDecor.Floor(p.noCollision().noOcclusion().strength(0.2F).sound(SoundType.VINE),10));
+        add("submerged_roots",p -> new UpperDecor.LegacyRoots(p.noOcclusion().strength(0.2F).sound(SoundType.MANGROVE_ROOTS)));
+        add("exposed_submerged_roots",p -> new UpperDecor.Roots(p.noOcclusion().strength(0.2F).sound(SoundType.MANGROVE_ROOTS)));
         add("cave_reed",p -> new UpperDecor.Floor(p.noCollision().noOcclusion().instabreak().sound(SoundType.GRASS),14));
         add("tall_cave_reed",p -> new UpperDecor.Reed(p.noCollision().noOcclusion().instabreak().sound(SoundType.GRASS)));
         for (String name : List.of("cave_lotus","pale_blue_cave_lotus","cream_cave_lotus")) add(name,p -> new UpperDecor.Lotus(p.noCollision().noOcclusion().instabreak().sound(SoundType.GRASS).randomTicks()));
         for (String name : List.of("pale_fungus","pale_fungus_cluster")) add(name,p -> new CaveClusterBlock(p.noCollision().noOcclusion().instabreak().sound(SoundType.FUNGUS)));
         for (String name : List.of("pale_fungus_cap","pale_fungus_stem")) add(name,p -> new HugeMushroomBlock(p.strength(0.3F).sound(SoundType.WOOD)));
-        for (String name : List.of("fossil_impression","fossil_impression_rare","myrmid_geode_lining","myrmid_geode_crystal_0","myrmid_geode_crystal_1","myrmid_geode_crystal_2")) add(name,p -> new Block(p.strength(1.5F,6F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+        for (String name : List.of("fossil_impression","fossil_impression_rare","myrmid_geode_lining")) add(name,p -> new Block(p.strength(1.5F,6F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+        add("myrmid_geode_crystal_0", p -> new UpperDecor.GeodeCrystal(crystalProperties(p), 1.7, 14.3, 13));
+        add("myrmid_geode_crystal_1", p -> new UpperDecor.GeodeCrystal(crystalProperties(p), 0.8, 15.2, 15));
+        add("myrmid_geode_crystal_2", p -> new UpperDecor.GeodeCrystal(crystalProperties(p), 0.8, 15.2, 9));
         Registry.register(BuiltInRegistries.ITEM,id("fossil_fragment"),new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM,id("fossil_fragment")))));
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(out -> {
             BLOCKS.forEach((name, block) -> {

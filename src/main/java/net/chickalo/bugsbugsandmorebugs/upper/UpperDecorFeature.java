@@ -4,7 +4,6 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.chickalo.bugsbugsandmorebugs.block.ModBlocks;
-import net.chickalo.bugsbugsandmorebugs.block.custom.CaveHangingBlock;
 import net.chickalo.bugsbugsandmorebugs.block.custom.CaveSpeleothemBlock;
 import net.minecraft.core.*;
 import net.minecraft.util.RandomSource;
@@ -45,7 +44,7 @@ public record UpperDecorFeature(String kind) implements Feature {
                     break;
                 }
                 if((air(l,p)||water(l,p))&&rock(l.getBlockState(p.above()))&&r.nextInt(3)==0){
-                    changed|=put(l,p,o,b("submerged_roots").setValue(UpperDecor.WATER,water(l,p)).setValue(CaveHangingBlock.BASE,true).setValue(CaveHangingBlock.TIP,true));break;
+                    changed|=put(l,p,o,b("submerged_roots").setValue(UpperDecor.WATER,water(l,p)));break;
                 }
                 if(air(l,p)&&water(l,p.below())){String[] n={"cave_lotus","cream_cave_lotus","pale_blue_cave_lotus"};changed|=put(l,p,o,b(n[r.nextInt(3)]).setValue(UpperDecor.Lotus.STAGE,UpperDecor.Lotus.Stage.OPEN));break;}
                 if(air(l,p)&&rock(l.getBlockState(p.below()))&&r.nextInt(4)==0){changed|=put(l,p,o,b("exposed_submerged_roots"));break;}
@@ -64,8 +63,10 @@ public record UpperDecorFeature(String kind) implements Feature {
                     if(kind.equals("thermal")){
                         String[] n={"cream_mineral_sediment","ochre_mineral_sediment","rust_mineral_sediment"};
                         changed|=l.setBlock(p.below(),b(r.nextInt(6)==0?"geothermal_vent":n[r.nextInt(3)]),2);
-                    }else if(l.getBlockState(p.below()).is(ModBlocks.SCHIST))changed|=put(l,p,o,b("schist_fragments"));
-                    else if(l.getBlockState(p.below()).is(ModBlocks.RHYOLITE)&&r.nextInt(4)==0)changed|=l.setBlock(p.below(),b("amber_bearing_rhyolite"),2);
+                    }else if(l.getBlockState(p.below()).is(ModBlocks.SCHIST)) {
+                        // Keep the original stopping point for retired fragments.
+                        break;
+                    }else if(l.getBlockState(p.below()).is(ModBlocks.RHYOLITE)&&r.nextInt(4)==0)changed|=l.setBlock(p.below(),b("amber_bearing_rhyolite"),2);
                     if(changed)break;
                 }
                 if(kind.equals("ordinary")&&rock(l.getBlockState(p.above()))&&r.nextInt(8)==0){changed|=put(l,p,o,b("amber_nodule").setValue(UpperDecor.Crust.FACING,Direction.DOWN).setValue(UpperDecor.Nodule.NODULES,1+r.nextInt(3)));if(changed)break;}

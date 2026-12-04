@@ -36,17 +36,30 @@ public final class UpperDecor {
     }
     public static class Crust extends Block implements SimpleWaterloggedBlock {
         public static final EnumProperty<Direction> FACING=BlockStateProperties.FACING;
-        Crust(Properties p){super(p);registerDefaultState(stateDefinition.any().setValue(FACING,Direction.UP).setValue(WATER,false));}
+        private final double thickness;
+        Crust(Properties p){this(p, 0.125);}
+        Crust(Properties p, double thickness){super(p);this.thickness=thickness;registerDefaultState(stateDefinition.any().setValue(FACING,Direction.UP).setValue(WATER,false));}
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState>b){b.add(FACING,WATER);}
         @Override protected boolean canSurvive(BlockState s,LevelReader l,BlockPos p){Direction d=s.getValue(FACING);return support(l,p.relative(d.getOpposite()),d);}
         @Override public BlockState getStateForPlacement(BlockPlaceContext c){BlockState s=defaultBlockState().setValue(FACING,c.getClickedFace()).setValue(WATER,wet(c.getLevel(),c.getClickedPos()));return s.canSurvive(c.getLevel(),c.getClickedPos())?s:null;}
         @Override protected FluidState getFluidState(BlockState s){return s.getValue(WATER)?Fluids.WATER.getSource(false):super.getFluidState(s);}
         @Override protected BlockState updateShape(BlockState s,LevelReader l,ScheduledTickAccess t,BlockPos p,Direction d,BlockPos n,BlockState ns,RandomSource r){if(!s.canSurvive(l,p))return gone(s);if(s.getValue(WATER))t.scheduleTick(p,Fluids.WATER,Fluids.WATER.getTickDelay(l));return super.updateShape(s,l,t,p,d,n,ns,r);}
-        @Override protected VoxelShape getShape(BlockState s,BlockGetter l,BlockPos p,CollisionContext c){return switch(s.getValue(FACING)){case UP->Block.box(0,0,0,16,2,16);case DOWN->Block.box(0,14,0,16,16,16);case NORTH->Block.box(0,0,14,16,16,16);case SOUTH->Block.box(0,0,0,16,16,2);case WEST->Block.box(14,0,0,16,16,16);case EAST->Block.box(0,0,0,2,16,16);};}
+        @Override
+        protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+            double far = 16 - thickness;
+            return switch (state.getValue(FACING)) {
+                case UP -> Block.box(0, 0, 0, 16, thickness, 16);
+                case DOWN -> Block.box(0, far, 0, 16, 16, 16);
+                case NORTH -> Block.box(0, 0, far, 16, 16, 16);
+                case SOUTH -> Block.box(0, 0, 0, 16, 16, thickness);
+                case WEST -> Block.box(far, 0, 0, 16, 16, 16);
+                case EAST -> Block.box(0, 0, 0, thickness, 16, 16);
+            };
+        }
     }
     public static class Nodule extends Crust {
         public static final IntegerProperty NODULES=IntegerProperty.create("nodules",1,3);
-        Nodule(Properties p){super(p);registerDefaultState(defaultBlockState().setValue(NODULES,1));}
+        Nodule(Properties p){super(p,2);registerDefaultState(defaultBlockState().setValue(NODULES,1));}
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState>b){super.createBlockStateDefinition(b);b.add(NODULES);}
         @Override public BlockState getStateForPlacement(BlockPlaceContext c){BlockState s=super.getStateForPlacement(c);return s==null?null:s.setValue(NODULES,1+Math.floorMod(c.getClickedPos().hashCode(),3));}
     }
@@ -58,12 +71,58 @@ public final class UpperDecor {
         @Override protected BlockState updateShape(BlockState s,LevelReader l,ScheduledTickAccess t,BlockPos p,Direction d,BlockPos n,BlockState ns,RandomSource r){if(s.getValue(WATER))t.scheduleTick(p,Fluids.WATER,Fluids.WATER.getTickDelay(l));BlockState result=super.updateShape(s,l,t,p,d,n,ns,r);return result.isAir()?gone(s):result;}
         @Override protected VoxelShape getShape(BlockState s,BlockGetter l,BlockPos p,CollisionContext c){double w=switch(s.getValue(SEGMENT)){case 3->4;case 2->3.5;case 1->3;default->2;};return Block.box(8-w,0,8-w,8+w,16,8+w);}
     }
-    public static class Roots extends CaveHangingBlock implements SimpleWaterloggedBlock {
-        Roots(Properties p){super(p);registerDefaultState(defaultBlockState().setValue(WATER,false));}
-        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState>b){super.createBlockStateDefinition(b);b.add(WATER);}
-        @Override public BlockState getStateForPlacement(BlockPlaceContext c){BlockState s=super.getStateForPlacement(c);return s==null?null:s.setValue(WATER,wet(c.getLevel(),c.getClickedPos()));}
-        @Override protected FluidState getFluidState(BlockState s){return s.getValue(WATER)?Fluids.WATER.getSource(false):super.getFluidState(s);}
-        @Override protected BlockState updateShape(BlockState s,LevelReader l,ScheduledTickAccess t,BlockPos p,Direction d,BlockPos n,BlockState ns,RandomSource r){if(s.getValue(WATER))t.scheduleTick(p,Fluids.WATER,Fluids.WATER.getTickDelay(l));BlockState result=super.updateShape(s,l,t,p,d,n,ns,r);return result.isAir()?gone(s):result;}
+    public static class Roots extends MangroveRootsBlock {
+        Roots(Properties properties) {
+            super(properties);
+        }
+
+        @Override
+        protected boolean skipRendering(BlockState state, BlockState adjacent, Direction face) {
+            return (face.getAxis() == Direction.Axis.Y && adjacent.getBlock() instanceof Roots)
+                    || super.skipRendering(state, adjacent, face);
+        }
+    }
+
+    /** The hanging variants remain serialized for existing chunks. */
+    public static class LegacyRoots extends Roots {
+        LegacyRoots(Properties properties) {
+            super(properties);
+            registerDefaultState(defaultBlockState().setValue(CaveHangingBlock.BASE, true)
+                    .setValue(CaveHangingBlock.TIP, true));
+        }
+
+        @Override
+        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+            super.createBlockStateDefinition(builder);
+            builder.add(CaveHangingBlock.BASE, CaveHangingBlock.TIP);
+        }
+    }
+
+    public static class GeodeCrystal extends Block {
+        private final VoxelShape shape;
+
+        GeodeCrystal(Properties properties, double min, double max, double height) {
+            super(properties);
+            // Thin stepped diagonals follow the two crossing planes. The extents
+            // come from the opaque pixels after the cross model's 0.9 scale.
+            VoxelShape cross = Shapes.empty();
+            for (double start = min; start < max; start += 1.0) {
+                double end = Math.min(start + 1.0, max);
+                cross = Shapes.or(cross, Block.box(start, 0, start, end, height, end),
+                        Block.box(start, 0, 16 - end, end, height, 16 - start));
+            }
+            shape = cross.optimize();
+        }
+
+        @Override
+        protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+            return shape;
+        }
+
+        @Override
+        protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+            return shape;
+        }
     }
     public static class Reed extends Floor {
         public static final IntegerProperty PART=IntegerProperty.create("part",0,2);
