@@ -5,7 +5,9 @@ import net.chickalo.bugsbugsandmorebugs.block.custom.ElsewherePortalBlock;
 import net.chickalo.bugsbugsandmorebugs.block.custom.VeilstoneBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.ArrayList;
@@ -117,14 +119,14 @@ public record ElsewherePortalShape(BlockPos base, Direction.Axis axis, int size)
 
     public boolean frameMatches(BlockGetter level, Predicate<BlockState> frame) {
         for (BlockPos p : frameInChargeOrder()) {
-            if (!frame.test(level.getBlockState(p))) return false;
+            if (!frame.test(stateIfLoaded(level, p))) return false;
         }
         return true;
     }
 
     public boolean interiorMatches(BlockGetter level, Predicate<BlockState> test) {
         for (BlockPos p : interior()) {
-            if (!test.test(level.getBlockState(p))) return false;
+            if (!test.test(stateIfLoaded(level, p))) return false;
         }
         return true;
     }
@@ -134,6 +136,14 @@ public record ElsewherePortalShape(BlockPos base, Direction.Axis axis, int size)
         return frameMatches(level, VeilstoneBlock::isCharged)
                 && interiorMatches(level, s -> s.is(ModBlocks.ELSEWHERE_PORTAL)
                         && s.getValue(ElsewherePortalBlock.AXIS) == axis);
+    }
+
+    private static BlockState stateIfLoaded(BlockGetter level, BlockPos pos) {
+        if (level instanceof ServerLevel server) {
+            var chunk = server.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
+            return chunk == null ? Blocks.BEDROCK.defaultBlockState() : chunk.getBlockState(pos);
+        }
+        return level.getBlockState(pos);
     }
 
     // ------------------------------------------------------------------ detection
@@ -150,7 +160,7 @@ public record ElsewherePortalShape(BlockPos base, Direction.Axis axis, int size)
      * interior per axis.
      */
     public static Optional<ElsewherePortalShape> findDormant(BlockGetter level, BlockPos clicked) {
-        if (!VeilstoneBlock.isDormant(level.getBlockState(clicked))) return Optional.empty();
+        if (!VeilstoneBlock.isDormant(stateIfLoaded(level, clicked))) return Optional.empty();
         int size = measureInterior(level, clicked, VeilstoneBlock::isDormant);
         if (size < 0) return Optional.empty();
         for (Direction.Axis axis : new Direction.Axis[]{Direction.Axis.X, Direction.Axis.Z}) {
@@ -176,7 +186,7 @@ public record ElsewherePortalShape(BlockPos base, Direction.Axis axis, int size)
      */
     public static Optional<ElsewherePortalShape> findDormantAround(BlockGetter level, BlockPos clicked, Direction face) {
         Set<BlockPos> seeds = new LinkedHashSet<>();
-        BlockState clickedState = level.getBlockState(clicked);
+        BlockState clickedState = stateIfLoaded(level, clicked);
         if (isClearForActivation(clickedState)) seeds.add(clicked);
         if (VeilstoneBlock.isDormant(clickedState)) {
             seeds.add(clicked.relative(face));
@@ -198,14 +208,17 @@ public record ElsewherePortalShape(BlockPos base, Direction.Axis axis, int size)
         }
 
         for (BlockPos seed : seeds) {
-            if (!isClearForActivation(level.getBlockState(seed))) continue;
+            if (!isClearForActivation(stateIfLoaded(level, seed))) continue;
             for (Direction.Axis axis : new Direction.Axis[]{Direction.Axis.X, Direction.Axis.Z}) {
                 Direction a = axis == Direction.Axis.X ? Direction.EAST : Direction.SOUTH;
                 int down = walkToFrame(level, seed, Direction.DOWN);
+                if (down < 0) continue;
                 int up = walkToFrame(level, seed, Direction.UP);
+                if (up < 0) continue;
                 int neg = walkToFrame(level, seed, a.getOpposite());
+                if (neg < 0) continue;
                 int pos = walkToFrame(level, seed, a);
-                if (down < 0 || up < 0 || neg < 0 || pos < 0) continue;
+                if (pos < 0) continue;
                 int height = down + up + 1;
                 int width = neg + pos + 1;
                 if (height != width || (width & 1) == 0) continue;
@@ -224,7 +237,7 @@ public record ElsewherePortalShape(BlockPos base, Direction.Axis axis, int size)
         BlockPos.MutableBlockPos p = from.mutable();
         for (int n = 0; n <= MAX_SIZE; n++) {
             p.move(dir);
-            BlockState s = level.getBlockState(p);
+            BlockState s = stateIfLoaded(level, p);
             if (VeilstoneBlock.isDormant(s)) return n;
             if (!isClearForActivation(s)) return -1;
         }
@@ -236,7 +249,7 @@ public record ElsewherePortalShape(BlockPos base, Direction.Axis axis, int size)
         BlockPos.MutableBlockPos p = base.mutable();
         for (int n = 0; n <= MAX_SIZE; n++) {
             p.move(Direction.UP);
-            BlockState s = level.getBlockState(p);
+            BlockState s = stateIfLoaded(level, p);
             if (frame.test(s)) return n;
             if (!isClearForActivation(s)) return -1;
         }
@@ -249,19 +262,19 @@ public record ElsewherePortalShape(BlockPos base, Direction.Axis axis, int size)
      * {@code MAX_SIZE} in every direction.
      */
     public static Optional<ElsewherePortalShape> fromPortalBlock(BlockGetter level, BlockPos inside) {
-        BlockState state = level.getBlockState(inside);
+        BlockState state = stateIfLoaded(level, inside);
         if (!state.is(ModBlocks.ELSEWHERE_PORTAL)) return Optional.empty();
         Direction.Axis axis = state.getValue(ElsewherePortalBlock.AXIS);
         Direction a = axis == Direction.Axis.X ? Direction.EAST : Direction.SOUTH;
 
         BlockPos bottom = inside;
-        for (int i = 0; i < MAX_SIZE && level.getBlockState(bottom.below()).is(ModBlocks.ELSEWHERE_PORTAL); i++)
+        for (int i = 0; i < MAX_SIZE && stateIfLoaded(level, bottom.below()).is(ModBlocks.ELSEWHERE_PORTAL); i++)
             bottom = bottom.below();
         BlockPos min = bottom;
-        for (int i = 0; i < MAX_SIZE && level.getBlockState(min.relative(a.getOpposite())).is(ModBlocks.ELSEWHERE_PORTAL); i++)
+        for (int i = 0; i < MAX_SIZE && stateIfLoaded(level, min.relative(a.getOpposite())).is(ModBlocks.ELSEWHERE_PORTAL); i++)
             min = min.relative(a.getOpposite());
         int width = 1;
-        while (width <= MAX_SIZE && level.getBlockState(min.relative(a, width)).is(ModBlocks.ELSEWHERE_PORTAL)) width++;
+        while (width <= MAX_SIZE && stateIfLoaded(level, min.relative(a, width)).is(ModBlocks.ELSEWHERE_PORTAL)) width++;
         if ((width & 1) == 0 || width < MIN_SIZE || width > MAX_SIZE) return Optional.empty();
 
         BlockPos base = min.relative(a, (width - 1) / 2).below();

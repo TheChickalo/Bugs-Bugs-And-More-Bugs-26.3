@@ -38,6 +38,7 @@ public final class ElsewherePortals {
     private ElsewherePortals() {}
 
     public static void register() {
+        ElsewherePortalTravel.register();
         UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
             if (player.isSpectator()) return InteractionResult.PASS;
             ItemStack stack = player.getItemInHand(hand);

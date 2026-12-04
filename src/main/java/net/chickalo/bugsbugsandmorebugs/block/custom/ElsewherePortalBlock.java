@@ -106,6 +106,10 @@ public class ElsewherePortalBlock extends Block implements Portal, EntityBlock {
 
     @Override
     public int getPortalTransitionTime(ServerLevel level, Entity entity) {
+        if (entity.portalProcess == null
+                || !ElsewherePortalTravel.prepare(level, entity, entity.portalProcess.getEntryPosition())) {
+            return Integer.MAX_VALUE;
+        }
         if (entity instanceof Player player) {
             return player.getAbilities().invulnerable ? 1 : PLAYER_TRANSITION_TICKS;
         }

@@ -5,14 +5,18 @@ import net.chickalo.bugsbugsandmorebugs.block.ModBlocks;
 import net.chickalo.bugsbugsandmorebugs.block.custom.ElsewherePortalBlock;
 import net.chickalo.bugsbugsandmorebugs.worldgen.biome.ModBiomes;
 import net.chickalo.bugsbugsandmorebugs.worldgen.dimension.ModDimensions;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ChunkResult;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.TicketType;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.util.BlockUtil;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.Relative;
@@ -22,44 +26,38 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.portal.PortalForcer;
-import net.minecraft.world.level.portal.PortalShape;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 import java.util.Optional;
 import java.util.Set;
 
 /**
  * Where an entity standing in an Elsewhere portal comes out.
  *
- * <p>Vanilla does the rest: {@code ElsewherePortalBlock.entityInside} hands the entity to the vanilla
- * portal processor (eligibility, delay, nausea, cooldown, passengers and vehicles), which calls
- * {@link #destinationFor} once when the delay completes. Arrival puts the entity inside the paired
- * portal already on portal cooldown, which vanilla keeps re-arming while it stays there, so arrivals
- * never bounce straight back.
- *
- * <p>Resolution order:
- * <ol>
- *   <li>the portal this one is already linked to, if it is still intact;</li>
- *   <li>the nearest recorded, intact portal within {@link #LINK_RADIUS} of the 1:1 target;</li>
- *   <li>a newly generated 3x3 portal at the safest site near the target.</li>
- * </ol>
- * Only the destination chunk being verified is loaded; the search over candidates is in memory.
+ * <p>Destination preparation runs during the vanilla portal warmup. Only a loaded,
+ * validated exit is handed to the vanilla teleport processor.
  */
 public final class ElsewherePortalTravel {
-    /** How far from the 1:1 target an existing portal may be and still be reused. */
     public static final int LINK_RADIUS = 128;
-    /** How far from the target the generator looks for a natural site before forcing one. */
-    public static final int SITE_RADIUS = 24;
-    /** Generated portals use the minimum interior. */
+    private static final int SITE_RADIUS = 8;
     public static final int GENERATED_SIZE = ElsewherePortalShape.MIN_SIZE;
-    /** In Elsewhere, surfaces above this are sky islands; prefer the ground beneath them. */
     public static final int ELSEWHERE_SKY_ISLAND_FLOOR = 176;
-    /** At most this many existing candidates are verified (each may load one chunk). */
     private static final int MAX_CANDIDATES = 4;
+    private static final int MAX_PENDING = 4;
+    private static final int LOAD_RADIUS = 0;
+    private static final long TIMEOUT = TimeUnit.SECONDS.toNanos(120);
+    private static final long RETRY_DELAY = TimeUnit.SECONDS.toNanos(5);
+    private static final Map<Source, Preparation> PREPARATIONS = new HashMap<>();
+
     /** Relaxed pass: how many solid, natural blocks may be cut away to fit a portal. */
     private static final int MAX_CLEARED = 8;
 
@@ -69,20 +67,169 @@ public final class ElsewherePortalTravel {
         return from.dimension() == ModDimensions.ELSEWHEREDIM_LEVEL_KEY ? Level.OVERWORLD : ModDimensions.ELSEWHEREDIM_LEVEL_KEY;
     }
 
-    public static @Nullable TeleportTransition destinationFor(ServerLevel level, Entity entity, BlockPos portalPos) {
-        ServerLevel target = level.getServer().getLevel(targetDimension(level));
-        if (target == null) {
-            BugsBugsAndMoreBugs.LOGGER.warn("Elsewhere portal at {}: target dimension {} is not loaded",
-                    portalPos, targetDimension(level));
-            return null;   // vanilla treats null as "no trip this tick"
+    static void register() {
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            long now = System.nanoTime();
+            PREPARATIONS.entrySet().removeIf(e -> e.getKey().level().getServer() == server
+                    && now - e.getValue().lastUse >= RETRY_DELAY);
+        });
+        ServerLifecycleEvents.SERVER_STOPPED.register(server ->
+                PREPARATIONS.keySet().removeIf(key -> key.level().getServer() == server));
+    }
+
+    private record Source(ServerLevel level, BlockPos base) {}
+
+    private static final class Preparation {
+        final long started = System.nanoTime();
+        final List<BlockPos> candidates;
+        final BlockPos aim;
+        long lastUse = started;
+        long failedAt;
+        long ticketTick;
+        int nextCandidate;
+        Set<ChunkPos> chunks;
+        CompletableFuture<?> loading;
+        ElsewherePortalData.PortalRecord exit;
+
+        Preparation(ServerLevel target, ElsewherePortalData.PortalRecord entry) {
+            ElsewherePortalData data = ElsewherePortalData.get(target);
+            aim = clampToWorld(target, entry.base());
+            candidates = new ArrayList<>();
+            entry.link().filter(base -> data.byBase(base).isPresent()).ifPresent(candidates::add);
+            data.near(aim, LINK_RADIUS).stream().map(ElsewherePortalData.PortalRecord::base)
+                    .filter(base -> !candidates.contains(base)).limit(MAX_CANDIDATES).forEach(candidates::add);
         }
+    }
 
+    public static boolean prepare(ServerLevel level, Entity entity, BlockPos portalPos) {
+        ServerLevel target = level.getServer().getLevel(targetDimension(level));
+        if (target == null) return false;
         ElsewherePortalData here = ElsewherePortalData.get(level);
-        ElsewherePortalData.PortalRecord entry = sourceRecord(level, here, portalPos);
-        ElsewherePortalData.PortalRecord exit = resolveExit(level, target, here, entry);
-        if (exit == null) return null;
+        var entry = sourceRecord(level, here, portalPos);
+        Source key = new Source(level, entry.base());
+        long now = System.nanoTime();
+        Preparation work = PREPARATIONS.get(key);
+        if (work == null || (work.failedAt != 0 && now - work.failedAt >= RETRY_DELAY)) {
+            long pending = PREPARATIONS.values().stream().filter(p -> p.exit == null && p.failedAt == 0).count();
+            if (pending >= MAX_PENDING) return false;
+            work = new Preparation(target, entry);
+            PREPARATIONS.put(key, work);
+        }
+        work.lastUse = now;
+        if (work.failedAt != 0) {
+            entity.setPortalCooldown(100);
+            return false;
+        }
+        if (work.exit != null) {
+            if (loaded(target, work.chunks) && work.exit.shape().isActive(target)) {
+                refreshTicket(target, work);
+                return true;
+            }
+            PREPARATIONS.remove(key);
+            return false;
+        }
+        if (now - work.started >= TIMEOUT) return fail(work, entity, entry.base(), "terrain loading timed out");
 
-        return transition(target, entity, entry.shape(), exit.shape());
+        boolean generate = work.nextCandidate == work.candidates.size();
+        BlockPos base = generate ? work.aim : work.candidates.get(work.nextCandidate);
+        if (work.loading == null) {
+            work.chunks = generate ? Set.of(ChunkPos.containing(base))
+                    : targetChunks(target, base);
+            work.loading = CompletableFuture.allOf(work.chunks.stream().map(chunk ->
+                    target.getChunkSource().addTicketAndLoadWithRadius(TicketType.PORTAL, chunk, LOAD_RADIUS)
+                            .thenAccept(value -> {
+                                if (!(value instanceof ChunkResult<?> result) || !result.isSuccess()) {
+                                    throw new IllegalStateException("Portal chunk could not be loaded: " + chunk);
+                                }
+                            })).toArray(CompletableFuture<?>[]::new));
+            work.ticketTick = target.getGameTime();
+        }
+        refreshTicket(target, work);
+        if (!work.loading.isDone()) return false;
+        if (work.loading.isCompletedExceptionally()) {
+            return fail(work, entity, entry.base(), "terrain loading failed");
+        }
+        if (!loaded(target, work.chunks)) return false;
+
+        ElsewherePortalData there = ElsewherePortalData.get(target);
+        if (generate) {
+            ElsewherePortalShape site = findSite(target, work.aim, entry.axis(), work.chunks.iterator().next());
+            if (site == null) return fail(work, entity, entry.base(), "no safe site within the loaded terrain");
+            work.exit = ElsewherePortals.build(target, site);
+        } else {
+            var candidate = there.byBase(base).orElse(null);
+            if (candidate != null && candidate.shape().isActive(target)) {
+                if (landing(target, entity, candidate.shape()) != null) work.exit = candidate;
+            } else {
+                there.remove(base);
+            }
+            if (work.exit == null) {
+                work.loading = null;
+                work.nextCandidate++;
+                return false;
+            }
+        }
+        pair(level, here, entry, here.byBase(entry.base()).isPresent(), there, work.exit);
+        BugsBugsAndMoreBugs.LOGGER.debug("Prepared Elsewhere portal at {} in {} ms",
+                entry.base(), TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - work.started));
+        return true;
+    }
+
+    private static boolean fail(Preparation work, Entity entity, BlockPos base, String reason) {
+        work.failedAt = System.nanoTime();
+        entity.setPortalCooldown(100);
+        work.loading = null;
+        BugsBugsAndMoreBugs.LOGGER.warn("Elsewhere portal at {}: {}", base, reason);
+        if (entity instanceof ServerPlayer player) {
+            player.sendOverlayMessage(Component.translatable("message.bugsbugsandmorebugs.portal_wait_failed"));
+        }
+        return false;
+    }
+
+    private static void refreshTicket(ServerLevel target, Preparation work) {
+        long tick = target.getGameTime();
+        if (tick - work.ticketTick >= 100) {
+            for (ChunkPos chunk : work.chunks) {
+                target.getChunkSource().addTicketWithRadius(TicketType.PORTAL, chunk, LOAD_RADIUS);
+            }
+            work.ticketTick = tick;
+        }
+    }
+
+    private static Set<ChunkPos> targetChunks(ServerLevel target, BlockPos base) {
+        var candidate = ElsewherePortalData.get(target).byBase(base);
+        if (candidate.isEmpty()) return Set.of(ChunkPos.containing(base));
+
+        Footprint footprint = Footprint.of(candidate.get().shape());
+        Set<ChunkPos> chunks = new HashSet<>();
+        ChunkPos min = ChunkPos.containing(footprint.min());
+        ChunkPos max = ChunkPos.containing(footprint.max());
+        for (int x = min.x(); x <= max.x(); x++) {
+            for (int z = min.z(); z <= max.z(); z++) chunks.add(new ChunkPos(x, z));
+        }
+        return chunks;
+    }
+
+    private static boolean loaded(ServerLevel level, Set<ChunkPos> chunks) {
+        for (ChunkPos chunk : chunks) {
+            if (level.getChunkSource().getChunkNow(chunk.x(), chunk.z()) == null) return false;
+        }
+        return true;
+    }
+
+    public static @Nullable TeleportTransition destinationFor(ServerLevel level, Entity entity, BlockPos portalPos) {
+        var entry = sourceRecord(level, ElsewherePortalData.get(level), portalPos);
+        Preparation work = PREPARATIONS.get(new Source(level, entry.base()));
+        ServerLevel target = level.getServer().getLevel(targetDimension(level));
+        if (target == null || work == null || work.exit == null || !loaded(target, work.chunks)) return null;
+        Vec3 landing = landing(target, entity, work.exit.shape());
+        if (landing == null) {
+            PREPARATIONS.remove(new Source(level, entry.base()));
+            return null;
+        }
+        float yaw = entry.axis() == work.exit.axis() ? 0.0F : 90.0F;
+        return new TeleportTransition(target, landing, Vec3.ZERO, yaw, 0.0F, Relative.ROTATION,
+                TeleportTransition.PLAY_PORTAL_SOUND.then(TeleportTransition.PLACE_PORTAL_TICKET));
     }
 
     // ------------------------------------------------------------------ source
@@ -105,40 +252,6 @@ public final class ElsewherePortalTravel {
 
     // ------------------------------------------------------------------ destination
 
-    private static ElsewherePortalData.@Nullable PortalRecord resolveExit(ServerLevel from, ServerLevel to,
-                                                                          ElsewherePortalData fromData,
-                                                                          ElsewherePortalData.PortalRecord entry) {
-        ElsewherePortalData toData = ElsewherePortalData.get(to);
-        boolean recorded = fromData.byBase(entry.base()).isPresent();
-
-        // 1. Existing link.
-        if (entry.link().isPresent()) {
-            Optional<ElsewherePortalData.PortalRecord> linked = toData.byBase(entry.link().get());
-            if (linked.isPresent() && verify(to, toData, linked.get())) return linked.get();
-            if (recorded) fromData.setLink(entry.base(), null);
-        }
-
-        BlockPos aim = clampToWorld(to, entry.base());
-
-        // 2. Nearest intact recorded portal.
-        int checked = 0;
-        for (var candidate : toData.near(aim, LINK_RADIUS)) {
-            if (checked++ >= MAX_CANDIDATES) break;
-            if (verify(to, toData, candidate)) {
-                pair(from, fromData, entry, recorded, toData, candidate);
-                return candidate;
-            }
-        }
-
-        // 3. Generate.
-        Direction.Axis axis = entry.axis();
-        ElsewherePortalShape site = findSite(to, aim, axis);
-        if (site == null) return null;
-        var created = ElsewherePortals.build(to, site);
-        pair(from, fromData, entry, recorded, toData, created);
-        return toData.byBase(created.base()).orElse(created);
-    }
-
     /**
      * Links entry -> exit. The exit links back only if it has no link yet and the entry is in the
      * dimension the exit's links point to (so a portal in, say, the Nether never becomes the
@@ -150,22 +263,6 @@ public final class ElsewherePortalTravel {
         boolean backLinkable = from.dimension() == Level.OVERWORLD
                 || from.dimension() == ModDimensions.ELSEWHEREDIM_LEVEL_KEY;
         if (recorded && backLinkable && exit.link().isEmpty()) toData.setLink(exit.base(), entry.base());
-    }
-
-    /** Loads the candidate's chunk if needed and checks the portal is still whole; drops it if not. */
-    private static boolean verify(ServerLevel level, ElsewherePortalData data, ElsewherePortalData.PortalRecord r) {
-        ensureChunk(level, r.base());
-        if (r.shape().isActive(level)) return true;
-        data.remove(r.base());
-        return false;
-    }
-
-    private static void ensureChunk(ServerLevel level, BlockPos pos) {
-        if (!level.hasChunkAt(pos)) {
-            ChunkPos chunk = ChunkPos.containing(pos);
-            level.getChunkSource().addTicketWithRadius(TicketType.PORTAL, chunk, PortalForcer.TICKET_RADIUS);
-            level.getChunk(chunk.x(), chunk.z());
-        }
     }
 
     private static BlockPos clampToWorld(ServerLevel level, BlockPos pos) {
@@ -184,12 +281,15 @@ public final class ElsewherePortalTravel {
      *   <li>relaxed: a few natural blocks may be cut and a few missing floor blocks filled;</li>
      *   <li>forced: at the aim column itself, building a platform and clearing the space.</li>
      * </ol>
-     * Only the chunks under the spiral are loaded, and only until a site is found.
+     * The whole footprint stays within the preloaded chunk neighborhood.
      */
-    private static @Nullable ElsewherePortalShape findSite(ServerLevel level, BlockPos aim, Direction.Axis preferred) {
+    private static @Nullable ElsewherePortalShape findSite(ServerLevel level, BlockPos aim,
+                                                            Direction.Axis preferred, ChunkPos chunk) {
         Direction.Axis other = preferred == Direction.Axis.X ? Direction.Axis.Z : Direction.Axis.X;
         int n = GENERATED_SIZE;
 
+        Map<BlockPos, Integer> heights = new HashMap<>();
+        Direction.Axis[] axes = {preferred, other};
         for (int pass = 0; pass < 2; pass++) {
             boolean relaxed = pass == 1;
             for (int r = 0; r <= SITE_RADIUS; r++) {
@@ -197,11 +297,13 @@ public final class ElsewherePortalTravel {
                     for (int dz = -r; dz <= r; dz++) {
                         if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;   // ring only
                         int x = aim.getX() + dx, z = aim.getZ() + dz;
-                        int floor = floorY(level, x, z, n);
+                        if ((x >> 4) != chunk.x() || (z >> 4) != chunk.z()) continue;
+                        BlockPos column = new BlockPos(x, 0, z);
+                        int floor = heights.computeIfAbsent(column, p -> floorY(level, p.getX(), p.getZ(), n));
                         if (floor == Integer.MIN_VALUE) continue;
-                        for (Direction.Axis axis : new Direction.Axis[]{preferred, other}) {
+                        for (Direction.Axis axis : axes) {
                             ElsewherePortalShape s = new ElsewherePortalShape(new BlockPos(x, floor - 1, z), axis, n);
-                            if (prepareIfSuitable(level, s, relaxed)) return s;
+                            if (prepareIfSuitable(level, s, relaxed, chunk)) return s;
                         }
                     }
                 }
@@ -209,15 +311,30 @@ public final class ElsewherePortalTravel {
         }
 
         // Forced: build at the aim column regardless, clamped into the buildable range.
-        int floor = floorY(level, aim.getX(), aim.getZ(), n);
+        int x = Math.clamp(aim.getX(), chunk.getMinBlockX() + 3, chunk.getMaxBlockX() - 3);
+        int z = Math.clamp(aim.getZ(), chunk.getMinBlockZ() + 3, chunk.getMaxBlockZ() - 3);
+        int floor = floorY(level, x, z, n);
         if (floor == Integer.MIN_VALUE) floor = aim.getY();
         floor = Math.max(level.getMinY() + 8, Math.min(level.getMaxY() - n - 8, floor));
-        BlockPos base = new BlockPos(aim.getX(), floor - 1, aim.getZ());
+        BlockPos base = new BlockPos(x, floor - 1, z);
         if (!level.getWorldBorder().isWithinBounds(base)) {
             BugsBugsAndMoreBugs.LOGGER.warn("No room for an Elsewhere portal near {} in {}", aim, level.dimension());
             return null;
         }
         ElsewherePortalShape forced = new ElsewherePortalShape(base, preferred, n);
+        Footprint footprint = Footprint.of(forced);
+        if (!footprint.inBounds(level) || !footprint.withinChunk(chunk)) return null;
+        for (Set<BlockPos> blocks : List.of(footprint.space(), footprint.floor(), footprint.baseRow())) {
+            for (BlockPos pos : blocks) {
+                BlockState state = level.getBlockState(pos);
+                if (state.hasBlockEntity() || state.is(ModBlocks.VEILSTONE) || state.getDestroySpeed(level, pos) < 0) {
+                    return null;
+                }
+            }
+        }
+        for (BlockPos pos : footprint.ring()) {
+            if (isHazard(level.getBlockState(pos)) || isHazard(level.getBlockState(pos.above()))) return null;
+        }
         clearAndSupport(level, forced, true);
         return forced;
     }
@@ -256,9 +373,9 @@ public final class ElsewherePortalTravel {
     }
 
     /** Checks a candidate site; for the relaxed pass also prepares it. */
-    private static boolean prepareIfSuitable(ServerLevel level, ElsewherePortalShape s, boolean relaxed) {
+    private static boolean prepareIfSuitable(ServerLevel level, ElsewherePortalShape s, boolean relaxed, ChunkPos chunk) {
         Footprint f = Footprint.of(s);
-        if (!f.inBounds(level)) return false;
+        if (!f.inBounds(level) || !f.withinChunk(chunk)) return false;
 
         int toClear = 0;
         for (BlockPos p : f.space) {
@@ -374,9 +491,13 @@ public final class ElsewherePortalTravel {
                     ring.add(s.base().relative(along, i).relative(normal, d));
                 }
             }
-            BlockPos lo = s.base().relative(along, -h).relative(normal, -1).below();
-            BlockPos hi = s.base().relative(along, h).relative(normal, 1).above(top);
+            BlockPos lo = s.base().relative(along, -h - 1).relative(normal, -2).below();
+            BlockPos hi = s.base().relative(along, h + 1).relative(normal, 2).above(top);
             return new Footprint(space, floor, baseRow, ring, lo, hi);
+        }
+
+        boolean withinChunk(ChunkPos chunk) {
+            return chunk.equals(ChunkPos.containing(min)) && chunk.equals(ChunkPos.containing(max));
         }
 
         boolean inBounds(ServerLevel level) {
@@ -387,44 +508,22 @@ public final class ElsewherePortalTravel {
 
     // ------------------------------------------------------------------ arrival
 
-    /**
-     * Maps the entity's relative position in the entry portal onto the exit portal (same rule as
-     * vanilla's nether portal), then lets vanilla nudge it to a collision-free spot. Rotation is
-     * relative: 0 when both portals share an axis, 90 when they are perpendicular, so the traveller
-     * keeps walking "through" the portal.
-     */
-    private static TeleportTransition transition(ServerLevel target, Entity entity,
-                                                 ElsewherePortalShape entry, ElsewherePortalShape exit) {
-        EntityDimensions dims = entity.getDimensions(entity.getPose());
-        Vec3 relative;
-        if (entry.isValidSize()) {
-            BlockUtil.FoundRectangle from = new BlockUtil.FoundRectangle(entry.interiorCorner(), entry.size(), entry.size());
-            relative = entity.getRelativePortalPosition(entry.axis(), from);
-        } else {
-            relative = new Vec3(0.5, 0.0, 0.0);
+    /** Land on the lowest portal row with a dry, supported collision box. */
+    private static @Nullable Vec3 landing(ServerLevel target, Entity entity, ElsewherePortalShape exit) {
+        EntityDimensions size = entity.getDimensions(entity.getPose());
+        if (size.width() > exit.size() || size.height() > exit.size()) return null;
+        for (int i = 0; i < exit.size(); i++) {
+            int offset = (i + 1) / 2 * (i % 2 == 0 ? 1 : -1);
+            if (Math.abs(offset) + size.width() / 2 > exit.size() / 2.0) continue;
+            BlockPos feet = exit.interiorBottomCentre().relative(exit.along(), offset);
+            Vec3 at = Vec3.atBottomCenterOf(feet);
+            var box = size.makeBoundingBox(at);
+            if (!target.getWorldBorder().isWithinBounds(box) || target.isOutsideBuildHeight(feet)) continue;
+            BlockPos floor = feet.below();
+            BlockState ground = target.getBlockState(floor);
+            if (!ground.isFaceSturdy(target, floor, Direction.UP) || isHazard(ground)) continue;
+            if (target.noBlockCollision(entity, box) && !target.containsAnyLiquid(box)) return at;
         }
-
-        boolean exitAlongX = exit.axis() == Direction.Axis.X;
-        double span = exit.size();
-        double lateral = dims.width() / 2.0 + Math.max(0.0, span - dims.width()) * clamp01(relative.x());
-        double vertical = Math.max(0.0, span - dims.height()) * clamp01(relative.y());
-        double through = 0.5 + Math.max(-0.4, Math.min(0.4, relative.z()));
-
-        BlockPos corner = exit.interiorCorner();
-        Vec3 aim = new Vec3(
-                corner.getX() + (exitAlongX ? lateral : through),
-                corner.getY() + vertical,
-                corner.getZ() + (exitAlongX ? through : lateral));
-        Vec3 landing = PortalShape.findCollisionFreePosition(aim, target, entity, dims);
-
-        float yaw = entry.axis() == exit.axis() ? 0.0F : 90.0F;
-        return new TeleportTransition(
-                target, landing, Vec3.ZERO, yaw, 0.0F,
-                Relative.union(Relative.DELTA, Relative.ROTATION),
-                TeleportTransition.PLAY_PORTAL_SOUND.then(TeleportTransition.PLACE_PORTAL_TICKET));
-    }
-
-    private static double clamp01(double v) {
-        return v < 0 ? 0 : (v > 1 ? 1 : v);
+        return null;
     }
 }
