@@ -1,6 +1,6 @@
 {
-  "model": {
-    "type": "minecraft:model",
-    "model": "bugsbugsandmorebugs:block/fossil_bearing_sediment"
-  }
+ "model": {
+  "type": "minecraft:model",
+  "model": "bugsbugsandmorebugs:item/fossil_bearing_sediment"
+ }
 }

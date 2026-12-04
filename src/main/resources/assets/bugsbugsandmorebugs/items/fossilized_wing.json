@@ -1,6 +1,6 @@
 {
-  "model": {
-    "type": "minecraft:model",
-    "model": "bugsbugsandmorebugs:item/fossil_fragment"
-  }
+ "model": {
+  "type": "minecraft:model",
+  "model": "bugsbugsandmorebugs:item/fossilized_wing"
+ }
 }

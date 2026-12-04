@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "bugsbugsandmorebugs:item/bottled_glowworm"
-  }
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "bugsbugsandmorebugs:item/bottled_glowworm",
+  "layer1": "minecraft:item/glass_bottle"
+ }
 }

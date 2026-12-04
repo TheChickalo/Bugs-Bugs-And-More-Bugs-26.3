@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "bugsbugsandmorebugs:block/fossil_bearing_rhyolite_dusted_2"
+ }
+}

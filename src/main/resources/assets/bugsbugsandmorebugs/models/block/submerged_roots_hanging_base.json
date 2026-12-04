@@ -1,6 +1,8 @@
 {
-  "parent": "minecraft:block/cross",
-  "textures": {
-    "cross": "bugsbugsandmorebugs:block/submerged_roots_hanging_base"
-  }
+ "parent": "minecraft:block/mangrove_roots",
+ "textures": {
+  "side": "bugsbugsandmorebugs:block/submerged_roots_hanging_base",
+  "top": "bugsbugsandmorebugs:block/submerged_roots_top",
+  "particle": "bugsbugsandmorebugs:block/submerged_roots_hanging_base"
+ }
 }

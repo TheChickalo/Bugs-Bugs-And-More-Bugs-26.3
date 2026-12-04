@@ -1,16 +1,16 @@
 {
-  "variants": {
-    "dusted=0": {
-      "model": "bugsbugsandmorebugs:block/fossil_bearing_sediment"
-    },
-    "dusted=1": {
-      "model": "bugsbugsandmorebugs:block/fossil_bearing_sediment"
-    },
-    "dusted=2": {
-      "model": "bugsbugsandmorebugs:block/fossil_bearing_sediment"
-    },
-    "dusted=3": {
-      "model": "bugsbugsandmorebugs:block/fossil_bearing_sediment"
-    }
+ "variants": {
+  "dusted=0": {
+   "model": "bugsbugsandmorebugs:block/fossil_bearing_sediment"
+  },
+  "dusted=1": {
+   "model": "bugsbugsandmorebugs:block/fossil_bearing_sediment_dusted_1"
+  },
+  "dusted=2": {
+   "model": "bugsbugsandmorebugs:block/fossil_bearing_sediment_dusted_2"
+  },
+  "dusted=3": {
+   "model": "bugsbugsandmorebugs:block/fossil_bearing_sediment_dusted_3"
   }
+ }
 }

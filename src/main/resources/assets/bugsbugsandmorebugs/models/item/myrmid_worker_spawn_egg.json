@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "bugsbugsandmorebugs:item/myrmid_worker_spawn_egg"
+ }
+}

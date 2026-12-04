@@ -1,283 +1,41 @@
 {
-  "ambientocclusion": false,
-  "textures": {
-    "particle": "bugsbugsandmorebugs:block/green_mineral_crust",
-    "crust": "bugsbugsandmorebugs:block/green_mineral_crust"
-  },
-  "elements": [
-    {
-      "from": [
-        0,
-        0,
-        0
-      ],
-      "to": [
-        16,
-        0.5,
-        16
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#crust"
-        },
-        "down": {
-          "uv": [
-            0,
-            16,
-            16,
-            0
-          ],
-          "texture": "#crust",
-          "cullface": "down"
-        }
-      },
-      "name": "crust"
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "bugsbugsandmorebugs:block/green_mineral_crust",
+  "crust": "bugsbugsandmorebugs:block/green_mineral_crust"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0.1,
+    0
+   ],
+   "to": [
+    16,
+    0.1,
+    16
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#crust"
     },
-    {
-      "from": [
-        13,
-        0.5,
-        1
-      ],
-      "to": [
-        15,
-        2.0,
-        3
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            13,
-            1,
-            15,
-            3
-          ],
-          "texture": "#crust"
-        },
-        "north": {
-          "uv": [
-            13,
-            1,
-            15,
-            2.5
-          ],
-          "texture": "#crust"
-        },
-        "south": {
-          "uv": [
-            13,
-            1,
-            15,
-            2.5
-          ],
-          "texture": "#crust"
-        },
-        "east": {
-          "uv": [
-            13,
-            1,
-            15,
-            2.5
-          ],
-          "texture": "#crust"
-        },
-        "west": {
-          "uv": [
-            13,
-            1,
-            15,
-            2.5
-          ],
-          "texture": "#crust"
-        }
-      },
-      "name": "nodule"
-    },
-    {
-      "from": [
-        1,
-        0.5,
-        3
-      ],
-      "to": [
-        3,
-        1.5,
-        5
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            1,
-            3,
-            3,
-            5
-          ],
-          "texture": "#crust"
-        },
-        "north": {
-          "uv": [
-            1,
-            3,
-            3,
-            4.0
-          ],
-          "texture": "#crust"
-        },
-        "south": {
-          "uv": [
-            1,
-            3,
-            3,
-            4.0
-          ],
-          "texture": "#crust"
-        },
-        "east": {
-          "uv": [
-            1,
-            3,
-            3,
-            4.0
-          ],
-          "texture": "#crust"
-        },
-        "west": {
-          "uv": [
-            1,
-            3,
-            3,
-            4.0
-          ],
-          "texture": "#crust"
-        }
-      },
-      "name": "nodule"
-    },
-    {
-      "from": [
-        3,
-        0.5,
-        7
-      ],
-      "to": [
-        5,
-        2.5,
-        9
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            3,
-            7,
-            5,
-            9
-          ],
-          "texture": "#crust"
-        },
-        "north": {
-          "uv": [
-            3,
-            7,
-            5,
-            9.0
-          ],
-          "texture": "#crust"
-        },
-        "south": {
-          "uv": [
-            3,
-            7,
-            5,
-            9.0
-          ],
-          "texture": "#crust"
-        },
-        "east": {
-          "uv": [
-            3,
-            7,
-            5,
-            9.0
-          ],
-          "texture": "#crust"
-        },
-        "west": {
-          "uv": [
-            3,
-            7,
-            5,
-            9.0
-          ],
-          "texture": "#crust"
-        }
-      },
-      "name": "nodule"
-    },
-    {
-      "from": [
-        9,
-        0.5,
-        7
-      ],
-      "to": [
-        11,
-        1.5,
-        9
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            9,
-            7,
-            11,
-            9
-          ],
-          "texture": "#crust"
-        },
-        "north": {
-          "uv": [
-            9,
-            7,
-            11,
-            8.0
-          ],
-          "texture": "#crust"
-        },
-        "south": {
-          "uv": [
-            9,
-            7,
-            11,
-            8.0
-          ],
-          "texture": "#crust"
-        },
-        "east": {
-          "uv": [
-            9,
-            7,
-            11,
-            8.0
-          ],
-          "texture": "#crust"
-        },
-        "west": {
-          "uv": [
-            9,
-            7,
-            11,
-            8.0
-          ],
-          "texture": "#crust"
-        }
-      },
-      "name": "nodule"
+    "down": {
+     "uv": [
+      0,
+      16,
+      16,
+      0
+     ],
+     "texture": "#crust"
     }
-  ]
+   }
+  }
+ ]
 }

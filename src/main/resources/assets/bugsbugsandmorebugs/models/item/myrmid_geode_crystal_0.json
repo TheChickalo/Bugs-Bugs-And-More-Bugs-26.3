@@ -1,1 +1,6 @@
-{ "parent": "bugsbugsandmorebugs:block/myrmid_geode_crystal_0" }
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "bugsbugsandmorebugs:block/myrmid_geode_crystal_0"
+ }
+}

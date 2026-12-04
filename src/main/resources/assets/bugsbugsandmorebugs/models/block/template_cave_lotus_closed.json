@@ -1,158 +1,126 @@
 {
-  "ambientocclusion": false,
-  "elements": [
-    {
-      "from": [
-        0,
-        0.25,
-        0
-      ],
-      "to": [
-        16,
-        0.25,
-        16
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            16,
-            16,
-            0,
-            0
-          ],
-          "texture": "#pad"
-        },
-        "down": {
-          "uv": [
-            16,
-            0,
-            0,
-            16
-          ],
-          "texture": "#pad"
-        }
-      },
-      "name": "pad"
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "#bud"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0.25,
+    0
+   ],
+   "to": [
+    16,
+    0.25,
+    16
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#pad"
     },
-    {
-      "from": [
-        6,
-        0.25,
-        6
-      ],
-      "to": [
-        10,
-        5,
-        10
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#bud"
-        },
-        "south": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#bud"
-        },
-        "east": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#bud"
-        },
-        "west": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#bud"
-        },
-        "down": {
-          "uv": [
-            4,
-            12,
-            12,
-            16
-          ],
-          "texture": "#bud"
-        }
-      },
-      "name": "bud"
-    },
-    {
-      "from": [
-        7,
-        5,
-        7
-      ],
-      "to": [
-        9,
-        6.5,
-        9
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            6,
-            0,
-            10,
-            3
-          ],
-          "texture": "#bud"
-        },
-        "south": {
-          "uv": [
-            6,
-            0,
-            10,
-            3
-          ],
-          "texture": "#bud"
-        },
-        "east": {
-          "uv": [
-            6,
-            0,
-            10,
-            3
-          ],
-          "texture": "#bud"
-        },
-        "west": {
-          "uv": [
-            6,
-            0,
-            10,
-            3
-          ],
-          "texture": "#bud"
-        },
-        "up": {
-          "uv": [
-            6,
-            0,
-            10,
-            2
-          ],
-          "texture": "#bud"
-        }
-      },
-      "name": "bud_tip"
+    "down": {
+     "uv": [
+      0,
+      16,
+      16,
+      0
+     ],
+     "texture": "#pad"
     }
-  ]
+   }
+  },
+  {
+   "from": [
+    0.8,
+    0.25,
+    8
+   ],
+   "to": [
+    15.2,
+    16.25,
+    8
+   ],
+   "shade": false,
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45,
+    "rescale": true
+   },
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#bud"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#bud"
+    }
+   }
+  },
+  {
+   "from": [
+    8,
+    0.25,
+    0.8
+   ],
+   "to": [
+    8,
+    16.25,
+    15.2
+   ],
+   "shade": false,
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45,
+    "rescale": true
+   },
+   "faces": {
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#bud"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#bud"
+    }
+   }
+  }
+ ]
 }

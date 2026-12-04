@@ -1,6 +1,6 @@
 {
-  "parent": "bugsbugsandmorebugs:block/template_fossil_host",
-  "textures": {
-    "all": "bugsbugsandmorebugs:block/schist"
-  }
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "bugsbugsandmorebugs:block/fossil_bearing_schist"
+ }
 }

@@ -1,7 +1,94 @@
 {
-  "parent": "minecraft:block/cross",
-  "render_type": "minecraft:cutout",
-  "textures": {
-    "cross": "bugsbugsandmorebugs:block/climbing_rope"
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "particle": "bugsbugsandmorebugs:block/climbing_rope",
+  "rope": "bugsbugsandmorebugs:block/climbing_rope"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    0,
+    8
+   ],
+   "to": [
+    12,
+    16,
+    8
+   ],
+   "rotation": {
+    "axis": "y",
+    "angle": 45,
+    "origin": [
+     8,
+     8,
+     8
+    ]
+   },
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      4,
+      0,
+      12,
+      16
+     ],
+     "texture": "#rope"
+    },
+    "south": {
+     "uv": [
+      4,
+      0,
+      12,
+      16
+     ],
+     "texture": "#rope"
+    }
+   }
+  },
+  {
+   "from": [
+    8,
+    0,
+    4
+   ],
+   "to": [
+    8,
+    16,
+    12
+   ],
+   "rotation": {
+    "axis": "y",
+    "angle": 45,
+    "origin": [
+     8,
+     8,
+     8
+    ]
+   },
+   "shade": false,
+   "faces": {
+    "east": {
+     "uv": [
+      4,
+      0,
+      12,
+      16
+     ],
+     "texture": "#rope"
+    },
+    "west": {
+     "uv": [
+      4,
+      0,
+      12,
+      16
+     ],
+     "texture": "#rope"
+    }
+   }
   }
+ ]
 }

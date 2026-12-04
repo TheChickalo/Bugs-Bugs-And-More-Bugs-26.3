@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "bugsbugsandmorebugs:block/fossil_bearing_sediment_dusted_3"
+ }
+}

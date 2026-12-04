@@ -1,1 +1,6 @@
-{ "parent": "minecraft:block/cube_all", "textures": { "all": "bugsbugsandmorebugs:block/myrmid_geode_crystal_2" } }
+{
+ "parent": "minecraft:block/cross",
+ "textures": {
+  "cross": "bugsbugsandmorebugs:block/myrmid_geode_crystal_2"
+ }
+}

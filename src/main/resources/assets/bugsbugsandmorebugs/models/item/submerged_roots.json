@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "bugsbugsandmorebugs:block/submerged_roots_branching"
-  }
+ "parent": "bugsbugsandmorebugs:block/submerged_roots_branching"
 }
