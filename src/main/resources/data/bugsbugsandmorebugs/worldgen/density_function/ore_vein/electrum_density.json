@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:range_choice",
+  "type": "bugsbugsandmorebugs:selective_range_choice",
   "input": {
     "type": "minecraft:gradient",
     "axis": "y",

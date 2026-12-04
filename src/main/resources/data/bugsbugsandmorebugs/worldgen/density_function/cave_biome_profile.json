@@ -1,85 +1,57 @@
 {
-  "type": "minecraft:range_choice",
+  "type": "minecraft:interval_select",
   "input": "bugsbugsandmorebugs:cave_region_channel",
-  "min_inclusive": 1.395,
-  "max_exclusive": 1.405,
-  "when_in_range": "bugsbugsandmorebugs:cave_profile_mineral",
-  "when_out_of_range": {
-    "type": "minecraft:range_choice",
-    "input": "bugsbugsandmorebugs:cave_region_channel",
-    "min_inclusive": 1.475,
-    "max_exclusive": 1.485,
-    "when_in_range": "bugsbugsandmorebugs:cave_profile_stillwater",
-    "when_out_of_range": {
-      "type": "minecraft:range_choice",
-      "input": "bugsbugsandmorebugs:cave_region_channel",
-      "min_inclusive": 1.455,
-      "max_exclusive": 1.465,
-      "when_in_range": "bugsbugsandmorebugs:cave_profile_stillwater",
-      "when_out_of_range": {
-        "type": "minecraft:range_choice",
-        "input": "bugsbugsandmorebugs:cave_region_channel",
-        "min_inclusive": 1.435,
-        "max_exclusive": 1.445,
-        "when_in_range": "bugsbugsandmorebugs:cave_profile_mineral",
-        "when_out_of_range": {
-          "type": "minecraft:range_choice",
-          "input": "bugsbugsandmorebugs:cave_region_channel",
-          "min_inclusive": 1.415,
-          "max_exclusive": 1.425,
-          "when_in_range": "bugsbugsandmorebugs:cave_profile_chasms",
-          "when_out_of_range": {
-            "type": "minecraft:range_choice",
-            "input": "bugsbugsandmorebugs:cave_region_channel",
-            "min_inclusive": 1.495,
-            "max_exclusive": 1.505,
-            "when_in_range": "bugsbugsandmorebugs:cave_profile_chasms",
-            "when_out_of_range": {
-              "type": "minecraft:range_choice",
-              "input": "bugsbugsandmorebugs:cave_region_channel",
-              "min_inclusive": 0.995,
-              "max_exclusive": 1.005,
-              "when_in_range": "bugsbugsandmorebugs:cave_profile_rhyolite",
-              "when_out_of_range": {
-                "type": "minecraft:range_choice",
-                "input": "bugsbugsandmorebugs:cave_region_channel",
-                "min_inclusive": 1.055,
-                "max_exclusive": 1.065,
-                "when_in_range": "bugsbugsandmorebugs:cave_profile_fungal",
-                "when_out_of_range": {
-                  "type": "minecraft:range_choice",
-                  "input": "bugsbugsandmorebugs:cave_region_channel",
-                  "min_inclusive": 1.035,
-                  "max_exclusive": 1.045,
-                  "when_in_range": "bugsbugsandmorebugs:cave_profile_rooted",
-                  "when_out_of_range": {
-                    "type": "minecraft:range_choice",
-                    "input": "bugsbugsandmorebugs:cave_region_channel",
-                    "min_inclusive": 1.095,
-                    "max_exclusive": 1.105,
-                    "when_in_range": "bugsbugsandmorebugs:cave_profile_rooted",
-                    "when_out_of_range": {
-                      "type": "minecraft:range_choice",
-                      "input": "bugsbugsandmorebugs:cave_region_channel",
-                      "min_inclusive": 1.015,
-                      "max_exclusive": 1.025,
-                      "when_in_range": "bugsbugsandmorebugs:cave_profile_limestone",
-                      "when_out_of_range": {
-                        "type": "minecraft:range_choice",
-                        "input": "bugsbugsandmorebugs:cave_region_channel",
-                        "min_inclusive": 1.075,
-                        "max_exclusive": 1.085,
-                        "when_in_range": "bugsbugsandmorebugs:cave_profile_rhyolite",
-                        "when_out_of_range": "bugsbugsandmorebugs:round2_legacy_cave_biome_profile"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  }
+  "thresholds": [
+    0.995,
+    1.005,
+    1.015,
+    1.025,
+    1.035,
+    1.045,
+    1.055,
+    1.065,
+    1.075,
+    1.085,
+    1.095,
+    1.105,
+    1.395,
+    1.405,
+    1.415,
+    1.425,
+    1.435,
+    1.445,
+    1.455,
+    1.465,
+    1.475,
+    1.485,
+    1.495,
+    1.505
+  ],
+  "functions": [
+    "bugsbugsandmorebugs:round2_legacy_cave_biome_profile",
+    "bugsbugsandmorebugs:cave_profile_rhyolite",
+    "bugsbugsandmorebugs:round2_legacy_cave_biome_profile",
+    "bugsbugsandmorebugs:cave_profile_limestone",
+    "bugsbugsandmorebugs:round2_legacy_cave_biome_profile",
+    "bugsbugsandmorebugs:cave_profile_rooted",
+    "bugsbugsandmorebugs:round2_legacy_cave_biome_profile",
+    "bugsbugsandmorebugs:cave_profile_fungal",
+    "bugsbugsandmorebugs:round2_legacy_cave_biome_profile",
+    "bugsbugsandmorebugs:cave_profile_rhyolite",
+    "bugsbugsandmorebugs:round2_legacy_cave_biome_profile",
+    "bugsbugsandmorebugs:cave_profile_rooted",
+    "bugsbugsandmorebugs:round2_legacy_cave_biome_profile",
+    "bugsbugsandmorebugs:cave_profile_mineral",
+    "bugsbugsandmorebugs:round2_legacy_cave_biome_profile",
+    "bugsbugsandmorebugs:cave_profile_chasms",
+    "bugsbugsandmorebugs:round2_legacy_cave_biome_profile",
+    "bugsbugsandmorebugs:cave_profile_mineral",
+    "bugsbugsandmorebugs:round2_legacy_cave_biome_profile",
+    "bugsbugsandmorebugs:cave_profile_stillwater",
+    "bugsbugsandmorebugs:round2_legacy_cave_biome_profile",
+    "bugsbugsandmorebugs:cave_profile_stillwater",
+    "bugsbugsandmorebugs:round2_legacy_cave_biome_profile",
+    "bugsbugsandmorebugs:cave_profile_chasms",
+    "bugsbugsandmorebugs:round2_legacy_cave_biome_profile"
+  ]
 }

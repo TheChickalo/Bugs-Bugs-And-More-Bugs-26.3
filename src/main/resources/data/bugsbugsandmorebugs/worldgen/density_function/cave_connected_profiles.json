@@ -45,7 +45,7 @@
     }
   },
   "right": {
-    "type": "minecraft:range_choice",
+    "type": "bugsbugsandmorebugs:selective_range_choice",
     "input": "bugsbugsandmorebugs:cave_profile_climate",
     "min_inclusive": 1.19,
     "max_exclusive": 1.21,

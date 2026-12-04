@@ -9,7 +9,8 @@
     "PlayerGripMixin",
     "underground.CaveBeetleMoltMixin",
     "underground.CaveSnailSlimeMixin",
-    "MyrmidSettlementSpawnMixin"
+    "MyrmidSettlementSpawnMixin",
+    "ElsewhereOreDensityMixin"
   ],
   "client": [
     "SplashManagerMixin",

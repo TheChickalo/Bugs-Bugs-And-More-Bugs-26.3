@@ -10,6 +10,9 @@ public final class ModDensityFunctionTypes {
 
     public static void register() {
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE,
+                Identifier.fromNamespaceAndPath(BugsBugsAndMoreBugs.MOD_ID, "selective_range_choice"),
+                SelectiveRangeChoice.CODEC);
+        Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE,
                 Identifier.fromNamespaceAndPath(BugsBugsAndMoreBugs.MOD_ID, "bounded_sky_islands"),
                 SkyArchipelagoDensityFunction.CODEC);
     }

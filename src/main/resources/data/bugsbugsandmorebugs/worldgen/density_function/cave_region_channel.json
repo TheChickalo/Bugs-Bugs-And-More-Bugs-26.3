@@ -1,15 +1,18 @@
 {
-  "type": "minecraft:range_choice",
-  "input": "bugsbugsandmorebugs:cave_profile_climate",
-  "min_inclusive": 0.99,
-  "max_exclusive": 1.01,
-  "when_in_range": "bugsbugsandmorebugs:cave/region_rhyolite_0",
-  "when_out_of_range": {
-    "type": "minecraft:range_choice",
+  "type": "minecraft:cache",
+  "input": {
+    "type": "bugsbugsandmorebugs:selective_range_choice",
     "input": "bugsbugsandmorebugs:cave_profile_climate",
-    "min_inclusive": 1.39,
-    "max_exclusive": 1.41,
-    "when_in_range": "bugsbugsandmorebugs:cave/region_schist_0",
-    "when_out_of_range": "bugsbugsandmorebugs:cave_profile_climate"
+    "min_inclusive": 0.99,
+    "max_exclusive": 1.01,
+    "when_in_range": "bugsbugsandmorebugs:cave/region_rhyolite_0",
+    "when_out_of_range": {
+      "type": "bugsbugsandmorebugs:selective_range_choice",
+      "input": "bugsbugsandmorebugs:cave_profile_climate",
+      "min_inclusive": 1.39,
+      "max_exclusive": 1.41,
+      "when_in_range": "bugsbugsandmorebugs:cave/region_schist_0",
+      "when_out_of_range": "bugsbugsandmorebugs:cave_profile_climate"
+    }
   }
 }

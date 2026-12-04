@@ -1,16 +1,19 @@
 {
-  "type": "minecraft:min",
-  "left": {
-    "type": "bugsbugsandmorebugs:bounded_sky_islands",
-    "mode": "solid"
-  },
-  "right": {
-    "type": "minecraft:mul",
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:min",
     "left": {
-      "type": "minecraft:sub",
-      "left": -0.32,
-      "right": "minecraft:overworld_large_biomes/continents"
+      "type": "bugsbugsandmorebugs:bounded_sky_islands",
+      "mode": "solid"
     },
-    "right": 8
+    "right": {
+      "type": "minecraft:mul",
+      "left": {
+        "type": "minecraft:sub",
+        "left": -0.32,
+        "right": "minecraft:overworld_large_biomes/continents"
+      },
+      "right": 8
+    }
   }
 }
