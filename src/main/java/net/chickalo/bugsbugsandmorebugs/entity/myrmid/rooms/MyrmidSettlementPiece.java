@@ -20,31 +20,32 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
 public final class MyrmidSettlementPiece extends StructurePiece {
     private static final int FLAGS=Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
     private static final Map<String,BlockState[]> PALETTES=new ConcurrentHashMap<>();
-    private final String culture,size;
+    private final String culture,size,entranceMode;
     private final BlockPos entrance;
     public String culture(){return culture;}
     public String size(){return size;}
     public BlockPos entrance(){return entrance;}
     public MyrmidNaturalLayout layout(){return MyrmidNaturalLayouts.get(culture,size);}
 
-    public MyrmidSettlementPiece(String culture,String size,BlockPos entrance){
-        super(MyrmidSettlementStructure.PIECE,0,bounds(culture,size,entrance));
-        this.culture=culture;this.size=size;this.entrance=entrance.immutable();
+    public MyrmidSettlementPiece(String culture,String size,BlockPos entrance,String mode){
+        super(MyrmidSettlementStructure.PIECE,0,bounds(culture,size,entrance,mode));
+        this.culture=culture;this.size=size;this.entrance=entrance.immutable();this.entranceMode=mode;
     }
     public MyrmidSettlementPiece(StructurePieceSerializationContext context,CompoundTag tag){
         super(MyrmidSettlementStructure.PIECE,tag);
         culture=tag.getStringOr("Culture","umber");
         size=tag.getStringOr("Size","small");
+        entranceMode=tag.getStringOr("EntranceMode","legacy");
         entrance=new BlockPos(tag.getIntOr("EntranceX",0),tag.getIntOr("EntranceY",0),tag.getIntOr("EntranceZ",0));
     }
-    private static BoundingBox bounds(String culture,String size,BlockPos e){
+    private static BoundingBox bounds(String culture,String size,BlockPos e,String mode){
         var b=MyrmidNaturalLayouts.get(culture,size).bounds();
-        return new BoundingBox(e.getX()+Math.min(-1,b.minX()),e.getY()+Math.min(-1,b.minY()),
-            e.getZ()+Math.min(-3,b.minZ()),e.getX()+Math.max(1,b.maxX()),
-            e.getY()+Math.max(2,b.maxY()),e.getZ()+Math.max(0,b.maxZ()));
+        return new BoundingBox(e.getX()+Math.min(-2,b.minX()),e.getY()+Math.min(-1,b.minY()),
+            e.getZ()+Math.min(MyrmidEntrance.start(mode),b.minZ()),e.getX()+Math.max(2,b.maxX()),
+            e.getY()+Math.max(3,b.maxY()),e.getZ()+Math.max(0,b.maxZ()));
     }
     @Override protected void addAdditionalSaveData(StructurePieceSerializationContext context,CompoundTag tag){
-        tag.putString("Culture",culture);tag.putString("Size",size);
+        tag.putString("Culture",culture);tag.putString("Size",size);tag.putString("EntranceMode",entranceMode);
         tag.putInt("EntranceX",entrance.getX());tag.putInt("EntranceY",entrance.getY());tag.putInt("EntranceZ",entrance.getZ());
     }
     private BlockState[] states(){
@@ -88,7 +89,9 @@ public final class MyrmidSettlementPiece extends StructurePiece {
             BlockPos pos=entrance.offset(relative);
             if(chunkBB.isInside(pos))level.setBlock(pos,relay,FLAGS);
         }
-        // The baked entrance has a closed north facade. Open a short approach at its walking level.
+        if(!entranceMode.equals("legacy"))MyrmidEntrance.place(level,chunkBB,entrance,culture,entranceMode);
+        else {
+        // Old saved pieces retain their original entrance geometry.
         BlockState floor=MyrmidRoomTemplates.parseState(switch(culture){
             case "red_clay"->"bugsbugsandmorebugs:polished_rhyolite";
             case "ochre"->"bugsbugsandmorebugs:polished_limestone";
@@ -98,6 +101,7 @@ public final class MyrmidSettlementPiece extends StructurePiece {
         for(int x=-1;x<=1;x++)for(int z=-3;z<=0;z++)for(int y=-1;y<=2;y++){
             cursor.set(entrance.getX()+x,entrance.getY()+y,entrance.getZ()+z);
             if(chunkBB.isInside(cursor))level.setBlock(cursor,y==-1?floor:Blocks.AIR.defaultBlockState(),FLAGS);
+        }
         }
         // Store persistent work only in chunks containing initialization markers or residents.
         boolean relevant=plan.markers().stream().anyMatch(m->MyrmidNaturalActivation.inChunk(chunkPos,entrance.offset(m.x(),m.y(),m.z())))
