@@ -11,6 +11,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.entity.BrushableBlockEntity;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -85,11 +86,47 @@ public record UpperDecorFeature(String kind) implements Feature {
         for(BlockPos q:plan.keySet())if(!valid(l,q,o)||!air(l,q))return false;
         plan.forEach((q,s)->l.setBlock(q,s,2));return true;
     }
-    private boolean fossils(WorldGenLevel l,RandomSource r,BlockPos o){
-        for(int dy=-8;dy<=8;dy++){BlockPos p=o.above(dy);if(!valid(l,p,o)||!rock(l.getBlockState(p)))continue;boolean exposed=false;for(Direction d:Direction.values())if(air(l,p.relative(d))){exposed=true;break;}if(!exposed)continue;
-            boolean any=false;for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++){BlockPos q=p.offset(x,0,z);if(valid(l,q,o)&&rock(l.getBlockState(q))&&r.nextBoolean())any|=l.setBlock(q,b(r.nextInt(20)==0?"fossil_impression_rare":"fossil_impression"),2);}if(any)return true;
-        }return false;
+    private boolean fossils(WorldGenLevel level, RandomSource random, BlockPos origin) {
+        for (int dy = -8; dy <= 8; dy++) {
+            BlockPos center = origin.above(dy);
+            if (!valid(level, center, origin) || fossilHost(level.getBlockState(center)) == null
+                    || !exposed(level, center, origin)) continue;
+            boolean changed = false;
+            for (int x = -1; x <= 1; x++) {
+                for (int z = -1; z <= 1; z++) {
+                    BlockPos pos = center.offset(x, 0, z);
+                    if (!valid(level, pos, origin)) continue;
+                    String host = fossilHost(level.getBlockState(pos));
+                    if (host == null || !random.nextBoolean() || !exposed(level, pos, origin)) continue;
+                    if (level.setBlock(pos, b(host), Block.UPDATE_CLIENTS)
+                            && level.getBlockEntity(pos) instanceof BrushableBlockEntity excavation) {
+                        excavation.setLootTable(UpperEnvironment.FOSSIL_LOOT, random.nextLong());
+                        excavation.setChanged();
+                        changed = true;
+                    }
+                }
+            }
+            if (changed) return true;
+        }
+        return false;
     }
+
+    private static String fossilHost(BlockState state) {
+        if (state.is(ModBlocks.RHYOLITE)) return "fossil_bearing_rhyolite";
+        if (state.is(ModBlocks.SCHIST)) return "fossil_bearing_schist";
+        if (state.is(UpperEnvironment.block("cream_mineral_sediment"))) return "fossil_bearing_sediment";
+        return null;
+    }
+
+    private static boolean exposed(WorldGenLevel level, BlockPos pos, BlockPos origin) {
+        for (Direction direction : Direction.values()) {
+            BlockPos face = pos.relative(direction);
+            if ((face.getX() >> 4) == (origin.getX() >> 4) && (face.getZ() >> 4) == (origin.getZ() >> 4)
+                    && air(level, face)) return true;
+        }
+        return false;
+    }
+
     /** Small contained geode; preflight requires all cells be ordinary rock, avoiding ores, water and other features. */
     private boolean geode(WorldGenLevel l,RandomSource r,BlockPos o){
         java.util.Map<BlockPos,BlockState> plan=new java.util.LinkedHashMap<>();

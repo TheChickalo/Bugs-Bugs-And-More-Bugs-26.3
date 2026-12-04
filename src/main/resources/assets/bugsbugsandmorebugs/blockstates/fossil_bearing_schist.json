@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "dusted=0": {
+      "model": "bugsbugsandmorebugs:block/fossil_bearing_schist"
+    },
+    "dusted=1": {
+      "model": "bugsbugsandmorebugs:block/fossil_bearing_schist"
+    },
+    "dusted=2": {
+      "model": "bugsbugsandmorebugs:block/fossil_bearing_schist"
+    },
+    "dusted=3": {
+      "model": "bugsbugsandmorebugs:block/fossil_bearing_schist"
+    }
+  }
+}

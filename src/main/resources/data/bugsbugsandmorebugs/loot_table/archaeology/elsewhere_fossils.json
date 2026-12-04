@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:archaeology",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "bugsbugsandmorebugs:fossilized_trilobite",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "bugsbugsandmorebugs:fossilized_wing",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "bugsbugsandmorebugs:fossilized_mandible",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "bugsbugsandmorebugs:fossilized_exoskeleton",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "bugsbugsandmorebugs:relict_silverfish_fossil",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "bugsbugsandmorebugs:ancient_myrmid_impression",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "bugsbugsandmorebugs:unidentified_fossil",
+          "weight": 10
+        }
+      ]
+    }
+  ]
+}

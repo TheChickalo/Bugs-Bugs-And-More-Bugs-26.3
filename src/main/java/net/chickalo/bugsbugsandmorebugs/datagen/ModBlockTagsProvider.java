@@ -17,6 +17,11 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
     @Override
     protected void addTags(HolderLookup.Provider registries) {
         // BBMB Round 2B mining tags
+        tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                .add(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("fossil_bearing_rhyolite").builtInRegistryHolder().key())
+                .add(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("fossil_bearing_schist").builtInRegistryHolder().key());
+        tag(BlockTags.MINEABLE_WITH_SHOVEL)
+                .add(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("fossil_bearing_sediment").builtInRegistryHolder().key());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.id("schist_spire")));
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.id("schist_fragments")));
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.id("pale_mineral_crust")));

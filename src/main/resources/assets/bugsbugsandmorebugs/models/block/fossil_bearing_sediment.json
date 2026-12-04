@@ -1,0 +1,6 @@
+{
+  "parent": "bugsbugsandmorebugs:block/template_fossil_host",
+  "textures": {
+    "all": "bugsbugsandmorebugs:block/cream_mineral_sediment"
+  }
+}
