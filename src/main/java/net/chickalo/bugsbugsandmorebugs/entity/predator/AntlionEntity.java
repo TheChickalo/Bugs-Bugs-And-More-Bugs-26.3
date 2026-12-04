@@ -28,7 +28,7 @@ import net.minecraft.world.level.storage.ValueOutput;
  * Adult antlion: delicate, slow-flying, never hostile (PathfinderMob, ambient category, no attack).
  * Alternates fluttering flight and resting with folded wings (occasional wing-resettling). After a few
  * minutes it seeks a sediment patch with no pit nearby, lays an egg (a dormant occupied pit that
- * produces a larva when a player is near) and dies, so adults never accumulate. No natural spawns.
+ * produces a larva when a player is near) and dies, so adults never accumulate. Rare natural adults supplement the larva-to-adult lifecycle.
  */
 public class AntlionEntity extends PathfinderMob implements PredatorAnimated {
     private static final EntityDataAccessor<Integer> POSE = SynchedEntityData.defineId(AntlionEntity.class, EntityDataSerializers.INT);

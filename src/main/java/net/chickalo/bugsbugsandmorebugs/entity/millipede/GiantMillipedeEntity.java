@@ -191,7 +191,11 @@ public class GiantMillipedeEntity extends AbstractDecomposerEntity implements Cu
     }
 
     public static boolean canSpawn(EntityType<GiantMillipedeEntity> type, ServerLevelAccessor level, EntitySpawnReason reason, BlockPos pos, RandomSource random) {
-        if (!Mob.checkMobSpawnRules(type, level, reason, pos, random)) return false;
+        if (!level.getLevel().dimension().equals(net.chickalo.bugsbugsandmorebugs.worldgen.dimension.ModDimensions.ELSEWHEREDIM_LEVEL_KEY)) return false;
+        if (pos.getY() < -58) return false;
+        if (!level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), net.minecraft.core.Direction.UP)) return false;
+        if (!level.getFluidState(pos).isEmpty() || !level.getFluidState(pos.above()).isEmpty()) return false;
+        if (!level.noCollision(type.getSpawnAABB(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5))) return false;
         if (!level.getBiome(pos).is(UndergroundTags.MILLIPEDE_HABITAT)) return false;
         if (level.getLevel() != null) {
             AABB area = new AABB(pos).inflate(UndergroundTuning.MILLIPEDE_LOCAL_RADIUS);

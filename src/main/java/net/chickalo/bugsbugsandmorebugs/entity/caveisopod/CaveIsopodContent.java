@@ -41,6 +41,6 @@ public final class CaveIsopodContent {
         FabricDefaultAttributeRegistry.register(ENTITY, CaveIsopodEntity.createAttributes());
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(out -> out.accept(SPAWN_EGG));
         SpawnPlacements.register(ENTITY, SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR_WG, CaveIsopodEntity::canSpawn);
-        BiomeModifications.addSpawn(BiomeSelectors.tag(UndergroundTags.ISOPOD_HABITAT), MobCategory.WATER_CREATURE, ENTITY, 8, 1, 2);
+        BiomeModifications.addSpawn(BiomeSelectors.tag(UndergroundTags.ISOPOD_HABITAT), MobCategory.WATER_CREATURE, ENTITY, 16, 1, 3);
     }
 }

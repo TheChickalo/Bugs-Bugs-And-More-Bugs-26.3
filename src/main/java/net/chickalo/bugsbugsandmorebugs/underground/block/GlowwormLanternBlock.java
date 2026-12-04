@@ -35,7 +35,7 @@ public class GlowwormLanternBlock extends Block implements SimpleWaterloggedBloc
     public static final BooleanProperty HANGING = BlockStateProperties.HANGING;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     private static final VoxelShape SHAPE_STANDING = Shapes.or(Block.column(4.0, 7.0, 9.0), Block.column(6.0, 0.0, 7.0));
-    private static final VoxelShape SHAPE_HANGING = SHAPE_STANDING.move(0.0, 0.0625, 0.0).optimize();
+    private static final VoxelShape SHAPE_HANGING = Shapes.or(SHAPE_STANDING.move(0.0, 0.0625, 0.0), Block.column(1.0, 10.0, 16.0)).optimize();
 
     public GlowwormLanternBlock(BlockBehaviour.Properties properties) {
         super(properties);

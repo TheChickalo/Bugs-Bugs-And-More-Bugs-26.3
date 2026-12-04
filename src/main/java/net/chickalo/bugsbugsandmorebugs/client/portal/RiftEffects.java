@@ -51,6 +51,12 @@ public final class RiftEffects {
     private static ClientPortalIndex.@Nullable PortalView nearest;
     private static double nearestDistance = Double.MAX_VALUE;
 
+    // Impact pulses while touching the portal.
+    private static final int PULSE_PERIOD_TICKS = 32;   // 1.6 s between pulses
+    private static final float PULSE_SECONDS = 1.6F;    // each pulse sweeps and fades within this
+    private static long pulseStart = Long.MIN_VALUE;
+    private static long gameTime;
+
     private static @Nullable ClientLevel lastLevel;
     private static final RandomSource RANDOM = RandomSource.create();
 
@@ -69,6 +75,7 @@ public final class RiftEffects {
             ClientPortalIndex.clear();
             lastLevel = level;
             nearest = null;
+            pulseStart = Long.MIN_VALUE;
         }
         if (level == null || mc.player == null) {
             ease(0, 0, 0, 0);
@@ -76,7 +83,8 @@ public final class RiftEffects {
             glitchTicks = 0;
             return;
         }
-        ClientPortalIndex.tick(level.getGameTime());
+        gameTime = level.getGameTime();
+        ClientPortalIndex.tick(gameTime);
         if (mc.isPaused()) return;
 
         Camera camera = mc.gameRenderer.mainCamera();
@@ -116,6 +124,12 @@ public final class RiftEffects {
         boolean inside = insidePortal(level, mc.player.getBoundingBox());
         float step = mc.player.getAbilities().invulnerable ? 1.0F / 6.0F : 1.0F / TRANSITION_IN_TICKS;
         transition = inside ? Math.min(1.0F, transition + step) : Math.max(0.0F, transition - TRANSITION_OUT_PER_TICK);
+        // Each pulse starts on contact, then every PULSE_PERIOD_TICKS while contact lasts. A running
+        // pulse always finishes its sweep, even after stepping out.
+        if (inside && RiftVisualConfig.pulseActive()
+                && (pulseStart == Long.MIN_VALUE || gameTime - pulseStart >= PULSE_PERIOD_TICKS || gameTime < pulseStart)) {
+            pulseStart = gameTime;
+        }
         chromaT = Math.max(chromaT, transition * 0.85F * k);
         edgeT = Math.max(edgeT, transition * 0.7F * k);
 
@@ -166,6 +180,7 @@ public final class RiftEffects {
     public static void reset() {
         shimmer = shimmerO = chroma = chromaO = glitchZone = glitchZoneO = edge = edgeO = transition = transitionO = 0.0F;
         glitchTicks = 0;
+        pulseStart = Long.MIN_VALUE;
         nearest = null;
         nearestDistance = Double.MAX_VALUE;
         lastLevel = null;
@@ -185,9 +200,17 @@ public final class RiftEffects {
     public static ClientPortalIndex.@Nullable PortalView nearest() { return nearest; }
     public static double nearestDistance() { return nearestDistance; }
 
+    /** Seconds since the current impact pulse started, or -1 when no pulse is running. */
+    public static float pulseAge(float pt) {
+        if (pulseStart == Long.MIN_VALUE || !RiftVisualConfig.pulseActive()) return -1.0F;
+        float age = (gameTime - pulseStart + pt) / 20.0F;
+        return age < PULSE_SECONDS ? age : -1.0F;
+    }
+
     /** True when any screen-space effect would draw something this frame. */
     public static boolean screenActive(float pt) {
-        return chroma(pt) > 0.002F || edge(pt) > 0.002F || glitch() > 0.0F || transition(pt) > 0.002F;
+        return chroma(pt) > 0.002F || edge(pt) > 0.002F || glitch() > 0.0F || transition(pt) > 0.002F
+                || pulseAge(pt) >= 0.0F;
     }
 
     /** Extra prominence for a portal's interior layers: the nearest one brightens as you approach and enter. */

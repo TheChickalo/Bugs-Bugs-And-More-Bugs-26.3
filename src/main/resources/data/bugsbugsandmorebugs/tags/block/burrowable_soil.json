@@ -9,6 +9,9 @@
     "minecraft:coarse_dirt",
     "minecraft:rooted_dirt",
     "minecraft:mud",
-    "bugsbugsandmorebugs:red_loam"
+    "bugsbugsandmorebugs:red_loam",
+    "bugsbugsandmorebugs:cream_mineral_sediment",
+    "bugsbugsandmorebugs:ochre_mineral_sediment",
+    "bugsbugsandmorebugs:rust_mineral_sediment"
   ]
 }

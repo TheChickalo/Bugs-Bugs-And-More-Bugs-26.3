@@ -61,10 +61,10 @@ public class CaveCentipedeEntity extends AbstractPredator {
     @Override protected boolean usesSchistTierBonus() { return false; }
 
     @Override
-    protected PathNavigation createNavigation(Level level) { return new WallClimberNavigation(this, level); }
+    protected PathNavigation createNavigation(Level level) { return super.createNavigation(level); }
 
     @Override
-    public boolean onClimbable() { return horizontalCollision && !isBusy(); }
+    public boolean onClimbable() { return false; }
 
     @Override
     protected void registerGoals() {

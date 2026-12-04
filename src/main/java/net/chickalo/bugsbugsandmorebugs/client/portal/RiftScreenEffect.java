@@ -10,11 +10,13 @@ import com.mojang.renderpearl.api.commands.CommandEncoder;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.textures.FilterMode;
 import com.mojang.renderpearl.api.textures.GpuTexture;
+import com.mojang.renderpearl.api.textures.GpuTextureView;
 import net.chickalo.bugsbugsandmorebugs.BugsBugsAndMoreBugs;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MappableRingBuffer;
+import org.joml.Matrix4f;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
@@ -36,8 +38,8 @@ import java.util.Optional;
  */
 @Environment(EnvType.CLIENT)
 public final class RiftScreenEffect {
-    /** std140: three vec4. */
-    private static final int UBO_SIZE = 48;
+    /** std140: four vec4 + mat4. */
+    private static final int UBO_SIZE = 4 * 16 + 64;
 
     private static @Nullable TextureTarget copy;
     private static @Nullable MappableRingBuffer ubo;
@@ -58,12 +60,18 @@ public final class RiftScreenEffect {
             encoder.copyTextureToTexture(source, copy.getColorTexture(), 0, 0, 0, 0, 0, main.width, main.height);
 
             float[] focus = RiftEffects.focus(mc);
+            // Impact pulse: needs depth to place the wavefront on the landscape.
+            GpuTextureView depth = main.getDepthTextureView();
+            float pulseAge = depth == null ? -1.0F : RiftEffects.pulseAge(pt);
+            Matrix4f inverseViewProj = mc.gameRenderer.mainCamera().getViewRotationProjectionMatrix(new Matrix4f()).invert();
             float seconds = (mc.level.getGameTime() % 24000L + pt) / 20.0F;
             try (GpuBufferSlice.MappedView view = ubo.currentBuffer().map(false, true)) {
                 Std140Builder.intoBuffer(view.data())
                         .putVec4(RiftEffects.chroma(pt), RiftEffects.glitch(), RiftEffects.edge(pt), RiftEffects.transition(pt))
                         .putVec4(seconds, RiftEffects.glitchSeed(), RiftVisualConfig.reducedMotion ? 1.0F : 0.0F, RiftEffects.glitchZone(pt))
-                        .putVec4(focus[0], focus[1], focus[2], focus[3]);
+                        .putVec4(focus[0], focus[1], focus[2], focus[3])
+                        .putVec4(pulseAge, RiftVisualConfig.impactFrames ? 1.0F : 0.0F, Math.min(1.0F, RiftVisualConfig.intensity), 0.0F)
+                        .putMat4f(inverseViewProj);
             }
 
             try (RenderPass pass = encoder.createRenderPass(() -> "Elsewhere rift screen", main.getColorTextureView(), Optional.empty())) {
@@ -71,6 +79,9 @@ public final class RiftScreenEffect {
                 RenderSystem.bindDefaultUniforms(pass);
                 pass.setUniform("RiftScreen", ubo.currentBuffer());
                 pass.setUniform("InSampler", copy.getColorTextureView(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR));
+                // Depth is only read when a pulse runs; otherwise any valid view satisfies the layout.
+                pass.setUniform("DepthSampler", depth != null ? depth : copy.getColorTextureView(),
+                        RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST));
                 pass.draw(3, 1, 0, 0);
             }
             ubo.rotate();

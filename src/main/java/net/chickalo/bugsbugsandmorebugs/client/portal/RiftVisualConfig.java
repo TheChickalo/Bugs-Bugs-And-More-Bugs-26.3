@@ -30,8 +30,12 @@ public final class RiftVisualConfig {
     public static float particleDensity = 1.0F;
     /** Screen-effect strength multiplier, 0 to 1.5. */
     public static float intensity = 1.0F;
-    /** Keeps the look, slows all motion, removes glitches and screen distortion wobble. */
+    /** Keeps the look, slows all motion, removes glitches, wobble and impact pulses. */
     public static boolean reducedMotion = false;
+    /** While touching a portal: pulses that drain colour and sweep speckles and outlines outward. */
+    public static boolean impactPulse = true;
+    /** The single stark black-and-white frame at the start of each pulse. */
+    public static boolean impactFrames = false;
 
     private static final String FILE = BugsBugsAndMoreBugs.MOD_ID + "-elsewhere-portal.properties";
 
@@ -61,6 +65,8 @@ public final class RiftVisualConfig {
         particleDensity = clamp(num(p, "particleDensity", particleDensity), 0.0F, 2.0F);
         intensity = clamp(num(p, "intensity", intensity), 0.0F, 1.5F);
         reducedMotion = bool(p, "reducedMotion", reducedMotion);
+        impactPulse = bool(p, "impactPulse", impactPulse);
+        impactFrames = bool(p, "impactFrames", impactFrames);
     }
 
     public static void save() {
@@ -85,6 +91,8 @@ public final class RiftVisualConfig {
         m.put("particleDensity", Float.toString(particleDensity));
         m.put("intensity", Float.toString(intensity));
         m.put("reducedMotion", Boolean.toString(reducedMotion));
+        m.put("impactPulse", Boolean.toString(impactPulse));
+        m.put("impactFrames", Boolean.toString(impactFrames));
         return m;
     }
 
@@ -99,6 +107,8 @@ public final class RiftVisualConfig {
                 case "particleDensity" -> particleDensity = clamp(Float.parseFloat(value), 0.0F, 2.0F);
                 case "intensity" -> intensity = clamp(Float.parseFloat(value), 0.0F, 1.5F);
                 case "reducedMotion" -> reducedMotion = parseBool(value);
+                case "impactPulse" -> impactPulse = parseBool(value);
+                case "impactFrames" -> impactFrames = parseBool(value);
                 default -> {
                     return false;
                 }
@@ -108,6 +118,10 @@ public final class RiftVisualConfig {
         }
         save();
         return true;
+    }
+
+    public static boolean pulseActive() {
+        return impactPulse && !reducedMotion;
     }
 
     public static boolean glitchesActive() {

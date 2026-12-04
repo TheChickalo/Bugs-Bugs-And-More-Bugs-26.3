@@ -1,67 +1,515 @@
 {
   "variants": {
-    "facing=north,active=true,approach_only=true": {
-      "model": "bugsbugsandmorebugs:block/filament_vane_active",
-      "y": 0
-    },
-    "facing=north,active=true,approach_only=false": {
-      "model": "bugsbugsandmorebugs:block/filament_vane_active",
-      "y": 0
-    },
-    "facing=north,active=false,approach_only=true": {
+    "facing=north,power=0,approach_only=true": {
       "model": "bugsbugsandmorebugs:block/filament_vane_idle",
       "y": 0
     },
-    "facing=north,active=false,approach_only=false": {
+    "facing=north,power=0,approach_only=false": {
       "model": "bugsbugsandmorebugs:block/filament_vane_idle",
       "y": 0
     },
-    "facing=east,active=true,approach_only=true": {
+    "facing=north,power=1,approach_only=true": {
       "model": "bugsbugsandmorebugs:block/filament_vane_active",
-      "y": 90
+      "y": 0
     },
-    "facing=east,active=true,approach_only=false": {
+    "facing=north,power=1,approach_only=false": {
       "model": "bugsbugsandmorebugs:block/filament_vane_active",
-      "y": 90
+      "y": 0
     },
-    "facing=east,active=false,approach_only=true": {
+    "facing=north,power=2,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=north,power=2,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=north,power=3,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=north,power=3,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=north,power=4,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=north,power=4,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=north,power=5,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=north,power=5,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=north,power=6,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=north,power=6,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=north,power=7,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=north,power=7,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=north,power=8,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=north,power=8,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=north,power=9,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=north,power=9,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=north,power=10,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=north,power=10,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=north,power=11,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=north,power=11,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=north,power=12,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=north,power=12,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=north,power=13,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=north,power=13,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=north,power=14,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=north,power=14,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=north,power=15,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=north,power=15,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=east,power=0,approach_only=true": {
       "model": "bugsbugsandmorebugs:block/filament_vane_idle",
       "y": 90
     },
-    "facing=east,active=false,approach_only=false": {
+    "facing=east,power=0,approach_only=false": {
       "model": "bugsbugsandmorebugs:block/filament_vane_idle",
       "y": 90
     },
-    "facing=south,active=true,approach_only=true": {
+    "facing=east,power=1,approach_only=true": {
       "model": "bugsbugsandmorebugs:block/filament_vane_active",
-      "y": 180
+      "y": 90
     },
-    "facing=south,active=true,approach_only=false": {
+    "facing=east,power=1,approach_only=false": {
       "model": "bugsbugsandmorebugs:block/filament_vane_active",
-      "y": 180
+      "y": 90
     },
-    "facing=south,active=false,approach_only=true": {
+    "facing=east,power=2,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=east,power=2,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=east,power=3,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=east,power=3,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=east,power=4,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=east,power=4,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=east,power=5,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=east,power=5,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=east,power=6,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=east,power=6,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=east,power=7,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=east,power=7,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=east,power=8,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=east,power=8,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=east,power=9,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=east,power=9,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=east,power=10,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=east,power=10,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=east,power=11,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=east,power=11,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=east,power=12,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=east,power=12,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=east,power=13,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=east,power=13,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=east,power=14,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=east,power=14,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=east,power=15,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=east,power=15,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=south,power=0,approach_only=true": {
       "model": "bugsbugsandmorebugs:block/filament_vane_idle",
       "y": 180
     },
-    "facing=south,active=false,approach_only=false": {
+    "facing=south,power=0,approach_only=false": {
       "model": "bugsbugsandmorebugs:block/filament_vane_idle",
       "y": 180
     },
-    "facing=west,active=true,approach_only=true": {
+    "facing=south,power=1,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,power=1,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,power=2,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,power=2,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,power=3,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,power=3,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,power=4,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,power=4,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,power=5,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,power=5,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,power=6,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,power=6,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,power=7,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,power=7,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,power=8,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,power=8,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,power=9,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,power=9,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,power=10,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,power=10,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,power=11,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,power=11,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,power=12,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,power=12,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,power=13,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,power=13,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,power=14,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,power=14,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,power=15,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,power=15,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=west,power=0,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_idle",
+      "y": 270
+    },
+    "facing=west,power=0,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_idle",
+      "y": 270
+    },
+    "facing=west,power=1,approach_only=true": {
       "model": "bugsbugsandmorebugs:block/filament_vane_active",
       "y": 270
     },
-    "facing=west,active=true,approach_only=false": {
+    "facing=west,power=1,approach_only=false": {
       "model": "bugsbugsandmorebugs:block/filament_vane_active",
       "y": 270
     },
-    "facing=west,active=false,approach_only=true": {
-      "model": "bugsbugsandmorebugs:block/filament_vane_idle",
+    "facing=west,power=2,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
       "y": 270
     },
-    "facing=west,active=false,approach_only=false": {
-      "model": "bugsbugsandmorebugs:block/filament_vane_idle",
+    "facing=west,power=2,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 270
+    },
+    "facing=west,power=3,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 270
+    },
+    "facing=west,power=3,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 270
+    },
+    "facing=west,power=4,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 270
+    },
+    "facing=west,power=4,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 270
+    },
+    "facing=west,power=5,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 270
+    },
+    "facing=west,power=5,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 270
+    },
+    "facing=west,power=6,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 270
+    },
+    "facing=west,power=6,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 270
+    },
+    "facing=west,power=7,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 270
+    },
+    "facing=west,power=7,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 270
+    },
+    "facing=west,power=8,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 270
+    },
+    "facing=west,power=8,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 270
+    },
+    "facing=west,power=9,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 270
+    },
+    "facing=west,power=9,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 270
+    },
+    "facing=west,power=10,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 270
+    },
+    "facing=west,power=10,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 270
+    },
+    "facing=west,power=11,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 270
+    },
+    "facing=west,power=11,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 270
+    },
+    "facing=west,power=12,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 270
+    },
+    "facing=west,power=12,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 270
+    },
+    "facing=west,power=13,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 270
+    },
+    "facing=west,power=13,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 270
+    },
+    "facing=west,power=14,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 270
+    },
+    "facing=west,power=14,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 270
+    },
+    "facing=west,power=15,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 270
+    },
+    "facing=west,power=15,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
       "y": 270
     }
   }

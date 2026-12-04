@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "hanging=false": {
       "model": "bugsbugsandmorebugs:block/glowworm_lantern"
+    },
+    "hanging=true": {
+      "model": "bugsbugsandmorebugs:block/glowworm_lantern_hanging"
     }
   }
 }

@@ -26,17 +26,17 @@ public final class AntlionAnimations {
     static AnimationDefinition clipRest() {
         return AnimationDefinition.Builder.withLength(4.0F).looping()
             .addAnimation("forewing_r", new AnimationChannel(AnimationChannel.Targets.ROTATION,
-                new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, -84.0F, 8.0F), AnimationChannel.Interpolations.CATMULLROM),
-                new Keyframe(4.0F, KeyframeAnimations.degreeVec(0.0F, -84.0F, 8.0F), AnimationChannel.Interpolations.CATMULLROM)))
+                new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, -76.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(4.0F, KeyframeAnimations.degreeVec(0.0F, -76.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("forewing_l", new AnimationChannel(AnimationChannel.Targets.ROTATION,
-                new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 84.0F, -8.0F), AnimationChannel.Interpolations.CATMULLROM),
-                new Keyframe(4.0F, KeyframeAnimations.degreeVec(0.0F, 84.0F, -8.0F), AnimationChannel.Interpolations.CATMULLROM)))
+                new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 76.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(4.0F, KeyframeAnimations.degreeVec(0.0F, 76.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("hindwing_r", new AnimationChannel(AnimationChannel.Targets.ROTATION,
-                new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, -84.0F, 8.0F), AnimationChannel.Interpolations.CATMULLROM),
-                new Keyframe(4.0F, KeyframeAnimations.degreeVec(0.0F, -84.0F, 8.0F), AnimationChannel.Interpolations.CATMULLROM)))
+                new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, -86.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(4.0F, KeyframeAnimations.degreeVec(0.0F, -86.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("hindwing_l", new AnimationChannel(AnimationChannel.Targets.ROTATION,
-                new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 84.0F, -8.0F), AnimationChannel.Interpolations.CATMULLROM),
-                new Keyframe(4.0F, KeyframeAnimations.degreeVec(0.0F, 84.0F, -8.0F), AnimationChannel.Interpolations.CATMULLROM)))
+                new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 86.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(4.0F, KeyframeAnimations.degreeVec(0.0F, 86.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("abdomen", new AnimationChannel(AnimationChannel.Targets.ROTATION,
                 new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(1.0F, KeyframeAnimations.degreeVec(-1.5F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
@@ -166,17 +166,17 @@ public final class AntlionAnimations {
                 new Keyframe(0.225F, KeyframeAnimations.degreeVec(0.0F, -6.0F, -34.0F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.3F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("hindwing_r", new AnimationChannel(AnimationChannel.Targets.ROTATION,
-                new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, -6.0F, -34.0F), AnimationChannel.Interpolations.CATMULLROM),
-                new Keyframe(0.075F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-                new Keyframe(0.15F, KeyframeAnimations.degreeVec(0.0F, 6.0F, 34.0F), AnimationChannel.Interpolations.CATMULLROM),
-                new Keyframe(0.225F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-                new Keyframe(0.3F, KeyframeAnimations.degreeVec(0.0F, -6.0F, -34.0F), AnimationChannel.Interpolations.CATMULLROM)))
+                new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, -12.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.075F, KeyframeAnimations.degreeVec(0.0F, -6.0F, -30.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.15F, KeyframeAnimations.degreeVec(0.0F, -12.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.225F, KeyframeAnimations.degreeVec(0.0F, -18.0F, 30.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.3F, KeyframeAnimations.degreeVec(0.0F, -12.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("hindwing_l", new AnimationChannel(AnimationChannel.Targets.ROTATION,
-                new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 6.0F, 34.0F), AnimationChannel.Interpolations.CATMULLROM),
-                new Keyframe(0.075F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-                new Keyframe(0.15F, KeyframeAnimations.degreeVec(0.0F, -6.0F, -34.0F), AnimationChannel.Interpolations.CATMULLROM),
-                new Keyframe(0.225F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-                new Keyframe(0.3F, KeyframeAnimations.degreeVec(0.0F, 6.0F, 34.0F), AnimationChannel.Interpolations.CATMULLROM)))
+                new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 12.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.075F, KeyframeAnimations.degreeVec(0.0F, 6.0F, 30.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.15F, KeyframeAnimations.degreeVec(0.0F, 12.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.225F, KeyframeAnimations.degreeVec(0.0F, 18.0F, -30.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.3F, KeyframeAnimations.degreeVec(0.0F, 12.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("abdomen", new AnimationChannel(AnimationChannel.Targets.ROTATION,
                 new Keyframe(0.0F, KeyframeAnimations.degreeVec(-6.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.075F, KeyframeAnimations.degreeVec(-9.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),

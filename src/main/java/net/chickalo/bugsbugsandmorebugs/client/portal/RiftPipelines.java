@@ -64,6 +64,7 @@ public final class RiftPipelines {
                     .withFragmentShader(id("post/elsewhere_screen"))
                     .withBindGroupLayout(BindGroupLayout.builder()
                             .withUniform("InSampler", UniformType.COMBINED_IMAGE_SAMPLER)
+                            .withUniform("DepthSampler", UniformType.COMBINED_IMAGE_SAMPLER)
                             .withUniform("RiftScreen", UniformType.UNIFORM_BUFFER)
                             .build())
                     .withColorTargetState(ColorTargetState.DEFAULT)

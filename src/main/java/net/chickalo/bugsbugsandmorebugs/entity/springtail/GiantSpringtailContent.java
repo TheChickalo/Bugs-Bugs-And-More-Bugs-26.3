@@ -36,6 +36,6 @@ public final class GiantSpringtailContent {
         FabricDefaultAttributeRegistry.register(ENTITY, GiantSpringtailEntity.createAttributes());
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(out -> out.accept(SPAWN_EGG));
         SpawnPlacements.register(ENTITY, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, GiantSpringtailEntity::canSpawn);
-        BiomeModifications.addSpawn(BiomeSelectors.tag(UndergroundTags.SPRINGTAIL_HABITAT), MobCategory.AMBIENT, ENTITY, 12, 2, 4);
+        BiomeModifications.addSpawn(BiomeSelectors.tag(UndergroundTags.SPRINGTAIL_HABITAT), MobCategory.AMBIENT, ENTITY, 20, 2, 4);
     }
 }

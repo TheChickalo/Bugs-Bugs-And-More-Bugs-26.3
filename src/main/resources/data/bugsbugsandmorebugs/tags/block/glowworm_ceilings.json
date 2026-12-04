@@ -28,6 +28,7 @@
     {
       "id": "bugsbugsandmorebugs:serpentinite",
       "required": false
-    }
+    },
+    "bugsbugsandmorebugs:amber_bearing_rhyolite"
   ]
 }

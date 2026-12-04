@@ -1,9 +1,7 @@
 {
   "replace": false,
   "values": [
-    {
-      "id": "bugsbugsandmorebugs:glowworm_caverns",
-      "required": false
-    }
+    "bugsbugsandmorebugs:glowworm_caverns",
+    "bugsbugsandmorebugs:thermal_fissures"
   ]
 }

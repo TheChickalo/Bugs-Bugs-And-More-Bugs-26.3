@@ -25,7 +25,9 @@
     [],
     [],
     [],
-    [],
+    [
+      "bugsbugsandmorebugs:upper_ordinary_placed"
+    ],
     [
       "bugsbugsandmorebugs:lava_cleanup_placed"
     ]

@@ -1,21 +1,10 @@
 {
   "replace": false,
   "values": [
-    {
-      "id": "bugsbugsandmorebugs:limestone_terraces",
-      "required": false
-    },
-    {
-      "id": "bugsbugsandmorebugs:rooted_hollows",
-      "required": false
-    },
-    {
-      "id": "bugsbugsandmorebugs:drowned_roots",
-      "required": false
-    },
-    {
-      "id": "bugsbugsandmorebugs:stillwater_caverns",
-      "required": false
-    }
+    "bugsbugsandmorebugs:limestone_terraces",
+    "bugsbugsandmorebugs:rooted_hollows",
+    "bugsbugsandmorebugs:drowned_roots",
+    "bugsbugsandmorebugs:stillwater_caverns",
+    "bugsbugsandmorebugs:lantern_meadows"
   ]
 }

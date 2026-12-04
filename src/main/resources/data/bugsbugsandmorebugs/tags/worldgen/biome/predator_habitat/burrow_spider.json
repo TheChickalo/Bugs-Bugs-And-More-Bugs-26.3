@@ -2,13 +2,8 @@
   "replace": false,
   "values": [
     "bugsbugsandmorebugs:rooted_hollows",
-    {
-      "id": "bugsbugsandmorebugs:drowned_roots",
-      "required": false
-    },
-    {
-      "id": "bugsbugsandmorebugs:schist_caverns",
-      "required": false
-    }
+    "bugsbugsandmorebugs:fungal_grotto",
+    "bugsbugsandmorebugs:drowned_roots",
+    "bugsbugsandmorebugs:schist_caverns"
   ]
 }

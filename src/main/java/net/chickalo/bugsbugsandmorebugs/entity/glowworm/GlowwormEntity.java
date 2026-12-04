@@ -68,7 +68,7 @@ public class GlowwormEntity extends PathfinderMob {
         super(type, level);
         this.growthTicks = UndergroundTuning.GLOWWORM_SILK_MIN
                 + random.nextInt(UndergroundTuning.GLOWWORM_SILK_MAX - UndergroundTuning.GLOWWORM_SILK_MIN + 1);
-        this.setNoGravity(true);
+        this.setNoGravity(false);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -97,7 +97,17 @@ public class GlowwormEntity extends PathfinderMob {
     }
 
     public boolean isResting() { return entityData.get(RESTING); }
-    public void setResting(boolean resting) { entityData.set(RESTING, resting); }
+    public void setResting(boolean resting) {
+        if (isResting() != resting) targetPosition = null;
+        entityData.set(RESTING, resting);
+        setNoGravity(resting);
+        if (poseHoldTicks == 0 && (animPose() == GlowwormPose.CRAWL || animPose() == GlowwormPose.HANGING_IDLE)) pose(basePose());
+    }
+
+    private boolean hasCeiling(BlockPos pos) {
+        BlockState above = level().getBlockState(pos.above());
+        return above.is(UndergroundTags.GLOWWORM_CEILINGS) || above.is(ModBlocks.GLOWWORM_THREADS);
+    }
 
     /** Renderer contract: whether the glowworm is hanging/attached to its ceiling (vs. crawling/flying free). */
     public boolean isAttached() { return isResting(); }
@@ -116,6 +126,11 @@ public class GlowwormEntity extends PathfinderMob {
 
     @Override
     public void tick() {
+        if (!level().isClientSide() && isResting() && !hasCeiling(blockPosition())) {
+            setResting(false);
+            if (animPose() == GlowwormPose.HANGING_IDLE) pose(GlowwormPose.CRAWL);
+        }
+        setNoGravity(isResting());
         super.tick();
         if (level().isClientSide()) {
             GlowwormPose p = animPose();
@@ -136,9 +151,8 @@ public class GlowwormEntity extends PathfinderMob {
         }
         if (isResting()) {
             setDeltaMovement(Vec3.ZERO);
-            setPosRaw(getX(), Mth.floor(getY()) + 1.0 - getBbHeight(), getZ());
-        } else {
-            setDeltaMovement(getDeltaMovement().multiply(1.0, 0.6, 1.0));
+            double y = Mth.floor(getY()) + 1.0 - getBbHeight();
+            if (Math.abs(getY() - y) > 0.001) setPos(getX(), y, getZ());
         }
     }
 
@@ -150,7 +164,6 @@ public class GlowwormEntity extends PathfinderMob {
         LivingEntity threat = findNearbyThreat(level);
         if (threat != null && animPose() != GlowwormPose.RETREAT && animPose() != GlowwormPose.HIDDEN) {
             threatPosition = threat.blockPosition();
-            setResting(false);
             setPose(GlowwormPose.RETREAT);
             hideTicks = UndergroundTuning.GLOWWORM_HIDE_MIN
                     + random.nextInt(UndergroundTuning.GLOWWORM_HIDE_MAX - UndergroundTuning.GLOWWORM_HIDE_MIN + 1);
@@ -170,7 +183,7 @@ public class GlowwormEntity extends PathfinderMob {
         if (isResting()) {
             tickResting(level, pos);
         } else {
-            tickFlying(level, pos);
+            tickGroundCrawl(level, pos);
         }
     }
 
@@ -182,18 +195,13 @@ public class GlowwormEntity extends PathfinderMob {
     }
 
     private void fleeTowardRefuge(ServerLevel level, BlockPos pos) {
-        if (threatPosition == null) return;
+        if (isResting() || threatPosition == null || !onGround()) return;
         double dx = pos.getX() - threatPosition.getX();
         double dz = pos.getZ() - threatPosition.getZ();
         double len = Math.max(1.0, Math.sqrt(dx * dx + dz * dz));
-        Vec3 away = new Vec3(dx / len, 0.4, dz / len).scale(0.12);
-        Vec3 movement = getDeltaMovement().add(away.subtract(getDeltaMovement()).scale(0.2));
+        Vec3 movement = new Vec3(dx / len * 0.055, getDeltaMovement().y, dz / len * 0.055);
         setDeltaMovement(movement);
         steerTowardMovement(movement);
-        if (hideTicks <= 1 && level.getBlockState(pos.above()).is(UndergroundTags.GLOWWORM_CEILINGS)
-                && level.getMaxLocalRawBrightness(pos) <= UndergroundTuning.GLOWWORM_MAX_BLOCK_LIGHT) {
-            setResting(true);
-        }
     }
 
     private void tickResting(ServerLevel level, BlockPos pos) {
@@ -203,7 +211,9 @@ public class GlowwormEntity extends PathfinderMob {
             setResting(false);
             return;
         }
-        if (random.nextInt(200) == 0) yHeadRot = random.nextInt(360);
+        if (fedTicks <= 0 && animPose() == GlowwormPose.HANGING_IDLE) {
+            crawlUnderCeiling(level, pos);
+        }
         if (fedTicks <= 0) return; // growth is gated on being fed (Revision 2 #9): no free duplication loop
         if (growthTicks > 0) { growthTicks--; return; }
         if (growThreadsChain(level, pos)) {
@@ -212,6 +222,30 @@ public class GlowwormEntity extends PathfinderMob {
         }
         growthTicks = UndergroundTuning.GLOWWORM_SILK_MIN
                 + random.nextInt(UndergroundTuning.GLOWWORM_SILK_MAX - UndergroundTuning.GLOWWORM_SILK_MIN + 1);
+    }
+
+    private void crawlUnderCeiling(ServerLevel level, BlockPos pos) {
+        if (targetPosition == null) {
+            if (random.nextInt(100) != 0) return;
+            int axis = random.nextInt(4);
+            BlockPos next = pos.offset(axis == 0 ? 1 : axis == 1 ? -1 : 0, 0,
+                    axis == 2 ? 1 : axis == 3 ? -1 : 0);
+            if (!level.isEmptyBlock(next) || !hasCeiling(next)) return;
+            targetPosition = next;
+        }
+        if (!level.isEmptyBlock(targetPosition) || !hasCeiling(targetPosition)) {
+            targetPosition = null;
+            return;
+        }
+        Vec3 d = new Vec3(targetPosition.getX() + 0.5 - getX(), 0,
+                targetPosition.getZ() + 0.5 - getZ());
+        if (d.lengthSqr() < 0.003) { targetPosition = null; return; }
+        Vec3 step = d.normalize().scale(0.025);
+        BlockPos next = BlockPos.containing(getX() + step.x, getY(), getZ() + step.z);
+        if (!level.isEmptyBlock(next) || !hasCeiling(next)) { targetPosition = null; return; }
+        move(net.minecraft.world.entity.MoverType.SELF, step);
+        steerTowardMovement(step);
+        if (horizontalCollision) targetPosition = null;
     }
 
     private boolean growThreadsChain(ServerLevel level, BlockPos pos) {
@@ -231,33 +265,31 @@ public class GlowwormEntity extends PathfinderMob {
         return true;
     }
 
-    private void tickFlying(ServerLevel level, BlockPos pos) {
-        BlockPos above = pos.above();
-        if (targetPosition != null && (!level.isEmptyBlock(targetPosition) || targetPosition.getY() <= level.getMinY())) {
-            targetPosition = null;
-        }
-        if (targetPosition == null || random.nextInt(30) == 0 || targetPosition.closerToCenterThan(position(), 2.0)) {
-            targetPosition = BlockPos.containing(getX() + random.nextInt(7) - random.nextInt(7),
-                    getY() + random.nextInt(6) - 2.0, getZ() + random.nextInt(7) - random.nextInt(7));
-        }
-        double dx = targetPosition.getX() + 0.5 - getX();
-        double dy = targetPosition.getY() + 0.1 - getY();
-        double dz = targetPosition.getZ() + 0.5 - getZ();
-        Vec3 movement = getDeltaMovement();
-        Vec3 newMovement = movement.add((Math.signum(dx) * 0.5 - movement.x) * 0.1,
-                (Math.signum(dy) * 0.7 - movement.y) * 0.1, (Math.signum(dz) * 0.5 - movement.z) * 0.1);
-        setDeltaMovement(newMovement);
-        steerTowardMovement(newMovement);
-        if (random.nextInt(100) == 0 && level.getBlockState(above).is(UndergroundTags.GLOWWORM_CEILINGS)
+    private void tickGroundCrawl(ServerLevel level, BlockPos pos) {
+        if (hasCeiling(pos) && level.isEmptyBlock(pos)
                 && level.getMaxLocalRawBrightness(pos) <= UndergroundTuning.GLOWWORM_MAX_BLOCK_LIGHT) {
             setResting(true);
+            if (poseHoldTicks == 0) pose(basePose());
+            return;
         }
+        if (!onGround()) return;
+        if (targetPosition == null || random.nextInt(80) == 0
+                || targetPosition.closerToCenterThan(position(), 0.35)
+                || !level.isEmptyBlock(targetPosition)) {
+            targetPosition = pos.offset(random.nextInt(5) - 2, 0, random.nextInt(5) - 2);
+        }
+        double dx = targetPosition.getX() + 0.5 - getX();
+        double dz = targetPosition.getZ() + 0.5 - getZ();
+        double len = Math.max(0.2, Math.sqrt(dx * dx + dz * dz));
+        Vec3 movement = new Vec3(dx / len * 0.035, getDeltaMovement().y, dz / len * 0.035);
+        setDeltaMovement(movement);
+        steerTowardMovement(movement);
     }
 
     private void steerTowardMovement(Vec3 movement) {
         float yRotDeg = (float) (Mth.atan2(movement.z, movement.x) * 180.0F / Math.PI) - 90.0F;
         setYRot(getYRot() + Mth.wrapDegrees(yRotDeg - getYRot()));
-        zza = 0.5F;
+        zza = 0.0F;
     }
 
     @Override
@@ -295,7 +327,6 @@ public class GlowwormEntity extends PathfinderMob {
             if (level() instanceof ServerLevel) {
                 if (!player.isCreative()) stack.shrink(1);
                 fedTicks = UndergroundTuning.GLOWWORM_FED_DURATION;
-                setResting(false);
                 setPose(GlowwormPose.FEED);
             }
             return InteractionResult.SUCCESS;
@@ -333,7 +364,7 @@ public class GlowwormEntity extends PathfinderMob {
             int nearby = level.getLevel().getEntitiesOfClass(GlowwormEntity.class, area).size();
             if (nearby >= UndergroundTuning.GLOWWORM_LOCAL_CAP) return false;
         }
-        return Mob.checkMobSpawnRules(type, level, reason, pos, random);
+        return level.noCollision(type.getSpawnAABB(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5));
     }
 
     private static boolean nearWater(ServerLevelAccessor level, BlockPos pos) {

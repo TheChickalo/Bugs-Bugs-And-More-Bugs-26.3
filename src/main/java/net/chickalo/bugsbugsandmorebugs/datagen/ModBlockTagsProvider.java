@@ -16,6 +16,29 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
+        // BBMB Round 2B mining tags
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.id("schist_spire")));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.id("schist_fragments")));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.id("pale_mineral_crust")));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.id("green_mineral_crust")));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.id("rust_mineral_crust")));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.id("geothermal_vent")));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.id("amber_nodule")));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.id("amber_bearing_rhyolite")));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.id("fossil_impression")));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.id("fossil_impression_rare")));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.id("myrmid_geode_crystal_0")));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.id("myrmid_geode_crystal_1")));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.id("myrmid_geode_crystal_2")));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.id("myrmid_geode_lining")));
+        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.id("cream_mineral_sediment")));
+        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.id("ochre_mineral_sediment")));
+        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.id("rust_mineral_sediment")));
+        tag(BlockTags.MINEABLE_WITH_AXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.id("submerged_roots")));
+        tag(BlockTags.MINEABLE_WITH_AXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.id("exposed_submerged_roots")));
+        tag(BlockTags.MINEABLE_WITH_AXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.id("pale_fungus_cap")));
+        tag(BlockTags.MINEABLE_WITH_AXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.id("pale_fungus_stem")));
+
         // BBMB underground wildlife mining tags
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.Identifier.fromNamespaceAndPath("bugsbugsandmorebugs", "chitin_tiles")));
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.Identifier.fromNamespaceAndPath("bugsbugsandmorebugs", "chitin_tile_slab")));

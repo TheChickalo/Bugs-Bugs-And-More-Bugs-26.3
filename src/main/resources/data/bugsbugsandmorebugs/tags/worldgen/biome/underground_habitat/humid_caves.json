@@ -1,33 +1,12 @@
 {
   "replace": false,
   "values": [
-    {
-      "id": "bugsbugsandmorebugs:rooted_hollows",
-      "required": false
-    },
-    {
-      "id": "bugsbugsandmorebugs:fungal_grotto",
-      "required": false
-    },
-    {
-      "id": "bugsbugsandmorebugs:drowned_roots",
-      "required": false
-    },
-    {
-      "id": "bugsbugsandmorebugs:stillwater_caverns",
-      "required": false
-    },
-    {
-      "id": "bugsbugsandmorebugs:glowworm_caverns",
-      "required": false
-    },
-    {
-      "id": "bugsbugsandmorebugs:limestone_terraces",
-      "required": false
-    },
-    {
-      "id": "bugsbugsandmorebugs:lantern_meadows",
-      "required": false
-    }
+    "bugsbugsandmorebugs:rooted_hollows",
+    "bugsbugsandmorebugs:fungal_grotto",
+    "bugsbugsandmorebugs:drowned_roots",
+    "bugsbugsandmorebugs:stillwater_caverns",
+    "bugsbugsandmorebugs:glowworm_caverns",
+    "bugsbugsandmorebugs:limestone_terraces",
+    "bugsbugsandmorebugs:lantern_meadows"
   ]
 }

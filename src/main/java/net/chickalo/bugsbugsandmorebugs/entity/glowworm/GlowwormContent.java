@@ -36,7 +36,7 @@ public final class GlowwormContent {
         FabricDefaultAttributeRegistry.register(ENTITY, GlowwormEntity.createAttributes());
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(out -> out.accept(SPAWN_EGG));
         SpawnPlacements.register(ENTITY, SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, GlowwormEntity::canSpawn);
-        BiomeModifications.addSpawn(BiomeSelectors.tag(UndergroundTags.GLOWWORM_STRONGHOLD), MobCategory.AMBIENT, ENTITY, 30, 3, 6);
-        BiomeModifications.addSpawn(BiomeSelectors.tag(UndergroundTags.GLOWWORM_HABITAT), MobCategory.AMBIENT, ENTITY, 5, 2, 4);
+        BiomeModifications.addSpawn(BiomeSelectors.tag(UndergroundTags.GLOWWORM_STRONGHOLD), MobCategory.AMBIENT, ENTITY, 40, 2, 5);
+        BiomeModifications.addSpawn(BiomeSelectors.tag(UndergroundTags.GLOWWORM_HABITAT), MobCategory.AMBIENT, ENTITY, 12, 1, 3);
     }
 }

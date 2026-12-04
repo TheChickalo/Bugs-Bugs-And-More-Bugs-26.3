@@ -38,22 +38,15 @@
       },
       "right": {
         "type": "minecraft:range_choice",
-        "input": "bugsbugsandmorebugs:cave_profile_climate",
-        "min_inclusive": 0.99,
-        "max_exclusive": 1.01,
+        "input": "bugsbugsandmorebugs:cave_region_channel",
+        "min_inclusive": 1.015,
+        "max_exclusive": 1.025,
         "when_in_range": {
           "type": "minecraft:range_choice",
-          "input": "bugsbugsandmorebugs:cave_humidity",
-          "min_inclusive": -0.32,
-          "max_exclusive": 0.02,
-          "when_in_range": {
-            "type": "minecraft:range_choice",
-            "input": "bugsbugsandmorebugs:cave_profile_limestone",
-            "min_inclusive": -10,
-            "max_exclusive": 0,
-            "when_in_range": 4,
-            "when_out_of_range": -6
-          },
+          "input": "bugsbugsandmorebugs:cave_profile_limestone",
+          "min_inclusive": -10,
+          "max_exclusive": 0,
+          "when_in_range": 4,
           "when_out_of_range": -6
         },
         "when_out_of_range": -6
@@ -231,7 +224,7 @@
   "noise_router": {
     "chunk_surface_level": "minecraft:overworld_large_biomes/chunk_surface_level",
     "continents": "minecraft:overworld_large_biomes/continents",
-    "depth": "bugsbugsandmorebugs:cave_profile_climate",
+    "depth": "bugsbugsandmorebugs:cave_region_channel",
     "erosion": "minecraft:overworld_large_biomes/erosion",
     "final_density": {
       "type": "minecraft:max",

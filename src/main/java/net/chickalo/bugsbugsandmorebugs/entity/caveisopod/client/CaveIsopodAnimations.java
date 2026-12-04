@@ -682,8 +682,15 @@ public final class CaveIsopodAnimations {
                 new Keyframe(0.0F, KeyframeAnimations.degreeVec(-8.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.8F, KeyframeAnimations.degreeVec(-8.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("leg_1_left", new AnimationChannel(AnimationChannel.Targets.ROTATION,
-                new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-                new Keyframe(0.8F, KeyframeAnimations.degreeVec(0.0F, 35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
+                new Keyframe(0.000F, KeyframeAnimations.degreeVec(0.0F, 31.663F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.100F, KeyframeAnimations.degreeVec(0.0F, 33.473F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.200F, KeyframeAnimations.degreeVec(0.0F, 12.337F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.300F, KeyframeAnimations.degreeVec(0.0F, 10.527F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.400F, KeyframeAnimations.degreeVec(0.0F, 31.663F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.500F, KeyframeAnimations.degreeVec(0.0F, 33.473F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.600F, KeyframeAnimations.degreeVec(0.0F, 12.337F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.700F, KeyframeAnimations.degreeVec(0.0F, 10.527F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.800F, KeyframeAnimations.degreeVec(0.0F, 31.663F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("leg_1_left_upper", new AnimationChannel(AnimationChannel.Targets.ROTATION,
                 new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 24.702F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.05F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 27.902F), AnimationChannel.Interpolations.CATMULLROM),
@@ -703,8 +710,15 @@ public final class CaveIsopodAnimations {
                 new Keyframe(0.75F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 18.749F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.8F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 24.702F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("leg_1_right", new AnimationChannel(AnimationChannel.Targets.ROTATION,
-                new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, -35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-                new Keyframe(0.8F, KeyframeAnimations.degreeVec(0.0F, -35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
+                new Keyframe(0.000F, KeyframeAnimations.degreeVec(0.0F, -12.337F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.100F, KeyframeAnimations.degreeVec(0.0F, -10.527F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.200F, KeyframeAnimations.degreeVec(0.0F, -31.663F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.300F, KeyframeAnimations.degreeVec(0.0F, -33.473F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.400F, KeyframeAnimations.degreeVec(0.0F, -12.337F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.500F, KeyframeAnimations.degreeVec(0.0F, -10.527F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.600F, KeyframeAnimations.degreeVec(0.0F, -31.663F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.700F, KeyframeAnimations.degreeVec(0.0F, -33.473F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.800F, KeyframeAnimations.degreeVec(0.0F, -12.337F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("leg_1_right_upper", new AnimationChannel(AnimationChannel.Targets.ROTATION,
                 new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -24.702F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.05F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -27.902F), AnimationChannel.Interpolations.CATMULLROM),
@@ -724,8 +738,15 @@ public final class CaveIsopodAnimations {
                 new Keyframe(0.75F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -18.749F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.8F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -24.702F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("leg_2_left", new AnimationChannel(AnimationChannel.Targets.ROTATION,
-                new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-                new Keyframe(0.8F, KeyframeAnimations.degreeVec(0.0F, 35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
+                new Keyframe(0.000F, KeyframeAnimations.degreeVec(0.0F, 36.782F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.100F, KeyframeAnimations.degreeVec(0.0F, 24.550F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.200F, KeyframeAnimations.degreeVec(0.0F, 7.218F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.300F, KeyframeAnimations.degreeVec(0.0F, 19.450F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.400F, KeyframeAnimations.degreeVec(0.0F, 36.782F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.500F, KeyframeAnimations.degreeVec(0.0F, 24.550F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.600F, KeyframeAnimations.degreeVec(0.0F, 7.218F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.700F, KeyframeAnimations.degreeVec(0.0F, 19.450F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.800F, KeyframeAnimations.degreeVec(0.0F, 36.782F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("leg_2_left_upper", new AnimationChannel(AnimationChannel.Targets.ROTATION,
                 new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 27.608F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.05F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 27.128F), AnimationChannel.Interpolations.CATMULLROM),
@@ -745,8 +766,15 @@ public final class CaveIsopodAnimations {
                 new Keyframe(0.75F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 23.632F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.8F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 27.608F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("leg_2_right", new AnimationChannel(AnimationChannel.Targets.ROTATION,
-                new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, -35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-                new Keyframe(0.8F, KeyframeAnimations.degreeVec(0.0F, -35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
+                new Keyframe(0.000F, KeyframeAnimations.degreeVec(0.0F, -7.218F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.100F, KeyframeAnimations.degreeVec(0.0F, -19.450F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.200F, KeyframeAnimations.degreeVec(0.0F, -36.782F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.300F, KeyframeAnimations.degreeVec(0.0F, -24.550F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.400F, KeyframeAnimations.degreeVec(0.0F, -7.218F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.500F, KeyframeAnimations.degreeVec(0.0F, -19.450F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.600F, KeyframeAnimations.degreeVec(0.0F, -36.782F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.700F, KeyframeAnimations.degreeVec(0.0F, -24.550F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.800F, KeyframeAnimations.degreeVec(0.0F, -7.218F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("leg_2_right_upper", new AnimationChannel(AnimationChannel.Targets.ROTATION,
                 new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -27.608F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.05F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -27.128F), AnimationChannel.Interpolations.CATMULLROM),
@@ -766,8 +794,15 @@ public final class CaveIsopodAnimations {
                 new Keyframe(0.75F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -23.632F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.8F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -27.608F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("leg_3_left", new AnimationChannel(AnimationChannel.Targets.ROTATION,
-                new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-                new Keyframe(0.8F, KeyframeAnimations.degreeVec(0.0F, 35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
+                new Keyframe(0.000F, KeyframeAnimations.degreeVec(0.0F, 34.948F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.100F, KeyframeAnimations.degreeVec(0.0F, 14.427F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.200F, KeyframeAnimations.degreeVec(0.0F, 9.052F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.300F, KeyframeAnimations.degreeVec(0.0F, 29.573F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.400F, KeyframeAnimations.degreeVec(0.0F, 34.948F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.500F, KeyframeAnimations.degreeVec(0.0F, 14.427F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.600F, KeyframeAnimations.degreeVec(0.0F, 9.052F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.700F, KeyframeAnimations.degreeVec(0.0F, 29.573F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.800F, KeyframeAnimations.degreeVec(0.0F, 34.948F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("leg_3_left_upper", new AnimationChannel(AnimationChannel.Targets.ROTATION,
                 new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 27.608F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.05F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 23.632F), AnimationChannel.Interpolations.CATMULLROM),
@@ -787,8 +822,15 @@ public final class CaveIsopodAnimations {
                 new Keyframe(0.75F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 27.128F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.8F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 27.608F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("leg_3_right", new AnimationChannel(AnimationChannel.Targets.ROTATION,
-                new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, -35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-                new Keyframe(0.8F, KeyframeAnimations.degreeVec(0.0F, -35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
+                new Keyframe(0.000F, KeyframeAnimations.degreeVec(0.0F, -9.052F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.100F, KeyframeAnimations.degreeVec(0.0F, -29.573F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.200F, KeyframeAnimations.degreeVec(0.0F, -34.948F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.300F, KeyframeAnimations.degreeVec(0.0F, -14.427F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.400F, KeyframeAnimations.degreeVec(0.0F, -9.052F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.500F, KeyframeAnimations.degreeVec(0.0F, -29.573F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.600F, KeyframeAnimations.degreeVec(0.0F, -34.948F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.700F, KeyframeAnimations.degreeVec(0.0F, -14.427F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.800F, KeyframeAnimations.degreeVec(0.0F, -9.052F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("leg_3_right_upper", new AnimationChannel(AnimationChannel.Targets.ROTATION,
                 new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -27.608F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.05F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -23.632F), AnimationChannel.Interpolations.CATMULLROM),
@@ -808,8 +850,15 @@ public final class CaveIsopodAnimations {
                 new Keyframe(0.75F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -27.128F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.8F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -27.608F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("leg_4_left", new AnimationChannel(AnimationChannel.Targets.ROTATION,
-                new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-                new Keyframe(0.8F, KeyframeAnimations.degreeVec(0.0F, 35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
+                new Keyframe(0.000F, KeyframeAnimations.degreeVec(0.0F, 27.025F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.100F, KeyframeAnimations.degreeVec(0.0F, 7.867F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.200F, KeyframeAnimations.degreeVec(0.0F, 16.975F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.300F, KeyframeAnimations.degreeVec(0.0F, 36.133F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.400F, KeyframeAnimations.degreeVec(0.0F, 27.025F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.500F, KeyframeAnimations.degreeVec(0.0F, 7.867F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.600F, KeyframeAnimations.degreeVec(0.0F, 16.975F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.700F, KeyframeAnimations.degreeVec(0.0F, 36.133F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.800F, KeyframeAnimations.degreeVec(0.0F, 27.025F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("leg_4_left_upper", new AnimationChannel(AnimationChannel.Targets.ROTATION,
                 new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 24.702F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.05F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 18.749F), AnimationChannel.Interpolations.CATMULLROM),
@@ -829,8 +878,15 @@ public final class CaveIsopodAnimations {
                 new Keyframe(0.75F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 27.902F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.8F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 24.702F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("leg_4_right", new AnimationChannel(AnimationChannel.Targets.ROTATION,
-                new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, -35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-                new Keyframe(0.8F, KeyframeAnimations.degreeVec(0.0F, -35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
+                new Keyframe(0.000F, KeyframeAnimations.degreeVec(0.0F, -16.975F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.100F, KeyframeAnimations.degreeVec(0.0F, -36.133F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.200F, KeyframeAnimations.degreeVec(0.0F, -27.025F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.300F, KeyframeAnimations.degreeVec(0.0F, -7.867F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.400F, KeyframeAnimations.degreeVec(0.0F, -16.975F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.500F, KeyframeAnimations.degreeVec(0.0F, -36.133F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.600F, KeyframeAnimations.degreeVec(0.0F, -27.025F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.700F, KeyframeAnimations.degreeVec(0.0F, -7.867F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.800F, KeyframeAnimations.degreeVec(0.0F, -16.975F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("leg_4_right_upper", new AnimationChannel(AnimationChannel.Targets.ROTATION,
                 new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -24.702F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.05F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -18.749F), AnimationChannel.Interpolations.CATMULLROM),
@@ -850,8 +906,15 @@ public final class CaveIsopodAnimations {
                 new Keyframe(0.75F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -27.902F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.8F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -24.702F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("leg_5_left", new AnimationChannel(AnimationChannel.Targets.ROTATION,
-                new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-                new Keyframe(0.8F, KeyframeAnimations.degreeVec(0.0F, 35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
+                new Keyframe(0.000F, KeyframeAnimations.degreeVec(0.0F, 16.738F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.100F, KeyframeAnimations.degreeVec(0.0F, 7.953F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.200F, KeyframeAnimations.degreeVec(0.0F, 27.262F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.300F, KeyframeAnimations.degreeVec(0.0F, 36.047F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.400F, KeyframeAnimations.degreeVec(0.0F, 16.738F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.500F, KeyframeAnimations.degreeVec(0.0F, 7.953F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.600F, KeyframeAnimations.degreeVec(0.0F, 27.262F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.700F, KeyframeAnimations.degreeVec(0.0F, 36.047F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.800F, KeyframeAnimations.degreeVec(0.0F, 16.738F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("leg_5_left_upper", new AnimationChannel(AnimationChannel.Targets.ROTATION,
                 new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 20.0F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.05F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 14.343F), AnimationChannel.Interpolations.CATMULLROM),
@@ -871,8 +934,15 @@ public final class CaveIsopodAnimations {
                 new Keyframe(0.75F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 25.657F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.8F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 20.0F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("leg_5_right", new AnimationChannel(AnimationChannel.Targets.ROTATION,
-                new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, -35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-                new Keyframe(0.8F, KeyframeAnimations.degreeVec(0.0F, -35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
+                new Keyframe(0.000F, KeyframeAnimations.degreeVec(0.0F, -27.262F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.100F, KeyframeAnimations.degreeVec(0.0F, -36.047F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.200F, KeyframeAnimations.degreeVec(0.0F, -16.738F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.300F, KeyframeAnimations.degreeVec(0.0F, -7.953F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.400F, KeyframeAnimations.degreeVec(0.0F, -27.262F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.500F, KeyframeAnimations.degreeVec(0.0F, -36.047F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.600F, KeyframeAnimations.degreeVec(0.0F, -16.738F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.700F, KeyframeAnimations.degreeVec(0.0F, -7.953F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.800F, KeyframeAnimations.degreeVec(0.0F, -27.262F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("leg_5_right_upper", new AnimationChannel(AnimationChannel.Targets.ROTATION,
                 new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -20.0F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.05F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -14.343F), AnimationChannel.Interpolations.CATMULLROM),
@@ -892,8 +962,15 @@ public final class CaveIsopodAnimations {
                 new Keyframe(0.75F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -25.657F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.8F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -20.0F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("leg_6_left", new AnimationChannel(AnimationChannel.Targets.ROTATION,
-                new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-                new Keyframe(0.8F, KeyframeAnimations.degreeVec(0.0F, 35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
+                new Keyframe(0.000F, KeyframeAnimations.degreeVec(0.0F, 8.926F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.100F, KeyframeAnimations.degreeVec(0.0F, 14.646F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.200F, KeyframeAnimations.degreeVec(0.0F, 35.074F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.300F, KeyframeAnimations.degreeVec(0.0F, 29.354F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.400F, KeyframeAnimations.degreeVec(0.0F, 8.926F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.500F, KeyframeAnimations.degreeVec(0.0F, 14.646F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.600F, KeyframeAnimations.degreeVec(0.0F, 35.074F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.700F, KeyframeAnimations.degreeVec(0.0F, 29.354F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.800F, KeyframeAnimations.degreeVec(0.0F, 8.926F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("leg_6_left_upper", new AnimationChannel(AnimationChannel.Targets.ROTATION,
                 new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 15.298F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.05F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 12.098F), AnimationChannel.Interpolations.CATMULLROM),
@@ -913,8 +990,15 @@ public final class CaveIsopodAnimations {
                 new Keyframe(0.75F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 21.251F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.8F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 15.298F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("leg_6_right", new AnimationChannel(AnimationChannel.Targets.ROTATION,
-                new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, -35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-                new Keyframe(0.8F, KeyframeAnimations.degreeVec(0.0F, -35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
+                new Keyframe(0.000F, KeyframeAnimations.degreeVec(0.0F, -35.074F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.100F, KeyframeAnimations.degreeVec(0.0F, -29.354F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.200F, KeyframeAnimations.degreeVec(0.0F, -8.926F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.300F, KeyframeAnimations.degreeVec(0.0F, -14.646F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.400F, KeyframeAnimations.degreeVec(0.0F, -35.074F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.500F, KeyframeAnimations.degreeVec(0.0F, -29.354F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.600F, KeyframeAnimations.degreeVec(0.0F, -8.926F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.700F, KeyframeAnimations.degreeVec(0.0F, -14.646F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.800F, KeyframeAnimations.degreeVec(0.0F, -35.074F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("leg_6_right_upper", new AnimationChannel(AnimationChannel.Targets.ROTATION,
                 new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -15.298F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.05F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -12.098F), AnimationChannel.Interpolations.CATMULLROM),
@@ -934,8 +1018,15 @@ public final class CaveIsopodAnimations {
                 new Keyframe(0.75F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -21.251F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.8F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -15.298F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("leg_7_left", new AnimationChannel(AnimationChannel.Targets.ROTATION,
-                new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-                new Keyframe(0.8F, KeyframeAnimations.degreeVec(0.0F, 35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
+                new Keyframe(0.000F, KeyframeAnimations.degreeVec(0.0F, 7.263F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.100F, KeyframeAnimations.degreeVec(0.0F, 24.798F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.200F, KeyframeAnimations.degreeVec(0.0F, 36.737F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.300F, KeyframeAnimations.degreeVec(0.0F, 19.202F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.400F, KeyframeAnimations.degreeVec(0.0F, 7.263F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.500F, KeyframeAnimations.degreeVec(0.0F, 24.798F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.600F, KeyframeAnimations.degreeVec(0.0F, 36.737F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.700F, KeyframeAnimations.degreeVec(0.0F, 19.202F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.800F, KeyframeAnimations.degreeVec(0.0F, 7.263F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("leg_7_left_upper", new AnimationChannel(AnimationChannel.Targets.ROTATION,
                 new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 12.392F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.05F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 12.872F), AnimationChannel.Interpolations.CATMULLROM),
@@ -955,8 +1046,15 @@ public final class CaveIsopodAnimations {
                 new Keyframe(0.75F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 16.368F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.8F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 12.392F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("leg_7_right", new AnimationChannel(AnimationChannel.Targets.ROTATION,
-                new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, -35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
-                new Keyframe(0.8F, KeyframeAnimations.degreeVec(0.0F, -35.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
+                new Keyframe(0.000F, KeyframeAnimations.degreeVec(0.0F, -36.737F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.100F, KeyframeAnimations.degreeVec(0.0F, -19.202F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.200F, KeyframeAnimations.degreeVec(0.0F, -7.263F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.300F, KeyframeAnimations.degreeVec(0.0F, -24.798F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.400F, KeyframeAnimations.degreeVec(0.0F, -36.737F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.500F, KeyframeAnimations.degreeVec(0.0F, -19.202F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.600F, KeyframeAnimations.degreeVec(0.0F, -7.263F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.700F, KeyframeAnimations.degreeVec(0.0F, -24.798F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.800F, KeyframeAnimations.degreeVec(0.0F, -36.737F, 0.0F), AnimationChannel.Interpolations.CATMULLROM)))
             .addAnimation("leg_7_right_upper", new AnimationChannel(AnimationChannel.Targets.ROTATION,
                 new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -12.392F), AnimationChannel.Interpolations.CATMULLROM),
                 new Keyframe(0.05F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -12.872F), AnimationChannel.Interpolations.CATMULLROM),

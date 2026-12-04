@@ -2,13 +2,11 @@
   "replace": false,
   "values": [
     "bugsbugsandmorebugs:rhyolite_caverns",
-    "bugsbugsandmorebugs:fungal_grotto",
-    "bugsbugsandmorebugs:schist_chasms",
-    "bugsbugsandmorebugs:mineral_galleries",
     "bugsbugsandmorebugs:limestone_terraces",
-    {
-      "id": "bugsbugsandmorebugs:schist_caverns",
-      "required": false
-    }
+    "bugsbugsandmorebugs:fungal_grotto",
+    "bugsbugsandmorebugs:rooted_hollows",
+    "bugsbugsandmorebugs:schist_caverns",
+    "bugsbugsandmorebugs:schist_chasms",
+    "bugsbugsandmorebugs:mineral_galleries"
   ]
 }

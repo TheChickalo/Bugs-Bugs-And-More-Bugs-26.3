@@ -36,6 +36,6 @@ public final class GiantMillipedeContent {
         FabricDefaultAttributeRegistry.register(ENTITY, GiantMillipedeEntity.createAttributes());
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(out -> out.accept(SPAWN_EGG));
         SpawnPlacements.register(ENTITY, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, GiantMillipedeEntity::canSpawn);
-        BiomeModifications.addSpawn(BiomeSelectors.tag(UndergroundTags.MILLIPEDE_HABITAT), MobCategory.AMBIENT, ENTITY, 5, 1, 1);
+        BiomeModifications.addSpawn(BiomeSelectors.tag(UndergroundTags.MILLIPEDE_HABITAT), MobCategory.AMBIENT, ENTITY, 12, 1, 2);
     }
 }

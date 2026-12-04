@@ -20,6 +20,8 @@
     {
       "id": "minecraft:moss_carpet",
       "required": false
-    }
+    },
+    "bugsbugsandmorebugs:pale_fungus",
+    "bugsbugsandmorebugs:pale_fungus_cluster"
   ]
 }

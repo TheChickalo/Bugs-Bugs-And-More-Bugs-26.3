@@ -84,12 +84,12 @@ public class GiantDivingBeetleEntity extends AbstractPredator {
                                    BlockPos pos, RandomSource random) {
         if (reason != EntitySpawnReason.NATURAL && reason != EntitySpawnReason.CHUNK_GENERATION) return true;
         if (!level.getFluidState(pos).is(FluidTags.WATER) || !level.getFluidState(pos.below()).is(FluidTags.WATER)
-            || !level.getFluidState(pos.below(2)).is(FluidTags.WATER)) return false;
+            /* two-block depth is sufficient */) return false;
         int water = 0;
         for (BlockPos p : BlockPos.betweenClosed(pos.offset(-3, -1, -3), pos.offset(3, 1, 3))) {
             if (level.getFluidState(p).is(FluidTags.WATER)) water++;
         }
-        return water >= 60 && PredatorSpawnRules.commonNatural(level, reason, pos, random, false, 10, PredatorTags.DIVING_BEETLE_HABITAT)
+        return water >= 30 && PredatorSpawnRules.commonNatural(level, reason, pos, random, false, 10, PredatorTags.DIVING_BEETLE_HABITAT)
             && PredatorSpawnRules.speciesDensityOk(level, pos, type, 20, 1);
     }
 
@@ -156,6 +156,7 @@ public class GiantDivingBeetleEntity extends AbstractPredator {
         @Override
         public boolean canUse() {
             if (air > PredatorTuning.BEETLE_SURFACE_AT || !isInWater() || isBusy()) return false;
+            surface = null;
             BlockPos p = blockPosition();
             for (int i = 0; i < 24 && level().getFluidState(p).is(FluidTags.WATER); i++) p = p.above();
             if (!level().getBlockState(p).isAir()) return false;
@@ -168,6 +169,7 @@ public class GiantDivingBeetleEntity extends AbstractPredator {
 
         @Override
         public void tick() {
+            if (surface == null) return;
             Vec3 goal = Vec3.atCenterOf(surface).add(0, 0.25, 0);
             Vec3 d = goal.subtract(position());
             if (!isEyeInFluid(FluidTags.WATER) || d.lengthSqr() < 0.5) {
@@ -182,6 +184,7 @@ public class GiantDivingBeetleEntity extends AbstractPredator {
             setDeltaMovement(d.normalize().scale(0.12));
         }
 
+        @Override public void stop() { surface = null; }
         @Override public boolean requiresUpdateEveryTick() { return true; }
     }
 }

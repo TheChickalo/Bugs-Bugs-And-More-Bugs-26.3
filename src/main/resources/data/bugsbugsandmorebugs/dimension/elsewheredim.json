@@ -17121,195 +17121,6 @@
           }
         },
         {
-          "biome": "bugsbugsandmorebugs:rhyolite_caverns",
-          "parameters": {
-            "temperature": [
-              -2,
-              2
-            ],
-            "humidity": [
-              -2,
-              -0.32
-            ],
-            "continentalness": [
-              -2,
-              2
-            ],
-            "erosion": [
-              -2,
-              2
-            ],
-            "depth": 1,
-            "weirdness": [
-              -2,
-              2
-            ],
-            "offset": 0
-          }
-        },
-        {
-          "biome": "bugsbugsandmorebugs:limestone_terraces",
-          "parameters": {
-            "temperature": [
-              -2,
-              2
-            ],
-            "humidity": [
-              -0.32,
-              0.02
-            ],
-            "continentalness": [
-              -2,
-              2
-            ],
-            "erosion": [
-              -2,
-              2
-            ],
-            "depth": 1,
-            "weirdness": [
-              -2,
-              2
-            ],
-            "offset": 0
-          }
-        },
-        {
-          "biome": "bugsbugsandmorebugs:rooted_hollows",
-          "parameters": {
-            "temperature": [
-              -2,
-              2
-            ],
-            "humidity": [
-              0.02,
-              0.15
-            ],
-            "continentalness": [
-              -2,
-              2
-            ],
-            "erosion": [
-              -2,
-              2
-            ],
-            "depth": 1,
-            "weirdness": [
-              -2,
-              2
-            ],
-            "offset": 0
-          }
-        },
-        {
-          "biome": "bugsbugsandmorebugs:fungal_grotto",
-          "parameters": {
-            "temperature": [
-              -2,
-              2
-            ],
-            "humidity": [
-              0.15,
-              2
-            ],
-            "continentalness": [
-              -2,
-              2
-            ],
-            "erosion": [
-              -2,
-              2
-            ],
-            "depth": 1,
-            "weirdness": [
-              -2,
-              2
-            ],
-            "offset": 0
-          }
-        },
-        {
-          "biome": "bugsbugsandmorebugs:schist_chasms",
-          "parameters": {
-            "temperature": [
-              -2,
-              2
-            ],
-            "humidity": [
-              -2,
-              2
-            ],
-            "continentalness": [
-              -2,
-              2
-            ],
-            "erosion": [
-              -2,
-              -0.1
-            ],
-            "depth": 1.4,
-            "weirdness": [
-              -2,
-              2
-            ],
-            "offset": 0
-          }
-        },
-        {
-          "biome": "bugsbugsandmorebugs:mineral_galleries",
-          "parameters": {
-            "temperature": [
-              -2,
-              2
-            ],
-            "humidity": [
-              -2,
-              2
-            ],
-            "continentalness": [
-              -2,
-              2
-            ],
-            "erosion": [
-              -0.1,
-              0.35
-            ],
-            "depth": 1.4,
-            "weirdness": [
-              -2,
-              2
-            ],
-            "offset": 0
-          }
-        },
-        {
-          "biome": "bugsbugsandmorebugs:stillwater_caverns",
-          "parameters": {
-            "temperature": [
-              -2,
-              2
-            ],
-            "humidity": [
-              -2,
-              2
-            ],
-            "continentalness": [
-              -2,
-              2
-            ],
-            "erosion": [
-              0.35,
-              2
-            ],
-            "depth": 1.4,
-            "weirdness": [
-              -2,
-              2
-            ],
-            "offset": 0
-          }
-        },
-        {
           "biome": "bugsbugsandmorebugs:underhang",
           "parameters": {
             "temperature": [
@@ -17383,6 +17194,330 @@
               2
             ],
             "depth": 1.2,
+            "weirdness": [
+              -2,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "bugsbugsandmorebugs:ember_hollows",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              -2,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": 1.08,
+            "weirdness": [
+              -2,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "bugsbugsandmorebugs:limestone_terraces",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              -2,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": 1.02,
+            "weirdness": [
+              -2,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "bugsbugsandmorebugs:drowned_roots",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              -2,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": 1.1,
+            "weirdness": [
+              -2,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "bugsbugsandmorebugs:rooted_hollows",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              -2,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": 1.04,
+            "weirdness": [
+              -2,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "bugsbugsandmorebugs:fungal_grotto",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              -2,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": 1.06,
+            "weirdness": [
+              -2,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "bugsbugsandmorebugs:rhyolite_caverns",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              -2,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": 1.0,
+            "weirdness": [
+              -2,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "bugsbugsandmorebugs:thermal_fissures",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              -2,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": 1.5,
+            "weirdness": [
+              -2,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "bugsbugsandmorebugs:schist_chasms",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              -2,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": 1.42,
+            "weirdness": [
+              -2,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "bugsbugsandmorebugs:mineral_galleries",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              -2,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": 1.44,
+            "weirdness": [
+              -2,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "bugsbugsandmorebugs:stillwater_caverns",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              -2,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": 1.46,
+            "weirdness": [
+              -2,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "bugsbugsandmorebugs:glowworm_caverns",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              -2,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": 1.48,
+            "weirdness": [
+              -2,
+              2
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "bugsbugsandmorebugs:schist_caverns",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              -2,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "depth": 1.4,
             "weirdness": [
               -2,
               2

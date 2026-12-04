@@ -1,21 +1,9 @@
 {
   "replace": false,
   "values": [
-    {
-      "id": "bugsbugsandmorebugs:glowworm_caverns",
-      "required": false
-    },
-    {
-      "id": "bugsbugsandmorebugs:fungal_grotto",
-      "required": false
-    },
-    {
-      "id": "bugsbugsandmorebugs:rooted_hollows",
-      "required": false
-    },
-    {
-      "id": "bugsbugsandmorebugs:stillwater_caverns",
-      "required": false
-    }
+    "bugsbugsandmorebugs:fungal_grotto",
+    "bugsbugsandmorebugs:rooted_hollows",
+    "bugsbugsandmorebugs:stillwater_caverns",
+    "bugsbugsandmorebugs:drowned_roots"
   ]
 }

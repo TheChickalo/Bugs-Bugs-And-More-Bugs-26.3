@@ -3,6 +3,9 @@ package net.chickalo.bugsbugsandmorebugs.underground.item;
 import net.chickalo.bugsbugsandmorebugs.entity.glowworm.GlowwormContent;
 import net.chickalo.bugsbugsandmorebugs.entity.glowworm.GlowwormEntity;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.chickalo.bugsbugsandmorebugs.underground.UndergroundTags;
+import net.chickalo.bugsbugsandmorebugs.block.ModBlocks;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -45,8 +48,16 @@ public class BottledGlowwormItem extends Item {
             GlowwormEntity glowworm = GlowwormContent.ENTITY.create(server, EntitySpawnReason.BUCKET);
             if (glowworm == null) return InteractionResult.PASS;
             glowworm.setPos(releaseAt.getX() + 0.5, releaseAt.getY(), releaseAt.getZ() + 0.5);
-            glowworm.setResting(false);
-            server.addFreshEntity(glowworm);
+            boolean attach = hit.getDirection() == Direction.DOWN
+                    && (level.getBlockState(hit.getBlockPos()).is(UndergroundTags.GLOWWORM_CEILINGS)
+                        || level.getBlockState(hit.getBlockPos()).is(ModBlocks.GLOWWORM_THREADS))
+                    && level.getMaxLocalRawBrightness(releaseAt) <= 7;
+            if (attach) {
+                glowworm.setPos(releaseAt.getX() + 0.5, releaseAt.getY() + 1.0 - glowworm.getBbHeight(), releaseAt.getZ() + 0.5);
+            }
+            glowworm.setResting(attach);
+            if (!server.noCollision(glowworm.getBoundingBox())) return InteractionResult.PASS;
+            if (!server.addFreshEntity(glowworm)) return InteractionResult.PASS;
         }
         ItemStack result = ItemUtils.createFilledResult(stack, player, new ItemStack(Items.GLASS_BOTTLE));
         return InteractionResult.SUCCESS.heldItemTransformedTo(result);

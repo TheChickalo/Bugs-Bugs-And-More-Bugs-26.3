@@ -61,6 +61,36 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
 
     @Override
     public void generate() {
+        // BBMB Round 2B handwritten loot
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("amber_bearing_rhyolite"));
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("amber_nodule"));
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("cave_lotus"));
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("cave_reed"));
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("cream_cave_lotus"));
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("cream_mineral_sediment"));
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("exposed_submerged_roots"));
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("fossil_impression"));
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("fossil_impression_rare"));
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("geothermal_vent"));
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("green_mineral_crust"));
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("myrmid_geode_crystal_0"));
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("myrmid_geode_crystal_1"));
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("myrmid_geode_crystal_2"));
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("myrmid_geode_lining"));
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("ochre_mineral_sediment"));
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("pale_blue_cave_lotus"));
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("pale_fungus"));
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("pale_fungus_cap"));
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("pale_fungus_cluster"));
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("pale_fungus_stem"));
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("pale_mineral_crust"));
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("rust_mineral_crust"));
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("rust_mineral_sediment"));
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("schist_fragments"));
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("schist_spire"));
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("submerged_roots"));
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.upper.UpperEnvironment.block("tall_cave_reed"));
+
         // BBMB underground wildlife hand-authored loot
         excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.entity.predator.PredatorBlocks.ANTLION_COCOON);
         excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.entity.predator.PredatorBlocks.ANTLION_PIT);

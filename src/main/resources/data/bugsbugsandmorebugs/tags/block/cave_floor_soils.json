@@ -28,6 +28,9 @@
     {
       "id": "minecraft:moss_block",
       "required": false
-    }
+    },
+    "bugsbugsandmorebugs:cream_mineral_sediment",
+    "bugsbugsandmorebugs:ochre_mineral_sediment",
+    "bugsbugsandmorebugs:rust_mineral_sediment"
   ]
 }

@@ -16,6 +16,8 @@
     {
       "id": "minecraft:leaf_litter",
       "required": false
-    }
+    },
+    "bugsbugsandmorebugs:pale_fungus",
+    "bugsbugsandmorebugs:pale_fungus_cluster"
   ]
 }

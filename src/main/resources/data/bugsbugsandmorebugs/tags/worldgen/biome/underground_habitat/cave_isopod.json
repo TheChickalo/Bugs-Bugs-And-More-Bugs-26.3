@@ -1,13 +1,8 @@
 {
   "replace": false,
   "values": [
-    {
-      "id": "bugsbugsandmorebugs:stillwater_caverns",
-      "required": false
-    },
-    {
-      "id": "bugsbugsandmorebugs:drowned_roots",
-      "required": false
-    }
+    "bugsbugsandmorebugs:stillwater_caverns",
+    "bugsbugsandmorebugs:drowned_roots",
+    "bugsbugsandmorebugs:glowworm_caverns"
   ]
 }

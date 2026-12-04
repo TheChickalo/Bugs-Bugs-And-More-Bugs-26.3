@@ -27,7 +27,11 @@
     [],
     [
       "bugsbugsandmorebugs:cave_schist_detail_placed",
-      "bugsbugsandmorebugs:cave_crystal_clusters_placed"
+      "bugsbugsandmorebugs:cave_crystal_clusters_placed",
+      "bugsbugsandmorebugs:upper_spires_placed",
+      "bugsbugsandmorebugs:upper_mineral_placed",
+      "bugsbugsandmorebugs:upper_fossils_placed",
+      "bugsbugsandmorebugs:upper_geode_placed"
     ],
     [
       "bugsbugsandmorebugs:lava_cleanup_placed"

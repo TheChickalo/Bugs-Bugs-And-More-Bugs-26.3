@@ -26,7 +26,9 @@
     [],
     [],
     [
-      "bugsbugsandmorebugs:cave_schist_detail_placed"
+      "bugsbugsandmorebugs:cave_schist_detail_placed",
+      "bugsbugsandmorebugs:upper_spires_placed",
+      "bugsbugsandmorebugs:upper_fossils_placed"
     ],
     [
       "bugsbugsandmorebugs:lava_cleanup_placed"

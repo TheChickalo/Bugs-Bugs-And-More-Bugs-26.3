@@ -325,6 +325,7 @@ public class GiantWhipScorpionEntity extends AbstractPredator {
 
         @Override
         public void tick() {
+            if (shuffleTarget == null) return;
             Vec3 delta = shuffleTarget.subtract(position());
             if (delta.lengthSqr() < 0.01 || !supported()) { stop(); return; }
             Vec3 v = delta.normalize().scale(0.06);

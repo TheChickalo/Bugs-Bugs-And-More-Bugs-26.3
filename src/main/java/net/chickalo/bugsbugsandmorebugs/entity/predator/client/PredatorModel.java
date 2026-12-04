@@ -88,7 +88,7 @@ public abstract class PredatorModel extends EntityModel<PredatorRenderState> {
                 else a.applyWalk(state.walkAnimationPos, state.walkAnimationSpeed, gait.speedFactor(), gait.scaleFactor());
             }
         }
-        boolean idleAllowed = !pose.locksGait && !spec.noIdleGaits.contains(state.gait) && (!spec.idleOnlyInWater || state.isInWater);
+        boolean idleAllowed = !pose.locksGait && pose != PredatorPose.WING_ADJUST && !spec.noIdleGaits.contains(state.gait) && (!spec.idleOnlyInWater || state.isInWater);
         if (idleAllowed) play(spec.idle, ageMillis, 1.0F);
         if (spec.turn != null && Math.abs(state.turnRate) > 0.5F) play(spec.turn, 0L, Mth.clamp(state.turnRate / 10.0F, -1.0F, 1.0F));
 

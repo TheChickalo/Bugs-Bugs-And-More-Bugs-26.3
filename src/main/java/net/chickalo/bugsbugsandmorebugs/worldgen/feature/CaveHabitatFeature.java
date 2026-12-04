@@ -178,7 +178,7 @@ public record CaveHabitatFeature(int kind) implements Feature {
     private static boolean waterweed(WorldGenLevel l,BlockPos origin){
         for(int dy=0;dy<=14;dy++){
             BlockPos at=origin.below(dy);
-            if(!livingValid(l,at,origin)||at.getY()>=0||!l.getBlockState(at).is(Blocks.WATER)
+            if(!livingValid(l,at,origin)||!l.getBlockState(at).is(Blocks.WATER)
                     ||!l.getFluidState(at).is(Fluids.WATER)||!l.getFluidState(at).isSource())continue;
             BlockState s=ModBlocks.SUBTERRANEAN_WATERWEED.defaultBlockState();
             if(s.canSurvive(l,at))return l.setBlock(at,s,2);

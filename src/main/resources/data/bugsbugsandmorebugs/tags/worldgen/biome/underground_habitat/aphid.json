@@ -1,9 +1,8 @@
 {
   "replace": false,
   "values": [
-    {
-      "id": "bugsbugsandmorebugs:lantern_meadows",
-      "required": false
-    }
+    "bugsbugsandmorebugs:lantern_meadows",
+    "bugsbugsandmorebugs:rooted_hollows",
+    "bugsbugsandmorebugs:drowned_roots"
   ]
 }

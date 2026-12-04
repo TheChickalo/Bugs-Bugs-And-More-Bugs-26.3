@@ -26,7 +26,7 @@ public final class MyrmidSettlements {
     private MyrmidSettlements() {}
 
     private static final String ROOT = "/data/bugsbugsandmorebugs/myrmid_settlement/";
-    public static final List<String> SIZES = List.of("small", "established", "large");
+    public static final List<String> SIZES = List.of("small", "established", "large", "grand");
 
     public record Placed(int blocks, int scentstones, List<BlockPos> scentstonePositions) {}
 
@@ -60,6 +60,13 @@ public final class MyrmidSettlements {
                 if (states[i] == null) throw new IllegalStateException("Unknown block state " + pal.get(i));
             }
             JsonArray runs = root.getAsJsonArray("runs");
+            // BBMB Grand: reject layouts reaching the Sundering Horizon.
+            if (size.equals("grand")) {
+                for (JsonElement e : runs) {
+                    int y = entrance.getY() + e.getAsJsonArray().get(0).getAsInt();
+                    if (y < -57 || y >= 640) return Optional.empty();
+                }
+            }
             int placed = 0;
             List<BlockPos> scentstones = new ArrayList<>();
             List<BlockPos> newCrates = new ArrayList<>();

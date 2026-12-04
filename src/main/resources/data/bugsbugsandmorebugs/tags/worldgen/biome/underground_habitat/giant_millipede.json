@@ -1,13 +1,9 @@
 {
   "replace": false,
   "values": [
-    {
-      "id": "bugsbugsandmorebugs:rooted_hollows",
-      "required": false
-    },
-    {
-      "id": "bugsbugsandmorebugs:fungal_grotto",
-      "required": false
-    }
+    "bugsbugsandmorebugs:rooted_hollows",
+    "bugsbugsandmorebugs:fungal_grotto",
+    "bugsbugsandmorebugs:lantern_meadows",
+    "bugsbugsandmorebugs:limestone_terraces"
   ]
 }

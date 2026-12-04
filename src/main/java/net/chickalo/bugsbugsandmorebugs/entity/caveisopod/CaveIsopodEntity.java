@@ -88,7 +88,7 @@ public class CaveIsopodEntity extends AbstractDecomposerEntity implements Curlab
     }
 
     private CaveIsopodPose basePose() {
-        if (isInWater()) return CaveIsopodPose.SWIM;
+        if (isInWater() && !onGround()) return CaveIsopodPose.SWIM;
         return navigation.isInProgress() ? CaveIsopodPose.WALK : CaveIsopodPose.IDLE;
     }
 
@@ -208,7 +208,7 @@ public class CaveIsopodEntity extends AbstractDecomposerEntity implements Curlab
     }
 
     public static boolean canSpawn(EntityType<CaveIsopodEntity> type, ServerLevelAccessor level, EntitySpawnReason reason, BlockPos pos, RandomSource random) {
-        if (!Mob.checkMobSpawnRules(type, level, reason, pos, random)) return false;
+        if (!level.noCollision(type.getSpawnAABB(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5))) return false;
         if (!level.getFluidState(pos).is(FluidTags.WATER) && !level.getFluidState(pos.below()).is(FluidTags.WATER)) return false;
         if (!level.getBiome(pos).is(UndergroundTags.ISOPOD_HABITAT)) return false;
         if (level.getLevel() != null) {

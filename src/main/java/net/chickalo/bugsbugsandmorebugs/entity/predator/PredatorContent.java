@@ -58,7 +58,7 @@ public final class PredatorContent {
             .sized(0.6F, 0.4F).eyeHeight(0.25F).clientTrackingRange(8).build(key("antlion_larva")));
 
     public static final EntityType<AntlionEntity> ANTLION = Registry.register(BuiltInRegistries.ENTITY_TYPE, id("antlion"),
-        FabricEntityType.Builder.createMob(AntlionEntity::new, MobCategory.AMBIENT, b -> b)
+        FabricEntityType.Builder.createMob(AntlionEntity::new, MobCategory.AMBIENT, b -> b.spawnPlacement(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (type, level, reason, pos, random) -> PredatorSpawnRules.sturdyFloor(level, pos) && PredatorSpawnRules.commonNatural(level, reason, pos, random, false, 10, PredatorTags.ANTLION_HABITAT) && PredatorSpawnRules.speciesDensityOk(level, pos, type, 24, 2)))
             .sized(0.6F, 0.3F).eyeHeight(0.2F).clientTrackingRange(8).build(key("antlion")));
 
     private static Item egg(String name, EntityType<?> type) {
@@ -97,6 +97,7 @@ public final class PredatorContent {
         BiomeModifications.addSpawn(BiomeSelectors.tag(PredatorTags.WHIP_SCORPION_RARE_HABITAT), MobCategory.MONSTER, GIANT_WHIP_SCORPION, 6, 1, 1);
         BiomeModifications.addSpawn(BiomeSelectors.tag(PredatorTags.DIVING_BEETLE_HABITAT), MobCategory.MONSTER, GIANT_DIVING_BEETLE, 30, 1, 1);
         BiomeModifications.addSpawn(BiomeSelectors.tag(PredatorTags.ANTLION_HABITAT), MobCategory.MONSTER, ANTLION_LARVA, 35, 1, 1);
+        BiomeModifications.addSpawn(BiomeSelectors.tag(PredatorTags.ANTLION_HABITAT), MobCategory.AMBIENT, ANTLION, 3, 1, 1);
 
         // Myrmids (and other land mobs) treat occupied pit centres as damaging and avoid the slopes when they can.
         LandPathTypeRegistry.register(PredatorBlocks.ANTLION_PIT, (state, neighbor) -> {
