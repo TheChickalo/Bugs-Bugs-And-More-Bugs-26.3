@@ -14,6 +14,7 @@ ROOT=Path(__file__).resolve().parents[2]/"src/main/resources/data/bugsbugsandmor
 AIR="minecraft:air"
 NODE="bugsbugsandmorebugs:scentnode[state=unregistered]"
 TARGET={"small":8,"established":14,"large":22,"grand":30}
+FAILURES=[]
 
 def read(name):
     return json.loads((ROOT/name).read_text())
@@ -21,13 +22,14 @@ def read(name):
 def distance(a,b):
     return sum((x-y)**2 for x,y in zip(a,b))
 
-def world_for(data,sites,mode):
+def world_for(data,sites,mode,relays=True):
     w=World()
     for y,z,x,n,i in data["runs"]:
         for xx in range(x,x+n):
             w.blocks[xx,y,z]=data["palette"][i]
-    for p in sites["relays"]:
-        w.blocks[tuple(p)]=NODE
+    if relays:
+        for p in sites["relays"]:
+            w.blocks[tuple(p)]=NODE
     module=read(f"myrmid_entrance/{data['culture']}_{mode}.json")
     for x,y,z,i in module["cells"]:
         w.blocks[x,y,z]=module["palette"][i]
@@ -55,7 +57,13 @@ def bake(name):
         r=reachable(world,start)
         rooms,status=recognize_all(world,fixtures)
         missing=[room["type"] for room in rooms if not any(tuple(p) in r for p in room["interactions"])]
-        assert len(rooms)==len(data["rooms"]) and not missing,(name,len(rooms),len(data["rooms"]),missing,Counter(status.values()))
+        if len(rooms)!=len(data["rooms"]) or missing:
+            base,base_start=world_for(data,sites,"surface" if start[2]==-7 else "cave",False)
+            base_reach=reachable(base,base_start)
+            base_rooms,_=recognize_all(base,fixtures)
+            base_missing=[room["type"] for room in base_rooms if not any(tuple(p) in base_reach for p in room["interactions"])]
+            print("CONNECTIVITY_FAILURE",name,start,len(rooms),len(data["rooms"]),missing,"without added relays",base_missing,flush=True)
+            FAILURES.append((name,start,missing))
         reach=r if reach is None else reach&r
     def valid(p):
         x,y,z=p
@@ -79,10 +87,13 @@ def bake(name):
         if not eligible:break
         # Prefer fixtures and spread across the populated portion of the settlement.
         selected.append(min(eligible,key=lambda p:(min(distance(p,f) for f in fixtures),-min((distance(p,q) for q in selected),default=0),p)))
-    assert len(selected)==TARGET[data["size"]],(name,len(selected),len(candidates))
+    if len(selected)!=TARGET[data["size"]]:FAILURES.append((name,"resident count",len(selected),len(candidates)))
     print("NATURAL_SITES "+name+" "+json.dumps(selected,separators=(",",":")),flush=True)
     return selected
 
 if __name__=="__main__":
     for name in read("myrmid_settlement/index.json")["settlements"]:
-        bake(name)
+        try:bake(name)
+        except AssertionError as e:
+            print("BAKE_FAILURE",name,str(e),flush=True);FAILURES.append((name,str(e)))
+    if FAILURES:raise SystemExit(f"{len(FAILURES)} validation failures")
