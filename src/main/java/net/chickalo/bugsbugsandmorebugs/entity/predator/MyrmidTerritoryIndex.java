@@ -49,7 +49,7 @@ public final class MyrmidTerritoryIndex {
     private static Snapshot snapshot(ServerLevel level) {
         Snapshot s = SNAPSHOTS.computeIfAbsent(level, l -> new Snapshot());
         long now = level.getGameTime();
-        if (now - s.builtAt < REBUILD_TICKS) return s;
+        if (s.builtAt != Long.MIN_VALUE && now - s.builtAt < REBUILD_TICKS) return s;
         s.builtAt = now;
         s.cells.clear();
         s.colonyElements.clear();
@@ -76,7 +76,7 @@ public final class MyrmidTerritoryIndex {
         boolean found = false;
         for (BlockPos e : s.colonyElements.getOrDefault(colonyId, List.of())) {
             AABB box = new AABB(e).inflate(OCCUPANT_SEARCH, MyrmidNetwork.V * 0.5, OCCUPANT_SEARCH);
-            if (!level.getEntitiesOfClass(Entity.class, box, x -> x.isAlive() && (x instanceof MyrmidWorkerEntity || x instanceof MyrmidBroodEntity)).isEmpty()) {
+            if (!level.getEntitiesOfClass(Entity.class, box, x -> x.isAlive() && (x instanceof MyrmidWorkerEntity worker && worker.colonyId().equals(colonyId) || x instanceof MyrmidBroodEntity)).isEmpty()) {
                 found = true;
                 break;
             }

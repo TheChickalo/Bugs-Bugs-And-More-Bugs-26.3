@@ -81,6 +81,13 @@ public final class MyrmidSettlementPiece extends StructurePiece {
                 if(chunkBB.isInside(cursor))level.setBlock(cursor,s,FLAGS);
             }
         }
+        // Add only prevalidated natural relay sites, leaving the original manual fixtures untouched.
+        var sites=MyrmidNaturalSites.get(culture,size);
+        BlockState relay=MyrmidRoomTemplates.parseState("bugsbugsandmorebugs:scentnode[state=unregistered]");
+        for(BlockPos relative:sites.relays()){
+            BlockPos pos=entrance.offset(relative);
+            if(chunkBB.isInside(pos))level.setBlock(pos,relay,FLAGS);
+        }
         // The baked entrance has a closed north facade. Open a short approach at its walking level.
         BlockState floor=MyrmidRoomTemplates.parseState(switch(culture){
             case "red_clay"->"bugsbugsandmorebugs:polished_rhyolite";
@@ -92,5 +99,10 @@ public final class MyrmidSettlementPiece extends StructurePiece {
             cursor.set(entrance.getX()+x,entrance.getY()+y,entrance.getZ()+z);
             if(chunkBB.isInside(cursor))level.setBlock(cursor,y==-1?floor:Blocks.AIR.defaultBlockState(),FLAGS);
         }
+        // Store persistent work only in chunks containing initialization markers or residents.
+        boolean relevant=plan.markers().stream().anyMatch(m->MyrmidNaturalActivation.inChunk(chunkPos,entrance.offset(m.x(),m.y(),m.z())))
+            || sites.relays().stream().anyMatch(pos->MyrmidNaturalActivation.inChunk(chunkPos,entrance.offset(pos)))
+            || sites.workers().stream().anyMatch(pos->MyrmidNaturalActivation.inChunk(chunkPos,entrance.offset(pos)));
+        if(relevant)MyrmidNaturalActivation.generated(level.getChunk(chunkPos.x(),chunkPos.z()),culture,size,entrance);
     }
 }

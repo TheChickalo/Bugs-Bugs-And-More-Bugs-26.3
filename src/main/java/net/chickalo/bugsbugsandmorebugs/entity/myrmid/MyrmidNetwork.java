@@ -153,6 +153,13 @@ public final class MyrmidNetwork extends SavedData {
         return nodes.get(pos).state();
     }
 
+    /** Generated nodes have a known owner even when the connecting relay chunk is not yet ready. */
+    public boolean registerNaturalNode(MyrmidColonyData.Colony colony,BlockPos pos){
+        if(nodes.containsKey(pos))return false;
+        nodes.put(pos.immutable(),new Node(pos,colony.id(),MyrmidColonyBlocks.NodeState.ISOLATED));
+        setDirty();recompute(colony);return true;
+    }
+
     /** loaded=false (an unloaded-chunk tick) is never treated as the node having been destroyed. */
     public void destroyNode(BlockPos pos, boolean loaded) {
         if (!loaded) return;

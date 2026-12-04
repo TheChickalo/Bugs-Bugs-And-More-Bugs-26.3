@@ -107,7 +107,7 @@ public final class MyrmidSettlements {
     }
 
     // Initial supplies for freshly placed creative test settlements, not an automatic restock.
-    private static void seedNewCrate(ServerLevel level, BlockPos pos, String culture) {
+    static void seedNewCrate(ServerLevel level, BlockPos pos, String culture) {
         if (!(level.getBlockEntity(pos) instanceof net.chickalo.bugsbugsandmorebugs.block.entity.SupplyCrateBlockEntity crate)
                 || !crate.isEmpty()) return;
         var random = level.getRandom();

@@ -134,6 +134,12 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
         return palette < 0 ? Math.floorMod(getUUID().hashCode(), 4) : palette;
     }
     public String colonyId() { return colonyId; }
+    /** Natural residents use the existing persistent home and palette fields. */
+    public void assignNaturalColony(ServerLevel level,MyrmidColonyData.Colony colony){
+        if(!colonyId.isEmpty())return;
+        home=colony;colonyId=colony.id();colonyDimension=level.dimension().identifier().toString();
+        entityData.set(COLONY_PALETTE,colony.palette());
+    }
     /** The colony this worker currently belongs to and can reach (null when homeless or away from its dimension). */
     public MyrmidColonyData.Colony home() { return home; }
     /** Saw a player take from colony stores: a personal grudge and a visible warning, but no attack. */

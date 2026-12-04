@@ -91,10 +91,14 @@ public final class MyrmidColonyData extends SavedData {
     public Colony byId(String id) { return colonies.get(id); }
     public Colony at(BlockPos pos) { return colonies.get(anchors.get(pos)); }
     public Colony establish(ServerLevel level, BlockPos pos) {
+        return establish(level,pos,-1);
+    }
+    /** Explicit palette is used by natural generation; manual founding keeps the biome default. */
+    public Colony establish(ServerLevel level, BlockPos pos,int palette) {
         Colony existing = at(pos);
         if (existing != null) return existing;
         String biome = level.getBiome(pos).unwrapKey().map(k -> k.identifier().toString()).orElse("unknown");
-        Colony colony = new Colony(UUID.randomUUID().toString(), pos, biome, paletteFor(biome), Map.of());
+        Colony colony = new Colony(UUID.randomUUID().toString(), pos, biome, palette<0?paletteFor(biome):palette, Map.of());
         colonies.put(colony.id(), colony);
         anchors.put(colony.anchor(), colony.id());
         setDirty();

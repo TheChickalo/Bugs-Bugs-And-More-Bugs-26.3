@@ -94,6 +94,10 @@ public final class MyrmidColonyBlocks {
         }
         @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
             if (level instanceof ServerLevel server) {
+                if (net.chickalo.bugsbugsandmorebugs.entity.myrmid.rooms.MyrmidNaturalActivation.pendingAnchor(server,pos)) {
+                    player.sendOverlayMessage(Component.literal("This colony has not awakened yet."));
+                    return InteractionResult.SUCCESS;
+                }
                 MyrmidColonyData.Colony colony = activate(server, pos);
                 if (colony == null) {
                     player.sendOverlayMessage(Component.literal("Myrmids will not settle here."));
