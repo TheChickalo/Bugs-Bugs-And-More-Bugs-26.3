@@ -91,7 +91,7 @@ public final class MyrmidNaturalActivation {
     private static final Map<ServerLevel,Queue> QUEUES=new WeakHashMap<>();
     private static boolean elsewhere(ServerLevel level){return level.dimension().equals(ModDimensions.ELSEWHEREDIM_LEVEL_KEY);}
     public static void register(){
-        ServerChunkEvents.CHUNK_LOAD.register(MyrmidNaturalActivation::enqueue);
+        ServerChunkEvents.CHUNK_LOAD.register((level,chunk,newlyGenerated)->enqueue(level,chunk));
         ServerChunkEvents.CHUNK_UNLOAD.register((level,chunk)->{var q=QUEUES.get(level);if(q!=null)q.remove(chunk.getPos());});
         ServerChunkEvents.FULL_CHUNK_STATUS_CHANGE.register((level,chunk,oldStatus,newStatus)->{
             if(newStatus.isOrAfter(FullChunkStatus.ENTITY_TICKING))enqueue(level,chunk);
