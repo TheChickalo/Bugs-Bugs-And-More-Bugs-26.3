@@ -1,0 +1,260 @@
+{
+  "variants": {
+    "facing=north,power=0": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_0",
+      "y": 0
+    },
+    "facing=north,power=1": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_1",
+      "y": 0
+    },
+    "facing=north,power=2": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_2",
+      "y": 0
+    },
+    "facing=north,power=3": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_3",
+      "y": 0
+    },
+    "facing=north,power=4": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_4",
+      "y": 0
+    },
+    "facing=north,power=5": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_5",
+      "y": 0
+    },
+    "facing=north,power=6": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_6",
+      "y": 0
+    },
+    "facing=north,power=7": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_7",
+      "y": 0
+    },
+    "facing=north,power=8": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_8",
+      "y": 0
+    },
+    "facing=north,power=9": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_9",
+      "y": 0
+    },
+    "facing=north,power=10": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_10",
+      "y": 0
+    },
+    "facing=north,power=11": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_11",
+      "y": 0
+    },
+    "facing=north,power=12": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_12",
+      "y": 0
+    },
+    "facing=north,power=13": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_13",
+      "y": 0
+    },
+    "facing=north,power=14": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_14",
+      "y": 0
+    },
+    "facing=north,power=15": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_15",
+      "y": 0
+    },
+    "facing=east,power=0": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_0",
+      "y": 90
+    },
+    "facing=east,power=1": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_1",
+      "y": 90
+    },
+    "facing=east,power=2": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_2",
+      "y": 90
+    },
+    "facing=east,power=3": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_3",
+      "y": 90
+    },
+    "facing=east,power=4": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_4",
+      "y": 90
+    },
+    "facing=east,power=5": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_5",
+      "y": 90
+    },
+    "facing=east,power=6": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_6",
+      "y": 90
+    },
+    "facing=east,power=7": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_7",
+      "y": 90
+    },
+    "facing=east,power=8": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_8",
+      "y": 90
+    },
+    "facing=east,power=9": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_9",
+      "y": 90
+    },
+    "facing=east,power=10": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_10",
+      "y": 90
+    },
+    "facing=east,power=11": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_11",
+      "y": 90
+    },
+    "facing=east,power=12": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_12",
+      "y": 90
+    },
+    "facing=east,power=13": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_13",
+      "y": 90
+    },
+    "facing=east,power=14": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_14",
+      "y": 90
+    },
+    "facing=east,power=15": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_15",
+      "y": 90
+    },
+    "facing=south,power=0": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_0",
+      "y": 180
+    },
+    "facing=south,power=1": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_1",
+      "y": 180
+    },
+    "facing=south,power=2": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_2",
+      "y": 180
+    },
+    "facing=south,power=3": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_3",
+      "y": 180
+    },
+    "facing=south,power=4": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_4",
+      "y": 180
+    },
+    "facing=south,power=5": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_5",
+      "y": 180
+    },
+    "facing=south,power=6": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_6",
+      "y": 180
+    },
+    "facing=south,power=7": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_7",
+      "y": 180
+    },
+    "facing=south,power=8": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_8",
+      "y": 180
+    },
+    "facing=south,power=9": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_9",
+      "y": 180
+    },
+    "facing=south,power=10": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_10",
+      "y": 180
+    },
+    "facing=south,power=11": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_11",
+      "y": 180
+    },
+    "facing=south,power=12": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_12",
+      "y": 180
+    },
+    "facing=south,power=13": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_13",
+      "y": 180
+    },
+    "facing=south,power=14": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_14",
+      "y": 180
+    },
+    "facing=south,power=15": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_15",
+      "y": 180
+    },
+    "facing=west,power=0": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_0",
+      "y": 270
+    },
+    "facing=west,power=1": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_1",
+      "y": 270
+    },
+    "facing=west,power=2": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_2",
+      "y": 270
+    },
+    "facing=west,power=3": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_3",
+      "y": 270
+    },
+    "facing=west,power=4": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_4",
+      "y": 270
+    },
+    "facing=west,power=5": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_5",
+      "y": 270
+    },
+    "facing=west,power=6": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_6",
+      "y": 270
+    },
+    "facing=west,power=7": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_7",
+      "y": 270
+    },
+    "facing=west,power=8": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_8",
+      "y": 270
+    },
+    "facing=west,power=9": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_9",
+      "y": 270
+    },
+    "facing=west,power=10": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_10",
+      "y": 270
+    },
+    "facing=west,power=11": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_11",
+      "y": 270
+    },
+    "facing=west,power=12": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_12",
+      "y": 270
+    },
+    "facing=west,power=13": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_13",
+      "y": 270
+    },
+    "facing=west,power=14": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_14",
+      "y": 270
+    },
+    "facing=west,power=15": {
+      "model": "bugsbugsandmorebugs:block/filament_seismograph_15",
+      "y": 270
+    }
+  }
+}

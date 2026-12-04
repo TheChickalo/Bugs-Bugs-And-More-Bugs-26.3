@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "bugsbugsandmorebugs:glowworm_silk",
+    "E": "bugsbugsandmorebugs:elastic_chitin"
+  },
+  "pattern": [
+    "G",
+    "E",
+    "G"
+  ],
+  "result": {
+    "id": "bugsbugsandmorebugs:luminous_climbing_rope",
+    "count": 4
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "bugsbugsandmorebugs:honeydew",
+    "bugsbugsandmorebugs:honeydew",
+    "bugsbugsandmorebugs:honeydew",
+    "bugsbugsandmorebugs:honeydew"
+  ],
+  "result": {
+    "id": "minecraft:slime_ball"
+  }
+}

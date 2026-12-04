@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "bugsbugsandmorebugs:chitin_tiles",
+  "result": {
+    "id": "bugsbugsandmorebugs:chitin_tile_slab",
+    "count": 2
+  }
+}

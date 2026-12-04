@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "bugsbugsandmorebugs:rhyolite",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:schist",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:limestone",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:amphibolite",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:dacite",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:chert",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:serpentinite",
+      "required": false
+    }
+  ]
+}

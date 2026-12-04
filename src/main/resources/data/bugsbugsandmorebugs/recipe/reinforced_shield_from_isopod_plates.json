@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "bugsbugsandmorebugs:isopod_plate",
+    "S": "minecraft:shield"
+  },
+  "pattern": [
+    "PPP",
+    "PSP",
+    " P "
+  ],
+  "result": {
+    "id": "bugsbugsandmorebugs:reinforced_shield"
+  },
+  "group": "combat"
+}

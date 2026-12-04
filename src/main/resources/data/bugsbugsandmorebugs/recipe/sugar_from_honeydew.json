@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "bugsbugsandmorebugs:honeydew"
+  ],
+  "result": {
+    "id": "minecraft:sugar"
+  },
+  "group": "sugar"
+}

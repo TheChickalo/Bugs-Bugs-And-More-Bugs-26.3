@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "P": "bugsbugsandmorebugs:isopod_plate"
+  },
+  "pattern": [
+    "PP",
+    "PP"
+  ],
+  "result": {
+    "id": "bugsbugsandmorebugs:isopod_plating"
+  }
+}

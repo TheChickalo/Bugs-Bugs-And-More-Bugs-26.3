@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "T": "minecraft:stick",
+    "G": "bugsbugsandmorebugs:glowworm_silk"
+  },
+  "pattern": [
+    "  T",
+    " TG",
+    "T G"
+  ],
+  "result": {
+    "id": "minecraft:fishing_rod"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "bugsbugsandmorebugs:ember_hollows",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:thermal_fissures",
+      "required": false
+    },
+    "bugsbugsandmorebugs:rhyolite_caverns",
+    "bugsbugsandmorebugs:mineral_galleries"
+  ]
+}

@@ -16,6 +16,26 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
+        // BBMB underground wildlife mining tags
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.Identifier.fromNamespaceAndPath("bugsbugsandmorebugs", "chitin_tiles")));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.Identifier.fromNamespaceAndPath("bugsbugsandmorebugs", "chitin_tile_slab")));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.Identifier.fromNamespaceAndPath("bugsbugsandmorebugs", "chitin_tile_stairs")));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.Identifier.fromNamespaceAndPath("bugsbugsandmorebugs", "isopod_plating")));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.Identifier.fromNamespaceAndPath("bugsbugsandmorebugs", "glowworm_lantern")));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.Identifier.fromNamespaceAndPath("bugsbugsandmorebugs", "sediment_bricks")));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.Identifier.fromNamespaceAndPath("bugsbugsandmorebugs", "chiseled_sediment_bricks")));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.Identifier.fromNamespaceAndPath("bugsbugsandmorebugs", "sealed_sediment_tiles")));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.Identifier.fromNamespaceAndPath("bugsbugsandmorebugs", "sediment_brick_slab")));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.Identifier.fromNamespaceAndPath("bugsbugsandmorebugs", "sediment_brick_stairs")));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.Identifier.fromNamespaceAndPath("bugsbugsandmorebugs", "sediment_brick_wall")));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.Identifier.fromNamespaceAndPath("bugsbugsandmorebugs", "filament_seismograph")));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.Identifier.fromNamespaceAndPath("bugsbugsandmorebugs", "filament_proximity_sensor")));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.Identifier.fromNamespaceAndPath("bugsbugsandmorebugs", "filament_vane")));
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.Identifier.fromNamespaceAndPath("bugsbugsandmorebugs", "centipede_trophy")));
+        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.Identifier.fromNamespaceAndPath("bugsbugsandmorebugs", "enriched_loam")));
+        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.Identifier.fromNamespaceAndPath("bugsbugsandmorebugs", "spider_burrow")));
+        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.Identifier.fromNamespaceAndPath("bugsbugsandmorebugs", "antlion_pit")));
+        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.Identifier.fromNamespaceAndPath("bugsbugsandmorebugs", "compacted_sediment")));
         // Myrmid tool suitability and wall connectivity.
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(ModBlocks.getRK(ModBlocks.GLOWING_AMBER))

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "bugsbugsandmorebugs:block/spider_burrow_top_abandoned",
+    "side": "bugsbugsandmorebugs:block/spider_burrow_side",
+    "bottom": "bugsbugsandmorebugs:block/spider_burrow_side"
+  }
+}

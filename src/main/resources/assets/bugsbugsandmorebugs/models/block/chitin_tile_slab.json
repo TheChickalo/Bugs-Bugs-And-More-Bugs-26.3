@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "bugsbugsandmorebugs:block/chitin_tiles",
+    "top": "bugsbugsandmorebugs:block/chitin_tiles",
+    "side": "bugsbugsandmorebugs:block/chitin_tiles"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "bugsbugsandmorebugs:rooted_hollows",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:fungal_grotto",
+      "required": false
+    }
+  ]
+}

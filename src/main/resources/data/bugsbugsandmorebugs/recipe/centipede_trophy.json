@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": "bugsbugsandmorebugs:centipede_fang",
+    "P": "bugsbugsandmorebugs:polished_schist"
+  },
+  "pattern": [
+    "F F",
+    "PPP"
+  ],
+  "result": {
+    "id": "bugsbugsandmorebugs:centipede_trophy"
+  }
+}

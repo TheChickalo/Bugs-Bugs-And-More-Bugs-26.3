@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:brown_mushroom",
+      "required": false
+    },
+    {
+      "id": "minecraft:red_mushroom",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:nest_fungus",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:glowshroom",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:bracket_fungus",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:honeydew",
+      "required": false
+    }
+  ]
+}

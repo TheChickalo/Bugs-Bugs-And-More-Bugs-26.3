@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "X": "bugsbugsandmorebugs:chitin"
+  },
+  "pattern": [
+    "XX",
+    "XX"
+  ],
+  "result": {
+    "id": "bugsbugsandmorebugs:chitin_tiles",
+    "count": 2
+  }
+}

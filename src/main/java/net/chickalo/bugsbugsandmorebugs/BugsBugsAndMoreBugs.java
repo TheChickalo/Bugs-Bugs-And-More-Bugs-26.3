@@ -53,6 +53,8 @@ public class BugsBugsAndMoreBugs implements ModInitializer, TerraBlenderApi {
         net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidContent.register();
         net.chickalo.bugsbugsandmorebugs.entity.myrmid.rooms.MyrmidRoomCommands.register();
         net.chickalo.bugsbugsandmorebugs.entity.aphid.AphidContent.register();
+        net.chickalo.bugsbugsandmorebugs.underground.UndergroundContent.init();
+        net.chickalo.bugsbugsandmorebugs.entity.predator.PredatorContent.register();
         ModFlammableBlocks.registerFlammableBlocks();
         ModStrippableBlocks.registerStrippableBlocks();
         ModTrunkPlacerTypes.registerModTrunkPlacerTypes();

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "part=center,occupied=true": {
+      "model": "bugsbugsandmorebugs:block/antlion_pit_center"
+    },
+    "part=center,occupied=false": {
+      "model": "bugsbugsandmorebugs:block/antlion_pit_center"
+    },
+    "part=edge,occupied=true": {
+      "model": "bugsbugsandmorebugs:block/antlion_pit_edge"
+    },
+    "part=edge,occupied=false": {
+      "model": "bugsbugsandmorebugs:block/antlion_pit_edge"
+    }
+  }
+}

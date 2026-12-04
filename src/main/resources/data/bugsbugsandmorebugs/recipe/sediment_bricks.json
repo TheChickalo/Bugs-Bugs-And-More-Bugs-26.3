@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": "bugsbugsandmorebugs:compacted_sediment"
+  },
+  "pattern": [
+    "CC",
+    "CC"
+  ],
+  "result": {
+    "id": "bugsbugsandmorebugs:sediment_bricks",
+    "count": 4
+  }
+}

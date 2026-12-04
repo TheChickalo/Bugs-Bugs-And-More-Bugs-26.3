@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "bugsbugsandmorebugs:giant_springtail",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:giant_millipede",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:cave_isopod",
+      "required": false
+    }
+  ]
+}

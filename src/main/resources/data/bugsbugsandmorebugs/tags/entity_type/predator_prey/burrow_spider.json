@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "bugsbugsandmorebugs:cave_beetle",
+    "bugsbugsandmorebugs:aphid",
+    "minecraft:silverfish",
+    {
+      "id": "bugsbugsandmorebugs:giant_springtail",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:glowworm",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:giant_springtail",
+      "required": false
+    }
+  ]
+}

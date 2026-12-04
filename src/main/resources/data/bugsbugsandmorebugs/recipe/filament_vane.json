@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "F": "bugsbugsandmorebugs:sensory_filament",
+    "C": "bugsbugsandmorebugs:corundum_dust",
+    "S": "bugsbugsandmorebugs:polished_schist"
+  },
+  "pattern": [
+    "F F",
+    "FCF",
+    " S "
+  ],
+  "result": {
+    "id": "bugsbugsandmorebugs:filament_vane",
+    "count": 2
+  }
+}

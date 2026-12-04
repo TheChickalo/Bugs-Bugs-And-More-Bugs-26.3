@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "bugsbugsandmorebugs:defensive_secretion",
+    "minecraft:slime_ball",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "bugsbugsandmorebugs:repellent_salve"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "bugsbugsandmorebugs:rhyolite",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:schist",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:limestone",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:cave_moss",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:loam",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:rooted_loam",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:grassy_loam",
+      "required": false
+    },
+    {
+      "id": "minecraft:clay",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "F": "bugsbugsandmorebugs:sensory_filament",
+    "M": "bugsbugsandmorebugs:silk_membrane",
+    "C": "bugsbugsandmorebugs:corundum_dust",
+    "S": "bugsbugsandmorebugs:polished_schist"
+  },
+  "pattern": [
+    "FMF",
+    "CSC"
+  ],
+  "result": {
+    "id": "bugsbugsandmorebugs:filament_seismograph"
+  }
+}

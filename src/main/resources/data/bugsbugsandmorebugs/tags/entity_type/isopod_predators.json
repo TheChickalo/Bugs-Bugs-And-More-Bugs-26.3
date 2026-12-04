@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:drowned",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:giant_diving_beetle",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:cave_centipede",
+      "required": false
+    }
+  ]
+}

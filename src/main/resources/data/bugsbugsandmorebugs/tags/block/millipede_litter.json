@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "bugsbugsandmorebugs:fallen_autumn_leaves",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:ginkgo_fallen_leaves",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:fungal_mat",
+      "required": false
+    },
+    {
+      "id": "minecraft:leaf_litter",
+      "required": false
+    }
+  ]
+}

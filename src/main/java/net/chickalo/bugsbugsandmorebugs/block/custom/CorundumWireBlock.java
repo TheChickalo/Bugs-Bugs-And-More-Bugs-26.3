@@ -143,7 +143,22 @@ public class CorundumWireBlock extends Block {
 
     private boolean source(BlockGetter level, BlockPos pos) {
         if (level instanceof Level l && !l.hasChunkAt(pos)) return false;
-        return level.getBlockState(pos).is(ModBlocks.CORUNDUM_BLOCK);
+        BlockState state = level.getBlockState(pos);
+        return state.is(ModBlocks.CORUNDUM_BLOCK) || state.getBlock() instanceof CorundumSource;
+    }
+
+    /** Strength a direct source supplies (Corundum Block 15, CorundumSource components 0-15). */
+    private static int sourcePower(BlockGetter level, BlockPos pos) {
+        if (level instanceof Level l && !l.hasChunkAt(pos)) return 0;
+        BlockState state = level.getBlockState(pos);
+        if (state.is(ModBlocks.CORUNDUM_BLOCK)) return 15;
+        return state.getBlock() instanceof CorundumSource s ? Math.clamp(s.corundumPower(state, level, pos), 0, 15) : 0;
+    }
+
+    private static int maxSourcePower(BlockGetter level, BlockPos pos) {
+        int best = 0;
+        for (Direction dir : Direction.values()) best = Math.max(best, sourcePower(level, pos.relative(dir)));
+        return best;
     }
 
     private boolean hasSource(BlockGetter level, BlockPos pos) {
@@ -220,7 +235,7 @@ public class CorundumWireBlock extends Block {
             }
             if (arms[i] != RedstoneSide.NONE) count++;
         }
-        return new WireNode(state, applyArms(state, arms, count), neighbors, hasSource(level, pos) ? 15 : 0);
+        return new WireNode(state, applyArms(state, arms, count), neighbors, maxSourcePower(level, pos));
     }
 
     /**
@@ -356,6 +371,7 @@ public class CorundumWireBlock extends Block {
     public static int getCorundumPower(BlockGetter level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
         if (state.is(ModBlocks.CORUNDUM_BLOCK)) return 15;
+        if (state.getBlock() instanceof CorundumSource s) return Math.clamp(s.corundumPower(state, level, pos), 0, 15);
         return state.getBlock() instanceof CorundumWireBlock ? state.getValue(POWER) : 0;
     }
 

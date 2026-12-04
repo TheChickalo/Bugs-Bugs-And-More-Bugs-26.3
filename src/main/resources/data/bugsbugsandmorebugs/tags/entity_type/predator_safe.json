@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "bugsbugsandmorebugs:myrmid_worker",
+    "bugsbugsandmorebugs:myrmid_brood",
+    "bugsbugsandmorebugs:titan_rhino_beetle",
+    "bugsbugsandmorebugs:antlion"
+  ]
+}

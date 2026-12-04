@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "X": "bugsbugsandmorebugs:chitin",
+    "E": "bugsbugsandmorebugs:elastic_chitin"
+  },
+  "pattern": [
+    "E E",
+    "X X"
+  ],
+  "result": {
+    "id": "bugsbugsandmorebugs:chitin_boots"
+  }
+}

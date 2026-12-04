@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "bugsbugsandmorebugs:loam",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:coarse_loam",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:rooted_loam",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:grassy_loam",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:cave_moss",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:enriched_loam",
+      "required": false
+    },
+    {
+      "id": "minecraft:moss_block",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": "bugsbugsandmorebugs:bug_meat",
+  "result": {
+    "id": "bugsbugsandmorebugs:cooked_bug_meat"
+  },
+  "experience": 0.35,
+  "cookingtime": 100
+}

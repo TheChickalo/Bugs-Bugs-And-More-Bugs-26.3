@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:sand",
+    "minecraft:red_sand",
+    "minecraft:gravel",
+    "bugsbugsandmorebugs:silt",
+    "bugsbugsandmorebugs:loam",
+    "bugsbugsandmorebugs:coarse_loam",
+    "bugsbugsandmorebugs:lapilli",
+    "bugsbugsandmorebugs:red_loam",
+    "bugsbugsandmorebugs:lithosol",
+    "bugsbugsandmorebugs:compacted_sediment"
+  ]
+}

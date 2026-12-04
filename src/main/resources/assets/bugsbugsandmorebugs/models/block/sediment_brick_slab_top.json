@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "bugsbugsandmorebugs:block/sediment_bricks",
+    "top": "bugsbugsandmorebugs:block/sediment_bricks",
+    "side": "bugsbugsandmorebugs:block/sediment_bricks"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:rotten_flesh",
+      "required": false
+    },
+    {
+      "id": "minecraft:cod",
+      "required": false
+    },
+    {
+      "id": "minecraft:salmon",
+      "required": false
+    },
+    {
+      "id": "minecraft:kelp",
+      "required": false
+    },
+    {
+      "id": "minecraft:seagrass",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:bug_meat",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:snail_meat",
+      "required": false
+    },
+    {
+      "id": "minecraft:bone_meal",
+      "required": false
+    }
+  ]
+}

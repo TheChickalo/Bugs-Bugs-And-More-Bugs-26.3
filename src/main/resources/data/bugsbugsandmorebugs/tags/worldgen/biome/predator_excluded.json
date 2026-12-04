@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "bugsbugsandmorebugs:lantern_meadows",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:eclogite_depths",
+      "required": false
+    }
+  ]
+}

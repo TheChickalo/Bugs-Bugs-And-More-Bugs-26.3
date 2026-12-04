@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "bugsbugsandmorebugs:block/sediment_brick_slab"
+    },
+    "type=top": {
+      "model": "bugsbugsandmorebugs:block/sediment_brick_slab_top"
+    },
+    "type=double": {
+      "model": "bugsbugsandmorebugs:block/sediment_bricks"
+    }
+  }
+}

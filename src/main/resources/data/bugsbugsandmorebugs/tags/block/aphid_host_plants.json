@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "bugsbugsandmorebugs:cave_moss",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:grassy_loam",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:fungal_mat",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:cave_fern",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:cave_lily",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:lantern_bulb",
+      "required": false
+    },
+    {
+      "id": "minecraft:moss_block",
+      "required": false
+    }
+  ]
+}

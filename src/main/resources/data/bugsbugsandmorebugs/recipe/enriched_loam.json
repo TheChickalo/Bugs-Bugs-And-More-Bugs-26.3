@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "F": "bugsbugsandmorebugs:frass",
+    "L": "bugsbugsandmorebugs:loam",
+    "S": "bugsbugsandmorebugs:cave_snail_shell"
+  },
+  "pattern": [
+    "FLF",
+    "LSL",
+    "FLF"
+  ],
+  "result": {
+    "id": "bugsbugsandmorebugs:enriched_loam",
+    "count": 4
+  }
+}

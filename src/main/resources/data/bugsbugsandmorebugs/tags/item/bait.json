@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "bugsbugsandmorebugs:snail_meat",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:bug_meat",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:honeydew",
+      "required": false
+    }
+  ]
+}

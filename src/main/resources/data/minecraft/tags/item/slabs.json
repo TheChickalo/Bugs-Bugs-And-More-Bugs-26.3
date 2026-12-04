@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "bugsbugsandmorebugs:chitin_tile_slab",
+      "required": false
+    }
+  ]
+}

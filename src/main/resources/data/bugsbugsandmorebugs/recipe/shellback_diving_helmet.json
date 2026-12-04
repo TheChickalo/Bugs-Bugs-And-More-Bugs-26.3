@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "H": "bugsbugsandmorebugs:hydrophobic_shell",
+    "A": "bugsbugsandmorebugs:air_reservoir",
+    "M": "bugsbugsandmorebugs:silk_membrane"
+  },
+  "pattern": [
+    "HHH",
+    "HAH",
+    " M "
+  ],
+  "result": {
+    "id": "bugsbugsandmorebugs:shellback_diving_helmet"
+  }
+}

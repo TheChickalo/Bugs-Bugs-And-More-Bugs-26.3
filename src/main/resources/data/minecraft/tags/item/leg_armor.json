@@ -4,6 +4,10 @@
     "bugsbugsandmorebugs:ferrum_leggings",
     "bugsbugsandmorebugs:tin_leggings",
     "bugsbugsandmorebugs:electrum_leggings",
-    "bugsbugsandmorebugs:indium_leggings"
+    "bugsbugsandmorebugs:indium_leggings",
+    {
+      "id": "bugsbugsandmorebugs:chitin_leggings",
+      "required": false
+    }
   ]
 }

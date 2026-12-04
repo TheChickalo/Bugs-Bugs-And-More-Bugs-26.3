@@ -1,0 +1,68 @@
+{
+  "variants": {
+    "facing=north,active=true,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=north,active=true,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 0
+    },
+    "facing=north,active=false,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_idle",
+      "y": 0
+    },
+    "facing=north,active=false,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_idle",
+      "y": 0
+    },
+    "facing=east,active=true,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=east,active=true,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 90
+    },
+    "facing=east,active=false,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_idle",
+      "y": 90
+    },
+    "facing=east,active=false,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_idle",
+      "y": 90
+    },
+    "facing=south,active=true,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,active=true,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 180
+    },
+    "facing=south,active=false,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_idle",
+      "y": 180
+    },
+    "facing=south,active=false,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_idle",
+      "y": 180
+    },
+    "facing=west,active=true,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 270
+    },
+    "facing=west,active=true,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_active",
+      "y": 270
+    },
+    "facing=west,active=false,approach_only=true": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_idle",
+      "y": 270
+    },
+    "facing=west,active=false,approach_only=false": {
+      "model": "bugsbugsandmorebugs:block/filament_vane_idle",
+      "y": 270
+    }
+  }
+}

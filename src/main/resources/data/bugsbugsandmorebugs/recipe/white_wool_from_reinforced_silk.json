@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "bugsbugsandmorebugs:reinforced_silk",
+    "bugsbugsandmorebugs:reinforced_silk",
+    "bugsbugsandmorebugs:reinforced_silk",
+    "bugsbugsandmorebugs:reinforced_silk"
+  ],
+  "result": {
+    "id": "minecraft:white_wool"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "bugsbugsandmorebugs:block/chitin_tile_slab"
+    },
+    "type=top": {
+      "model": "bugsbugsandmorebugs:block/chitin_tile_slab_top"
+    },
+    "type=double": {
+      "model": "bugsbugsandmorebugs:block/chitin_tiles"
+    }
+  }
+}

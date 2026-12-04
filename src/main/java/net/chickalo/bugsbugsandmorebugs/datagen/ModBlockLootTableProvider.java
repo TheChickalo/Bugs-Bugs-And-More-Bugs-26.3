@@ -61,6 +61,30 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
 
     @Override
     public void generate() {
+        // BBMB underground wildlife hand-authored loot
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.entity.predator.PredatorBlocks.ANTLION_COCOON);
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.entity.predator.PredatorBlocks.ANTLION_PIT);
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.entity.predator.PredatorBlocks.CENTIPEDE_TROPHY);
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.entity.predator.PredatorBlocks.CHISELED_SEDIMENT_BRICKS);
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.entity.predator.PredatorBlocks.COMPACTED_SEDIMENT);
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.entity.predator.PredatorBlocks.FILAMENT_PROXIMITY_SENSOR);
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.entity.predator.PredatorBlocks.FILAMENT_SEISMOGRAPH);
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.entity.predator.PredatorBlocks.FILAMENT_VANE);
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.entity.predator.PredatorBlocks.SEALED_SEDIMENT_TILES);
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.entity.predator.PredatorBlocks.SEDIMENT_BRICKS);
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.entity.predator.PredatorBlocks.SILK_TRIPLINE);
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.entity.predator.PredatorBlocks.SPIDER_BURROW);
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.underground.UndergroundBlocks.CHITIN_TILES);
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.underground.UndergroundBlocks.CHITIN_TILE_SLAB);
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.underground.UndergroundBlocks.CHITIN_TILE_STAIRS);
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.underground.UndergroundBlocks.CLIMBING_ROPE);
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.underground.UndergroundBlocks.ENRICHED_LOAM);
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.underground.UndergroundBlocks.GLOWWORM_LANTERN);
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.underground.UndergroundBlocks.ISOPOD_PLATING);
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.underground.UndergroundBlocks.LUMINOUS_CLIMBING_ROPE);
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.entity.predator.PredatorBlocks.SEDIMENT_BRICK_SLAB);
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.entity.predator.PredatorBlocks.SEDIMENT_BRICK_STAIRS);
+        excludeFromStrictValidation(net.chickalo.bugsbugsandmorebugs.entity.predator.PredatorBlocks.SEDIMENT_BRICK_WALL);
         // Myrmid colony drops, including doubled slabs and stacked fungi.
         dropSelf(ModBlocks.PACKED_NEST_EARTH);
         dropSelf(ModBlocks.SMOOTHED_NEST_EARTH);

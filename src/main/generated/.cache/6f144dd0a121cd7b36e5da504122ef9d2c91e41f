@@ -16,8 +16,8 @@ dec9892d0130a37d76ea77dc9fb77f8ed450e7cb data/minecraft/tags/block/leaves.json
 0d0246c72ec1812fcbc2f1cf8a9718be200c199e data/minecraft/tags/block/logs.json
 027c4d6c52cca197b8e0edcbfdff7c3179cbf059 data/minecraft/tags/block/mineable/axe.json
 081dacb2102179cfaa2f62d4702aee218f55a68f data/minecraft/tags/block/mineable/hoe.json
-43762dedd98acee33b3b5629ab55dceec5685691 data/minecraft/tags/block/mineable/pickaxe.json
-ac76efbd89498986933bdb554f608d0539f5131f data/minecraft/tags/block/mineable/shovel.json
+5080b6058f4c9e076caf8882078eba61af8e0bc0 data/minecraft/tags/block/mineable/pickaxe.json
+1146a552ff08ae604959440215392cf4c18b09bf data/minecraft/tags/block/mineable/shovel.json
 6217088ac76790b6db440b9cf1f2951325e4ea34 data/minecraft/tags/block/planks.json
 d2de79df3cb31f72563da8041bb1066f565dc98a data/minecraft/tags/block/prevents_nearby_leaf_decay.json
 186f7634ebf90cca77d80c360070631e83326991 data/minecraft/tags/block/saplings.json

@@ -1,0 +1,37 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:spider",
+      "required": false
+    },
+    {
+      "id": "minecraft:cave_spider",
+      "required": false
+    },
+    {
+      "id": "minecraft:silverfish",
+      "required": false
+    },
+    {
+      "id": "minecraft:endermite",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:cave_centipede",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:burrow_spider",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:giant_whip_scorpion",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:antlion_larva",
+      "required": false
+    }
+  ]
+}

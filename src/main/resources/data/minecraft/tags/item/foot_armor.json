@@ -4,6 +4,10 @@
     "bugsbugsandmorebugs:ferrum_boots",
     "bugsbugsandmorebugs:tin_boots",
     "bugsbugsandmorebugs:electrum_boots",
-    "bugsbugsandmorebugs:indium_boots"
+    "bugsbugsandmorebugs:indium_boots",
+    {
+      "id": "bugsbugsandmorebugs:chitin_boots",
+      "required": false
+    }
   ]
 }

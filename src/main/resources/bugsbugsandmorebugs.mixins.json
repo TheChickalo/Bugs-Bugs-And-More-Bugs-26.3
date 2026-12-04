@@ -6,7 +6,10 @@
     "ExampleMixin",
     "CropBlockMixin",
     "BerryBushPathfindingMixin",
-    "PlayerGripMixin"
+    "PlayerGripMixin",
+    "underground.CaveBeetleMoltMixin",
+    "underground.CaveSnailSlimeMixin",
+    "MyrmidSettlementSpawnMixin"
   ],
   "client": [
     "SplashManagerMixin",

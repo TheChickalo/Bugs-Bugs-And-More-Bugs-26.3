@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "bugsbugsandmorebugs:block/silk_tripline"
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/silk_tripline",
+        "y": 90
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/silk_tripline",
+        "y": 180
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/silk_tripline",
+        "y": 270
+      }
+    ]
+  }
+}

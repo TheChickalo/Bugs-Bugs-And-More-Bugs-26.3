@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "bugsbugsandmorebugs:loam",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:coarse_loam",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:rooted_loam",
+      "required": false
+    }
+  ]
+}

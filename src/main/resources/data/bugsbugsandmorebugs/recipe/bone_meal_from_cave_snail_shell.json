@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "bugsbugsandmorebugs:cave_snail_shell"
+  ],
+  "result": {
+    "id": "minecraft:bone_meal",
+    "count": 3
+  },
+  "group": "bone_meal"
+}

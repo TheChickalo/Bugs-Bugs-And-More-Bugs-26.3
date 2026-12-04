@@ -28,6 +28,12 @@ public class BugsBugsandMoreBugsClient implements ClientModInitializer {
         net.chickalo.bugsbugsandmorebugs.entity.titanrhinobeetle.client.TitanRhinoBeetleClient.register();
         net.chickalo.bugsbugsandmorebugs.entity.myrmid.client.MyrmidClientRegistration.register();
         net.chickalo.bugsbugsandmorebugs.entity.aphid.client.AphidClient.register();
+        net.chickalo.bugsbugsandmorebugs.entity.millipede.client.GiantMillipedeClient.register();
+        net.chickalo.bugsbugsandmorebugs.entity.caveisopod.client.CaveIsopodClient.register();
+        net.chickalo.bugsbugsandmorebugs.entity.springtail.client.GiantSpringtailClient.register();
+        net.chickalo.bugsbugsandmorebugs.entity.glowworm.client.GlowwormClient.register();
+        net.chickalo.bugsbugsandmorebugs.entity.cavesnail.client.CaveSnailClient.register();
+        net.chickalo.bugsbugsandmorebugs.entity.predator.client.PredatorClient.register();
 
         // Low, local cloud wisps over Stone Forest valleys, beneath the normal global clouds.
         // Only rendered around the player, client-side: no persistent blocks,

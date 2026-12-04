@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "bugsbugsandmorebugs:frass"
+  ],
+  "result": {
+    "id": "minecraft:bone_meal"
+  },
+  "group": "bone_meal"
+}

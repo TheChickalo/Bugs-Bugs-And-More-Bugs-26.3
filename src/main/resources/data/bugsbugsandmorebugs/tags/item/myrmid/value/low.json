@@ -43,6 +43,29 @@
     {
       "id": "#c:seeds",
       "required": false
-    }
+    },
+    {
+      "id": "bugsbugsandmorebugs:cave_snail_shell",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:snail_meat",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:bug_meat",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:elastic_chitin",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:glowworm_silk",
+      "required": false
+    },
+    "bugsbugsandmorebugs:compacted_sediment",
+    "bugsbugsandmorebugs:reinforced_silk",
+    "bugsbugsandmorebugs:silk_membrane"
   ]
 }

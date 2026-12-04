@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "occupied=true,silk=0": {
+      "model": "bugsbugsandmorebugs:block/spider_burrow_occupied"
+    },
+    "occupied=true,silk=1": {
+      "model": "bugsbugsandmorebugs:block/spider_burrow_occupied"
+    },
+    "occupied=true,silk=2": {
+      "model": "bugsbugsandmorebugs:block/spider_burrow_occupied"
+    },
+    "occupied=true,silk=3": {
+      "model": "bugsbugsandmorebugs:block/spider_burrow_occupied"
+    },
+    "occupied=false,silk=0": {
+      "model": "bugsbugsandmorebugs:block/spider_burrow_abandoned"
+    },
+    "occupied=false,silk=1": {
+      "model": "bugsbugsandmorebugs:block/spider_burrow_abandoned"
+    },
+    "occupied=false,silk=2": {
+      "model": "bugsbugsandmorebugs:block/spider_burrow_abandoned"
+    },
+    "occupied=false,silk=3": {
+      "model": "bugsbugsandmorebugs:block/spider_burrow_abandoned"
+    }
+  }
+}

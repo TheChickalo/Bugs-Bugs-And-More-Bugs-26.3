@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "bugsbugsandmorebugs:stillwater_caverns",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:drowned_roots",
+      "required": false
+    }
+  ]
+}

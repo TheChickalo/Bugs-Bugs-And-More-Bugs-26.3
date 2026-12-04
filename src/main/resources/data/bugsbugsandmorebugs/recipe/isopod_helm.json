@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "bugsbugsandmorebugs:isopod_plate",
+    "E": "bugsbugsandmorebugs:elastic_chitin"
+  },
+  "pattern": [
+    "PEP",
+    "P P"
+  ],
+  "result": {
+    "id": "bugsbugsandmorebugs:isopod_helm"
+  }
+}

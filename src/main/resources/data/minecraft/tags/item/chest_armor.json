@@ -4,6 +4,10 @@
     "bugsbugsandmorebugs:ferrum_chestplate",
     "bugsbugsandmorebugs:tin_chestplate",
     "bugsbugsandmorebugs:electrum_chestplate",
-    "bugsbugsandmorebugs:indium_chestplate"
+    "bugsbugsandmorebugs:indium_chestplate",
+    {
+      "id": "bugsbugsandmorebugs:chitin_chestplate",
+      "required": false
+    }
   ]
 }

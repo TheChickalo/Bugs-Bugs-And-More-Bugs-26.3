@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "B": "bugsbugsandmorebugs:sediment_brick_slab"
+  },
+  "pattern": [
+    "B",
+    "B"
+  ],
+  "result": {
+    "id": "bugsbugsandmorebugs:chiseled_sediment_bricks"
+  }
+}

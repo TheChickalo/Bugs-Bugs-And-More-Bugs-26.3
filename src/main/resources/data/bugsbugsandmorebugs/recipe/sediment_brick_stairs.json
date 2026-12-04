@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "B": "bugsbugsandmorebugs:sediment_bricks"
+  },
+  "pattern": [
+    "B  ",
+    "BB ",
+    "BBB"
+  ],
+  "result": {
+    "id": "bugsbugsandmorebugs:sediment_brick_stairs",
+    "count": 4
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "bugsbugsandmorebugs:cave_moss",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:glowshroom",
+      "required": false
+    },
+    {
+      "id": "minecraft:brown_mushroom",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:daikon",
+      "required": false
+    }
+  ]
+}

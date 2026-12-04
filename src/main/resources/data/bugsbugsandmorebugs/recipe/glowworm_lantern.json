@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "G": "bugsbugsandmorebugs:glowworm_silk",
+    "B": "bugsbugsandmorebugs:bottled_glowworm"
+  },
+  "pattern": [
+    "NGN",
+    "NBN",
+    "NNN"
+  ],
+  "result": {
+    "id": "bugsbugsandmorebugs:glowworm_lantern"
+  }
+}

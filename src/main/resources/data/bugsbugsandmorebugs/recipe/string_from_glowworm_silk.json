@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "bugsbugsandmorebugs:glowworm_silk"
+  ],
+  "result": {
+    "id": "minecraft:string"
+  },
+  "group": "string"
+}

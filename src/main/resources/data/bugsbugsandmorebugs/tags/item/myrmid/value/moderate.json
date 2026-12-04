@@ -30,6 +30,39 @@
     "bugsbugsandmorebugs:tin_ingot",
     "bugsbugsandmorebugs:exoskeleton",
     "bugsbugsandmorebugs:glowing_amber",
-    "bugsbugsandmorebugs:amber_bricks"
+    "bugsbugsandmorebugs:amber_bricks",
+    {
+      "id": "bugsbugsandmorebugs:chitin",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:cooked_bug_meat",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:isopod_plate",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:bioluminescent_secretion",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:defensive_secretion",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:repellent_salve",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:enriched_loam",
+      "required": false
+    },
+    "bugsbugsandmorebugs:centipede_fang",
+    "bugsbugsandmorebugs:spider_fang",
+    "bugsbugsandmorebugs:venom_gland",
+    "bugsbugsandmorebugs:antlion_mandible",
+    "bugsbugsandmorebugs:hydrophobic_shell"
   ]
 }

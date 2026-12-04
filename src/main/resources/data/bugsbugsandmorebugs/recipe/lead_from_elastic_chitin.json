@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": "bugsbugsandmorebugs:elastic_chitin",
+    "B": "minecraft:slime_ball"
+  },
+  "pattern": [
+    "EE ",
+    "EB ",
+    "  E"
+  ],
+  "result": {
+    "id": "minecraft:lead",
+    "count": 2
+  }
+}

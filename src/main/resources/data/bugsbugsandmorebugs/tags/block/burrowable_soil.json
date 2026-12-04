@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "bugsbugsandmorebugs:rooted_loam",
+    "bugsbugsandmorebugs:loam",
+    "bugsbugsandmorebugs:coarse_loam",
+    "bugsbugsandmorebugs:silt",
+    "minecraft:dirt",
+    "minecraft:coarse_dirt",
+    "minecraft:rooted_dirt",
+    "minecraft:mud",
+    "bugsbugsandmorebugs:red_loam"
+  ]
+}

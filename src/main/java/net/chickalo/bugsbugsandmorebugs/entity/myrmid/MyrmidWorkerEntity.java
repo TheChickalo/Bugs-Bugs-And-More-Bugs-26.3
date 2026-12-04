@@ -25,6 +25,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.chickalo.bugsbugsandmorebugs.entity.predator.ai.AvoidPredatorHabitatGoal;
 
 public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAnimated {
     private static final byte GREET = 60, INVESTIGATE = 61, OFFER = 100, RECEIVE = 101, REJECT = 102, DISAGREE = 103;
@@ -119,6 +120,7 @@ public final class MyrmidWorkerEntity extends PathfinderMob implements MyrmidAni
         goalSelector.addGoal(1, new PanicGoal(this, 1.5));
         goalSelector.addGoal(1, new NegotiateGoal());
         goalSelector.addGoal(2, new ReturnHomeGoal());
+        goalSelector.addGoal(2, new AvoidPredatorHabitatGoal(this));
         goalSelector.addGoal(3, new InspectItemGoal());
         goalSelector.addGoal(4, new SocialGoal());
         goalSelector.addGoal(5, new RestGoal());

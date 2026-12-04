@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "condition": "minecraft:tool/can_silk_touch",
+              "name": "bugsbugsandmorebugs:spider_burrow"
+            },
+            {
+              "type": "minecraft:item",
+              "condition": {
+                "type": "minecraft:survives_explosion"
+              },
+              "name": "bugsbugsandmorebugs:rooted_loam"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "random_sequence": "bugsbugsandmorebugs:blocks/spider_burrow"
+}

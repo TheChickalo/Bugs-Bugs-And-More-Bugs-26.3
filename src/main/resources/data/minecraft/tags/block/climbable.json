@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "bugsbugsandmorebugs:climbing_rope",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:luminous_climbing_rope",
+      "required": false
+    }
+  ]
+}

@@ -18,6 +18,22 @@
     {
       "id": "#c:ingots",
       "required": false
-    }
+    },
+    {
+      "id": "bugsbugsandmorebugs:bottled_glowworm",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:glowworm_lantern",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:isopod_helm",
+      "required": false
+    },
+    "bugsbugsandmorebugs:sensory_filament",
+    "bugsbugsandmorebugs:pedipalp_fragment",
+    "bugsbugsandmorebugs:air_reservoir",
+    "bugsbugsandmorebugs:buoyancy_bladder"
   ]
 }

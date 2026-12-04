@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": "#bugsbugsandmorebugs:predator_fangs",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    " F",
+    "S "
+  ],
+  "result": {
+    "id": "bugsbugsandmorebugs:fang_knife"
+  }
+}

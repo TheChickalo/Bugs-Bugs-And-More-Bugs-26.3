@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:silverfish",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:cave_centipede",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:burrow_spider",
+      "required": false
+    }
+  ]
+}

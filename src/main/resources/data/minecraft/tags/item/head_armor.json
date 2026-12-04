@@ -4,6 +4,15 @@
     "bugsbugsandmorebugs:ferrum_helmet",
     "bugsbugsandmorebugs:tin_helmet",
     "bugsbugsandmorebugs:electrum_helmet",
-    "bugsbugsandmorebugs:indium_helmet"
+    "bugsbugsandmorebugs:indium_helmet",
+    {
+      "id": "bugsbugsandmorebugs:chitin_helmet",
+      "required": false
+    },
+    {
+      "id": "bugsbugsandmorebugs:isopod_helm",
+      "required": false
+    },
+    "bugsbugsandmorebugs:shellback_diving_helmet"
   ]
 }

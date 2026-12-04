@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "bugsbugsandmorebugs:item/giant_whip_scorpion_spawn_egg"
+  }
+}

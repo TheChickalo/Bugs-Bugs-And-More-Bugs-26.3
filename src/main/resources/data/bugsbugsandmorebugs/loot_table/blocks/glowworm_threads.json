@@ -5,11 +5,31 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "bugsbugsandmorebugs:glowworm_threads",
-          "condition": {
-            "type": "minecraft:survives_explosion"
-          }
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "bugsbugsandmorebugs:glowworm_threads",
+              "conditions": [
+                {
+                  "condition": "minecraft:match_tool",
+                  "predicate": {
+                    "items": "minecraft:shears"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "bugsbugsandmorebugs:glowworm_silk",
+              "conditions": [
+                {
+                  "condition": "minecraft:random_chance",
+                  "chance": 0.75
+                }
+              ]
+            }
+          ]
         }
       ]
     }

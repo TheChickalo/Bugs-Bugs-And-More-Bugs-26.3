@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "bugsbugsandmorebugs:aphid",
+    "minecraft:silverfish",
+    {
+      "id": "bugsbugsandmorebugs:giant_springtail",
+      "required": false
+    }
+  ]
+}

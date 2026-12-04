@@ -20,6 +20,10 @@
     "bugsbugsandmorebugs:cobbled_eclogite",
     "bugsbugsandmorebugs:lapilli",
     "bugsbugsandmorebugs:silt",
-    "bugsbugsandmorebugs:packed_nest_earth"
+    "bugsbugsandmorebugs:packed_nest_earth",
+    {
+      "id": "bugsbugsandmorebugs:frass",
+      "required": false
+    }
   ]
 }

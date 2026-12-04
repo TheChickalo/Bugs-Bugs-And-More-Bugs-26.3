@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "bugsbugsandmorebugs:item/luminous_climbing_rope"
+  }
+}

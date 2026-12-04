@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "bugsbugsandmorebugs:schist_chasms",
+    {
+      "id": "bugsbugsandmorebugs:schist_caverns",
+      "required": false
+    }
+  ]
+}
