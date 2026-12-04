@@ -10,24 +10,23 @@
             {
               "type": "minecraft:item",
               "name": "bugsbugsandmorebugs:glowworm_threads",
-              "conditions": [
-                {
-                  "condition": "minecraft:match_tool",
-                  "predicate": {
-                    "items": "minecraft:shears"
-                  }
-                }
-              ]
+              "condition": "minecraft:tool/can_shear"
             },
             {
               "type": "minecraft:item",
               "name": "bugsbugsandmorebugs:glowworm_silk",
-              "conditions": [
-                {
-                  "condition": "minecraft:random_chance",
-                  "chance": 0.75
-                }
-              ]
+              "condition": {
+                "type": "minecraft:all_of",
+                "terms": [
+                  {
+                    "type": "minecraft:random_chance",
+                    "chance": 0.75
+                  },
+                  {
+                    "type": "minecraft:survives_explosion"
+                  }
+                ]
+              }
             }
           ]
         }

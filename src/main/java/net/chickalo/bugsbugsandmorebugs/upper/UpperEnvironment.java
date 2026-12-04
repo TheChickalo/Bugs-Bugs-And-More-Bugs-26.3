@@ -22,7 +22,10 @@ public final class UpperEnvironment {
     private static void add(String name, Function<BlockBehaviour.Properties,Block> factory) {
         Block b = factory.apply(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK,id(name))));
         Registry.register(BuiltInRegistries.BLOCK,id(name),b);
-        Registry.register(BuiltInRegistries.ITEM,id(name),new BlockItem(b,new Item.Properties().useBlockDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM,id(name)))));
+        Item.Properties item = new Item.Properties().useBlockDescriptionPrefix()
+                .setId(ResourceKey.create(Registries.ITEM, id(name)));
+        Registry.register(BuiltInRegistries.ITEM, id(name), b instanceof UpperDecor.Lotus
+                ? new PlaceOnWaterBlockItem(b, item) : new BlockItem(b, item));
         BLOCKS.put(name,b);
     }
     public static void register() {

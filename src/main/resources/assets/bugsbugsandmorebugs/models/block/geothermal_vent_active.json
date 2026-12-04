@@ -23,67 +23,131 @@
       "faces": {
         "north": {
           "texture": "#side",
-          "cullface": "north"
+          "cullface": "north",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "south": {
           "texture": "#side",
-          "cullface": "south"
+          "cullface": "south",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "east": {
           "texture": "#side",
-          "cullface": "east"
+          "cullface": "east",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "west": {
           "texture": "#side",
-          "cullface": "west"
+          "cullface": "west",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "up": {
           "texture": "#top",
-          "cullface": "up"
+          "cullface": "up",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "down": {
           "texture": "#bottom",
-          "cullface": "down"
+          "cullface": "down",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         }
-      },
-      "name": "rock"
+      }
     },
     {
       "from": [
-        -0.01,
         0,
-        -0.01
+        0,
+        0
       ],
       "to": [
-        16.01,
-        16.01,
-        16.01
+        16,
+        16,
+        16
       ],
       "faces": {
         "north": {
           "texture": "#glow_side",
-          "cullface": "north"
+          "cullface": "north",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "south": {
           "texture": "#glow_side",
-          "cullface": "south"
+          "cullface": "south",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "east": {
           "texture": "#glow_side",
-          "cullface": "east"
+          "cullface": "east",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "west": {
           "texture": "#glow_side",
-          "cullface": "west"
+          "cullface": "west",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "up": {
           "texture": "#glow_top",
-          "cullface": "up"
+          "cullface": "up",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         }
       },
       "shade": false,
-      "light_emission": 12,
-      "name": "glow_overlay"
+      "light_emission": 12
     }
   ]
 }

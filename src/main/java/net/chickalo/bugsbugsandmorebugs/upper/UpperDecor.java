@@ -3,6 +3,8 @@ package net.chickalo.bugsbugsandmorebugs.upper;
 import net.minecraft.core.*;
 import net.minecraft.util.RandomSource;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
@@ -67,7 +69,34 @@ public final class UpperDecor {
         public static final IntegerProperty PART=IntegerProperty.create("part",0,2);
         Reed(Properties p){super(p,16);registerDefaultState(defaultBlockState().setValue(PART,0));}
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState>b){super.createBlockStateDefinition(b);b.add(PART);}
-        @Override protected boolean canSurvive(BlockState s,LevelReader l,BlockPos p){return s.getValue(PART)==0?super.canSurvive(s,l,p):l.getBlockState(p.below()).is(this)&&l.getBlockState(p.below()).getValue(PART)==s.getValue(PART)-1;}
+        @Override
+        protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+            int part = state.getValue(PART);
+            if (part == 0) return super.canSurvive(state, level, pos);
+            BlockState below = level.getBlockState(pos.below());
+            return below.is(this) && below.getValue(PART) == part - 1;
+        }
+
+        @Override
+        public BlockState getStateForPlacement(BlockPlaceContext context) {
+            BlockPos top = context.getClickedPos().above();
+            Level level = context.getLevel();
+            if (level.isOutsideBuildHeight(top) || !canPlaceTop(level, top)) return null;
+            return super.getStateForPlacement(context);
+        }
+
+        @Override
+        public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
+            BlockPos top = pos.above();
+            if (canPlaceTop(level, top)) {
+                level.setBlock(top, state.setValue(PART, 1).setValue(WATER, wet(level, top)), Block.UPDATE_ALL);
+            }
+        }
+
+        private boolean canPlaceTop(LevelReader level, BlockPos top) {
+            return level.isEmptyBlock(top)
+                    || (level.getBlockState(top).is(Blocks.WATER) && wet(level, top));
+        }
     }
     public static class Lotus extends Block {
         public enum Stage implements net.minecraft.util.StringRepresentable { PAD,CLOSED,OPEN; public String getSerializedName(){return name().toLowerCase(java.util.Locale.ROOT);} }
