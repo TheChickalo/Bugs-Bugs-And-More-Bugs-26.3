@@ -65,6 +65,7 @@ public class BugsBugsAndMoreBugs implements ModInitializer, TerraBlenderApi {
         ModTreeDecoratorTypes.register();
         ModFeatureTypes.register();
         ModDensityFunctionTypes.register();
+        net.chickalo.bugsbugsandmorebugs.entity.myrmid.rooms.MyrmidSettlementStructure.register();
         for (var ore : ModPlacedFeatures.ELSEWHERE_BASE_ORES) {
             BiomeModifications.addFeature(context -> context.canGenerateIn(ModDimensions.ELSEWHEREDIM_KEY),
                     GenerationStep.Decoration.UNDERGROUND_ORES, ore);

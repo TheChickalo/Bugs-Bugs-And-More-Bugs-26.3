@@ -1,0 +1,7 @@
+{
+  "type": "bugsbugsandmorebugs:myrmid_settlement",
+  "biomes": "#bugsbugsandmorebugs:has_structure/myrmid_settlement",
+  "step": "top_layer_modification",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}
