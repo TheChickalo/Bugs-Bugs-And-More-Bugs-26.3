@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "base=true,tip=false": {
+      "model": "bugsbugsandmorebugs:block/submerged_roots_hanging_base"
+    },
+    "base=false,tip=false": {
+      "model": "bugsbugsandmorebugs:block/submerged_roots_branching"
+    },
+    "base=false,tip=true": {
+      "model": "bugsbugsandmorebugs:block/submerged_roots_hanging_tip"
+    },
+    "base=true,tip=true": {
+      "model": "bugsbugsandmorebugs:block/submerged_roots_hanging_tip"
+    }
+  }
+}

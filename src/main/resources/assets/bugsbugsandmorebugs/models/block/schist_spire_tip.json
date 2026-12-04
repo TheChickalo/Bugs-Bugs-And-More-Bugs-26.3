@@ -1,0 +1,192 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "bugsbugsandmorebugs:block/schist_spire_middle",
+    "side": "bugsbugsandmorebugs:block/schist_spire_middle",
+    "end": "bugsbugsandmorebugs:block/schist_spire_end",
+    "shard": "bugsbugsandmorebugs:block/schist_spire_tip"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        0,
+        6.5
+      ],
+      "to": [
+        10,
+        5,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#end"
+        },
+        "down": {
+          "texture": "#end"
+        }
+      },
+      "name": "step1"
+    },
+    {
+      "from": [
+        6.5,
+        5,
+        7
+      ],
+      "to": [
+        9.5,
+        10,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#end"
+        },
+        "down": {
+          "texture": "#end"
+        }
+      },
+      "name": "step2"
+    },
+    {
+      "from": [
+        7,
+        10,
+        7.5
+      ],
+      "to": [
+        9,
+        14,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#end"
+        },
+        "down": {
+          "texture": "#end"
+        }
+      },
+      "name": "step3"
+    },
+    {
+      "from": [
+        4,
+        0,
+        8
+      ],
+      "to": [
+        12,
+        16,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ],
+          "texture": "#shard"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ],
+          "texture": "#shard"
+        }
+      },
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "from": [
+        8,
+        0,
+        5
+      ],
+      "to": [
+        8,
+        12,
+        11
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            5,
+            4,
+            11,
+            16
+          ],
+          "texture": "#shard"
+        },
+        "west": {
+          "uv": [
+            5,
+            4,
+            11,
+            16
+          ],
+          "texture": "#shard"
+        }
+      },
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      }
+    }
+  ]
+}

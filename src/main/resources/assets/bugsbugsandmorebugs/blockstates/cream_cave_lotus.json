@@ -1,0 +1,55 @@
+{
+  "variants": {
+    "stage=pad": [
+      {
+        "model": "bugsbugsandmorebugs:block/cave_lotus_pad"
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/cave_lotus_pad",
+        "y": 90
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/cave_lotus_pad",
+        "y": 180
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/cave_lotus_pad",
+        "y": 270
+      }
+    ],
+    "stage=closed": [
+      {
+        "model": "bugsbugsandmorebugs:block/cream_cave_lotus_closed"
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/cream_cave_lotus_closed",
+        "y": 90
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/cream_cave_lotus_closed",
+        "y": 180
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/cream_cave_lotus_closed",
+        "y": 270
+      }
+    ],
+    "stage=open": [
+      {
+        "model": "bugsbugsandmorebugs:block/cream_cave_lotus_open"
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/cream_cave_lotus_open",
+        "y": 90
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/cream_cave_lotus_open",
+        "y": 180
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/cream_cave_lotus_open",
+        "y": 270
+      }
+    ]
+  }
+}

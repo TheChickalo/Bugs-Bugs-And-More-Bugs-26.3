@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "bugsbugsandmorebugs:block/submerged_roots_exposed"
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/submerged_roots_exposed",
+        "y": 90
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/submerged_roots_exposed",
+        "y": 180
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/submerged_roots_exposed",
+        "y": 270
+      }
+    ]
+  }
+}

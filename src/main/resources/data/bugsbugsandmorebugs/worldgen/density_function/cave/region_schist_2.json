@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:range_choice",
+  "input": {
+    "type": "minecraft:min",
+    "left": {
+      "type": "minecraft:range_choice",
+      "input": "minecraft:overworld_large_biomes/erosion",
+      "min_inclusive": -0.05,
+      "max_exclusive": 0.25,
+      "when_in_range": 1,
+      "when_out_of_range": 0
+    },
+    "right": {
+      "type": "minecraft:range_choice",
+      "input": "bugsbugsandmorebugs:cave_humidity",
+      "min_inclusive": -10,
+      "max_exclusive": -0.2,
+      "when_in_range": 1,
+      "when_out_of_range": 0
+    }
+  },
+  "min_inclusive": 0.5,
+  "max_exclusive": 1.5,
+  "when_in_range": 1.44,
+  "when_out_of_range": "bugsbugsandmorebugs:cave/region_schist_3"
+}

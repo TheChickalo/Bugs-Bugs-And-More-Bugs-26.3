@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "bugsbugsandmorebugs:block/green_mineral_crust"
+    },
+    "facing=down": {
+      "model": "bugsbugsandmorebugs:block/green_mineral_crust",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "bugsbugsandmorebugs:block/green_mineral_crust",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "bugsbugsandmorebugs:block/green_mineral_crust",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south": {
+      "model": "bugsbugsandmorebugs:block/green_mineral_crust",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "bugsbugsandmorebugs:block/green_mineral_crust",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

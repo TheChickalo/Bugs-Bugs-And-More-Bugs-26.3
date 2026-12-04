@@ -1,0 +1,66 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "bugsbugsandmorebugs:block/schist_fragments_1"
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/schist_fragments_1",
+        "y": 90
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/schist_fragments_1",
+        "y": 180
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/schist_fragments_1",
+        "y": 270
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/schist_fragments_2"
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/schist_fragments_2",
+        "y": 90
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/schist_fragments_2",
+        "y": 180
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/schist_fragments_2",
+        "y": 270
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/schist_fragments_3"
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/schist_fragments_3",
+        "y": 90
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/schist_fragments_3",
+        "y": 180
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/schist_fragments_3",
+        "y": 270
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/schist_fragments_4"
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/schist_fragments_4",
+        "y": 90
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/schist_fragments_4",
+        "y": 180
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/schist_fragments_4",
+        "y": 270
+      }
+    ]
+  }
+}

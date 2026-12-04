@@ -1,0 +1,126 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "bugsbugsandmorebugs:block/schist_fragments",
+    "fragment": "bugsbugsandmorebugs:block/schist_fragments"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        1.5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fragment"
+        },
+        "south": {
+          "texture": "#fragment"
+        },
+        "east": {
+          "texture": "#fragment"
+        },
+        "west": {
+          "texture": "#fragment"
+        },
+        "up": {
+          "texture": "#fragment"
+        },
+        "down": {
+          "texture": "#fragment",
+          "cullface": "down"
+        }
+      },
+      "rotation": {
+        "angle": -22.5,
+        "axis": "y",
+        "origin": [
+          7.5,
+          0,
+          7.5
+        ]
+      }
+    },
+    {
+      "from": [
+        6,
+        1.5,
+        6
+      ],
+      "to": [
+        9,
+        2.5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fragment"
+        },
+        "south": {
+          "texture": "#fragment"
+        },
+        "east": {
+          "texture": "#fragment"
+        },
+        "west": {
+          "texture": "#fragment"
+        },
+        "up": {
+          "texture": "#fragment"
+        },
+        "down": {
+          "texture": "#fragment",
+          "cullface": "down"
+        }
+      },
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          7.5,
+          0,
+          7.5
+        ]
+      }
+    },
+    {
+      "from": [
+        12,
+        0,
+        12
+      ],
+      "to": [
+        15,
+        1,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fragment"
+        },
+        "south": {
+          "texture": "#fragment"
+        },
+        "east": {
+          "texture": "#fragment"
+        },
+        "west": {
+          "texture": "#fragment"
+        },
+        "up": {
+          "texture": "#fragment"
+        },
+        "down": {
+          "texture": "#fragment",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

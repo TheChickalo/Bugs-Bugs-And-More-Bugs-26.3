@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "bugsbugsandmorebugs:block/rust_mineral_sediment"
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/rust_mineral_sediment",
+        "y": 90
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/rust_mineral_sediment",
+        "y": 180
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/rust_mineral_sediment",
+        "y": 270
+      }
+    ]
+  }
+}

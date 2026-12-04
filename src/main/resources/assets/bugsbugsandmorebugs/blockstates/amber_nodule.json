@@ -1,0 +1,82 @@
+{
+  "variants": {
+    "facing=up,nodules=1": {
+      "model": "bugsbugsandmorebugs:block/amber_nodule_1"
+    },
+    "facing=up,nodules=2": {
+      "model": "bugsbugsandmorebugs:block/amber_nodule_2"
+    },
+    "facing=up,nodules=3": {
+      "model": "bugsbugsandmorebugs:block/amber_nodule_3"
+    },
+    "facing=down,nodules=1": {
+      "model": "bugsbugsandmorebugs:block/amber_nodule_1",
+      "x": 180
+    },
+    "facing=down,nodules=2": {
+      "model": "bugsbugsandmorebugs:block/amber_nodule_2",
+      "x": 180
+    },
+    "facing=down,nodules=3": {
+      "model": "bugsbugsandmorebugs:block/amber_nodule_3",
+      "x": 180
+    },
+    "facing=north,nodules=1": {
+      "model": "bugsbugsandmorebugs:block/amber_nodule_1",
+      "x": 90
+    },
+    "facing=north,nodules=2": {
+      "model": "bugsbugsandmorebugs:block/amber_nodule_2",
+      "x": 90
+    },
+    "facing=north,nodules=3": {
+      "model": "bugsbugsandmorebugs:block/amber_nodule_3",
+      "x": 90
+    },
+    "facing=east,nodules=1": {
+      "model": "bugsbugsandmorebugs:block/amber_nodule_1",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,nodules=2": {
+      "model": "bugsbugsandmorebugs:block/amber_nodule_2",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,nodules=3": {
+      "model": "bugsbugsandmorebugs:block/amber_nodule_3",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south,nodules=1": {
+      "model": "bugsbugsandmorebugs:block/amber_nodule_1",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,nodules=2": {
+      "model": "bugsbugsandmorebugs:block/amber_nodule_2",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,nodules=3": {
+      "model": "bugsbugsandmorebugs:block/amber_nodule_3",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west,nodules=1": {
+      "model": "bugsbugsandmorebugs:block/amber_nodule_1",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,nodules=2": {
+      "model": "bugsbugsandmorebugs:block/amber_nodule_2",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,nodules=3": {
+      "model": "bugsbugsandmorebugs:block/amber_nodule_3",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

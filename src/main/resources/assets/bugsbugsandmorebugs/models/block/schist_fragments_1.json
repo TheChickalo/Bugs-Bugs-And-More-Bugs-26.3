@@ -1,0 +1,93 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "bugsbugsandmorebugs:block/schist_fragments",
+    "fragment": "bugsbugsandmorebugs:block/schist_fragments"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        3
+      ],
+      "to": [
+        9,
+        1,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fragment"
+        },
+        "south": {
+          "texture": "#fragment"
+        },
+        "east": {
+          "texture": "#fragment"
+        },
+        "west": {
+          "texture": "#fragment"
+        },
+        "up": {
+          "texture": "#fragment"
+        },
+        "down": {
+          "texture": "#fragment",
+          "cullface": "down"
+        }
+      },
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          5.5,
+          0,
+          5.5
+        ]
+      }
+    },
+    {
+      "from": [
+        9,
+        0,
+        9
+      ],
+      "to": [
+        13,
+        1,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fragment"
+        },
+        "south": {
+          "texture": "#fragment"
+        },
+        "east": {
+          "texture": "#fragment"
+        },
+        "west": {
+          "texture": "#fragment"
+        },
+        "up": {
+          "texture": "#fragment"
+        },
+        "down": {
+          "texture": "#fragment",
+          "cullface": "down"
+        }
+      },
+      "rotation": {
+        "angle": -22.5,
+        "axis": "y",
+        "origin": [
+          11.0,
+          0,
+          10.5
+        ]
+      }
+    }
+  ]
+}

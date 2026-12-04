@@ -1,0 +1,59 @@
+{
+  "type": "minecraft:range_choice",
+  "input": {
+    "type": "minecraft:min",
+    "left": {
+      "type": "minecraft:min",
+      "left": {
+        "type": "minecraft:min",
+        "left": {
+          "type": "minecraft:range_choice",
+          "input": "minecraft:overworld/temperature",
+          "min_inclusive": -0.166,
+          "max_exclusive": 0.956,
+          "when_in_range": 1,
+          "when_out_of_range": 0
+        },
+        "right": {
+          "type": "minecraft:range_choice",
+          "input": "minecraft:overworld/vegetation",
+          "min_inclusive": 0.459,
+          "max_exclusive": 1.029,
+          "when_in_range": 1,
+          "when_out_of_range": 0
+        }
+      },
+      "right": {
+        "type": "minecraft:min",
+        "left": {
+          "type": "minecraft:range_choice",
+          "input": "minecraft:overworld_large_biomes/continents",
+          "min_inclusive": -0.147,
+          "max_exclusive": 0.207,
+          "when_in_range": 1,
+          "when_out_of_range": 0
+        },
+        "right": {
+          "type": "minecraft:range_choice",
+          "input": "minecraft:overworld_large_biomes/erosion",
+          "min_inclusive": 0.161,
+          "max_exclusive": 0.967,
+          "when_in_range": 1,
+          "when_out_of_range": 0
+        }
+      }
+    },
+    "right": {
+      "type": "minecraft:range_choice",
+      "input": "minecraft:overworld/ridges",
+      "min_inclusive": 0.186,
+      "max_exclusive": 0.972,
+      "when_in_range": 1,
+      "when_out_of_range": 0
+    }
+  },
+  "min_inclusive": 0.5,
+  "max_exclusive": 1.5,
+  "when_in_range": 1.1,
+  "when_out_of_range": "bugsbugsandmorebugs:cave/region_rhyolite_2_b3"
+}

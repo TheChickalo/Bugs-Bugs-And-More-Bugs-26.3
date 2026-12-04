@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "bugsbugsandmorebugs:block/geothermal_vent"
+    },
+    "active=true": {
+      "model": "bugsbugsandmorebugs:block/geothermal_vent_active"
+    }
+  }
+}

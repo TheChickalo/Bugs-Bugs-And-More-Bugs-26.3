@@ -1,0 +1,104 @@
+{
+  "variants": {
+    "segment=0,up=true": [
+      {
+        "model": "bugsbugsandmorebugs:block/schist_spire_tip"
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/schist_spire_tip",
+        "y": 180
+      }
+    ],
+    "segment=0,up=false": [
+      {
+        "model": "bugsbugsandmorebugs:block/schist_spire_tip",
+        "x": 180
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/schist_spire_tip",
+        "x": 180,
+        "y": 180
+      }
+    ],
+    "segment=1,up=true": [
+      {
+        "model": "bugsbugsandmorebugs:block/schist_spire_frustum"
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/schist_spire_frustum",
+        "y": 180
+      }
+    ],
+    "segment=1,up=false": [
+      {
+        "model": "bugsbugsandmorebugs:block/schist_spire_frustum",
+        "x": 180
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/schist_spire_frustum",
+        "x": 180,
+        "y": 180
+      }
+    ],
+    "segment=2,up=true": [
+      {
+        "model": "bugsbugsandmorebugs:block/schist_spire_middle"
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/schist_spire_middle",
+        "y": 180
+      }
+    ],
+    "segment=2,up=false": [
+      {
+        "model": "bugsbugsandmorebugs:block/schist_spire_middle",
+        "x": 180
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/schist_spire_middle",
+        "x": 180,
+        "y": 180
+      }
+    ],
+    "segment=3,up=true": [
+      {
+        "model": "bugsbugsandmorebugs:block/schist_spire_base"
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/schist_spire_base",
+        "y": 180
+      }
+    ],
+    "segment=3,up=false": [
+      {
+        "model": "bugsbugsandmorebugs:block/schist_spire_base",
+        "x": 180
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/schist_spire_base",
+        "x": 180,
+        "y": 180
+      }
+    ],
+    "segment=4,up=true": [
+      {
+        "model": "bugsbugsandmorebugs:block/schist_spire_tip_merge"
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/schist_spire_tip_merge",
+        "y": 180
+      }
+    ],
+    "segment=4,up=false": [
+      {
+        "model": "bugsbugsandmorebugs:block/schist_spire_tip_merge",
+        "x": 180
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/schist_spire_tip_merge",
+        "x": 180,
+        "y": 180
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "bugsbugsandmorebugs:block/cream_mineral_sediment"
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/cream_mineral_sediment",
+        "y": 90
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/cream_mineral_sediment",
+        "y": 180
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/cream_mineral_sediment",
+        "y": 270
+      }
+    ]
+  }
+}

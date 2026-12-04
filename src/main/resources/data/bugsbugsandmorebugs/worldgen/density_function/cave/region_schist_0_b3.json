@@ -1,0 +1,59 @@
+{
+  "type": "minecraft:range_choice",
+  "input": {
+    "type": "minecraft:min",
+    "left": {
+      "type": "minecraft:min",
+      "left": {
+        "type": "minecraft:min",
+        "left": {
+          "type": "minecraft:range_choice",
+          "input": "minecraft:overworld/temperature",
+          "min_inclusive": 0.463,
+          "max_exclusive": 1.141,
+          "when_in_range": 1,
+          "when_out_of_range": 0
+        },
+        "right": {
+          "type": "minecraft:range_choice",
+          "input": "minecraft:overworld/vegetation",
+          "min_inclusive": -1.122,
+          "max_exclusive": -0.019,
+          "when_in_range": 1,
+          "when_out_of_range": 0
+        }
+      },
+      "right": {
+        "type": "minecraft:min",
+        "left": {
+          "type": "minecraft:range_choice",
+          "input": "minecraft:overworld_large_biomes/continents",
+          "min_inclusive": 0.055,
+          "max_exclusive": 1.126,
+          "when_in_range": 1,
+          "when_out_of_range": 0
+        },
+        "right": {
+          "type": "minecraft:range_choice",
+          "input": "minecraft:overworld_large_biomes/erosion",
+          "min_inclusive": -0.142,
+          "max_exclusive": 1.12,
+          "when_in_range": 1,
+          "when_out_of_range": 0
+        }
+      }
+    },
+    "right": {
+      "type": "minecraft:range_choice",
+      "input": "minecraft:overworld/ridges",
+      "min_inclusive": -1.129,
+      "max_exclusive": -0.048,
+      "when_in_range": 1,
+      "when_out_of_range": 0
+    }
+  },
+  "min_inclusive": 0.5,
+  "max_exclusive": 1.5,
+  "when_in_range": 1.5,
+  "when_out_of_range": "bugsbugsandmorebugs:cave/region_schist_1"
+}

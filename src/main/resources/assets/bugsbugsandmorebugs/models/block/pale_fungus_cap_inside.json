@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_single_face",
+  "textures": {
+    "texture": "bugsbugsandmorebugs:block/pale_fungus_cap_underside"
+  }
+}

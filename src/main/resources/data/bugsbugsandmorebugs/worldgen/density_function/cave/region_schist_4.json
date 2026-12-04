@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:range_choice",
+  "input": "bugsbugsandmorebugs:cave_humidity",
+  "min_inclusive": 0.45,
+  "max_exclusive": 10,
+  "when_in_range": 1.48,
+  "when_out_of_range": 1.4
+}

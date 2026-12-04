@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "bugsbugsandmorebugs:block/amber_bearing_rhyolite"
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/amber_bearing_rhyolite",
+        "y": 90
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/amber_bearing_rhyolite",
+        "y": 180
+      },
+      {
+        "model": "bugsbugsandmorebugs:block/amber_bearing_rhyolite",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "part=0": {
+      "model": "bugsbugsandmorebugs:block/tall_cave_reed_bottom"
+    },
+    "part=1": {
+      "model": "bugsbugsandmorebugs:block/tall_cave_reed_top"
+    },
+    "part=2": {
+      "model": "bugsbugsandmorebugs:block/tall_cave_reed_top"
+    }
+  }
+}

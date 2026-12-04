@@ -1,0 +1,10 @@
+{
+  "parent": "bugsbugsandmorebugs:block/template_cave_lotus_open",
+  "textures": {
+    "particle": "bugsbugsandmorebugs:block/cream_cave_lotus_petal",
+    "pad": "bugsbugsandmorebugs:block/cave_lotus_pad",
+    "petal": "bugsbugsandmorebugs:block/cream_cave_lotus_petal",
+    "bud": "bugsbugsandmorebugs:block/cream_cave_lotus_bud",
+    "center": "bugsbugsandmorebugs:block/cave_lotus_center"
+  }
+}

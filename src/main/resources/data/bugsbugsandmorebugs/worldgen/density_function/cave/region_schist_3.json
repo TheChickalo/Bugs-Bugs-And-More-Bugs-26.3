@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:range_choice",
+  "input": "minecraft:overworld_large_biomes/erosion",
+  "min_inclusive": 0.5,
+  "max_exclusive": 10,
+  "when_in_range": 1.46,
+  "when_out_of_range": "bugsbugsandmorebugs:cave/region_schist_4"
+}

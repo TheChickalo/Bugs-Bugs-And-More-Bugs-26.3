@@ -1,0 +1,107 @@
+{
+  "textures": {
+    "particle": "bugsbugsandmorebugs:block/amber_nodule",
+    "amber": "bugsbugsandmorebugs:block/amber_nodule"
+  },
+  "elements": [
+    {
+      "from": [
+        5.9,
+        0,
+        5.9
+      ],
+      "to": [
+        10.1,
+        4.2,
+        10.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#amber"
+        },
+        "south": {
+          "texture": "#amber"
+        },
+        "east": {
+          "texture": "#amber"
+        },
+        "west": {
+          "texture": "#amber"
+        },
+        "up": {
+          "texture": "#amber"
+        },
+        "down": {
+          "texture": "#amber",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        5.2,
+        0,
+        6.6
+      ],
+      "to": [
+        10.8,
+        2.772,
+        9.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#amber"
+        },
+        "south": {
+          "texture": "#amber"
+        },
+        "east": {
+          "texture": "#amber"
+        },
+        "west": {
+          "texture": "#amber"
+        },
+        "up": {
+          "texture": "#amber"
+        },
+        "down": {
+          "texture": "#amber",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        6.6,
+        0,
+        5.2
+      ],
+      "to": [
+        9.4,
+        2.772,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#amber"
+        },
+        "south": {
+          "texture": "#amber"
+        },
+        "east": {
+          "texture": "#amber"
+        },
+        "west": {
+          "texture": "#amber"
+        },
+        "up": {
+          "texture": "#amber"
+        },
+        "down": {
+          "texture": "#amber",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}
