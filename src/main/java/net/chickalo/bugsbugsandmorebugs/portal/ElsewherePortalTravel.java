@@ -88,6 +88,7 @@ public final class ElsewherePortalTravel {
         long ticketTick;
         int nextCandidate;
         Set<ChunkPos> chunks;
+        ChunkPos sendChunk;
         CompletableFuture<?> loading;
         ElsewherePortalData.PortalRecord exit;
 
@@ -123,7 +124,7 @@ public final class ElsewherePortalTravel {
         if (work.exit != null) {
             if (loaded(target, work.chunks) && work.exit.shape().isActive(target)) {
                 refreshTicket(target, work);
-                return true;
+                return readyForTravel(target, work, entity, entry.base());
             }
             PREPARATIONS.remove(key);
             return false;
@@ -135,6 +136,7 @@ public final class ElsewherePortalTravel {
         if (work.loading == null) {
             work.chunks = generate ? Set.of(ChunkPos.containing(base))
                     : targetChunks(target, base);
+            if (carriesPlayer(entity)) requestSendChunk(target, work, ChunkPos.containing(base));
             work.loading = CompletableFuture.allOf(work.chunks.stream().map(chunk ->
                     target.getChunkSource().addTicketAndLoadWithRadius(TicketType.PORTAL, chunk, LOAD_RADIUS)
                             .thenAccept(value -> {
@@ -172,7 +174,32 @@ public final class ElsewherePortalTravel {
         pair(level, here, entry, here.byBase(entry.base()).isPresent(), there, work.exit);
         BugsBugsAndMoreBugs.LOGGER.debug("Prepared Elsewhere portal at {} in {} ms",
                 entry.base(), TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - work.started));
-        return true;
+        return readyForTravel(target, work, entity, entry.base());
+    }
+
+    private static boolean carriesPlayer(Entity entity) {
+        return entity instanceof ServerPlayer || (entity.isVehicle() && entity.countPlayerPassengers() > 0);
+    }
+
+    private static boolean readyForTravel(ServerLevel level, Preparation work, Entity entity, BlockPos source) {
+        Vec3 at = landing(level, entity, work.exit.shape());
+        if (at == null) return fail(work, entity, source, "there is no supported landing with enough clearance");
+        if (!carriesPlayer(entity)) return true;
+
+        ChunkPos chunk = ChunkPos.containing(BlockPos.containing(at));
+        requestSendChunk(level, work, chunk);
+        if (level.getChunkSource().chunkMap.getChunkToSend(chunk.pack()) != null) return true;
+        if (System.nanoTime() - work.started >= TIMEOUT) {
+            return fail(work, entity, source, "destination lighting or chunk delivery timed out");
+        }
+        return false;
+    }
+
+    private static void requestSendChunk(ServerLevel level, Preparation work, ChunkPos chunk) {
+        if (!chunk.equals(work.sendChunk)) {
+            work.sendChunk = chunk;
+            level.getChunkSource().addTicketWithRadius(TicketType.PORTAL, chunk, 1);
+        }
     }
 
     private static boolean fail(Preparation work, Entity entity, BlockPos base, String reason) {
@@ -192,6 +219,7 @@ public final class ElsewherePortalTravel {
             for (ChunkPos chunk : work.chunks) {
                 target.getChunkSource().addTicketWithRadius(TicketType.PORTAL, chunk, LOAD_RADIUS);
             }
+            if (work.sendChunk != null) target.getChunkSource().addTicketWithRadius(TicketType.PORTAL, work.sendChunk, 1);
             work.ticketTick = tick;
         }
     }
@@ -217,14 +245,24 @@ public final class ElsewherePortalTravel {
         return true;
     }
 
+    private static boolean loadedRectangle(ServerLevel level, ChunkPos min, ChunkPos max) {
+        for (int x = min.x(); x <= max.x(); x++) {
+            for (int z = min.z(); z <= max.z(); z++) {
+                if (level.getChunkSource().getChunkNow(x, z) == null) return false;
+            }
+        }
+        return true;
+    }
+
     public static @Nullable TeleportTransition destinationFor(ServerLevel level, Entity entity, BlockPos portalPos) {
         var entry = sourceRecord(level, ElsewherePortalData.get(level), portalPos);
         Preparation work = PREPARATIONS.get(new Source(level, entry.base()));
         ServerLevel target = level.getServer().getLevel(targetDimension(level));
         if (target == null || work == null || work.exit == null || !loaded(target, work.chunks)) return null;
         Vec3 landing = landing(target, entity, work.exit.shape());
-        if (landing == null) {
-            PREPARATIONS.remove(new Source(level, entry.base()));
+        if (landing == null) return null;
+        if (carriesPlayer(entity) &&
+                target.getChunkSource().chunkMap.getChunkToSend(ChunkPos.containing(BlockPos.containing(landing)).pack()) == null) {
             return null;
         }
         float yaw = entry.axis() == work.exit.axis() ? 0.0F : 90.0F;
@@ -519,6 +557,9 @@ public final class ElsewherePortalTravel {
             Vec3 at = Vec3.atBottomCenterOf(feet);
             var box = size.makeBoundingBox(at);
             if (!target.getWorldBorder().isWithinBounds(box) || target.isOutsideBuildHeight(feet)) continue;
+            ChunkPos min = ChunkPos.containing(BlockPos.containing(box.minX, box.minY, box.minZ));
+            ChunkPos max = ChunkPos.containing(BlockPos.containing(box.maxX, box.minY, box.maxZ));
+            if (!loadedRectangle(target, min, max)) continue;
             BlockPos floor = feet.below();
             BlockState ground = target.getBlockState(floor);
             if (!ground.isFaceSturdy(target, floor, Direction.UP) || isHazard(ground)) continue;
