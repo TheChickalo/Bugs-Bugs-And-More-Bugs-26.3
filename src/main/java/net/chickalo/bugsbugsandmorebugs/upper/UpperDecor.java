@@ -93,6 +93,22 @@ public final class UpperDecor {
             }
         }
 
+        @Override
+        public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+            int part = state.getValue(PART);
+            if (!level.isClientSide() && part > 0) {
+                BlockPos root = pos.below(part);
+                BlockState base = level.getBlockState(root);
+                if (base.is(this) && base.getValue(PART) == 0) {
+                    if (!player.isCreative()) {
+                        Block.dropResources(base, level, root, null, player, player.getMainHandItem());
+                    }
+                    level.setBlock(root, gone(base), Block.UPDATE_ALL);
+                }
+            }
+            return super.playerWillDestroy(level, pos, state, player);
+        }
+
         private boolean canPlaceTop(LevelReader level, BlockPos top) {
             return level.isEmptyBlock(top)
                     || (level.getBlockState(top).is(Blocks.WATER) && wet(level, top));
