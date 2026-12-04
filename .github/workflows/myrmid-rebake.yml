@@ -1,0 +1,13 @@
+name: Myrmid resident rebake
+on:
+  push:
+    branches: [ci/myrmid-resident-rebake]
+permissions:
+  contents: read
+jobs:
+  bake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install --quiet pillow
+      - run: python3 scripts/myrmid/bake_natural_residents_v2.py
