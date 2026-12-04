@@ -2,7 +2,6 @@ package net.chickalo.bugsbugsandmorebugs.entity.myrmid.rooms;
 
 import com.mojang.serialization.MapCodec;
 import java.util.Optional;
-import net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidColonyData;
 import net.chickalo.bugsbugsandmorebugs.entity.myrmid.MyrmidContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.QuartPos;
@@ -35,9 +34,27 @@ public final class MyrmidSettlementStructure extends Structure {
         return c.chunkGenerator().getBaseColumn(x, z, c.heightAccessor(), c.randomState());
     }
 
+    private static String biomeId(GenerationContext c,int x,int y,int z) {
+        return biome(c,x,y,z).unwrapKey().map(k->k.identifier().toString()).orElse("");
+    }
+
+    /** Use a named cave habitat first; the surface region is the fallback, not the default culture. */
+    private static int preferredCulture(String surface,String underground) {
+        var cave = MyrmidArchitecture.paletteForBiome(underground);
+        if (cave.isPresent()) return cave.getAsInt();
+        switch (underground) {
+            case "bugsbugsandmorebugs:schist_caverns" -> { return 3; }
+            case "bugsbugsandmorebugs:ember_hollows" -> { return 1; }
+            case "bugsbugsandmorebugs:drowned_roots" -> { return 0; }
+        }
+        return MyrmidArchitecture.paletteForBiome(surface).orElse(0);
+    }
+
     /** Conservative main-land surface; do not select isolated sky islands or underwater sites. */
     private static int ground(GenerationContext c, NoiseColumn column) {
         int top = Math.min(180, c.heightAccessor().getMaxY() - 4);
+        // A solid column at the height cap is a mountain, not a surface opening below it.
+        if (!column.getBlock(top).isAir()) return Integer.MIN_VALUE;
         for (int y = top; y >= 64; --y) {
             var floor = column.getBlock(y);
             if (floor.isAir() || !floor.getFluidState().isEmpty()) continue;
@@ -58,12 +75,13 @@ public final class MyrmidSettlementStructure extends Structure {
         if (!c.couldValidBiomeExistInTerrainColumn(cx, cz)) return Optional.empty();
         int centreY = ground(c, column(c,cx,cz));
         if (centreY == Integer.MIN_VALUE || !c.validBiome().test(biome(c,cx,centreY,cz))) return Optional.empty();
-        String surface = biome(c,cx,centreY,cz).unwrapKey().map(k->k.identifier().toString()).orElse("");
-        String geology = biome(c,cx,centreY-32,cz).unwrapKey().map(k->k.identifier().toString()).orElse("");
-        int preferred = MyrmidColonyData.paletteForBiome(surface);
-        if (preferred == 0 && c.random().nextInt(4)==0)
-            preferred = MyrmidColonyData.paletteForBiome(geology);
-        String culture = MyrmidNaturalLayout.cultureForRoll(MyrmidArchitecture.forPalette(preferred),c.random().nextInt(10));
+        String surface = biomeId(c,cx,centreY,cz);
+        String geology = biomeId(c,cx,centreY-32,cz);
+        int preferred = preferredCulture(surface,geology);
+        int roll=c.random().nextInt(20);
+        // 85% preferred; each of the three other cultures gets 5%.
+        String culture = MyrmidNaturalLayout.cultureForRoll(MyrmidArchitecture.forPalette(preferred),
+                roll<17?0:7+(roll-17));
         String size = MyrmidNaturalLayout.sizeForRoll(c.random().nextInt(1000));
         var layout = MyrmidNaturalLayouts.get(culture,size);
         var b = layout.bounds();
@@ -80,6 +98,17 @@ public final class MyrmidSettlementStructure extends Structure {
         }
         int inside = ground(c,column(c,ex,ez+2));
         if (inside == Integer.MIN_VALUE || Math.abs(inside-ey)>3) return Optional.empty();
+        // Check the real founding biome, not only the representative sample at the structure start.
+        var anchor = layout.markers().stream()
+            .filter(m->m.kind()==MyrmidNaturalLayout.MarkerKind.SCENTSTONE).findFirst().orElseThrow();
+        var founding = biome(c,ex+anchor.x(),ey+anchor.y(),ez+anchor.z());
+        if (founding.is(net.chickalo.bugsbugsandmorebugs.block.custom.MyrmidColonyBlocks.Scentstone.UNINHABITABLE))
+            return Optional.empty();
+        int localPreferred = preferredCulture(biomeId(c,ex,ey,ez),
+                founding.unwrapKey().map(k->k.identifier().toString()).orElse(""));
+        // Permit occasional cultural enclaves, but strongly reject a mismatched actual founding site.
+        if (!culture.equals(MyrmidArchitecture.forPalette(localPreferred)) && c.random().nextInt(5)!=0)
+            return Optional.empty();
         // Sample the anchor and peripheral room markers for land coverage and underground material.
         var markers = layout.markers();
         java.util.List<MyrmidNaturalLayout.Marker> probes = new java.util.ArrayList<>();
