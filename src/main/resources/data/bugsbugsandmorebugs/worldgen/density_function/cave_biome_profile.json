@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:interval_select",
+  "type": "bugsbugsandmorebugs:selective_interval",
   "input": "bugsbugsandmorebugs:cave_region_channel",
   "thresholds": [
     0.995,
